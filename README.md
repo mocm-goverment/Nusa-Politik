@@ -1,4 +1,4 @@
-# Nusa Politik - Modified Mode BERJASA by SalandForce
+# Nusa Politik Saland - Modified Mod Menu Cheat😈🔥 FUC3 Y0U B1TCH
 
 Permainan simulasi politik Malaysia. Pemain bermula sebagai **Ahli Biasa** di sebuah Cawangan dan cuba naik ke jawatan Cawangan, Bahagian dan Pusat melalui kitaran pemilihan 3 tahun, kemudian bertanding PRU/PRN dan memegang jawatan kerajaan.
 
@@ -338,3 +338,5 @@ Ujian pelayar memerlukan Playwright dan Chromium; ia dilangkau (kod keluar 0) ji
 ## Rujukan
 
 Peraturan pemilihan dirujuk kepada Perlembagaan UMNO (contoh Fasal 8.4.3 kuota perwakilan PAU, Fasal 14.4.4 kuota Cawangan, Fasal 15.5 tempoh keahlian, Fasal 20 disiplin) dan Tataetika Ahli. Teks dibaca daripada salinan imbasan dan mungkin mengandungi kesilapan kecil. Beberapa nilai seperti tempoh gantung 12 bulan dan larangan 36 bulan ialah andaian permainan.
+
+apa apapun dh kena modified so ni nusa politik yang dh dimodifikasi 
