@@ -2,6 +2,7 @@
   'use strict';
 
   var S = window.MyPolitikSave;
+  var J = window.MyPolitikJawatan;
   if (!S || !S.loadPlayer || !S.updatePlayer) {
     console.error('[MOD MENU] MyPolitikSave tidak tersedia.');
     return;
@@ -35,11 +36,15 @@
     .mod-fields {display:grid;grid-template-columns:1fr 1fr;gap:12px}
     .mod-field {display:flex;flex-direction:column;gap:5px}
     .mod-field label {font-size:13px;color:#ccc}
-    .mod-field input {
+    .mod-field input,.mod-field select {
       width:100%;box-sizing:border-box;padding:10px;
       border:1px solid #596171;border-radius:7px;
       background:#0e1219;color:white;
     }
+    .mod-politik-list {display:flex;flex-direction:column;gap:8px;margin-top:12px}
+    .mod-politik-item {padding:9px;border:1px solid #596171;border-radius:7px;background:#0e1219}
+    .mod-politik-help {font-size:12px;color:#aaa;margin:8px 0}
+    #mod-office-add,#mod-office-remove {padding:9px;border-radius:7px;border:1px solid #777;background:#292f3b;color:white}
     .mod-actions {display:flex;gap:9px;margin-top:18px;flex-wrap:wrap}
     .mod-actions .save {background:#b58b35;color:#111;font-weight:bold}
     .mod-note {font-size:12px;color:#aaa;margin-top:12px}
@@ -63,6 +68,7 @@
         <button class="active" data-tab="ekonomi">💰 Ekonomi</button>
         <button data-tab="profil">👤 Profil</button>
         <button data-tab="masa">📅 Masa</button>
+        <button data-tab="politik">🏛️ Politik</button>
       </div>
 
       <section data-panel="ekonomi">
@@ -79,7 +85,7 @@
           <div class="mod-field"><label>Nama pemain</label><input type="text" data-key="nama"></div>
           <div class="mod-field"><label>Umur</label><input type="number" min="18" max="100" data-key="umur"></div>
           <div class="mod-field"><label>Jawatan</label><input type="text" data-key="jawatan"></div>
-          <div class="mod-field"><label>Parti</label><input type="text" data-key="parti"></div>
+          <div class="mod-field"><label>Parti</label><select data-key="parti" id="mod-party"></select></div>
         </div>
       </section>
 
@@ -88,6 +94,29 @@
           <div class="mod-field"><label>Tahun</label><input type="number" min="1900" max="2200" data-key="tahun"></div>
           <div class="mod-field"><label>Bulan (1–12)</label><input type="number" min="1" max="12" data-key="bulan"></div>
         </div>
+      </section>
+
+      <section data-panel="politik" hidden>
+        <div class="mod-field">
+          <label>Parti untuk katalog jawatan</label>
+          <select id="mod-office-party"></select>
+        </div>
+        <p class="mod-politik-help">Jawatan yang dipaparkan mengikut parti dan sayap pemain. Tetapan ini tidak menjalankan pilihan raya.</p>
+        <div class="mod-field">
+          <label>Jawatan tersedia</label>
+          <select id="mod-office-choice"></select>
+        </div>
+        <div class="mod-actions">
+          <button id="mod-office-add">＋ Tetapkan jawatan</button>
+        </div>
+        <div class="mod-field" style="margin-top:14px">
+          <label>Jawatan semasa</label>
+          <select id="mod-office-current"></select>
+        </div>
+        <div class="mod-actions">
+          <button id="mod-office-remove">− Buang jawatan dipilih</button>
+        </div>
+        <div id="mod-office-list" class="mod-politik-list"></div>
       </section>
 
       <div class="mod-actions">
@@ -103,6 +132,75 @@
 
   function profil() {
     return S.loadPlayer();
+  }
+
+  var PARTI_MOD = [
+    'UMNO','MCA','MIC','PPP','PBRS','PAS','PKR','DAP','PBB','PRS','SUPP',
+    'PDP','BERJASA','GAGASAN','PBS','UPKO','LDP','PHRS','PCS','WARISAN',
+    'AMANAH','BERSATU'
+  ];
+
+  function isiPilihanParti(el) {
+    if (!el) return;
+    el.innerHTML = '';
+    PARTI_MOD.forEach(function (parti) {
+      var op = document.createElement('option');
+      op.value = parti;
+      op.textContent = parti;
+      el.appendChild(op);
+    });
+  }
+
+  function muatJawatan() {
+    var p = profil();
+    var status = document.getElementById('mod-status');
+    var partiEl = document.getElementById('mod-office-party');
+    var pilihan = document.getElementById('mod-office-choice');
+    var semasa = document.getElementById('mod-office-current');
+    var paparan = document.getElementById('mod-office-list');
+
+    if (!p) return;
+    if (!J || !J.katalogUntuk || !J.getJawatan || !J.cariDef) {
+      status.textContent = 'API katalog jawatan tidak tersedia.';
+      return;
+    }
+
+    var parti = partiEl.value || p.parti;
+    var sementara = Object.assign({}, p, { parti: parti });
+    var katalog = J.katalogUntuk(sementara);
+
+    pilihan.innerHTML = '';
+    katalog.forEach(function (d) {
+      var op = document.createElement('option');
+      op.value = d.kod;
+      op.textContent = d.jawatan + ' — ' + d.peringkat;
+      pilihan.appendChild(op);
+    });
+
+    var list = J.getJawatan(p).slice().sort(function (a, b) {
+      return (b.pangkat || 0) - (a.pangkat || 0);
+    });
+
+    semasa.innerHTML = '';
+    paparan.innerHTML = '';
+
+    if (!list.length) {
+      var kosong = document.createElement('div');
+      kosong.textContent = 'Belum memegang jawatan katalog.';
+      paparan.appendChild(kosong);
+    }
+
+    list.forEach(function (j) {
+      var op = document.createElement('option');
+      op.value = j.kod;
+      op.textContent = j.jawatan + ' — ' + j.peringkat;
+      semasa.appendChild(op);
+
+      var item = document.createElement('div');
+      item.className = 'mod-politik-item';
+      item.textContent = j.jawatan + ' (' + j.peringkat + ')';
+      paparan.appendChild(item);
+    });
   }
 
   function muat() {
@@ -124,6 +222,9 @@
       var field = overlay.querySelector('[data-key="' + key + '"]');
       if (field) field.value = values[key] == null ? '' : values[key];
     });
+
+    document.getElementById('mod-office-party').value = p.parti || 'UMNO';
+    muatJawatan();
 
     document.getElementById('mod-status').textContent =
       'Profil berjaya dimuatkan.';
@@ -154,6 +255,105 @@
   });
 
   document.getElementById('mod-refresh').addEventListener('click', muat);
+
+  isiPilihanParti(document.getElementById('mod-party'));
+  isiPilihanParti(document.getElementById('mod-office-party'));
+
+  document.getElementById('mod-party').addEventListener('change', function () {
+    document.getElementById('mod-office-party').value = this.value;
+    muatJawatan();
+  });
+
+  document.getElementById('mod-office-party').addEventListener('change', muatJawatan);
+
+  document.getElementById('mod-office-add').addEventListener('click', function () {
+    var p = profil();
+    var kod = document.getElementById('mod-office-choice').value;
+    var d = kod ? J.cariDef(kod) : null;
+
+    if (!p || !d) {
+      document.getElementById('mod-status').textContent = 'Pilih jawatan yang sah dahulu.';
+      return;
+    }
+
+    if (document.getElementById('mod-party').value !== p.parti) {
+      document.getElementById('mod-status').textContent =
+        'Simpan perubahan parti di tab Profil dahulu.';
+      return;
+    }
+
+    var tersedia = J.katalogUntuk(p).some(function (x) {
+      return x.kod === d.kod;
+    });
+    if (!tersedia) {
+      document.getElementById('mod-status').textContent =
+        'Jawatan ini tidak tersedia untuk parti atau sayap pemain.';
+      return;
+    }
+
+    var list = J.getJawatan(p).filter(function (j) {
+      return j.peringkat !== d.peringkat;
+    });
+
+    list.push({
+      kod: d.kod,
+      jawatan: d.jawatan,
+      peringkat: d.peringkat,
+      kumpulan: d.kumpulan,
+      sayap: d.sayap,
+      pangkat: d.pangkat,
+      tahun: p.tahun
+    });
+
+    list.sort(function (a, b) {
+      return (b.pangkat || 0) - (a.pangkat || 0);
+    });
+
+    var result = S.updatePlayer({
+      jawatanList: list,
+      jawatan: list.length ? list[0].jawatan : 'Ahli Biasa'
+    });
+
+    if (!result || !result.ok) {
+      document.getElementById('mod-status').textContent =
+        'Gagal menyimpan jawatan.';
+      return;
+    }
+
+    document.getElementById('mod-status').textContent =
+      '✓ Jawatan ditetapkan. Jawatan pada peringkat lain dikekalkan.';
+    muatJawatan();
+  });
+
+  document.getElementById('mod-office-remove').addEventListener('click', function () {
+    var p = profil();
+    var kod = document.getElementById('mod-office-current').value;
+
+    if (!p || !kod) {
+      document.getElementById('mod-status').textContent = 'Pilih jawatan untuk dibuang.';
+      return;
+    }
+
+    var list = J.getJawatan(p).filter(function (j) {
+      return j.kod !== kod;
+    }).sort(function (a, b) {
+      return (b.pangkat || 0) - (a.pangkat || 0);
+    });
+
+    var result = S.updatePlayer({
+      jawatanList: list,
+      jawatan: list.length ? list[0].jawatan : 'Ahli Biasa'
+    });
+
+    if (!result || !result.ok) {
+      document.getElementById('mod-status').textContent =
+        'Gagal membuang jawatan.';
+      return;
+    }
+
+    document.getElementById('mod-status').textContent = '✓ Jawatan dibuang.';
+    muatJawatan();
+  });
 
   document.getElementById('mod-save').addEventListener('click', function () {
     var p = profil();
@@ -206,6 +406,8 @@
         throw new Error(result && result.ralat ? result.ralat : 'Gagal menyimpan.');
       }
 
+      document.getElementById('mod-office-party').value = perubahan.parti;
+      muatJawatan();
       document.getElementById('mod-status').textContent =
         '✓ Perubahan berjaya disimpan. Muat semula halaman jika paparan belum berubah.';
     } catch (err) {
