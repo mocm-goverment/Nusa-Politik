@@ -1,4 +1,4 @@
-# Nusa Politik
+# Nusa Politik - Modified Mode BERJASA by SalandForce
 
 Permainan simulasi politik Malaysia. Pemain bermula sebagai **Ahli Biasa** di sebuah Cawangan dan cuba naik ke jawatan Cawangan, Bahagian dan Pusat melalui kitaran pemilihan 3 tahun, kemudian bertanding PRU/PRN dan memegang jawatan kerajaan.
 
