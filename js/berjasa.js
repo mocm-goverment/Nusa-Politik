@@ -46,7 +46,7 @@
   function adalah(p) { return !!(p && p.parti === 'BERJASA'); }
   function st(p) {
     var m = p && p.berjasa && typeof p.berjasa === 'object' ? p.berjasa : {};
-    if (typeof m.kekuatan !== 'number') { m.kekuatan = CONFIG.KEKUATAN.awal; }
+    m.kekuatan = 100;
     if (!m.pusat || typeof m.pusat !== 'object') { m.pusat = {}; }
     return m;
   }
