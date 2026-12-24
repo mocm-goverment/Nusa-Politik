@@ -31,6 +31,13 @@ semak(/DCSM/.test(teks)&&/Melaka/.test(teks),'Gelaran Saya: Datuk Wira (DCSM) Me
 semak(/Datin Wira/.test(teks),'gelaran pasangan Datin Wira');
 await bocor('[data-gelaran-utama]','Kad gelaran (chip)');await kad.evaluate(e=>e&&e.setAttribute('data-uji-gelaran','1'));await bocor('[data-uji-gelaran]','Kad gelaran');
 if(process.env.SHOT){await kad.asElement().screenshot({path:process.env.SHOT.replace('.png','-kad.png')});}
+/* v16.05: Persekutuan sahaja; sebab belum dikurnia; jubin Profil -> kad Gelaran */
+await pg.click('[data-gelaran-utama="FED"]');await pg.waitForTimeout(500);semak(/^Datuk Rahim/.test(await nama()),'Persekutuan sahaja: '+await nama());
+await pg.evaluate(()=>{const S=MyPolitikSave,p=S.loadPlayer();p.gelaran.negeriN.Perak={b1:60,b2:50,b3:0,b4:0};p.gelaran.luar=[];p.reputasi=30;p.integriti={skor:50};S.savePlayer(p);NusaUI.gotoTab('profil');NusaUI.subProfil('ringkasan');NusaUI.render();});await pg.waitForTimeout(400);
+await pg.evaluate(()=>document.querySelector('[data-gl-ke]').setAttribute('data-uji-jubin','1'));await bocor('[data-uji-jubin]','Jubin gelaran');
+await pg.click('[data-gl-ke]');await pg.waitForTimeout(700);
+semak(await pg.evaluate(()=>{const k=document.getElementById('kad-gelaran'),r=k&&k.getBoundingClientRect();return !!k&&k.offsetParent!==null&&r.top<300&&k.querySelectorAll('.gl-sebab').length===2&&/50 \/ 65/.test(k.textContent)&&/30 \/ 55/.test(k.textContent);}),'jubin Profil membuka kad; sebab dipapar');await bocor('#kad-gelaran','Kad gelaran (sebab)');if(process.env.SHOT){await pg.screenshot({path:process.env.SHOT});}
+await pg.evaluate(()=>{const S=MyPolitikSave,p=S.loadPlayer();p.gelaran.negeriN.Perak={b1:10,b2:0,b3:0,b4:0};p.gelaran.luar=[{negeri:'Perak',nama:"Dato'",sebab:'fed',tahun:2034,bulan:1}];S.savePlayer(p);NusaUI.render();});await buka();
 /* 2. pilih gelaran Perak sebagai utama */
 await pg.click('[data-gelaran-utama="Perak|t1"]');await pg.waitForTimeout(500);
 semak(/^Dato' Rahim/.test(await nama()),'pilih Dato\' Perak: '+await nama());

@@ -45,7 +45,7 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   semak((await pg.getAttribute('.brand__img', 'src')).indexOf('logo-mic') >= 0, 'logo MIC pada dashboard');
   semak(await pg.evaluate(() => { const p = MyPolitikSave.loadPlayer(); return p.parti === 'MIC' && p.sayap === 'putera'; }), 'profil parti MIC, sayap Putera');
   await pg.evaluate(() => { MyPolitikSave.applyEffects({}, { kiraTindakan: false, patch: { tahun: 2027, jawatan: 'Ketua Cawangan', jawatanList: [{ kod: 'ketua_cawangan', jawatan: 'Ketua Cawangan', peringkat: 'cawangan', kumpulan: 'utama', pangkat: 3, tahun: 2027 }], ap: 20, myr: 50000, ip: 400 } }); NusaUI.render(); });
-  await pg.click('[data-tab="profil"]'); await pg.waitForTimeout(500);
+  await pg.click('[data-tab="profil"]:visible'); await pg.waitForTimeout(500);
   const pf = await pg.textContent('#panel-profil');
   semak(/MIC: Parti/.test(pf) && /kuota MIC/.test(pf) && /pegawai Cawangan/.test(pf) && /Kongres Negeri/.test(pf), 'kad MIC (kuota, pegawai Cawangan, Kongres Negeri)');
   semak(/Pengerusi Cawangan/.test(pf) && !/Ketua Cawangan/.test(pf), 'istilah Pengerusi Cawangan');
@@ -61,11 +61,11 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   semak(/Perkara 58/.test(plb) && /Perlembagaan MIC/.test(plb) && /Putera/.test(plb), 'Perlembagaan MIC (Perkara)');
   await pg.click('.plb__tutup'); await pg.keyboard.press('Escape').catch(() => {}); await pg.waitForTimeout(300);
   await pg.evaluate(() => MyPolitikI18n.setLanguage('EN')); await pg.waitForTimeout(700);
-  await pg.click('[data-tab="profil"]').catch(() => {}); await pg.waitForTimeout(500);
+  await pg.click('[data-tab="profil"]:visible').catch(() => {}); await pg.waitForTimeout(500);
   const bocor = await pg.evaluate((src) => { const re = new RegExp(src, 'i'), out = []; const k = document.querySelector('.mic-kad'); if (!k) { return ['(tiada kad)']; } const w = document.createTreeWalker(k, 4); let n; while ((n = w.nextNode())) { const t = n.nodeValue.trim(); if (t && re.test(t)) { out.push(t.slice(0, 90)); } } k.querySelectorAll('[title]').forEach((e) => { if (re.test(e.title)) { out.push('title: ' + e.title.slice(0, 80)); } }); return out; }, BM.source);
   semak(bocor.length === 0, 'EN: tiada BM bocor dalam kad MIC:\n    ' + bocor.slice(0, 15).join('\n    '));
   await pg.evaluate(() => MyPolitikI18n.setLanguage('MS')).catch(() => {}); await pg.waitForTimeout(300);
-  await pg.click('[data-tab="peta"]'); await pg.waitForTimeout(4500);
+  await pg.click('[data-tab="peta"]:visible'); await pg.waitForTimeout(4500);
   semak((await pg.$$eval('#peta-host svg path', (p) => p.length)) > 10, 'peta dipaparkan');
   semak(ralat.length === 0, 'ralat JavaScript: ' + ralat.slice(0, 3).join(' | '));
   await br.close(); srv.close();

@@ -25,7 +25,7 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   await pg.click('[data-gab="LAIN"]'); await pg.waitForTimeout(300);
   if (process.env.SKRIN_MENU) { const m = await pg.$('.poster'); if (m) { await m.screenshot({ path: process.env.SKRIN_MENU }); } }
   const cip = await pg.$$eval('#gab-lain .poster__chip', (l) => l.map((x) => x.getAttribute('data-parti')).join(','));
-  semak(cip === 'BERJASA,WARISAN', 'cip Lain-lain: ' + cip);
+  semak(cip === 'BERJASA,WARISAN,BERSAMA,MUDA,PSM', 'cip Lain-lain: ' + cip);   // v14.96: PSM
   semak(await pg.$$eval('#gab-lain img', (l) => l.every((i) => i.complete && i.naturalWidth > 0)), 'logo Lain-lain dimuat');
   await pg.click('#gab-lain .poster__chip[data-parti="WARISAN"]'); await pg.waitForTimeout(2500);
   semak(await pg.$eval('#s-parti', (x) => x.value) === 'WARISAN', 'cip Warisan terus ke pendaftaran');
@@ -49,7 +49,7 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   await pg.getByText('Terus main').click().catch(() => {}); await pg.waitForTimeout(300);
   semak((await pg.getAttribute('.brand__img', 'src')).indexOf('logo-warisan') >= 0, 'logo Warisan pada dashboard');
   await pg.evaluate(() => { MyPolitikSave.applyEffects({}, { kiraTindakan: false, patch: { ap: 10, myr: 30000 } }); NusaUI.render(); });
-  await pg.click('[data-tab="profil"]'); await pg.waitForTimeout(500);
+  await pg.click('[data-tab="profil"]:visible'); await pg.waitForTimeout(500);
   const pf = await pg.textContent('.war-kad');
   semak(/Pembangkang Utama Sabah/.test(pf) && /Gelombang Warisan/.test(pf) && /Pikat ADUN/.test(pf), 'kad Warisan: ' + pf.slice(0, 160));
   await pg.click('[data-war="jelajah"]'); await pg.waitForTimeout(400);
@@ -63,7 +63,7 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   await pg.evaluate(() => MyPolitikI18n.setLanguage('EN')); await pg.waitForTimeout(700);
   const bocorSemua = [];
   for (const tab of ['profil', 'tindakan', 'pemilihan', 'mesyuarat']) {
-    await pg.click('[data-tab="' + tab + '"]').catch(() => {}); await pg.waitForTimeout(500);
+    await pg.click('[data-tab="' + tab + '"]:visible').catch(() => {}); await pg.waitForTimeout(500);
     const b = await pg.evaluate(([src, tb]) => { const re = new RegExp(src, 'i'), out = []; const k = document.querySelector('#panel-' + tb); if (!k) { return ['(tiada panel ' + tb + ')']; } const w = document.createTreeWalker(k, 4); let n; while ((n = w.nextNode())) { const t = n.textContent.trim(); const pe = n.parentElement; if (t && re.test(t) && pe && pe.offsetParent !== null && !pe.closest('select')) { out.push(t.slice(0, 120)); } } return out; }, [BM.source, tab]);
     b.forEach((x) => bocorSemua.push(tab + ': ' + x));
   }

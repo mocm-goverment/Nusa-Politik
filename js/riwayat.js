@@ -29,8 +29,8 @@
 
   /* ---------- petikan keadaan semasa ---------- */
   function snap(p) {
-    var s = { parti: p.parti || 'UMNO', pecat: false, jawatan: {}, kerajaan: null, kerusi: {}, khas: {}, sprm: '', gelaran: {} };
-    s.pecat = cuba(function () { var e = modul('MyPolitikEtika', 'etika.js').getEtika(p); return e.status === 'dipecat'; }, false);
+    var s = { parti: p.mulaBebas ? 'Bebas' : p.parti || 'UMNO', pecat: false, jawatan: {}, kerajaan: null, kerusi: {}, khas: {}, sprm: '', gelaran: {} };
+    s.pecat = cuba(function () { var e = modul('MyPolitikEtika', 'etika.js').getEtika(p); return e.status === 'dipecat' && !p.mulaBebas; }, false);
     cuba(function () { modul('MyPolitikJawatan', 'jawatan.js').getJawatan(p).forEach(function (j) {
       var tempat = j.peringkat === 'cawangan' ? (p.cawangan || '') : j.peringkat === 'bahagian' ? (p.bahagian || '') : '';
       var jn = j.jawatan, tm =   // v14.63: simpan bentuk asal; dijenamakan ikut parti pada masa itu semasa dipapar
@@ -46,7 +46,7 @@
     cuba(function () { var a = p.tyt && p.tyt.aktif, T = modul('MyPolitikTYT', 'tyt.js'); if (a) { s.khas.tyt = { n: 'Yang di-Pertua Negeri ' + ((T && T.NEGERI[a.negeri] || {}).nama || ''), ik: '👑', w: 8 }; } });
     cuba(function () { var x = p.sprm; if (x) { s.sprm = x.penjara && idx(p) < x.penjara.hingga ? 'penjara:' + x.penjara.tahun : x.kes ? x.kes.tahap : ''; } });
     cuba(function () { var g = modul('MyPolitikGelaran', 'gelaran.js').ringkasan(p); if (g.dato) { s.gelaran.dato = 'Datuk'; } if (g.tansri) { s.gelaran.tansri = 'Tan Sri'; } if (g.tun) { s.gelaran.tun = 'Tun'; }
-      var LK = g.sarawak ? { t1: 't1', t2: 'amar', t3: 'patinggi', t4: 'pehin' } : { t1: 't1', t2: 't2b', t3: 't2', t4: 't4' };   // v14.55: kunci serasi simpanan lama
+      var LK = g.sarawak ? { t1: 't1', ts: 'ts', t2: 'amar', t3: 'patinggi', t4: 'pehin' } : { t1: 't1', t2: 't2b', t3: 't2', t4: 't4' };   // v14.55: kunci serasi simpanan lama
       g.negeri.forEach(function (x) { if (x.diperoleh && !x.diperoleh.kehormat) { s.gelaran['n' + LK[x.kod]] = x.nama + ' (' + g.negeriNama + ')'; } });
       (g.semuaNegeri || []).forEach(function (x) { if (x.negeri !== g.negeriNama && !x.kehormat) { s.gelaran['n' + x.kod + '@' + x.negeri] = x.nama + ' (' + x.negeri + ')'; } }); });
     return s;
@@ -97,7 +97,7 @@
       tanda(R, iM, 'parti', 'Menyertai', '🚩', 10, R.mula.parti + (R.mula.cawangan ? ' · ' + R.mula.cawangan : '') + (R.mula.bahagian ? ' · ' + R.mula.bahagian : ''));
       buka(R, iM, 'parti', R.mula.parti);
       if (isi) {
-        cuba(function () { (p.lompat && p.lompat.sejarah || []).forEach(function (l) { var il = l.tahun * 12 + (l.bulan || 1); tutup(R, il, 'parti', l.dari); buka(R, il, 'parti', l.ke); tanda(R, il, 'parti', 'Lompat parti', '🐸', 7, l.dari + ' → ' + l.ke); }); });
+        cuba(function () { (p.lompat && p.lompat.sejarah || []).forEach(function (l) { var il = l.tahun * 12 + (l.bulan || 1); tutup(R, il, 'parti', l.dari); buka(R, il, 'parti', l.ke); if (l.dipecat) { tanda(R, il, 'parti', 'Menyertai parti baharu', '🚩', 7, l.dari + ' → ' + l.ke); } else { tanda(R, il, 'parti', 'Lompat parti', '🐸', 7, l.dari + ' → ' + l.ke); } }); });
         cuba(function () { (p.kabinet && p.kabinet.sejarah || []).forEach(function (k) { if (k.hasil === 'dilantik') { tanda(R, k.tahun * 12 + (k.bulan || 1), 'kerajaan', k.nama, /Perdana Menteri/.test(k.nama) ? '👑' : '💼', /^Perdana Menteri/.test(k.nama) ? 10 : /Timbalan Perdana/.test(k.nama) ? 9 : 6); } }); });
         Object.keys(b.jawatan).forEach(function (k) { var j = b.jawatan[k], ij = j.t ? j.t * 12 + 1 : i; buka(R, ij, 'jawatan', j.n); tanda(R, ij, 'parti', j.j || j.n, '⭐', Math.round(j.p * 0.8) + 1, j.tm); });
         if (b.kerajaan) { buka(R, i, 'kerajaan', b.kerajaan.n); }
@@ -108,7 +108,7 @@
       } else { a = { parti: b.parti, pecat: false, jawatan: {}, kerajaan: null, kerusi: {}, khas: {}, sprm: '', gelaran: {} }; }
     }
     R.pangkat = R.pangkat || {}; Object.keys(b.jawatan).forEach(function (k) { R.pangkat[b.jawatan[k].n] = b.jawatan[k].p; });
-    if (a.parti !== b.parti) { tutup(R, i, 'parti', a.parti); buka(R, i, 'parti', b.parti); tanda(R, i, 'parti', 'Lompat parti', '🐸', 7, a.parti + ' → ' + b.parti); }
+    if (a.parti !== b.parti) { tutup(R, i, 'parti', a.parti); buka(R, i, 'parti', b.parti); if (a.pecat) { tanda(R, i, 'parti', 'Menyertai parti baharu', '🚩', 7, a.parti + ' → ' + b.parti); } else { tanda(R, i, 'parti', 'Lompat parti', '🐸', 7, a.parti + ' → ' + b.parti); } }
     if (!a.pecat && b.pecat) { tanda(R, i, 'krisis', 'Dipecat daripada parti', '⛔', 8, b.parti); }
     Object.keys(b.jawatan).forEach(function (k) { if (!a.jawatan[k]) { var j = b.jawatan[k]; buka(R, i, 'jawatan', j.n); tanda(R, i, 'parti', j.j || j.n, j.p >= 12 ? '🏛️' : '⭐', Math.round(j.p * 0.8) + 1, j.tm); } });
     Object.keys(a.jawatan).forEach(function (k) { if (!b.jawatan[k]) { tutup(R, i, 'jawatan', a.jawatan[k].n); } });
@@ -143,6 +143,12 @@
   function bulat(n) { return n >= 1 ? Math.round(n) : Math.round(n * 10) / 10; }
   function rumusan(p, sebab) {
     var R = baiki(getR(p) || banding(dasar(p), p, { isi: true }), p), akhir = idx(p), pen = R.penanda.slice().sort(function (a, b) { return a.i - b.i; });
+    var pecatP = null; pen = pen.map(function (x) {                      // v15.20: simpanan lama: "Lompat parti" selepas dipecat -> "Menyertai parti baharu"
+      if (x.x === 'Dipecat daripada parti') { pecatP = x.s || null; return x; }
+      if (x.x === 'Lompat parti' && pecatP && String(x.s || '').split(' → ')[0] === pecatP) { pecatP = null; return Object.assign({}, x, { x: 'Menyertai parti baharu', ik: '🚩' }); }
+      if (x.x === 'Lompat parti' || x.x === 'Menyertai parti baharu') { pecatP = null; }
+      return x;
+    });
     var TS = { meninggal: 'Meninggal dunia', bersara_kesihatan: 'Bersara atas nasihat doktor', had_umur: 'Mencapai usia 100 tahun', bersara_sukarela: 'Bersara daripada politik', kesihatan_merosot: 'Bersara kerana kesihatan merosot', senator: 'Bersara selepas penggal Senator', tyt: 'Bersara selepas penggal Yang di-Pertua Negeri', duta: 'Bersara selepas tugas diplomatik' };
     var umur = cuba(function () { return modul('MyPolitikHayat', 'hayat.js').umurSemasa(p); }, null);
     pen.push({ i: akhir, k: sebab === 'meninggal' ? 'krisis' : 'parti', x: TS[sebab] || 'Kerjaya tamat', m: umur ? umur + ' tahun' : '', ik: sebab === 'meninggal' ? '🕊️' : '🌅', w: 10 });
@@ -162,11 +168,11 @@
     var sprm = { kes: R.penanda.filter(function (x) { return /^Siasatan SPRM/.test(x.x); }).length, dakwa: R.penanda.filter(function (x) { return /^Didakwa/.test(x.x); }).length,
       penjara: R.penanda.filter(function (x) { return /^Disabitkan/.test(x.x); }).length, bebas: R.penanda.filter(function (x) { return /^Dibebaskan mahkamah/.test(x.x); }).length };
     /* garis masa ringkas: 12 penanda paling berat, susunan masa (mula dan akhir sentiasa) */
-    var wajib = function (x) { return /^(Menyertai|Lompat parti|Dipecat daripada parti)$/.test(x.x) ? 100 : 0; };   // v14.70: pertukaran parti sentiasa dalam garis masa ringkas
+    var wajib = function (x) { return /^(Menyertai|Lompat parti|Menyertai parti baharu|Dipecat daripada parti)$/.test(x.x) ? 100 : 0; };   // v14.70: pertukaran parti sentiasa dalam garis masa ringkas
     var dipilih = pen.map(function (x, n) { return { x: x, n: n }; }).sort(function (a, b) { return (b.x.w + wajib(b.x) - a.x.w - wajib(a.x)) || (a.n - b.n); }).slice(0, 12).sort(function (a, b) { return a.n - b.n; }).map(function (o) { return o.x; });
     var PT = modul('MyPolitikParti', 'parti.js'), normal = function (s, pt) { return PT && PT.dariUntuk && pt && pt !== 'UMNO' ? PT.dariUntuk(s, pt) : s; };   // v14.63
     var gm = function (L) { return L.map(function (x) {
-      var pt = partiPada(R, x.i), eks = /^(Menyertai|Lompat parti|Dipecat daripada parti)$/.test(x.x), jw = x.k === 'parti' && !eks && (x.ik === '⭐' || x.ik === '🏛️');
+      var pt = partiPada(R, x.i), eks = /^(Menyertai|Lompat parti|Menyertai parti baharu|Dipecat daripada parti)$/.test(x.x), jw = x.k === 'parti' && !eks && (x.ik === '⭐' || x.ik === '🏛️');
       return { tahun: thn(x.i), k: x.k, ik: x.ik, x: jw ? normal(x.x, pt) : x.x, s: jw ? normal(x.s || '', pt) : (x.s || ''), m: x.m || '', jenama: eks ? 'skip' : pt };   // jenama: parti pada masa itu, atau 'skip' (nama parti eksplisit)
     }); };
     /* cerita: ayat berasingan supaya setiap ayat boleh diterjemah (templat) */

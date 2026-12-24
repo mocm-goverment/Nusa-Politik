@@ -107,7 +107,8 @@
     .year-pill { display: inline-flex; align-items: center; gap: 8px; padding: .45rem .9rem; border-radius: 999px; font-weight: 800; font-size: .85rem; letter-spacing: .03em; background: var(--bg-elev-3); border: 1px solid var(--border); color: var(--text); }
     .year-pill[data-fasa="pemilihan"] { background: linear-gradient(135deg, var(--red), var(--red-dark)); border-color: transparent; color: #fff; box-shadow: var(--shadow-red); }
     .year-pill[data-fasa="pentadbiran"] { background: linear-gradient(135deg, var(--gold-light), var(--gold-dark)); border-color: transparent; color: #2B2100; }
-    .res-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-2); }
+    .res-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-2); }
+    @media (max-width: 760px) { .res-bar { grid-template-columns: 1fr 1fr; } }   /* v16.12: IP, Dana, AP, Reputasi */
     .res-bar .stat__value { font-size: 1.5rem; }
     .res-bar .stat--tahun { display: none; }   /* v8.30: Status Tahun digabung dengan lencana tahun di atas */
     @media (max-width: 560px) { .dash-profile__top { display: grid; grid-template-columns: auto 1fr; align-items: center; } .dash-profile__info { display: contents; } .dash-profile__top .avatar { grid-row: 1 / span 3; } .dash-profile__top .dash-loc { grid-column: 1 / -1; } .res-bar .stat { padding: var(--space-2) var(--space-3); } .res-bar .stat__value { font-size: .9rem; white-space: nowrap; overflow: visible; text-overflow: clip; } .res-bar .stat__label { font-size: .62rem; } .dash-profile { gap: var(--space-3); } .dash-profile__top { gap: var(--space-3); } .year-pill { padding: .3rem .7rem; font-size: .75rem; } .meter small { display: none; } }
@@ -128,15 +129,25 @@
     .tabs::-webkit-scrollbar { display: none; }
     .tab { flex: 1 0 auto; min-height: 46px; padding: .55rem 1rem; border: 0; border-radius: 10px; background: transparent; color: var(--text-muted); font: 600 .92rem var(--font-body); cursor: pointer; white-space: nowrap; transition: background .2s, color .2s; }
     .tab:hover { color: var(--text); }
-    .tab[aria-selected="true"] { background: linear-gradient(135deg, var(--red), var(--red-dark)); color: #fff; box-shadow: var(--shadow-red); }
+    .tab[aria-selected="true"], html[data-tema="poster"] .tab[aria-selected="true"] { background: #FFE45C; color: #111; box-shadow: inset 0 0 0 2.5px #15151B; }
     .tab:focus-visible, .bottom-nav button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
     .tab[hidden], .bottom-nav button[hidden] { display: none !important; }
     .tab--khas:not([aria-selected="true"]) { color: var(--red); box-shadow: inset 0 0 0 2px var(--red); }
     .nav--khas { color: var(--red) !important; font-weight: 700; }
     .tab .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); margin-left: 6px; vertical-align: middle; }
     .bottom-nav button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: none; border: 0; font: inherit; font-size: .68rem; color: var(--text-dim); cursor: pointer; }
-    .bottom-nav button .icon { font-size: 1.3rem; line-height: 1; }
-    .bottom-nav button.is-active { color: var(--gold); }
+    .bottom-nav button .icon { font-size: 1.65rem; line-height: 1; padding: 2px 9px; border: 2.5px solid transparent; border-radius: 12px; }
+    .bottom-nav button.is-active { color: var(--text); font-weight: 800; }
+    .bottom-nav button.is-active .icon { background: #FFE45C; border-color: #15151B; }
+    /* v16.07: ikon komik (js/ikon.js) */
+    .ik { width: 1em; height: 1em; display: block; overflow: visible; --g: #15151B; --p: #fff; }
+    .ik * { stroke: var(--g); stroke-width: 3.4; stroke-linejoin: round; stroke-linecap: round; }
+    .ik .w { stroke-width: 4.3; }
+    .ik .g { fill: none; } .ik .p { fill: var(--p); } .ik .k { fill: #FFC91F; } .ik .m { fill: #E4002B; } .ik .b { fill: #4AA3E0; } .ik .s { fill: #E3AC7C; } .ik .d { fill: #15151B; } .ik .r { fill: none; stroke: #E4002B; }
+    html[data-skema="gelap"] .bottom-nav button:not(.is-active) .ik, html[data-skema="gelap"] .tab:not([aria-selected="true"]) .ik { --g: #F4F1E6; --p: #2B2D38; }
+    .tab { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+    .tab__i { font-size: 1.45rem; flex: none; }
+    .tab .dot, .tab .tab-seru { margin-left: 0; flex: none; }
     .panel[hidden] { display: none; }
     .panel > .card + .card { margin-top: var(--space-4); }
     .sub-title { margin: 0 0 var(--space-2); font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; color: var(--text-dim); }
@@ -228,6 +239,8 @@
     .krisis-sw__btn { min-height: 36px; padding: 4px 10px; border-radius: 8px; border: 1px solid #FF5468; background: var(--card, #fff); color: inherit; font: 700 .8rem inherit; font-family: inherit; cursor: pointer; }
     #r-tahun { white-space: normal; overflow-wrap: anywhere; line-height: 1.2; }
   </style>
+  <link rel="stylesheet" href="css/telefon.css">
+  <link rel="stylesheet" href="css/susun.css">
 </head>
 <body class="has-bottom-nav">
   <a class="sr-only" href="#kandungan">Langkau ke kandungan</a>
@@ -241,7 +254,7 @@
     <div class="header-actions">
       <button type="button" class="btn btn--ghost btn--sm lang-switch" data-lang-switch id="btn-lang" aria-pressed="false" aria-label="Tukar bahasa / Switch language" title="Bahasa / Language"><span data-lang="BM" class="is-on">BM</span><span class="lang-switch__sep" aria-hidden="true"> | </span><span data-lang="EN">EN</span></button>
       <button type="button" class="btn btn--ghost btn--sm" id="btn-skema" data-skema-btn title="Tukar ke paparan gelap" aria-label="Tukar ke paparan gelap">🌙</button>
-      <button type="button" class="btn btn--ghost btn--sm" id="btn-menu" title="Menu: rupa, struktur, perlembagaan, simpanan &amp; tukar watak" aria-label="Menu" aria-haspopup="dialog">🏠<span class="plb-btn-teks"> Menu</span><span class="titik-simpan" id="titik-simpan" hidden></span></button>
+      <button type="button" class="btn btn--ghost btn--sm" id="btn-menu" title="Menu: rupa, struktur, perlembagaan, simpanan &amp; tukar watak" aria-label="Menu" aria-haspopup="dialog"><span class="mn-i">🏠</span><span class="tf-l" aria-hidden="true">☰</span><span class="plb-btn-teks"> Menu</span><span class="titik-simpan" id="titik-simpan" hidden></span></button>
       <button type="button" class="btn btn--ghost btn--sm lagu-btn" id="btn-lagu" aria-expanded="false" aria-controls="kad-lagu"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm11-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Lagu</span></button>
       <button type="button" class="btn btn--ghost btn--sm" id="btn-bersara" title="Bersara awal dan lihat rumusan kerjaya" aria-label="Bersara"><span aria-hidden="true">🏁</span><span class="btn__text">Bersara</span></button>
       <button type="button" class="btn btn--danger btn--sm" id="btn-reset" title="Reset permainan" aria-label="Reset"><span aria-hidden="true">🔄</span><span class="btn__text">Reset</span></button>
@@ -271,13 +284,13 @@
         <div class="avatar" id="p-avatar" role="img" aria-label="Avatar pemain">?</div>
         <div class="dash-profile__info">
           <h1 class="profile-card__name" id="p-nama">Pemain</h1>
-          <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap">
+          <div class="row dp-lencana" style="gap:8px;align-items:center;flex-wrap:wrap">
             <span class="badge-office badge-office--ahli" id="p-jawatan">Ahli Biasa</span>
             <span class="badge-office badge-office--bahagian" id="p-perwakilan" hidden></span>
             <span id="p-jawatan-lain" hidden></span>
             <span class="year-pill" id="p-tahun" data-fasa="">2026</span>
           </div>
-          <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px"><span class="badge-sayap" id="p-sayap" tabindex="0" hidden></span></div>
+          <div class="row dp-sayap" style="gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px"><span class="badge-sayap" id="p-sayap" tabindex="0" hidden></span></div>
           <ul class="dash-loc" aria-label="Lokasi">
             <li><b>Negeri</b><span id="p-negeri">–</span></li>
             <li><b>Bahagian</b><span id="p-bahagian">–</span></li>
@@ -288,10 +301,12 @@
         </div>
       </div>
 
+      <button type="button" class="tf-tog" id="tf-tog" aria-expanded="false" aria-label="Butiran profil"><span class="tf-d">Butiran</span></button>
       <div class="res-bar" role="group" aria-label="Sumber">
-        <div class="stat"><div class="stat__label">Pengaruh (IP)</div><div class="stat__value stat__value--gold" id="r-ip">0</div></div>
-        <div class="stat"><div class="stat__label">Dana (MYR)</div><div class="stat__value" id="r-myr">0</div></div>
-        <div class="stat"><div class="stat__label">Mata Tindakan (AP)</div><div class="stat__value stat__value--red" id="r-ap">0</div><div id="r-ap-amaran" role="status" style="font-size:.72rem;font-weight:700;color:#B3122B;margin-top:2px" hidden></div></div>
+        <div class="stat"><span class="tf-l" aria-hidden="true">IP</span><div class="stat__label">Pengaruh (IP)</div><div class="stat__value stat__value--gold" id="r-ip">0</div></div>
+        <div class="stat"><span class="tf-l" aria-hidden="true">Dana</span><div class="stat__label">Dana (MYR)</div><div class="stat__value" id="r-myr">0</div></div>
+        <div class="stat"><span class="tf-l" aria-hidden="true">AP</span><div class="stat__label">Mata Tindakan (AP)</div><div class="stat__value stat__value--red" id="r-ap">0</div><div id="r-ap-amaran" role="status" style="font-size:.72rem;font-weight:700;color:#B3122B;margin-top:2px" hidden></div></div>
+        <button type="button" class="stat stat--rep" data-rep-buka aria-label="Reputasi"><span class="tf-l" aria-hidden="true">Rep.</span><span class="stat__label">Reputasi</span><span class="rep-v"><b class="stat__value" id="r-rep" data-i18n-skip>50</b><small><span id="r-rep-t">Biasa</span> ›</small></span></button>
         <div class="stat stat--tahun"><div class="stat__label">Status Tahun</div><div class="stat__value" id="r-tahun" style="font-size:1.1rem">2026</div><div class="stat__label" id="r-tahun-sub" style="margin-top:2px;text-transform:none;letter-spacing:0"></div></div>
       </div>
 
@@ -318,22 +333,22 @@
 
       <div class="dash-time">
         <div class="grow" id="t-info" aria-live="polite"></div>
-        <button type="button" class="btn btn--ghost" id="btn-undo" disabled hidden>↩️ Undo (3/3)</button>
-        <button type="button" class="btn btn--gold" id="btn-tahun">Teruskan ke Bulan Seterusnya &rarr;</button>
+        <div class="dash-bulan"><button type="button" class="btn btn--ghost" id="btn-undo" disabled hidden>↩️ Undo (3/3)</button>
+        <button type="button" class="btn btn--gold" id="btn-tahun">Teruskan ke Bulan Seterusnya &rarr;</button></div>
       </div>
     </section>
 
     <!-- 2. Tab navigasi utama -->
     <div class="tabs" role="tablist" aria-label="Menu utama">
-      <button class="tab" role="tab" id="tab-peta" data-tab="peta" aria-controls="panel-peta" aria-selected="true">🗺️ Peta Pengaruh</button>
-      <button class="tab" role="tab" id="tab-tindakan" data-tab="tindakan" aria-controls="panel-tindakan" aria-selected="false" tabindex="-1">⚡ Tindakan Pemain</button>
-      <button class="tab" role="tab" id="tab-profil" data-tab="profil" aria-controls="panel-profil" aria-selected="false" tabindex="-1">👤 Profil</button>
-      <button class="tab" role="tab" id="tab-pemilihan" data-tab="pemilihan" aria-controls="panel-pemilihan" aria-selected="false" tabindex="-1">🗳️ Pemilihan</button>
-      <button class="tab" role="tab" id="tab-mesyuarat" data-tab="mesyuarat" aria-controls="panel-mesyuarat" aria-selected="false" tabindex="-1">📜 Mesyuarat &amp; Usul</button>
-      <button class="tab" role="tab" id="tab-dewan" data-tab="dewan" aria-controls="panel-dewan" aria-selected="false" tabindex="-1" hidden>🏛️ Dewan Rakyat</button>
-      <button class="tab" role="tab" id="tab-istana" data-tab="istana" aria-controls="panel-istana" aria-selected="false" tabindex="-1" hidden>🏰 Istana</button>
-      <button class="tab" role="tab" id="tab-kedutaan" data-tab="kedutaan" aria-controls="panel-kedutaan" aria-selected="false" tabindex="-1" hidden>🌏 Kedutaan</button>
-      <button class="tab tab--khas" role="tab" id="tab-pilihanraya" data-tab="pilihanraya" aria-controls="panel-pilihanraya" aria-selected="false" tabindex="-1" hidden>📣 Pilihan Raya<span class="dot" title="Musim pilihan raya"></span></button>
+      <button class="tab" role="tab" id="tab-peta" data-tab="peta" aria-controls="panel-peta" aria-selected="true"><span class="tab__i" data-ikon="peta"></span><span class="tab__t">Peta Pengaruh</span></button>
+      <button class="tab" role="tab" id="tab-tindakan" data-tab="tindakan" aria-controls="panel-tindakan" aria-selected="false" tabindex="-1"><span class="tab__i" data-ikon="tindakan"></span><span class="tab__t">Tindakan Pemain</span></button>
+      <button class="tab" role="tab" id="tab-profil" data-tab="profil" aria-controls="panel-profil" aria-selected="false" tabindex="-1"><span class="tab__i" data-ikon="profil"></span><span class="tab__t">Profil</span></button>
+      <button class="tab" role="tab" id="tab-pemilihan" data-tab="pemilihan" aria-controls="panel-pemilihan" aria-selected="false" tabindex="-1"><span class="tab__i" data-ikon="pemilihan"></span><span class="tab__t">Pemilihan</span></button>
+      <button class="tab" role="tab" id="tab-mesyuarat" data-tab="mesyuarat" aria-controls="panel-mesyuarat" aria-selected="false" tabindex="-1"><span class="tab__i" data-ikon="mesyuarat"></span><span class="tab__t">Mesyuarat &amp; Usul</span></button>
+      <button class="tab" role="tab" id="tab-dewan" data-tab="dewan" aria-controls="panel-dewan" aria-selected="false" tabindex="-1" hidden><span class="tab__i" data-ikon="dewan"></span><span class="tab__t">Dewan Rakyat</span></button>
+      <button class="tab" role="tab" id="tab-istana" data-tab="istana" aria-controls="panel-istana" aria-selected="false" tabindex="-1" hidden><span class="tab__i" data-ikon="istana"></span><span class="tab__t">Istana</span></button>
+      <button class="tab" role="tab" id="tab-kedutaan" data-tab="kedutaan" aria-controls="panel-kedutaan" aria-selected="false" tabindex="-1" hidden><span class="tab__i" data-ikon="kedutaan"></span><span class="tab__t">Kedutaan</span></button>
+      <button class="tab tab--khas" role="tab" id="tab-pilihanraya" data-tab="pilihanraya" aria-controls="panel-pilihanraya" aria-selected="false" tabindex="-1" hidden><span class="tab__i" data-ikon="pilihanraya"></span><span class="tab__t">Pilihan Raya</span><span class="dot" title="Musim pilihan raya"></span></button>
     </div>
 
     <div class="dashboard-layout">
@@ -352,6 +367,7 @@
       </div>
 
       <aside class="dashboard-layout__side side-stack" aria-label="Status pemain">
+        <section class="card stats-panel" id="ss-datang" aria-label="Akan datang" hidden></section>
         <section class="card stats-panel">
           <h2 class="stats-panel__title">Sokongan &amp; Reputasi</h2>
           <div class="loy" id="s-kesetiaan"></div>
@@ -371,15 +387,15 @@
   </main>
 
   <nav class="bottom-nav" aria-label="Navigasi bawah" id="bottom-nav">
-    <button type="button" data-tab="peta"><span class="icon" aria-hidden="true">🗺️</span>Peta</button>
-    <button type="button" data-tab="tindakan"><span class="icon" aria-hidden="true">⚡</span>Tindakan</button>
-    <button type="button" data-tab="profil"><span class="icon" aria-hidden="true">👤</span>Profil</button>
-    <button type="button" data-tab="pemilihan"><span class="icon" aria-hidden="true">🗳️</span>Pemilihan</button>
-    <button type="button" data-tab="mesyuarat"><span class="icon" aria-hidden="true">📜</span>Mesyuarat</button>
-    <button type="button" data-tab="dewan" id="nav-dewan" hidden><span class="icon" aria-hidden="true">🏛️</span>Dewan</button>
-    <button type="button" data-tab="istana" id="nav-istana" hidden><span class="icon" aria-hidden="true">🏰</span>Istana</button>
-    <button type="button" data-tab="kedutaan" id="nav-kedutaan" hidden><span class="icon" aria-hidden="true">🌏</span>Kedutaan</button>
-    <button type="button" data-tab="pilihanraya" id="nav-pilihanraya" class="nav--khas" hidden><span class="icon" aria-hidden="true">📣</span>Pilihan Raya</button>
+    <button type="button" data-tab="peta"><span class="icon" aria-hidden="true" data-ikon="peta"></span>Peta</button>
+    <button type="button" data-tab="tindakan"><span class="icon" aria-hidden="true" data-ikon="tindakan"></span>Tindakan</button>
+    <button type="button" data-tab="profil"><span class="icon" aria-hidden="true" data-ikon="profil"></span>Profil</button>
+    <button type="button" data-tab="pemilihan"><span class="icon" aria-hidden="true" data-ikon="pemilihan"></span>Pemilihan</button>
+    <button type="button" data-tab="mesyuarat"><span class="icon" aria-hidden="true" data-ikon="mesyuarat"></span>Mesyuarat</button>
+    <button type="button" data-tab="dewan" id="nav-dewan" hidden><span class="icon" aria-hidden="true" data-ikon="dewan"></span>Dewan</button>
+    <button type="button" data-tab="istana" id="nav-istana" hidden><span class="icon" aria-hidden="true" data-ikon="istana"></span>Istana</button>
+    <button type="button" data-tab="kedutaan" id="nav-kedutaan" hidden><span class="icon" aria-hidden="true" data-ikon="kedutaan"></span>Kedutaan</button>
+    <button type="button" data-tab="pilihanraya" id="nav-pilihanraya" class="nav--khas" hidden><span class="icon" aria-hidden="true" data-ikon="pilihanraya"></span>Pilihan Raya</button>
   </nav>
 
   <!-- v7.16: Tetingkap Menu (rupa, struktur, perlembagaan, simpan, tukar watak) -->
@@ -390,11 +406,20 @@
         <button type="button" class="modal__close" id="menu-tutup" aria-label="Tutup">&times;</button>
       </div>
       <div class="modal__body">
+        <div class="menu-tel">
+          <button type="button" class="btn btn--ghost lang-switch" data-lang-switch aria-label="Tukar bahasa / Switch language">🌐 <span data-lang="BM" class="is-on">BM</span><span class="lang-switch__sep" aria-hidden="true"> | </span><span data-lang="EN">EN</span></button>
+          <button type="button" class="btn btn--ghost" id="tel-bantuan">❓ <span>Bantuan</span></button>
+          <button type="button" class="btn btn--ghost" id="tel-lagu" style="grid-column:1/-1">🎵 <span>Lagu rasmi parti</span></button>
+          <button type="button" class="btn btn--ghost" id="tel-reset" style="grid-column:1/-1">🔄 <span>Reset permainan</span></button>
+          <label><span>Kelantangan muzik</span><input type="range" id="tel-vol" min="0" max="100" value="50"></label>
+        </div>
         <div class="menu-grid">
           <button type="button" class="btn btn--ghost" id="btn-tema" title="Tukar rupa paparan">🎨 Rupa / Kecerahan</button>
           <button type="button" class="btn btn--ghost" id="btn-struktur" title="Struktur organisasi Induk dan Sayap">🏛️ Struktur</button>
           <button type="button" class="btn btn--ghost" data-perlembagaan title="Perlembagaan Parti" aria-label="Perlembagaan Parti">📜 Perlembagaan</button>
           <button type="button" class="btn btn--ghost" id="btn-simpan">💾 Simpan</button>
+          <button type="button" class="btn btn--ghost" id="btn-menu-bersara" title="Bersara awal dan lihat rumusan kerjaya">🏁 Bersara</button>
+          <button type="button" class="btn btn--gold km-menu" id="btn-kemaskini" style="grid-column:1/-1">📣 <span>Apa yang baharu</span><b id="km-lencana" data-i18n-skip hidden></b></button>
           <button type="button" class="btn btn--gold" data-maklumbalas hidden style="grid-column:1/-1">💬 Hantar Maklum Balas (tanpa nama)</button>
         </div>
         <h3 class="menu-sub">Simpanan Permainan</h3>
@@ -475,6 +500,17 @@
   <script src="js/meeting.js"></script>
   <script src="js/mesyuarat2.js"></script>
   <script src="js/laluan.js"></script>
+  <script src="js/populariti.js"></script>
+  <script src="js/kerusi-parti.js"></script>
+  <script src="js/dhpp.js"></script>
+  <script src="js/rizab.js"></script>
+  <script src="js/kerabat.js"></script>
+  <script src="js/putaran.js"></script>
+  <script src="js/veteran.js"></script>
+  <script src="js/bebas.js"></script>
+  <script src="js/runding.js"></script>
+  <script src="js/badan.js"></script>
+  <script src="js/sosial.js"></script>
   <script src="js/EventDatabase.js"></script>
   <script src="js/events.js"></script>
   <script src="js/geo.js"></script>
@@ -520,9 +556,15 @@
   <script src="js/kln-ui.js"></script>
   <script src="js/kementerian-ui.js"></script>
   <script src="js/jemaah.js"></script>
+  <script src="js/wakil.js"></script>
+  <script src="js/wakil-ui.js"></script>
   <script src="js/jemaah-ui.js"></script>
   <script src="js/exco.js"></script>
   <script src="js/exco-ui.js"></script>
+  <script src="js/berita.js"></script>
+  <script src="js/berita-ui.js"></script>
+  <script src="js/prestasi.js"></script>
+  <script src="js/prestasi-ui.js"></script>
   <script src="js/isu.js"></script>
   <script src="js/isu-ui.js"></script>
   <script src="js/integriti.js"></script>
@@ -555,6 +597,25 @@
   <script src="js/berjasa-data.js"></script>
   <script src="js/berjasa.js"></script>
   <script src="js/berjasa-ui.js"></script>
+  <script src="js/psm-data.js"></script>
+  <script src="js/parti-sendiri.js"></script>
+  <script src="js/gabungan-sendiri.js"></script>
+  <script src="js/pejuang-data.js"></script>
+  <script src="js/pejuang.js"></script>
+  <script src="js/muda-data.js"></script>
+  <script src="js/muda.js"></script>
+  <script src="js/bersama-data.js"></script>
+  <script src="js/bersama.js"></script>
+  <script src="js/psm.js"></script>
+  <script src="js/pejuang-ui.js"></script>
+  <script src="js/lebih-ui.js"></script>
+  <script src="js/telefon.js"></script>
+  <script src="js/susun.js"></script>
+  <script src="js/kemaskini-data.js"></script>
+  <script src="js/kemaskini-ui.js"></script>
+  <script src="js/muda-ui.js"></script>
+  <script src="js/bersama-ui.js"></script>
+  <script src="js/psm-ui.js"></script>
   <script src="js/grs-data.js"></script>
   <script src="js/grs.js"></script>
   <script src="js/grs-ui.js"></script>
@@ -590,6 +651,16 @@
   <script src="js/pendidikan-ui.js"></script>
   <script src="js/mesyuarat2-ui.js"></script>
   <script src="js/laluan-ui.js"></script>
+  <script src="js/populariti-ui.js"></script>
+  <script src="js/kerusi-parti-ui.js"></script>
+  <script src="js/dhpp-ui.js"></script>
+  <script src="js/veteran-ui.js"></script>
+  <script src="js/bebas-ui.js"></script>
+  <script src="js/runding-ui.js"></script>
+  <script src="js/badan-ui.js"></script>
+  <script src="js/rizab-ui.js"></script>
+  <script src="js/kerabat-ui.js"></script>
+  <script src="js/sosial-ui.js"></script>
   <script src="js/friends-bn.js"></script>
   <script src="js/friends-bn-ui.js"></script>
   <script src="js/sabah-bn.js"></script>
@@ -600,6 +671,12 @@
   <script src="js/prk-luar.js"></script>
   <script src="js/prk-luar-ui.js"></script>
   <script src="js/rundingan.js"></script>
+  <script src="js/meja.js"></script>
+  <script src="js/meja-ui.js"></script>
+  <script src="js/pemerintah.js"></script>
+  <script src="js/pemerintah-ui.js"></script>
+  <script src="js/pegawai.js"></script>
+  <script src="js/pegawai-ui.js"></script>
   <script src="js/sampingan.js"></script>
   <script src="js/gelaran.js"></script>
   <script src="js/sampingan-ui.js"></script>
@@ -613,6 +690,9 @@
   <script src="js/pindah-ui.js"></script>
   <script src="js/lompat.js"></script>
   <script src="js/lompat-ui.js"></script>
+  <script src="js/gabungan-sendiri-ui.js"></script>
+  <script src="js/parti-sendiri-ui.js"></script>
+  <script src="js/reputasi-ui.js"></script>
   <script src="js/tyt.js"></script>
   <script src="js/tyt-ui.js"></script>
   <script src="js/duta.js"></script>
@@ -622,16 +702,36 @@
   <script src="js/senat-ui.js"></script>
   <script src="js/keluarga.js"></script>
   <script src="js/keluarga-ui.js"></script>
+  <script src="js/keluarga-pilihan.js"></script>
+  <script src="js/keluarga-pilihan-ui.js"></script>
   <script src="js/sokong.js"></script>
   <script src="js/sokong-ui.js"></script>
   <script src="js/gerakan.js"></script>
   <script src="js/gerakan-ui.js"></script>
   <script src="js/dewan.js"></script>
   <script src="js/dun.js"></script>
+  <script src="js/dewan-3d.js"></script>
   <script src="js/dewan-ui.js"></script>
+  <script src="js/undi-3d.js"></script>
+  <script src="js/pejabat-3d.js"></script>
+  <script src="js/ceramah-3d.js"></script>
+  <script src="js/gelaran-3d.js"></script>
+  <script src="js/sumpah-3d.js"></script>
+  <script src="js/mini-game.js"></script>
+  <script src="js/mini-3d.js"></script>
   <script src="js/dewan-rakyat.js"></script>
   <script src="js/dewan-rakyat-ui.js"></script>
   <script src="js/pejabat-pm.js"></script>
+  <script src="js/krisis-negara.js"></script>
+  <script src="js/krisis-negara-ui.js"></script>
+  <script src="js/gps-parlimen.js"></script>
+  <script src="js/gps-parlimen-ui.js"></script>
+  <script src="js/pejabat-khidmat.js"></script>
+  <script src="js/pejabat-khidmat-ui.js"></script>
+  <script src="js/kewangan-parti.js"></script>
+  <script src="js/kewangan-parti-ui.js"></script>
+  <script src="js/tukar-kerajaan.js"></script>
+  <script src="js/tukar-kerajaan-ui.js"></script>
   <script src="js/pejabat-pm-ui.js"></script>
   <script src="js/tpm.js"></script>
   <script src="js/tpm-ui.js"></script>
@@ -639,6 +739,7 @@
   <script src="js/pembangkang-ui.js"></script>
   <script src="js/pwa.js"></script>
   <script src="js/paparan.js"></script>
+  <script src="js/ikon.js"></script>
   <script src="js/app.js"></script>
   <script src="js/maklumbalas.js"></script>
   <!-- Statistik lawatan tanpa kuki (GoatCounter) -->

@@ -151,6 +151,7 @@
       var h = senarai.filter(function (j) { return j.peringkat === 'bahagian' || j.peringkat === 'pusat' || j.kod === 'ketua_cawangan'; })[0];   // v7.51: Ketua Cawangan hadir Mesyuarat Perwakilan Bahagian secara ex-officio
       return h ? { sah: true, sumber: h.jawatan } : { sah: false };
     }
+    var StE = struktur(); if (StE && StE.mesyuarat && StE.mesyuarat(p, 'tanpaStruktur')) { return { sah: true, sumber: 'ahli parti' }; }   // v16.15: BERSAMA: semua ahli
     var h2 = senarai.filter(function (j) { return j.peringkat === 'pusat' || j.kod === 'ketua_bahagian' || (j.kod === 'lama' && /Ketua Bahagian/.test(j.jawatan)); })[0];
     return h2 ? { sah: true, sumber: h2.jawatan } : { sah: false };
   }
@@ -208,6 +209,10 @@
     if (!pdh) { try { pdh = require('./pindah.js'); } catch (e) { pdh = null; } }
     var sekat = pdh && pdh.sekatBertanding ? pdh.sekatBertanding(p, d.peringkat) : null;
     if (sekat) { return sekat; }
+    if (p && p.parti === 'BERSAMA') {                                            // v16.15: Mata Kancil menggantikan tangga cawangan / bahagian
+      var BSm = (typeof globalThis !== 'undefined' && globalThis.MyPolitikBersama) || null; if (!BSm) { try { BSm = require('./bersama.js'); } catch (eB) { BSm = null; } }
+      var sBS = d.peringkat !== 'pusat' ? 'BERSAMA tiada jawatan ini.' : BSm ? BSm.semakPusat(p) : ''; if (sBS) { return { terbuka: false, sebab: sBS }; }
+    }
     if (d.kumpulan === 'sayap' && d.sayap !== sayapPemain(p)) { return { terbuka: false, sebab: 'Hanya untuk sayap ' + NAMA_SAYAP[d.sayap] + '.' }; }
     var sama = jawatanSamaPeringkat(p, d);                      // v5.7: satu jawatan setiap peringkat; calon mesti naik pangkat di peringkat itu
     if (sama && penggalLamaTamat(p, sama)) { sama = null; }     // v7.44: jawatan penggal lama boleh ditukar semasa pemilihan (peraturan satu-jawatan terpakai selepas keputusan)
@@ -219,6 +224,7 @@
       return { terbuka: false, sebab: 'Anda sudah memenangi ' + sudahTahunIni.jawatan + ' pada pemilihan ' + p.tahun + '. Hanya satu jawatan bagi setiap peringkat dalam satu pemilihan; jawatan lebih tinggi dibuka pada pemilihan seterusnya.' };
     }
     var perluAhli = d.keahlian || (p && p.parti === 'MCA' ? 36 : 0) || (p && p.parti === 'MIC' && d.kod === 'ketua_cawangan' ? 36 : 0);           // v13.3: MIC Perkara 21.2 (3 tahun untuk Pengerusi Cawangan)           // v13.1: MCA: semua pemilihan parti perlu 3 tahun keahlian (Perkara 120)
+    if (p && p.parti === 'MUDA') { perluAhli = 0; }                             // v16.16: tiada syarat tempoh keahlian (ANDAIAN)
     if (Et && perluAhli) {                                     // Fasal 15.5: ahli sekurang-kurangnya 3 tahun
       var kh = Et.semakKeahlian(p, perluAhli, d.fasal);
       if (!kh.sah) { return { terbuka: false, sebab: kh.sebab, tunggu: kh.baki }; }

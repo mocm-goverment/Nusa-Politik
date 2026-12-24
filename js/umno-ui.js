@@ -89,7 +89,7 @@
       } else {
         var l = M.lantikanSemasa(p);
         h += kv('Kedekatan dengan Presiden', M.dekat(p) + '%');
-        if (l) { h += kv('Lantikan anda', esc(l.jawatan) + ' · IP +' + l.ip + ' sebulan'); }
+        if (l) { h += kv('Lantikan anda', esc(l.jawatan) + ' · IP +' + NusaIP(l.ip) + ' sebulan'); }
         else {
           h += '<p class="note">Mohon lantikan Presiden. Lantikan memberi IP bulanan dan bonus pemilihan Pusat, dan tamat apabila Presiden baharu dipilih. Peluang ikut kedekatan anda dengan Presiden.</p>';
           C.LANTIKAN.forEach(function (d) {

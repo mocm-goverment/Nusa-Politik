@@ -55,6 +55,7 @@
     h += '<p class="note"><b>📣 Dasar mega nasional</b> · ' + (r.dasarBoleh ? 'sekali setahun, pilih satu:' : 'dasar mega tahun ini sudah diumumkan.') + '</p>' + r.dasar.map(function (d) {
       return '<div class="kdn-ag"><div><b>' + d.ikon + ' ' + esc(d.nama) + '</b><p>' + esc(d.huraian) + '</p>' + kesanTeks(d.kesan) + '</div><button type="button" class="btn btn--sm" data-pm="dasar" data-id="' + d.id + '"' + (r.dasarBoleh ? '' : ' disabled') + '>Umumkan</button></div>';
     }).join('');
+    h += '<div class="kdn-ag"><div><b>🗳️ Bubar Parlimen</b><p><span>Pulangkan mandat kepada rakyat. Semua jawatan menteri tamat dan PRU bermula.</span> · <span>' + (RK.bubar ? esc(RK.bubar) : 'Perlu perkenan Istana') + '</span></p></div><button type="button" class="btn btn--sm" data-pm="bubar"' + (RK.bubar ? ' disabled' : '') + '>Bubar</button></div>';
     h += '<h3 class="mof-h">🚨 Krisis &amp; langkah drastik</h3>';
     h += '<div class="kdn-ag"><div><b>⚖️ Langkah tegas</b><p>Krisis ' + T.krisis + ' · populariti ' + T.pop + ' · kebebasan sivil KDN ' + T.bebas + ' jika ada · sekali sebulan</p></div><button type="button" class="btn btn--sm" data-pm="tegas"' + (r.tegasBoleh ? '' : ' disabled') + '>Laksana</button></div>';
     h += '<div class="kdn-ag"><div><b>🛑 Isytihar darurat</b><p>Hanya jika krisis ' + D.minKrisis + ' atau lebih · sekali sepenggal · krisis ' + D.krisis + ' · Usul Tidak Percaya disekat ' + D.bulan + ' bulan · populariti ' + D.pop + ', Reputasi ' + D.reputasi + ', kebebasan sivil ' + D.bebas + ', kestabilan kabinet ' + D.stabil + '</p></div>' +
@@ -63,11 +64,12 @@
     return W.MyPolitikPejabatPMUI ? W.MyPolitikPejabatPMUI.bungkus(p, hRingkas, h) : hRingkas + h;
   }
 
-  W.document.addEventListener('click', function (ev) {
+  W.document.addEventListener('click', async function (ev) {
     var t = ev.target.closest ? ev.target.closest('[data-pm]') : null;
     if (!t || t.disabled) { return; }
     var a = t.getAttribute('data-pm'), id = t.getAttribute('data-id'), r = null;
-    if (a === 'tuntutan') { r = PM.jawabTuntutan(id); } else if (a === 'agih') { r = PM.agihPortfolio(id); } else if (a === 'rombak') { r = PM.rombakKabinet(); }
+    if (a === 'bubar') { var ya = await W.NusaUI.modal({ tajuk: 'Bubar Parlimen?', isi: '<p>Pilihan raya umum bermula serta-merta. Anda tidak lagi menjadi PM sehingga menang semula.</p>', butang: [{ label: 'Batal', nilai: false }, { label: 'Ya, bubarkan', nilai: true, kelas: 'btn--danger' }] }); if (!ya) { return; } r = PM.bubarParlimen(); if (r.ok && r.jaya) { toast(r.mesej, 'ok'); segarkan(); if (W.NusaPRU_UI) { await W.NusaPRU_UI.alir(); } return; } }
+    else if (a === 'tuntutan') { r = PM.jawabTuntutan(id); } else if (a === 'agih') { r = PM.agihPortfolio(id); } else if (a === 'rombak') { r = PM.rombakKabinet(); }
     else if (a === 'dasar') { r = PM.umumDasar(id); } else if (a === 'tegas') { r = PM.langkahTegas(); } else if (a === 'darurat') { r = PM.isytiharDarurat(); } else if (a === 'rangkap') { r = PM.pilihRangkap(id === 'ya'); }
     if (r) { toast(r.ok ? r.mesej : r.ralat, r.ok ? 'ok' : 'ralat'); segarkan(); }
   });

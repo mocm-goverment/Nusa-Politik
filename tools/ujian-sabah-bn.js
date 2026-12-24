@@ -41,7 +41,7 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   for (let i = 0; i < 4; i++) { const b = await pg.$('#modal.is-open button'); if (!b) { break; } await b.click(); await pg.waitForTimeout(300); }
   semak(await pg.evaluate(() => { const p = MyPolitikSave.loadPlayer(); return p.parti === 'MCA' && /Sabah/i.test(p.negeri) && MyPolitikSabahBN.adalah(p) && MyPolitikPRU.getPRU(p).jenisPBB === 'PRN'; }), 'profil MCA Sabah, PRN Sabah');
   await pg.evaluate(() => { MyPolitikSave.applyEffects({}, { kiraTindakan: false, patch: { ap: 10, myr: 20000 } }); NusaUI.render(); });
-  await pg.click('[data-tab="profil"]'); await pg.waitForTimeout(500);
+  await pg.click('[data-tab="profil"]:visible'); await pg.waitForTimeout(500);
   const pf = await pg.textContent('#panel-profil');
   semak(/MCA Sabah: Membina Semula/.test(pf) && /Pemulihan Sabah/.test(pf) && /Likas/.test(pf), 'kad MCA Sabah');
   semak(/dalam kuota MCA Sabah/.test(pf), 'kad MCA: kuota Sabah');
@@ -49,7 +49,7 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   semak(await pg.evaluate(() => MyPolitikSabahBN.getSBN(MyPolitikSave.loadPlayer()).pemulihan === 25), 'Khidmat Masyarakat Bandar: Pemulihan 25');
   if (process.env.SKRIN) { await (await pg.$('.sbn-kad')).screenshot({ path: process.env.SKRIN }).catch(() => {}); }
   await pg.evaluate(() => MyPolitikI18n.setLanguage('EN')); await pg.waitForTimeout(700);
-  await pg.click('[data-tab="profil"]').catch(() => {}); await pg.waitForTimeout(500);
+  await pg.click('[data-tab="profil"]:visible').catch(() => {}); await pg.waitForTimeout(500);
   const bocor = await pg.evaluate((src) => { const re = new RegExp(src, 'i'), out = []; document.querySelectorAll('.sbn-kad').forEach((k) => { const w = document.createTreeWalker(k, 4); let n; while ((n = w.nextNode())) { const t = n.textContent.trim(); if (t && re.test(t)) { out.push(t); } } }); return out; }, BM.source);
   semak(bocor.length === 0, 'EN: tiada BM bocor dalam kad Sabah:\n    ' + bocor.slice(0, 15).join('\n    '));
   semak(ralat.length === 0, 'ralat JavaScript: ' + ralat.slice(0, 3).join(' | '));

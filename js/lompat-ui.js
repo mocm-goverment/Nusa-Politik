@@ -14,10 +14,10 @@
   function logo(kod) { var P = W.MyPolitikParti, i = P && P.info ? P.info(kod) : null; return (i && i.logo) || 'assets/images/logo-placeholder.svg'; }
   function htmlKesan(k, ke, ringkas) {
     var C = LP.CONFIG, h = '';
-    if (k.kerusi.length) { h += '<div class="lp-amaran">⚠️ Perkara 49A: anda ' + k.kerusi.map(function (x) { return (x.jenis === 'MP' ? 'Ahli Parlimen ' : 'ADUN ') + esc(x.nama); }).join(' dan ') + '. Keluar parti = kerusi dikosongkan dan PRK diadakan bulan depan. Anda boleh bertanding PRK atas tiket ' + esc(ke) + '.</div>'; }
-    if (k.dipecat) { h += '<p class="note">Anda Ahli Politik Bebas (dipecat): kerusi kekal dan tiada penalti Reputasi.</p>'; }
+    if (k.kerusi.length) { h += '<div class="lp-amaran">⚠️ Perkara 49A: anda ' + k.kerusi.map(function (x) { return (x.jenis === 'MP' ? 'Ahli Parlimen ' : 'ADUN ') + esc(x.nama); }).join(' dan ') + (k.dipecat ? '. Anda menang kerusi itu sebagai calon Bebas: menyertai parti = kerusi dikosongkan dan PRK diadakan bulan depan. Anda boleh bertanding PRK atas tiket ' : '. Keluar parti = kerusi dikosongkan dan PRK diadakan bulan depan. Anda boleh bertanding PRK atas tiket ') + esc(ke) + '.</div>'; }   // v15.15: wakil Bebas (dipecat) yang menyertai parti
+    if (k.dipecat) { h += '<p class="note">' + (k.kerusi.length ? 'Anda Ahli Politik Bebas (dipecat): tiada penalti Reputasi.' : 'Anda Ahli Politik Bebas (dipecat): kerusi kekal dan tiada penalti Reputasi.') + '</p>'; }   // v15.15: dahulu "kerusi kekal" walaupun kerusi Bebas dikosongkan
     var baris = [['Jawatan parti', k.jawatan.length ? k.jawatan.join(', ') + ': hilang' : 'Tiada', !!k.jawatan.length], ['Jawatan kerajaan', k.kerajaan ? k.kerajaan + ': hilang' : 'Tiada', !!k.kerajaan],
-      ['Keahlian parti baharu', 'Ahli Biasa · pilih cawangan baharu', false], ['Tempoh keahlian', 'Bermula semula', false], ['IP', '→ ' + k.ip + ' (−50%)', true],
+      ['Keahlian parti baharu', 'Ahli Biasa · pilih cawangan baharu', false], ['Keluarga dalam parti', 'Ikut berpindah · jawatan sayap lama tamat', false], ['Tempoh keahlian', 'Bermula semula', false], ['IP', '→ ' + k.ip + ' (−50%)', true],
       ['Sokongan akar umbi', 'Mula ' + k.akarUmbi + '%', false], ['Reputasi', k.reputasi ? k.reputasi + ' · label "Katak Politik" ' + C.KATAK_BULAN + ' bulan' : 'Tiada perubahan', !!k.reputasi],
       ['Dana, harta, gelaran, pendidikan, trofi', 'Kekal', false], ['Bank dan saham', 'Kekal', false], ['Keluarga dan riwayat kerjaya', 'Kekal', false],
       ['Imej Awam', k.imej ? String(k.imej) : 'Tiada perubahan', !!k.imej], ['Rekod SPRM', k.sprm ? 'Kekal (tidak dipadam)' : 'Kekal', !!k.sprm]];   // v14.54

@@ -48,7 +48,7 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   await pg.getByText('Terus main').click().catch(() => {}); await pg.waitForTimeout(300);
   semak((await pg.getAttribute('.brand__img', 'src')).indexOf('logo-amanah') >= 0, 'logo Amanah pada dashboard');
   await pg.evaluate(() => { const p = MyPolitikSave.loadPlayer(); MyPolitikSave.applyEffects({}, { kiraTindakan: false, patch: { ap: 10, myr: 20000, tahun: 2028, bulan: 9, reputasi: 70, jawatan: 'Ketua Bahagian', jawatanList: [{ kod: 'ketua_bahagian', jawatan: 'Ketua Bahagian', peringkat: 'bahagian', kumpulan: 'utama', pangkat: 7, tahun: 2028 }] } }); NusaUI.render(); });
-  await pg.click('[data-tab="profil"]'); await pg.waitForTimeout(500);
+  await pg.click('[data-tab="profil"]:visible'); await pg.waitForTimeout(500);
   const pf = await pg.textContent('.amn-kad');
   semak(/Naratif Rahmah/.test(pf) && /Konvensyen Negeri/.test(pf) && /Mesyuarat JPN/.test(pf) && /Buka tab Pemilihan/.test(pf) && /PKR/.test(pf) && /DAP/.test(pf), 'kad Amanah: ' + pf.slice(0, 120));
   await pg.click('[data-amn="ceramah"]'); await pg.waitForTimeout(400);
@@ -60,7 +60,7 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   semak(!/Majlis Kerja Tertinggi|\bMKT\b|Perhimpunan Agung|Ketua Bahagian|Ketua Puteri/.test(teks), 'tiada MKT / Perhimpunan Agung / Ketua Bahagian / Puteri');
   // Mesyuarat JPN (bulan 12)
   await pg.evaluate(() => { const p = MyPolitikSave.loadPlayer(); MyPolitikSave.applyEffects({}, { kiraTindakan: false, patch: { bulan: 12, ap: 20, myr: 30000, jawatanList: p.jawatanList.concat([{ kod: 'ahli_mkt', jawatan: 'Ahli MKT', peringkat: 'pusat', kumpulan: 'utama', pangkat: 8, tahun: 2028 }]) } }); MyPolitikAmanah.prosesBulan(); NusaUI.render(); });
-  await pg.click('[data-tab="profil"]'); await pg.waitForTimeout(400);
+  await pg.click('[data-tab="profil"]:visible'); await pg.waitForTimeout(400);
   semak(!(await pg.$('.amn-kad [data-amn="sasaran"]')), 'v14.69: Mesyuarat JPN tiada lagi dalam Profil');
   semak(!!(await pg.$('#tab-pemilihan .tab-seru')), 'v14.69: lencana "!" pada tab Pemilihan');
   await pg.click('.amn-kad [data-act="ke-tab"][data-v="pemilihan"]'); await pg.waitForTimeout(500);
@@ -76,7 +76,7 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   await pg.evaluate(() => MyPolitikI18n.setLanguage('EN')); await pg.waitForTimeout(700);
   const bocorSemua = [];
   for (const tab of ['profil', 'tindakan', 'pemilihan', 'mesyuarat']) {
-    await pg.click('[data-tab="' + tab + '"]').catch(() => {}); await pg.waitForTimeout(500);
+    await pg.click('[data-tab="' + tab + '"]:visible').catch(() => {}); await pg.waitForTimeout(500);
     const b = await pg.evaluate(([src, tb]) => { const re = new RegExp(src, 'i'), out = []; const k = document.querySelector('#panel-' + tb); if (!k) { return ['(tiada panel ' + tb + ')']; } const w = document.createTreeWalker(k, 4); let n; while ((n = w.nextNode())) { const t = n.textContent.trim(); const pe = n.parentElement; if (t && re.test(t) && pe && pe.offsetParent !== null && !pe.closest('select')) { out.push(t.slice(0, 120)); } } return out; }, [BM.source, tab]);
     b.forEach((x) => bocorSemua.push(tab + ': ' + x));
   }

@@ -120,7 +120,7 @@
   /** Jawatan parti: [{ kod, jawatan, peringkat, pangkat, beban, reputasi, presiden }]. */
   function senaraiParti(p) {
     var Sx = ST(); if (!Sx || !Sx.pecahanBeban) { return []; }
-    return Sx.pecahanBeban(p).filter(function (x) { return x.peringkat !== 'peranan'; }).map(function (x) { return { kod: x.kod, jawatan: x.jawatan, peringkat: peringkatNama(x), pangkat: x.pangkat, beban: x.beban, reputasi: reputasiParti(x), presiden: presidenJ(x) }; });
+    return Sx.pecahanBeban(p).filter(function (x) { return x.peringkat !== 'peranan' && !(p.parti === 'BERSAMA' && x.peringkat !== 'pusat'); }).map(function (x) { return { kod: x.kod, jawatan: x.jawatan, peringkat: peringkatNama(x), pangkat: x.pangkat, beban: x.beban, reputasi: reputasiParti(x), presiden: presidenJ(x) }; });
   }
   function bebanSebulan(p) { var Sx = ST(); return Sx && Sx.bebanEfektif ? Sx.bebanEfektif(p) : 0; }
   /** Letak jawatan parti mengikut kod. */

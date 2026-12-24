@@ -14,7 +14,7 @@
      Pembahas       berbahas menyokong atau membantah (kos 1 AP).
      Mengundi       mengundi sokong, bantah atau berkecuali (percuma).
    Peranan, pendirian, pengaruh (IP) dan sokongan menentukan sama ada usul lulus
-   serta perubahan IP dan Reputasi Parti pemain.
+   serta perubahan IP dan Reputasi pemain.
 
    Hanya perwakilan yang dipilih (atau pemegang jawatan yang berkaitan) menghadiri
    mesyuarat Bahagian dan PAU. Usul Lokaliti mengambil isu daripada Sembang Warung.
@@ -53,7 +53,7 @@
     ASAS_LULUS: 50,                                   // sokongan (0 hingga 100) untuk lulus
     SISIHAN_RAWAK: 8,
     KOS_AP: { pembawa: 2, pembahas: 1, undi: 0 },
-    KREDIT: { pembawa: 1, pembahas: 0.5, undi: 0.25 }, // bahagian kredit Reputasi Parti
+    KREDIT: { pembawa: 1, pembahas: 0.5, undi: 0.25 }, // bahagian kredit Reputasi
     GANJARAN_IP: {
       pembawa: { lulus: 12, ditolak: -4 },
       pembahas: { padan: 6, tidakPadan: 2 },
@@ -91,7 +91,7 @@
 
   /* ------------------------------------------------------------------------
      1. KOLAM USUL
-     populariti: sokongan asas (0 hingga 100). nilai: kesan pada Reputasi Parti jika diluluskan.
+     populariti: sokongan asas (0 hingga 100). nilai: kesan pada Reputasi jika diluluskan.
      ------------------------------------------------------------------------ */
   var KOLAM = {
     cawangan: [
@@ -321,6 +321,28 @@
       bahagian: [{ kod: 'bj_ekonomi', tajuk: 'Ekonomi Islam untuk peniaga kecil', penerangan: 'Pembiayaan patuh syariah dan koperasi untuk peniaga kecil Melayu.', populariti: 64, nilai: 3 }],
       pau: [{ kod: 'bj_dasar', tajuk: 'Islam sebagai teras dasar negara', penerangan: 'Muktamar mendesak nilai Islam diterapkan dalam dasar awam.', populariti: 66, nilai: 3 }, { kod: 'bj_ummah', tajuk: 'Kerjasama ummah dalam PN dan GTA', penerangan: 'BERJASA mahu kerjasama parti Islam dan Melayu diperkukuh.', populariti: 62, nilai: 3 }]
     },
+    PSENDIRI: {   // v16.11
+      cawangan: [{ kod: 'ps_dengar', tajuk: 'Pusat khidmat rakyat di setiap Cawangan', penerangan: 'Ahli baharu mahu parti hadir setiap hari, bukan hanya semasa pilihan raya.', populariti: 68, nilai: 3 }],
+      bahagian: [{ kod: 'ps_calon', tajuk: 'Calon muda dan bersih untuk PRU', penerangan: 'Bahagian mahu calon baharu yang dikenali penduduk setempat.', populariti: 66, nilai: 3 }],
+      pau: [{ kod: 'ps_hala', tajuk: 'Hala tuju parti lima tahun akan datang', penerangan: 'Perwakilan membahaskan dasar utama dan sasaran kerusi parti.', populariti: 66, nilai: 3 }]
+    },
+    PEJUANG: {   // v16.17 (ANDAIAN)
+      cawangan: [{ kod: 'pj_ahli', tajuk: 'Tambah ahli Cawangan sebelum PRU', penerangan: 'Cawangan mahu mendaftar ahli baharu di setiap kampung dan taman.', populariti: 64, nilai: 3 }, { kod: 'pj_harga', tajuk: 'Kawal harga barang keperluan', penerangan: 'Penduduk mengadu harga ayam dan sayur naik lagi.', populariti: 68, nilai: 3 }],
+      bahagian: [{ kod: 'pj_kuota', tajuk: 'Tuntut kerusi yang munasabah dalam PN', penerangan: 'Bahagian mahu rundingan kerusi selesai awal.', populariti: 62, nilai: 3 }, { kod: 'pj_padi', tajuk: 'Naikkan subsidi untuk pesawah', penerangan: 'Pesawah menghadapi kos baja dan racun yang tinggi.', populariti: 66, nilai: 3 }],
+      pau: [{ kod: 'pj_rasuah', tajuk: 'Tolak rasuah dalam semua peringkat kerajaan', penerangan: 'Perwakilan mahu calon parti mengisytiharkan harta.', populariti: 70, nilai: 3 }, { kod: 'pj_pn', tajuk: 'Kekalkan kerjasama dengan PN', penerangan: 'Perwakilan menilai hubungan parti kecil dengan parti utama PN.', populariti: 58, nilai: 3 }, { kod: 'pj_muda', tajuk: 'Lebih banyak calon daripada Pejuang Muda', penerangan: 'Perwakilan mahu barisan pelapis diberi peluang.', populariti: 60, nilai: 3 }]
+    },
+    MUDA: {   // v16.16 (ANDAIAN)
+      bahagian: [{ kod: 'mu_bas', tajuk: 'Tambah kekerapan bas dan tren di kawasan ini', penerangan: 'Ahli mengumpul tandatangan penumpang dan pelajar.', populariti: 66, nilai: 3 }, { kod: 'mu_sewa', tajuk: 'Bantu anak muda menyewa rumah pertama', penerangan: 'Bahagian mahu garis panduan sewa yang adil untuk pekerja baharu.', populariti: 68, nilai: 3 }],
+      pau: [{ kod: 'mu_gaji', tajuk: 'Gaji permulaan yang setimpal untuk graduan', penerangan: 'Perwakilan mahu parti mengemukakan pelan gaji dan latihan kerja.', populariti: 70, nilai: 3 }, { kod: 'mu_dana', tajuk: 'Undang-undang pembiayaan politik yang telus', penerangan: 'Perwakilan mahu semua derma politik diumumkan.', populariti: 67, nilai: 3 }, { kod: 'mu_blok', tajuk: 'Kekalkan kerjasama Blok Progresif', penerangan: 'Perwakilan menilai pembahagian kerusi dengan PSM.', populariti: 55, nilai: 3 }]
+    },
+    BERSAMA: {   // v16.15 (ANDAIAN)
+      pau: [{ kod: 'bs_kos', tajuk: 'Turunkan kos sara hidup di bandar', penerangan: 'Ahli muda mahu gaji, sewa rumah dan pengangkutan awam menjadi keutamaan parti.', populariti: 68, nilai: 3 }, { kod: 'bs_calon', tajuk: 'Tujuh daripada sepuluh calon bawah 50 tahun', penerangan: 'Konvensyen menilai sasaran calon muda dan lebih ramai calon wanita.', populariti: 66, nilai: 3 }, { kod: 'bs_urus', tajuk: 'Isytihar harta semua wakil rakyat', penerangan: 'Ahli mahu semua calon dan wakil rakyat parti mengisytiharkan harta.', populariti: 70, nilai: 3 }]
+    },
+    PSM: {   // v14.96 (ANDAIAN)
+      cawangan: [{ kod: 'psm_gaji', tajuk: 'Gaji minimum dan hak pekerja kilang', penerangan: 'Pekerja di kawasan ini mahu gaji minimum dikuatkuasakan dan kesatuan sekerja dihormati.', populariti: 68, nilai: 3 }],
+      bahagian: [{ kod: 'psm_rumah', tajuk: 'Perumahan untuk peneroka bandar dan pekerja ladang', penerangan: 'Penduduk yang diusir mahu rumah ganti dan pampasan yang adil.', populariti: 66, nilai: 3 }],
+      pau: [{ kod: 'psm_kuasa3', tajuk: 'Bina Kuasa Ketiga bersama parti kecil kiri', penerangan: 'Kongres Nasional membincangkan pakatan pilihan raya di luar BN, PH dan PN.', populariti: 62, nilai: 3 }, { kod: 'psm_iklim', tajuk: 'Keadilan iklim dan alam sekitar', penerangan: 'Kongres mendesak dasar iklim yang melindungi rakyat miskin.', populariti: 60, nilai: 3 }]
+    },
     WARISAN: {
       cawangan: [{ kod: 'wr_air', tajuk: 'Air dan jalan untuk kampung luar bandar', penerangan: 'Penduduk masih bergantung kepada air tangki dan jalan tanah.', populariti: 68, nilai: 3 }],
       bahagian: [{ kod: 'wr_kerja', tajuk: 'Peluang kerja untuk anak muda Sabah', penerangan: 'Bahagian mahu pelaburan yang membuka peluang kerja tempatan.', populariti: 66, nilai: 3 }, { kod: 'wr_semenanjung', tajuk: 'Kembangkan Warisan di Semenanjung', penerangan: 'Bahagian mahu Warisan membuka lebih banyak cawangan di Semenanjung.', populariti: 58, nilai: 2 }],
@@ -430,7 +452,7 @@
     PPP: ['Politik Berbilang Kaum', 'Keadilan Sosial untuk Rakyat Bandar'],
     PBRS: ['Hak Orang Asal Sabah', 'Pembangunan Pedalaman dan MA63'],
     PAS: ['Islam Memimpin', 'Kepimpinan Ulamak', 'Malaysia Sejahtera'],
-    BERJASA: ['Malaysia Bermaruah dan Berhikmat', 'Gandingan Profesional, Ulama dan Orang Muda'], WARISAN: ['Bangsa Kita, Warisan Kita, Masa Depan Kita'],
+    BERJASA: ['Malaysia Bermaruah dan Berhikmat', 'Gandingan Profesional, Ulama dan Orang Muda'], PSENDIRI: ['Parti Baharu, Harapan Baharu', 'Dari Akar Umbi ke Parlimen'], PEJUANG: ['Berjuang untuk Tanah Air', 'Maruah Bangsa, Amanah Negara'], MUDA: ['Suara Generasi Baharu', 'Politik Berkhidmat, Bukan Berebut Kuasa'], BERSAMA: ['Politik Baharu untuk Semua', 'Calon Muda, Data Terbuka'], PSM: ['Rakyat Didahulukan, Bukan Keuntungan Korporat', 'Membina Kuasa Ketiga'], WARISAN: ['Bangsa Kita, Warisan Kita, Masa Depan Kita'],
     GAGASAN: ['Sabah Maju Jaya', 'Parti Tempatan untuk Sabah'], PBS: ['Hak Anak Negeri Sabah', 'Perpaduan Masyarakat Sabah'], UPKO: ['Suara Kadazandusun Murut', 'Sabah Berautonomi'],
     LDP: ['Ekonomi Terbuka Sabah', 'Liberal dan Demokratik'], PHRS: ['Sabah untuk Rakyat Sabah'], PCS: ['Demi Autonomi dan Kedaulatan Sabah'],
     PBB: ['Sarawak Maju dan Sejahtera', 'Hak Sarawak di bawah MA63'],
@@ -525,6 +547,8 @@
 
   /** Siapa boleh hadir. Bahagian dan PAU: perwakilan TAHUN INI atau pemegang jawatan ex-officio. */
   function bolehHadir(p, peringkat) {
+    if (mz(p, 'tanpaStruktur')) { return peringkat === 'pau' ? { ok: true } : { ok: false, sebab: 'BERSAMA tiada cawangan, bahagian atau sayap.' }; }   // v16.15
+    if (p.parti === 'MUDA' && /cawangan|^sayap/.test(peringkat)) { return { ok: false, sebab: 'MUDA tiada cawangan atau sayap.' }; }   // v16.16
     if (peringkat === 'cawangan') { return { ok: true }; }
     if (adalahSayap(peringkat)) {                                         // v6.1: mesyuarat sayap
       if (!sayapPemain(p)) { return { ok: false, sebab: 'Mesyuarat sayap hanya untuk laluan sayap (Pemuda, Puteri atau Wanita). Laluan anda ialah Utama / Induk.' }; }
@@ -576,11 +600,11 @@
     var h = bolehHadir(p, peringkat);
     if (!h.ok) { return { status: 'tidak_layak', sebab: h.sebab }; }          // kelayakan disemak dahulu supaya sebab sebenar dipaparkan
     if (w && w.status === 'belum_tiba') {
-      return { status: 'belum_tiba', sebab: PERINGKAT[peringkat].nama + ' dibuka pada ' + w.label.toLowerCase() + '. Sekarang bulan ' + p.bulan + '.' +
+      return { status: 'belum_tiba', sebab: PERINGKAT[peringkat].nama + ' dibuka pada ' + w.label.replace('Bulan', 'bulan') + '. Sekarang bulan ' + (kalendar() && kalendar().bulanTeks ? kalendar().bulanTeks(p.bulan) : p.bulan) + '.' +
         (peringkat !== 'cawangan' ? ' Anda layak hadir.' : '') };
     }
     if (w && w.status === 'tamat') {
-      return { status: 'terlepas', sebab: 'Musim ' + PERINGKAT[peringkat].nama + ' (' + w.label.toLowerCase() + ') tahun ' + p.tahun + ' sudah tamat.' };
+      return { status: 'terlepas', sebab: 'Musim ' + PERINGKAT[peringkat].nama + ' (' + w.label.replace('Bulan', 'bulan') + ') tahun ' + p.tahun + ' sudah tamat.' };
     }
     var sy = SAYAP_UNTUK[peringkat];                                            // v6.1: mesyuarat utama terkunci sehingga mesyuarat sayap selesai
     if (sy && sayapPemain(p) && bolehHadir(p, sy).ok && !(ms[sy] && ms[sy].status === 'selesai')) {
@@ -615,14 +639,14 @@
   /** v13.60: bilangan hadir Mesyuarat Bahagian / Perhimpunan Agung dikira daripada kuota wakil sebenar parti (bukan 125 / 1,500 tetap). */
   function hadirKira(p, peringkat) {
     var Eg = typeof globalThis !== 'undefined' ? globalThis.MyPolitikElection : null; if (!Eg || !Eg.kuotaBahagian) { return null; }
-    var kodM = /^(GAGASAN|PBS|UPKO|LDP|PHRS|PCS)$/.test(p.parti || '') ? 'MyPolitikGRS' : { BERJASA: 'MyPolitikBERJASA', WARISAN: 'MyPolitikWarisan', MCA: 'MyPolitikMCA', MIC: 'MyPolitikMIC', PPP: 'MyPolitikPPP', PBRS: 'MyPolitikPBRS', UMNO: 'MyPolitikUMNO', PAS: 'MyPolitikPAS', PKR: 'MyPolitikPKR', DAP: 'MyPolitikDAP', BERSATU: 'MyPolitikBersatu', AMANAH: 'MyPolitikAmanah' }[p.parti || 'UMNO'];
+    var kodM = /^(GAGASAN|PBS|UPKO|LDP|PHRS|PCS)$/.test(p.parti || '') ? 'MyPolitikGRS' : { BERJASA: 'MyPolitikBERJASA', PSM: 'MyPolitikPSM', BERSAMA: 'MyPolitikBersama', MUDA: 'MyPolitikMuda', PEJUANG: 'MyPolitikPejuang', PSENDIRI: 'MyPolitikPartiSendiri', WARISAN: 'MyPolitikWarisan', MCA: 'MyPolitikMCA', MIC: 'MyPolitikMIC', PPP: 'MyPolitikPPP', PBRS: 'MyPolitikPBRS', UMNO: 'MyPolitikUMNO', PAS: 'MyPolitikPAS', PKR: 'MyPolitikPKR', DAP: 'MyPolitikDAP', BERSATU: 'MyPolitikBersatu', AMANAH: 'MyPolitikAmanah' }[p.parti || 'UMNO'];
     var pas = p.parti === 'PAS';                                                   // v13.61: PAS Fasal 18(4): + Yang Dipertua Kawasan, 100 wakil Dewan, JK Pusat dan Majlis Syura; 19(4)(e): 45 wakil Dewan di Kawasan
     var M = kodM && typeof globalThis !== 'undefined' ? globalThis[kodM] : null, rp = null;
     if (M && M.ringkasPusat) { try { rp = M.ringkasPusat(p); } catch (e) { rp = null; } }
     if (!rp && mz(p, 'bilBahagian')) { rp = { bilBahagian: mz(p, 'bilBahagian') }; }   // v13.64: parti Sarawak tanpa modul Pusat (PBB 82, PRS 34, SUPP 20, PDP 15 DUN)
     var nB = rp && rp.bilBahagian; if (!nB) { return null; }
     var St = globalThis.MyPolitikStruktur, had = St && St.hadPA ? St.hadPA(p) : null;
-    if ((kodM === 'MyPolitikBERJASA' || kodM === 'MyPolitikWarisan') && rp && rp.pengundi && (peringkat === 'pau' || peringkat === 'sayap_pau')) { return peringkat === 'pau' ? rp.pengundi : Math.max(30, Math.round(rp.pengundi / 4)); }   // v13.68: BERJASA / Warisan: perwakilan modul parti
+    if ((kodM === 'MyPolitikBERJASA' || kodM === 'MyPolitikPSM' || kodM === 'MyPolitikBersama' || kodM === 'MyPolitikMuda' || kodM === 'MyPolitikPejuang' || kodM === 'MyPolitikPartiSendiri' || kodM === 'MyPolitikWarisan') && rp && rp.pengundi && (peringkat === 'pau' || peringkat === 'sayap_pau')) { return peringkat === 'pau' ? rp.pengundi : Math.max(30, Math.round(rp.pengundi / 4)); }   // v13.68: BERJASA / Warisan: perwakilan modul parti
     if (kodM === 'MyPolitikGRS' && rp && rp.pengundi && (peringkat === 'pau' || peringkat === 'sayap_pau')) { return peringkat === 'pau' ? rp.pengundi : Math.max(30, Math.round(rp.pengundi / 4)); }   // v13.66: GRS: perwakilan modul GRS
     if (p.parti === 'BERSATU' && rp && rp.pengundi && (peringkat === 'pau' || peringkat === 'sayap_pau')) { return peringkat === 'pau' ? rp.pengundi : Math.max(40, Math.round(rp.pengundi / 5)); }   // v13.89: Fasal 12.4
     if (p.parti === 'PKR' || p.parti === 'DAP' || p.parti === 'AMANAH') {      // v13.62: PH: PKR semua anggota Cabang (≈10% hadir, ANDAIAN); DAP ahli JPKP; Amanah 14.3; Pusat = perwakilan modul parti
@@ -762,9 +786,15 @@
 
   function selesaikanUsul(usul, pengaruh, hadir, rng) {
     var sokongan = clamp(Math.round(popBersih(usul) + pengaruh + normal(rng, 0, CONFIG.SISIHAN_RAWAK)), 0, 100);   // v14.61: tolak blok penentang
+    return kiraUndi(sokongan, hadir);
+  }
+  function kiraUndi(sokongan, hadir) {
     var sokong = Math.round(hadir * clamp(sokongan / 100, 0.02, 0.98));
     return { lulus: sokong > hadir - sokong, sokongan: sokongan, hadir: hadir, undiSokong: sokong, undiBantah: hadir - sokong };
   }
+
+  /** v16.31: sokongan jangkaan (tanpa rawak) bagi peranan pemain, termasuk lobi. */
+  function jangkaSokongan(p, peringkat, usul, peranan, pendirian) { labelSayap(p); return clamp(Math.round(popBersih(usul) + pengaruhPemain(p, peringkat, peranan, pendirian) + (Number(usul.lobiBonus) || 0)), 0, 100); }
 
   /** v14.61: populariti bersih = populariti − blok penentang. */
   function popBersih(usul) { return (Number(usul && usul.populariti) || 50) - (Number(usul && usul.penentang) || 0); }
@@ -840,7 +870,7 @@
       var w = st.tetingkap;
       if (st.layak) {
         langkah.push('Anda layak hadir ' + nama + (st.lencana ? ' sebagai ' + st.lencana : '') + '. ' +
-          (w ? (w.status === 'dibuka' ? 'Dibuka sekarang (' + w.label.toLowerCase() + ').' : w.status === 'belum_tiba' ? 'Dibuka pada ' + w.label.toLowerCase() + ', ' + w.jarak + ' bulan lagi.' : 'Musim tahun ini sudah tamat.') : ''));
+          (w ? (w.status === 'dibuka' ? 'Dibuka sekarang (' + w.label.replace('Bulan', 'bulan') + ').' : w.status === 'belum_tiba' ? 'Dibuka pada ' + w.label.replace('Bulan', 'bulan') + ', ' + w.jarak + ' bulan lagi.' : 'Musim tahun ini sudah tamat.') : ''));
       } else { langkah.push('Anda belum layak hadir ' + nama + '. ' + st.sebab); }
     }
     if (adalahSayap(peringkat)) {                                          // v6.1: selepas mesyuarat sayap, mesyuarat utama dibuka
@@ -855,7 +885,7 @@
         else { langkah.push(pw.g10 === p.tahun ? 'Anda terpilih dalam G10 ' + Nn + ' dan layak hadir Mesyuarat Perwakilan Bahagian.' : 'Anda tidak termasuk dalam G10 ' + Nn + ' tahun ini.'); }
         if (!mz(p, 'tanpaG2')) { langkah.push(pw.g2 === p.tahun ? 'Anda terpilih dalam G2 ' + Nn + ' dan layak hadir Perhimpunan ' + Nn + ' Pusat (bulan 9).' : 'Anda tidak termasuk dalam G2 ' + Nn + ' tahun ini.'); }
       }
-      if (bolehHadir(p, ut).ok) { langkah.push('Anda kini boleh memulakan ' + PERINGKAT[ut].nama + (wu && wu.status === 'belum_tiba' ? ' (dibuka pada ' + wu.label.toLowerCase() + ').' : '.')); }
+      if (bolehHadir(p, ut).ok) { langkah.push('Anda kini boleh memulakan ' + PERINGKAT[ut].nama + (wu && wu.status === 'belum_tiba' ? ' (dibuka pada ' + wu.label.replace('Bulan', 'bulan') + ').' : '.')); }
       else { langkah.push('Anda belum layak hadir ' + PERINGKAT[ut].nama + ' melalui laluan sayap. ' + bolehHadir(p, ut).sebab); }
     }
     else if (peringkat === 'cawangan') { buka('bahagian', 'Mesyuarat Perwakilan Bahagian', sp.bahagian); }
@@ -907,7 +937,7 @@
     var sy = sayapPemain(p);
     return {
       tahun: p.tahun, pemilihan: pemilihanAktif(p),
-      peringkat: URUTAN.filter(function (k) { return !adalahSayap(k) || !!sy; }).map(function (k) {
+      peringkat: URUTAN.filter(function (k) { return mz(p, 'tanpaStruktur') ? k === 'pau' : p.parti === 'MUDA' ? k === 'bahagian' || k === 'pau' : !adalahSayap(k) || !!sy; }).map(function (k) {
         var st = statusPeringkat(p, ms, k), m = ms[k], agenda = m ? m.agenda : null;
         return {
           kod: k, nama: PERINGKAT[k].nama, jenisUsul: PERINGKAT[k].jenisUsul,
@@ -977,7 +1007,8 @@
 
     var rng = opts.rng || Math.random;
     var M2p = m2(), ub = M2p && M2p.ubahSuai ? M2p.ubahSuai(p, peringkat, usul, peranan, pendirian, opts) : null;   // v14.79: lobi, bahas interaktif, draf / tergempar, pakatan
-    var hasil = selesaikanUsul(usul, pengaruhPemain(p, peringkat, peranan, pendirian) + (ub ? ub.pengaruh : 0), bilHadir(p, peringkat), rng);
+    var hasil = opts.sokonganTetap != null ? kiraUndi(clamp(Math.round(Number(opts.sokonganTetap) || 0), 0, 100), bilHadir(p, peringkat)) :   // v16.31: undi blok PAU (js/mini-game.js)
+      selesaikanUsul(usul, pengaruhPemain(p, peringkat, peranan, pendirian) + (ub ? ub.pengaruh : 0), bilHadir(p, peringkat), rng);
     var kesan = kesanPeranan(peranan, pendirian, hasil.lulus, usul);
     if (ub && kesan.ip > 0 && ub.faktorIP !== 1) { kesan.ip = Math.round(kesan.ip * ub.faktorIP); }
     if (ub && ub.rep) { kesan.reputasi += ub.rep; }
@@ -1176,7 +1207,7 @@
     TEMA_PRESIDEN: TEMA_PRESIDEN, UCAPAN: UCAPAN, presidenPemain: presidenPemain, ucapanPresiden: ucapanPresiden,
     PERINGKAT: PERINGKAT,
     KOLAM: KOLAM, KOLAM_PARTI: KOLAM_PARTI, TEMA_PARTI: TEMA_PARTI, senaraiPusat: senaraiPusat, peranSayap: peranSayap, bilHadir: bilHadir, janaAgendaUji: janaAgenda,
-    pengerusi: pengerusi, pengerusiPonteng: pengerusiPonteng, sokonganPeranan: sokonganPeranan, popBersih: popBersih, senaraiPeranan: senaraiPeranan, kesukaran: kesukaran, faktorKesukaran: faktorKesukaran, pengaruhPemain: pengaruhPemain,
+    jangkaSokongan: jangkaSokongan, pengerusi: pengerusi, pengerusiPonteng: pengerusiPonteng, sokonganPeranan: sokonganPeranan, popBersih: popBersih, senaraiPeranan: senaraiPeranan, kesukaran: kesukaran, faktorKesukaran: faktorKesukaran, pengaruhPemain: pengaruhPemain,
     getKeadaanMesyuarat: getKeadaanMesyuarat,
     getStatusPerwakilan: getStatusPerwakilan,
     getRingkasan: getRingkasan,

@@ -57,7 +57,7 @@
       } else {
         var l = M.lantikanSemasa(p);
         h += kv('Kedekatan dengan Presiden', M.dekat(p) + '%');
-        if (l) { h += kv('Lantikan anda', esc(l.jawatan) + ' · IP +' + l.ip + ' sebulan'); }
+        if (l) { h += kv('Lantikan anda', esc(l.jawatan) + ' · IP +' + NusaIP(l.ip) + ' sebulan'); }
         else {
           h += '<p class="note">Presiden melantik Setiausaha Agung, Bendahari Agung, Setiausaha Organisasi Kebangsaan dan sehingga 8 ahli JKP (Perkara 22, 22A, 38.11). Peluang ikut kedekatan anda dengan Presiden.</p>';
           C.LANTIKAN.forEach(function (d) {

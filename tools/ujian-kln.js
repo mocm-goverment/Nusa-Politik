@@ -38,7 +38,7 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   await pg.evaluate(() => { const p = MyPolitikSave.loadPlayer(), k = MyPolitikKabinet.getKabinet(p); Object.assign(k, { hasGovernmentRole: true, roleLevel: 'MENTERI_PENUH', portfolioName: 'Menteri Luar Negeri', lobi: null, acara: null });
     const kl = MyPolitikKLN.getKLN({}); kl.isu = { id: 'tarif', bulan: 0 }; kl.konsular = { id: 'sindiket', fasa: 'baru', siapIdx: 0 }; kl.dana = 150;
     MyPolitikSave.applyEffects({}, { kiraTindakan: false, patch: { kabinet: k, tahun: 2027, bulan: 4, ap: 10, kln: kl } }); NusaUI.render(); });
-  await pg.click('[data-tab="tindakan"]').catch(() => {}); await pg.waitForTimeout(400);
+  await pg.click('[data-tab="tindakan"]:visible').catch(() => {}); await pg.waitForTimeout(400);
   semak(await pg.$('[data-pru="exco-tab"][data-id="kln"]') !== null, 'tab Wisma Putra');
   await pg.click('[data-pru="exco-tab"][data-id="kln"]'); await pg.waitForTimeout(400);
   const t1 = await pg.evaluate(() => document.body.innerText);
@@ -53,7 +53,7 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   await pg.click('[data-kln="fta"][data-id="timur"]'); await pg.waitForTimeout(300);
   semak(await pg.evaluate(() => !!MyPolitikSave.loadPlayer().kln.fta), 'FTA bermula');
   await pg.evaluate(() => { const p = MyPolitikSave.loadPlayer(); p.kln.isu = { id: 'perairan', bulan: 0 }; p.kln.hubungan.barat = 20; MyPolitikSave.applyEffects({}, { kiraTindakan: false, patch: { kln: p.kln } }); MyPolitikI18n.setLanguage('EN'); });
-  await pg.waitForTimeout(700); await pg.click('[data-tab="tindakan"]').catch(() => {}); await pg.waitForTimeout(400);
+  await pg.waitForTimeout(700); await pg.click('[data-tab="tindakan"]:visible').catch(() => {}); await pg.waitForTimeout(400);
   const b1 = await pg.evaluate(([src]) => { const re = new RegExp(src + "|\\b(sebulan|juta|hubungan|kedudukan|dagangan|blok|lawatan|isu|pendirian|rakan|saluran|siap|krisis)\\b", "i"), out = []; const s = document.querySelector(".kdn-m").closest('section'); const w = document.createTreeWalker(s, 4); let x; while ((x = w.nextNode())) { const t = x.textContent.trim(); if (t && re.test(t)) { out.push(t); } } return out; }, [BM.source]);
   semak(b1.length === 0, 'EN: BM bocor di Wisma Putra:\n    ' + b1.slice(0, 12).join('\n    '));
   await SK(process.env.SKRIN2);

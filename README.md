@@ -166,6 +166,78 @@ Modul utama dalam `js/`:
 | `mca.js`, `mca-ui.js`, `mca-data.js` | Peraturan khas MCA (kuota BN, kitaran pemilihan, Pusat, lantikan) dan data kawasan (`node tools/build-mca.js`) |
 | `dewan.js`, `dun.js` | Sidang Dewan Rakyat dan Dewan Undangan Negeri |
 | `i18n.js`, `translations*.js`, `tutorial-en.js` | Dwibahasa BM / EN |
+| `js/senat.js`, `js/senat-ui.js` (v14.21, v16.24) | Dewan Negara: Senator, sub-tab, carta 70 kerusi, Yang di-Pertua, laluan ke Kabinet (rombakan Julai, lobi tahunan, tawaran selepas PRU) |
+| `js/pemerintah.js`, `js/pemerintah-ui.js` (v16.27) | Siapa memerintah: PM, MB, kabinet, EXCO, sejarah; carta kepimpinan parti |
+| `js/sumpah-3d.js`, `tools/dewan3d/sumpah.mjs` (v16.27) | Istiadat angkat sumpah 3D |
+| `js/pegawai.js`, `js/pegawai-ui.js` (v16.29) | Jawatan lantikan politik dan Pembantu Peribadi |
+| `js/keluarga-pilihan.js`, `js/keluarga-pilihan-ui.js` (v16.29) | Nama keluarga, perancangan anak, cadangan anak oleh Presiden |
+| `js/mini-game.js`, `js/mini-3d.js` | Mini game 3D Pemilihan dan Mesyuarat: peraturan dan paparan (v16.31) |
+| `js/krisis-negara.js`, `js/krisis-negara-ui.js` | Krisis Negara: enjin dan paparan (v16.33) |
+| `js/gps-parlimen.js`, `js/gps-parlimen-ui.js` | Parti GPS di Parlimen: kuota, blok, jawatan, Majlis Tertinggi (v16.34) |
+| `css/susun.css`, `js/susun.js` | Susun atur kemas: lajur komputer, menu Tindakan telefon, baris kad (v16.35) |
+| `js/kewangan-parti.js`, `js/kewangan-parti-ui.js` | Kewangan Parti: yuran, derma, barangan, program, audit (v16.37) |
+| `js/tukar-kerajaan.js`, `js/tukar-kerajaan-ui.js` | Tukar kerajaan di tengah penggal: rundingan senyap, Istana, akibat (v16.38) |
+| `js/pejabat-khidmat.js`, `js/pejabat-khidmat-ui.js` | Mula sebagai calon Bebas, Pejabat Khidmat, penentu kerajaan (v16.41) |
+| `js/meja.js` bahagian negeri (v16.28) | Rundingan kerajaan negeri apabila DUN tergantung: `calonNegeri`, `sahkanNegeri`, `perjanjianNegeri` |
+| `js/meja.js`, `js/meja-ui.js` (v16.26) | Meja rundingan membentuk kerajaan: Presiden (5 hari), wakil runding, perjanjian, janji gabungan |
+| `js/kemaskini-data.js`, `js/kemaskini-ui.js` (v16.22) | Apa yang baharu: catatan kemas kini untuk pemain (BM / EN). Setiap versi baharu wajib menambah catatan |
+| `js/telefon.js`, `css/telefon.css`, `js/lebih-ui.js` (v16.19) | Paparan telefon ringkas (≤600px) dan kerja lebih masa (+1 AP dibayar dengan Stress; enjin dalam `js/stress.js` CONFIG.LEBIH) |
+| `js/pejuang.js`, `js/pejuang-ui.js`, `js/pejuang-data.js`, `data/pejuang-semenanjung.csv`, `tools/build-pejuang.js` (v16.17) | Parti PEJUANG: komponen kecil PN (kod wakil `PAS`), kuota Jerlun + kerusi hasil Rundingan Kerusi, kerusi nasional diasingkan daripada PN |
+| `js/muda.js`, `js/muda-ui.js`, `js/muda-data.js`, `data/muda-semenanjung.csv`, `tools/build-muda.js` (v16.16) | Parti MUDA: tiada cawangan / sayap, pemilihan dua peringkat (25 ahli JKEP, kemudian JKEP memilih Presiden), janji kepada tiga kumpulan, Sekolah Politik, Blok Progresif |
+| `js/bersama.js`, `js/bersama-ui.js`, `js/bersama-data.js`, `data/bersama-semenanjung.csv`, `tools/build-bersama.js` (v16.15) | Parti BERSAMA: tiada cawangan / bahagian / sayap (`STRUKTUR.BERSAMA.tanpaStruktur`), Mata Kancil, pangkat, penilaian calon, undi digital semua ahli |
+| `js/gabungan-sendiri.js`, `js/gabungan-sendiri-ui.js` (v16.13, v16.14) | Parti sendiri menyertai BN / PH / PN (permohonan, kuota, hubungan, tuntut kerusi, keluar) atau mengetuai gabungan sendiri (Perpaduan, tuntutan, penentu kerajaan). `wakilKod(p)` = kod parti untuk logik gabungan |
+| `js/reputasi-ui.js` (v16.12) | Kotak Reputasi dalam kad atas dan modal butiran (paparan sahaja) |
+| `js/parti-sendiri.js`, `js/parti-sendiri-ui.js` (v16.11) | Parti yang ditubuhkan pemain (kod dalaman `PSENDIRI`, `p.partiSendiri`): borang, ROS, Kekuatan, Bahagian, pakatan kerusi, enjin PRU dan pemilihan parti |
+| `js/berita.js`, `js/berita-ui.js` (v16.10) | Akhbar bulanan daripada log permainan: tiga akhbar, keratan, simpan PNG (`p.berita`); teks BM / EN dalam modul |
+| `js/wakil.js`, `js/wakil-ui.js` (v16.09) | 222 Ahli Parlimen (anggaran pemenang sama jumlah dengan carta), kerusi setiap menteri, peta dan carian; `padan()` dikongsi dengan Malam Undi 3D |
+| `js/prestasi.js`, `js/prestasi-ui.js` (v16.08) | Prestasi Negeri: indeks, lima petunjuk, Projek Mega dan kedudukan 13 negeri untuk EXCO / MB / ADUN kerajaan (`p.prestasi`) |
+| `js/ikon.js` (v16.07) | Set ikon komik SVG untuk tab utama: `NusaIkon.svg(kod)` atau `<span data-ikon="kod">` |
+| `js/gelaran-3d.js`, `js/dewan-3d-enjin.js` (v16.06) | Istiadat kurniaan gelaran 3D (pilihan), dimainkan apabila gelaran diterima. Sumber enjin: `tools/dewan3d/gelaran.mjs` |
+| `js/ceramah-3d.js`, `js/dewan-3d-enjin.js` (v16.04) | Ceramah Perdana 3D (pilihan) dalam kempen PRU: tiga pilihan ucapan menentukan kedudukan dalam julat sokongan sedia ada. Sumber enjin: `tools/dewan3d/ceramah.mjs` |
+| `js/pejabat-3d.js`, `js/dewan-3d-enjin.js` (v16.03) | Pejabat Anda 3D (pilihan, Profil › Ringkasan): lima bilik ikut jawatan, isi ikut simpanan, pintasan barang. Sumber enjin: `tools/dewan3d/pejabat.mjs` |
+| `js/undi-3d.js`, `js/dewan-3d-enjin.js` (v16.02) | Malam Pengiraan Undi 3D (pilihan) selepas hari mengundi PRU: peta 222 kawasan, kiraan langsung kerusi pemain. Sumber enjin: `tools/dewan3d/undi.mjs` |
+| `js/avatar.js` (v16.01) | Avatar PKR: baju korporat putih (kolar biru muda berlapik merah), tudung putih, latar biru |
+| `js/dewan-3d.js`, `js/dewan-3d-enjin.js`, `js/dewan-ui.js` (v16.00) | Paparan 3D pilihan bagi Dewan Rakyat / DUN dan belah bahagi RUU; enjin three.js dimuat hanya apabila dipilih. Sumber enjin & arahan bina: `tools/dewan3d/enjin.mjs` |
+| `js/app.js`, `js/negeri.js` (v15.24) | Turutan lencana Profil ikut pangkat: parti (termasuk Ketua Negeri) → wakil rakyat / kerajaan → Badan / Veteran |
+| `js/negeri.js`, `css/style.css` (v15.23) | Lencana Ketua Negeri: teks tidak lagi terpotong |
+| `js/runding.js`, `js/runding-ui.js` (v15.22) | Mini game Rundingan Kerusi: kerusi di luar kuota gabungan (modal PRK, pencalonan PRU, butang Runding Kerusi Negeri); 3 pusingan, 5 kad, sasaran 70 |
+| `js/negeri.js`, `js/app.js` (v15.21) | Pengerusi Badan Perhubungan / Ketua Sayap Negeri: lencana Profil, "Runding Kerusi <gabungan> Negeri", skor prestasi (bukan kedudukan calon) |
+| `js/keluarga.js`, `js/keluarga-ui.js`, `js/riwayat.js`, `js/lompat.js` (v15.20) | Waris: ayah/ibu = generasi lalu & pasangannya, adik-beradik = anak lain (umur/kerjaya kekal), Allahyarham/Allahyarhamah/mendiang, tahun wafat; calon waris ikut had umur sayap; riwayat "Menyertai parti baharu" selepas dipecat |
+| `js/dewan-ui.js`, `js/pembangkang.js`, `js/pembangkang-ui.js`, `js/events.js` (v15.19) | Pemain dipecat (Bebas): kerusi dalam blok Bebas/lain di carta Dewan, "Ahli Parlimen Bebas (pembangkang)", acara rawak tanpa unsur parti |
+| `js/parti.js`, `js/paparan.js`, `js/prk.js`, `js/pru-ui.js`, `js/app.js` (v15.18) | Pemain dipecat (Bebas): logo Nusa + "Bebas" di bar atas, "bekas parti anda", sentimen tanpa AJK / populariti parti, "Anda (Bebas)" dalam PRK |
+| `js/bebas.js`, `js/bebas-ui.js` (v15.17) | 🧍 Wakil Bebas: mesra kerajaan / pembangkang (modal selepas menang, kad Profil, tukar setahun sekali, amaran Dewan, Pengerusi GLC) |
+| `js/prk.js`, `js/pru-ui.js` (v15.16) | PRK: pemain dipecat boleh bertanding sebagai calon Bebas |
+| `js/lompat.js`, `js/lompat-ui.js`, `js/app.js` (v15.15) | Lompat parti: keluarga berpindah (jawatan sayap lama tamat), nota wakil Bebas dipecat, tahun keahlian baharu |
+| `js/keluarga.js`, `js/keluarga-ui.js` (v15.14) | 🔄 Transisi sayap anak & pasangan (Puteri → Wanita, Pemuda → Induk, Putera → Pemuda, Wanita → Induk), jawatan Induk, bekas jawatan |
+| `js/keluarga.js` (v15.13) | Serah kerusi: anak menggantikan anda di DUN itu (status ADUN anda dilepaskan); satu DUN satu anak |
+| `js/keluarga.js`, `js/keluarga-ui.js` (v15.12) | 🔁 Serah kerusi kepada semua anak 21+; risiko dinasti tiga tahap ikut asas parti |
+| `js/keluarga.js`, `js/keluarga-ui.js` (v15.11) | 🧓 Ibu bapa bernama (ziarah, restu, rawatan) & adik-beradik berinteraksi (hubungan, jumpa, tindakan ikut kerjaya, rumah terbuka, pusaka) |
+| `js/laluan.js`, `js/laluan-ui.js` (v15.10) | Calon Menteri Besar NPC: jantina / generasi ikut jawatan (Ketua Wanita Negeri perempuan) |
+| `js/pru.js`, `js/pru-ui.js` (v15.09) | Bar keputusan pengundian: peratus sebaris + petunjuk; label lawan bukan parti sendiri / parti asal calon Bebas |
+| `js/keluarga.js` (v15.08) | Pasangan / menantu keturunan dari generator lama: gelaran bapa ditambah ("Sharifah … binti Syed …") |
+| `js/kerabat.js`, `js/keluarga.js`, `js/app.js` (v15.07) | Anak mewarisi awalan keturunan daripada nama bapa (Tengku / Syed→Sharifah ...); skrin sentuh: ketik butang lumpuh → toast sebab |
+| `js/badan.js`, `js/badan-ui.js` (v15.06) | ⚖️ Lembaga Disiplin & Jawatankuasa Perlembagaan sebagai badan bebas: syarat tawaran, konflik kepentingan, kes disiplin, barisan Presiden bebas / setia |
+| `js/data.js` (v15.05) | 🧑‍🤝‍🧑 Enjin nama NPC: generasi (klasik / pertengahan / moden), ejaan & bentuk pelbagai, keturunan, gaya negeri, larangan nama sebenar, tiada pendua, panggilan |
+| `js/badan.js`, `js/badan-ui.js` (v15.04) | 🏛️ Badan UMNO: UMNOSiswa, Kelab UMNO Luar Negara, Majlis Ulama, lantikan Presiden (majlis / jawatankuasa / sekretariat) |
+| `js/veteran.js`, `js/veteran-ui.js` (v15.03) | 🎖️ Veteran UMNO: kelab veteran, pemilihan dengan enjin yang sama, aktiviti, lencana & pencapaian |
+| `js/kewangan-ui.js`, `js/pendapatan.js`, `js/app.js` (v15.02) | Penyata dana: bersih & baki dana sekarang → selepas, label kasar, toast perubahan dana (baris 83) |
+| `index.html`, `js/app.js`, `js/parti.js`, logo PNG (v15.01) | Baki audit: EN PSM/DAP Cara bermain, gaya sebaris logo hero, logo PNG −143 KB |
+| `index.html`, `js/app.js`, `css/style.css`, `css/tema-index.css` (v15.00) | Susun atur: menu utama dalam skrin pertama telefon, grid gabungan, borang daftar lebih pendek, bar pratonton watak |
+| `index.html`, `js/app.js`, `js/menu.js`, `js/calendar.js` (v14.99) | Pembaikan audit hero & skrin daftar: takwim ikut parti, Escape, fon woff2, logo malas, butang Menu telefon |
+| `index.html`, `js/app.js` (v14.98) | Data kawasan parti dimuat secara malas (−420 KB), gaya sebaris → kelas, theme-color / Open Graph / noscript |
+| `index.html`, `css/style.css`, `css/tema-index.css` (v14.97) | Audit index.html: butang bahasa di telefon, `.btn[hidden]`, CSS sebaris dijana semula, kamus EN tambahan, axe-core 0 pelanggaran |
+| `psm.js`, `psm-ui.js`, `psm-data.js`, `parti.js` (v14.96) | PSM (Parti Sosialis Malaysia) dalam Lain-lain: mod ringan, Parti Kecil (kempen isu, khidmat rakyat, pakatan / Kuasa Ketiga, penentu kerajaan) |
+| `sosial.js`, `sosial-ui.js`, `gelaran.js` (v14.95) | Media Sosial (pengikut, hantaran, tular / kontroversi, pengurus); gelaran Datuk ikut istiadat tahunan berpeluang (48 bulan, Reputasi ≥ 55) |
+| `putaran.js`, `organisasi.js` (v14.94) | Putaran pemimpin sayap NPC setiap tahun pemilihan (had penggal Pemuda / Puteri), tag 🆕 / sejak dalam Struktur |
+| `kerabat.js`, `kerabat-ui.js`, `gelaran.js`, `keluarga.js`, `index.html` (v14.93) | Kerabat Diraja: keturunan semasa cipta watak, gelaran Tengku / Tunku / Raja / Syed, Hubungan Istana, pasangan & anak kerabat (Megat / Puteri Perak & Kedah) |
+| `rizab.js`, `rizab-ui.js`, `sprm.js`, `pru.js` (v14.92) | Dana Rizab Kerajaan: selewengkan rizab negeri / MOF, bukti SPRM, Laporan Ketua Audit Negara, hukuman Seksyen 409 |
+| `dhpp.js`, `dhpp-ui.js`, `pas.js`, `pru.js` (v14.91) | DHPP diperluas: keahlian & bonus undi, program, Pemilihan DHPP di tab Pemilihan, Timbalan Ketua Pusat, ucapan Muktamar, kuota calon, peristiwa istilah |
+| `pas.js`, `pas-ui.js`, `index.html` (v14.90) | DHPP (Dewan Himpunan Pendukung PAS) dinamakan jelas & kelihatan kepada semua pemain PAS |
+| `keluarga.js`, `keluarga-ui.js`, `kerusi-parti.js`, `kerusi-parti-ui.js` (v14.89) | Nama pasangan & anak ditetapkan pemain; kad Kerusi Parti (pembahagian gabungan BN / PH / PN daripada data demografi) & Rundingan Kerusi Gabungan |
+| `populariti.js`, `populariti-ui.js`, `dewan.js` (v14.88) | Meter Populariti Parti nasional (tindakan, hanyut, Tadbir Urus, skandal; PRU guna meter); kerajaan parti tunggal (whip parti) |
+| `gelaran.js`, `sampingan-ui.js` (v14.87) | Gelaran kekal walaupun digantung / dipecat parti; Istana menarik balik selepas sabitan mahkamah; simpanan lama dipulihkan |
+| `pru.js`, `keluarga.js`, `prk.js`, `save.js`, `calendar.js`, `negeri.js`, `organisasi.js` (v14.86) | Pembetulan maklum balas: ADUN negeri lain bukan PRN Sarawak, kerusi anak, render lebih pantas, penyesuaian tunai, mod gelap Keluarga, Pengerusi Negeri AMANAH, anak dalam Struktur, Bersara dalam Menu |
+| `pru.js`, `pru-ui.js` (v14.85) | Presiden parti yang juga ADUN di negeri yang dimenangi boleh memilih Menteri Besar / Ketua Menteri dalam rundingan nasional (termasuk majoriti sendiri) |
 | `laluan.js`, `laluan-ui.js`, `kabinet.js`, `pru-ui.js` (v14.84) | Laluan PM & MB: calon MB ikut skor (mana-mana ADUN parti, perkenan Istana), Krisis Majoriti tengah penggal (Akuan Berkanun, menghadap Agong), calon kompromi PM selepas PRU, pencapaian Majoriti Akuan Berkanun |
 | `gelaran.js`, `sampingan-ui.js` (v14.83) | Pembetulan: penarikan balik gelaran (dipecat) hanya bagi gelaran sedia ada; gelaran baharu selepas kembali aktif dipaparkan; senarai gelaran dilucut |
 | `tools/semak-terjemahan.js`, `tools/jalan-ujian.js`, `tutorial.js` (v14.82) | Semakan kamus terjemahan (templat lemah / pemegang tempat / percanggahan baharu), pelari ujian dengan ulangan & laporan goyah, petua tutorial disekat dalam pelayar automatik |
@@ -278,7 +350,51 @@ node tools/sim-imbangan.js 400  # analisis imbangan PRU (kadar menang ikut mod b
 node tools/jalan-ujian.js        # SEMUA ujian: unit + semakan terjemahan + pelayar (selari, ulang yang gagal sekali)
 node tools/semak-terjemahan.js   # semakan kamus terjemahan (--kemaskini untuk kemas kini senarai asas)
 node tools/ujian-prk81.js        # pelayar: PRK v14.81 (penamaan, hari mengundi, kiraan langsung, penyata, EN)
-node tools/ujian-laluan.js       # pelayar: Laluan PM & MB v14.84 (calon MB, krisis majoriti / Akuan Berkanun, calon kompromi, EN)
+node tools/ujian-bebas.js            # pelayar: wakil Bebas pilih kedudukan, lencana, kad Profil, tukar (EN=1 untuk semakan BM bocor) v15.17
+node tools/ujian-runding.js          # pelayar: mini game Rundingan Kerusi dari modal PRK (EN=1 untuk semakan BM bocor) v15.22
+node tools/ujian-kemaskini.js       # pelayar: Apa yang baharu (EN=1) v16.22
+node tools/ujian-telefon.js         # pelayar: paparan telefon, kerja lebih masa, tutorial telefon (EN=1) v16.19
+node tools/ujian-pejuang.js         # pelayar: PEJUANG: daftar, kuota, minta kerusi, sayap, struktur (EN=1) v16.17
+node tools/ujian-muda.js            # pelayar: MUDA: daftar, tindakan khas, undian JKEP, janji, struktur (EN=1) v16.16
+node tools/ujian-bersama.js         # pelayar: BERSAMA: daftar, tugasan Kancil, temu duga, pemilihan, struktur (EN=1) v16.15
+node tools/ujian-gabungan-ketua.js  # pelayar: tubuh gabungan, tuntutan, penentu kerajaan, bubar (EN=1) v16.14
+node tools/ujian-gabungan-sendiri.js # pelayar: sertai gabungan, kad ahli, tuntut kerusi, keluar (EN=1) v16.13
+node tools/ujian-reputasi.js        # pelayar: kotak Reputasi, butiran, gelap (EN=1) v16.12
+node tools/ujian-parti-sendiri.js   # pelayar: borang, ROS, pelancaran, kad parti, jenama (EN=1) v16.11
+node tools/ujian-berita.js           # pelayar: akhbar bulanan, keratan dan PNG (EN=1) v16.10
+node tools/ujian-wakil.js            # pelayar: kerusi menteri, peta dan 222 Ahli Parlimen (EN=1) v16.09
+node tools/ujian-prestasi-negeri.js  # pelayar: Prestasi Negeri: ringkasan, carta, projek mega hingga siap, kedudukan, ADUN (EN=1) v16.08
+node tools/ujian-ikon.js             # pelayar: ikon tab, label dan lencana selepas render, tab aktif, banner Istana (EN=1) v16.07
+node tools/ujian-gelaran3d.js        # pelayar: istiadat gelaran 3D: babak, langkau, nama, enjin gagal, togol (EN=1) v16.06
+node tools/ujian-ceramah3d.js        # pelayar: Ceramah Perdana 3D: batal, tiga pilihan, keputusan, tutup di tengah, langkau, togol, enjin gagal (EN=1) v16.04
+node tools/ujian-pejabat3d.js        # pelayar: Pejabat Anda 3D: tahap ikut jawatan, isi bilik, pintasan, babak pindah, enjin gagal (EN=1) v16.03
+node tools/ujian-undi3d.js           # pelayar: Malam Pengiraan Undi 3D: jumlah kerusi & undi sama dengan permainan, langkau, tonton semula, padanan 222 kawasan (EN=1) v16.02
+node tools/ujian-pilihan.js          # pelayar: lantikan politik, PA, pilihan keluarga (EN=1, SKRIN=awalan) v16.29
+node tools/ujian-mini3d.js           # pelayar: enam mini game 3D Pemilihan dan Mesyuarat, termasuk tanpa WebGL (EN=1, SKRIN=awalan) v16.31
+node tools/ujian-krisis-negara.js    # pelayar: Krisis Negara: PM, Pejabat PM dan peranan lain (EN=1, SKRIN=awalan) v16.33
+node tools/ujian-gps-parlimen.js     # pelayar: GPS di Parlimen (PARTI=SUPP|PDP, EN=1, SKRIN=awalan) v16.34
+node tools/ujian-susun.js            # pelayar: susun atur komputer, telefon dan skema gelap (EN=1, SKRIN=awalan) v16.35
+node tools/ujian-bubar-sejarah.js    # pelayar: bubar Parlimen, sejarah pemimpin, laluan anak (EN=1, SKRIN=awalan) v16.36
+node tools/ujian-kewangan-parti.js   # pelayar: Kewangan Parti (EN=1, SKRIN=awalan) v16.37
+node tools/ujian-tukar-kerajaan.js   # pelayar: tukar kerajaan di tengah penggal (EN=1, SKRIN=awalan) v16.38
+node tools/ujian-waris-jawatan.js   # pelayar: waris mengekalkan jawatan (EN=1, SKRIN=awalan) v16.39
+node tools/ujian-letak-sambung.js   # pelayar: mesyuarat bersambung, letak jawatan, dana parti (EN=1, SKRIN=awalan) v16.40
+node tools/ujian-mula-bebas.js   # pelayar: mula sebagai calon Bebas (EN=1, SWK=1, SKRIN=awalan) v16.41
+node tools/ujian-sumpah3d.js         # pelayar: istiadat angkat sumpah 3D (EN=1, SKRIN=awalan) v16.27
+node tools/ujian-dewan3d.js          # pelayar: Dewan 3D: togol, blok, ketik, belah bahagi, DUN, sandaran 2D (EN=1 untuk BM bocor) v16.00
+node tools/ujian-lencana.js          # pelayar: turutan lencana Profil ikut pangkat (Ketua Sayap Negeri > Bahagian > Cawangan) v15.24
+node tools/ujian-sentuh.js           # pelayar (sentuh): toast sebab butang lumpuh, anak "Tengku ..." v15.07, ibu bapa & adik-beradik v15.11
+node tools/ujian-badan.js            # pelayar: Badan UMNO (kelayakan, sertai, aktiviti, tawaran lantikan, barisan Presiden, lencana, Struktur, kes disiplin & badan bebas v15.06), EN v15.04
+node tools/ujian-veteran.js          # pelayar: Veteran UMNO (sertai, aktiviti, pemilihan, lencana, Struktur, pencapaian), EN v15.03
+node tools/ujian-psm.js          # pelayar: daftar PSM (Sungai Siput), kad Parti Kecil, istilah, EN v14.96
+node tools/ujian-sosial.js       # pelayar: kad Media Sosial v14.95 (hantaran, kontroversi, EN)
+node tools/ujian-putaran.js      # pelayar: putaran pemimpin sayap v14.94 (tag 🆕, notifikasi EN)
+node tools/ujian-kerabat.js      # pelayar: cipta watak Kerabat Diraja, kad 👑, Majlis Istana v14.93 (EN)
+node tools/ujian-rizab.js        # pelayar: kad Dana Rizab Kerajaan v14.92 (ambil, pulangkan, EN)
+node tools/ujian-dhpp.js         # pelayar: kad DHPP & Pemilihan DHPP v14.91 (EN)
+node tools/ujian-nama-kerusi.js  # pelayar: nama anak (input), kad Kerusi Parti & Rundingan v14.89 (EN)
+node tools/ujian-populariti.js   # pelayar: kad Populariti Parti v14.88 (tindakan, EN)
+node tools/ujian-laluan.js       # pelayar: Laluan PM & MB v14.84–85 (calon MB, krisis majoriti / Akuan Berkanun, calon kompromi, Presiden pilih MB, EN)
 node tools/ujian-mesyuarat2.js   # pelayar: Mesyuarat v14.79 (draf usul, AJK bulanan, lobi, bahas interaktif, EN)
 node tools/ujian-pilihanraya.js  # pelayar: Pilihan raya v14.78 (penamaan, hari mengundi, keputusan, penyata, EN)
 node tools/ujian-keluarga2.js    # pelayar: Keluarga v14.77 (ibu bapa, adik-beradik, menantu, cucu, serah kerusi, amanah, EN)

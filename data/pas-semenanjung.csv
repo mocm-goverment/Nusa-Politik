@@ -6102,3 +6102,958 @@ ID,Nama Negeri,Nama Parlimen,Nama DUN,Nama Lokaliti,Jumlah Ahli,Lelaki,Perempuan
 165/056/014,Johor,"Tanjung Piai","Kukup","Sungai Durian",84,42,42,29,55
 165/056/015,Johor,"Tanjung Piai","Kukup","Serkat",90,45,45,31,59
 165/056/016,Johor,"Tanjung Piai","Kukup","Andek Mori",72,36,36,25,47
+166/000/001,WP Labuan,"Labuan","","Kubong",43,22,21,15,28
+166/000/002,WP Labuan,"Labuan","","Layangan",25,13,12,9,16
+166/000/003,WP Labuan,"Labuan","","Lajau",48,24,24,17,31
+166/000/004,WP Labuan,"Labuan","","Ganggarak",25,13,12,9,16
+166/000/005,WP Labuan,"Labuan","","Lada",30,15,15,11,19
+166/000/006,WP Labuan,"Labuan","","Benuwa",62,31,31,22,40
+166/000/007,WP Labuan,"Labuan","","Lapangan Terbang",27,14,13,9,18
+166/000/008,WP Labuan,"Labuan","","Victoria Utara",28,14,14,10,18
+166/000/009,WP Labuan,"Labuan","","Victoria Selatan",25,13,12,9,16
+166/000/010,WP Labuan,"Labuan","","Ramsay",29,15,14,10,19
+166/000/011,WP Labuan,"Labuan","","Rancha-Rancha",47,24,23,16,31
+166/000/012,WP Labuan,"Labuan","","Kerupang",42,21,21,15,27
+166/000/013,WP Labuan,"Labuan","","Kampong Batu Arang",60,30,30,21,39
+166/000/014,WP Labuan,"Labuan","","Patau-Patau",25,13,12,9,16
+166/000/015,WP Labuan,"Labuan","","Sungai Keling",33,17,16,12,21
+166/000/016,WP Labuan,"Labuan","","Bukit Kalam",58,29,29,20,38
+166/000/017,WP Labuan,"Labuan","","Tanjung Aru",34,17,17,12,22
+167/001/001,Sabah,"Kudat","Banggi","Limbuak",25,13,12,9,16
+167/001/002,Sabah,"Kudat","Banggi","Kapitangan",25,13,12,9,16
+167/001/003,Sabah,"Kudat","Banggi","Sabur",25,13,12,9,16
+167/001/004,Sabah,"Kudat","Banggi","Karakit",25,13,12,9,16
+167/001/005,Sabah,"Kudat","Banggi","Malawali",25,13,12,9,16
+167/001/006,Sabah,"Kudat","Banggi","Balambangan",25,13,12,9,16
+167/001/007,Sabah,"Kudat","Banggi","Maliu",25,13,12,9,16
+167/001/008,Sabah,"Kudat","Banggi","Dagotan",25,13,12,9,16
+167/001/009,Sabah,"Kudat","Banggi","Lok Agong",25,13,12,9,16
+167/001/010,Sabah,"Kudat","Banggi","Sebogoh",25,13,12,9,16
+167/001/011,Sabah,"Kudat","Banggi","Loktohog",25,13,12,9,16
+167/001/012,Sabah,"Kudat","Banggi","Laksian",25,13,12,9,16
+167/001/013,Sabah,"Kudat","Banggi","Palak",25,13,12,9,16
+167/001/014,Sabah,"Kudat","Banggi","Tigabu",25,13,12,9,16
+167/002/001,Sabah,"Kudat","Bengkoka","Mengkubau",25,13,12,9,16
+167/002/002,Sabah,"Kudat","Bengkoka","Tanjung Piring",25,13,12,9,16
+167/002/003,Sabah,"Kudat","Bengkoka","Mangkapon",25,13,12,9,16
+167/002/004,Sabah,"Kudat","Bengkoka","Kanibongan",41,21,20,14,27
+167/002/005,Sabah,"Kudat","Bengkoka","Pantai",28,14,14,10,18
+167/002/006,Sabah,"Kudat","Bengkoka","Kebatasan",40,20,20,14,26
+167/002/007,Sabah,"Kudat","Bengkoka","Penapak",25,13,12,9,16
+167/002/008,Sabah,"Kudat","Bengkoka","Dandun",33,17,16,12,21
+167/002/009,Sabah,"Kudat","Bengkoka","Senaja",25,13,12,9,16
+167/002/010,Sabah,"Kudat","Bengkoka","Pandan",25,13,12,9,16
+167/003/001,Sabah,"Kudat","Pitas","Telaga",25,13,12,9,16
+167/003/002,Sabah,"Kudat","Pitas","Kalumpang",39,20,19,14,25
+167/003/003,Sabah,"Kudat","Pitas","Salimpodon",41,21,20,14,27
+167/003/004,Sabah,"Kudat","Pitas","Pitas",34,17,17,12,22
+167/003/005,Sabah,"Kudat","Pitas","Liu",25,13,12,9,16
+167/003/006,Sabah,"Kudat","Pitas","Malubang",25,13,12,9,16
+167/003/007,Sabah,"Kudat","Pitas","Rosob",25,13,12,9,16
+167/003/008,Sabah,"Kudat","Pitas","Pinggan-Pinggan",34,17,17,12,22
+167/003/009,Sabah,"Kudat","Pitas","Sungai Eloi",25,13,12,9,16
+167/003/010,Sabah,"Kudat","Pitas","Sanitan",25,13,12,9,16
+167/004/001,Sabah,"Kudat","Tanjong Kapor","Tiga Papan",25,13,12,9,16
+167/004/002,Sabah,"Kudat","Tanjong Kapor","Suangpai",25,13,12,9,16
+167/004/003,Sabah,"Kudat","Tanjong Kapor","Pengaraban",61,31,30,21,40
+167/004/004,Sabah,"Kudat","Tanjong Kapor","Tanjung Kapor",76,38,38,27,49
+167/004/005,Sabah,"Kudat","Tanjong Kapor","Pakka",25,13,12,9,16
+167/004/006,Sabah,"Kudat","Tanjong Kapor","Bangau",25,13,12,9,16
+167/004/007,Sabah,"Kudat","Tanjong Kapor","Tamalang",25,13,12,9,16
+167/004/008,Sabah,"Kudat","Tanjong Kapor","Dampirit",25,13,12,9,16
+167/004/009,Sabah,"Kudat","Tanjong Kapor","Kudat Bandar",41,21,20,14,27
+167/004/010,Sabah,"Kudat","Tanjong Kapor","Milau",25,13,12,9,16
+167/004/011,Sabah,"Kudat","Tanjong Kapor","Landong Ayang",71,36,35,25,46
+167/004/012,Sabah,"Kudat","Tanjong Kapor","Loro",25,13,12,9,16
+167/004/013,Sabah,"Kudat","Tanjong Kapor","Tajau",25,13,12,9,16
+167/004/014,Sabah,"Kudat","Tanjong Kapor","Limau-Limauan",25,13,12,9,16
+167/004/015,Sabah,"Kudat","Tanjong Kapor","Pantai Bahagia",66,33,33,23,43
+168/005/001,Sabah,"Kota Marudu","Matunggong","Sikuati",25,13,12,9,16
+168/005/002,Sabah,"Kota Marudu","Matunggong","Dualog",25,13,12,9,16
+168/005/003,Sabah,"Kota Marudu","Matunggong","Pinawantai",44,22,22,15,29
+168/005/004,Sabah,"Kota Marudu","Matunggong","Tambuluran",25,13,12,9,16
+168/005/005,Sabah,"Kota Marudu","Matunggong","Indarason",25,13,12,9,16
+168/005/006,Sabah,"Kota Marudu","Matunggong","Matunggong",48,24,24,17,31
+168/005/007,Sabah,"Kota Marudu","Matunggong","Nangka",25,13,12,9,16
+168/005/008,Sabah,"Kota Marudu","Matunggong","Tigaman",25,13,12,9,16
+168/005/009,Sabah,"Kota Marudu","Matunggong","Rampai",25,13,12,9,16
+168/005/010,Sabah,"Kota Marudu","Matunggong","Lodung",25,13,12,9,16
+168/005/011,Sabah,"Kota Marudu","Matunggong","Lokoton",25,13,12,9,16
+168/005/012,Sabah,"Kota Marudu","Matunggong","Lajong",25,13,12,9,16
+168/005/013,Sabah,"Kota Marudu","Matunggong","Tinangol",28,14,14,10,18
+168/005/014,Sabah,"Kota Marudu","Matunggong","Kandawayon",25,13,12,9,16
+168/005/015,Sabah,"Kota Marudu","Matunggong","Muhang",25,13,12,9,16
+168/005/016,Sabah,"Kota Marudu","Matunggong","Sebayan",25,13,12,9,16
+168/005/017,Sabah,"Kota Marudu","Matunggong","Lotong",25,13,12,9,16
+168/005/018,Sabah,"Kota Marudu","Matunggong","Tagumamal Laut",25,13,12,9,16
+168/005/019,Sabah,"Kota Marudu","Matunggong","Sampir",25,13,12,9,16
+168/005/020,Sabah,"Kota Marudu","Matunggong","Teringai Laut",25,13,12,9,16
+168/005/021,Sabah,"Kota Marudu","Matunggong","Bingolon",25,13,12,9,16
+168/005/022,Sabah,"Kota Marudu","Matunggong","Panudahan",25,13,12,9,16
+168/005/023,Sabah,"Kota Marudu","Matunggong","Narandang",25,13,12,9,16
+168/005/024,Sabah,"Kota Marudu","Matunggong","Terongkongan",25,13,12,9,16
+168/005/025,Sabah,"Kota Marudu","Matunggong","Pata",25,13,12,9,16
+168/006/001,Sabah,"Kota Marudu","Bandau","Bintasan",41,21,20,14,27
+168/006/002,Sabah,"Kota Marudu","Bandau","Mangaris",39,20,19,14,25
+168/006/003,Sabah,"Kota Marudu","Bandau","Tagaroh",30,15,15,11,19
+168/006/004,Sabah,"Kota Marudu","Bandau","Langkon",28,14,14,10,18
+168/006/005,Sabah,"Kota Marudu","Bandau","Panaitan",31,16,15,11,20
+168/006/006,Sabah,"Kota Marudu","Bandau","Mangin",25,13,12,9,16
+168/006/007,Sabah,"Kota Marudu","Bandau","Ranau",36,18,18,13,23
+168/006/008,Sabah,"Kota Marudu","Bandau","Bongon",63,32,31,22,41
+168/006/009,Sabah,"Kota Marudu","Bandau","Ongkilan",25,13,12,9,16
+168/006/010,Sabah,"Kota Marudu","Bandau","Taritipan",29,15,14,10,19
+168/006/011,Sabah,"Kota Marudu","Bandau","Popok",39,20,19,14,25
+168/006/012,Sabah,"Kota Marudu","Bandau","Tanjung Batu",25,13,12,9,16
+168/006/013,Sabah,"Kota Marudu","Bandau","Pangapuyan",25,13,12,9,16
+168/007/001,Sabah,"Kota Marudu","Tandek","Tingkalanon",56,28,28,20,36
+168/007/002,Sabah,"Kota Marudu","Tandek","Talantang",39,20,19,14,25
+168/007/003,Sabah,"Kota Marudu","Tandek","Ulu Bengkoka",25,13,12,9,16
+168/007/004,Sabah,"Kota Marudu","Tandek","Gana",25,13,12,9,16
+168/007/005,Sabah,"Kota Marudu","Tandek","Simpangan",25,13,12,9,16
+168/007/006,Sabah,"Kota Marudu","Tandek","Malangkap",25,13,12,9,16
+168/007/007,Sabah,"Kota Marudu","Tandek","Marak Parak",25,13,12,9,16
+168/007/008,Sabah,"Kota Marudu","Tandek","Salimandut",42,21,21,15,27
+168/007/009,Sabah,"Kota Marudu","Tandek","Samparita",25,13,12,9,16
+168/007/010,Sabah,"Kota Marudu","Tandek","Lingkabungan",25,13,12,9,16
+168/007/011,Sabah,"Kota Marudu","Tandek","Sonsogon Magandai",25,13,12,9,16
+168/007/012,Sabah,"Kota Marudu","Tandek","Gouton",25,13,12,9,16
+168/007/013,Sabah,"Kota Marudu","Tandek","Bombong I",25,13,12,9,16
+168/007/014,Sabah,"Kota Marudu","Tandek","Damai",27,14,13,9,18
+168/007/015,Sabah,"Kota Marudu","Tandek","Tagibang",25,13,12,9,16
+168/007/016,Sabah,"Kota Marudu","Tandek","Goshen",53,27,26,19,34
+168/007/017,Sabah,"Kota Marudu","Tandek","Timbang Batu",27,14,13,9,18
+168/007/018,Sabah,"Kota Marudu","Tandek","Sunsui",25,13,12,9,16
+168/007/019,Sabah,"Kota Marudu","Tandek","Masalog",33,17,16,12,21
+169/008/001,Sabah,"Kota Belud","Pintasan","Dudar",35,18,17,12,23
+169/008/002,Sabah,"Kota Belud","Pintasan","Rampayan",31,16,15,11,20
+169/008/003,Sabah,"Kota Belud","Pintasan","Timbang",33,17,16,12,21
+169/008/004,Sabah,"Kota Belud","Pintasan","Tamau",31,16,15,11,20
+169/008/005,Sabah,"Kota Belud","Pintasan","Merbau",25,13,12,9,16
+169/008/006,Sabah,"Kota Belud","Pintasan","Pandasan",25,13,12,9,16
+169/008/007,Sabah,"Kota Belud","Pintasan","Kota Peladok",25,13,12,9,16
+169/008/008,Sabah,"Kota Belud","Pintasan","Rampayan Ulu",25,13,12,9,16
+169/008/009,Sabah,"Kota Belud","Pintasan","Pulau Mantanani",25,13,12,9,16
+169/008/010,Sabah,"Kota Belud","Pintasan","Peladok",36,18,18,13,23
+169/009/001,Sabah,"Kota Belud","Tempasuk","Kagurahan",26,13,13,9,17
+169/009/002,Sabah,"Kota Belud","Tempasuk","Taun Gusi",54,27,27,19,35
+169/009/003,Sabah,"Kota Belud","Tempasuk","Tempasuk",59,30,29,21,38
+169/009/004,Sabah,"Kota Belud","Tempasuk","Rosok",50,25,25,18,32
+169/009/005,Sabah,"Kota Belud","Tempasuk","Gunding",25,13,12,9,16
+169/009/006,Sabah,"Kota Belud","Tempasuk","Jawi Jawi",25,13,12,9,16
+169/009/007,Sabah,"Kota Belud","Tempasuk","Labuan",29,15,14,10,19
+169/010/001,Sabah,"Kota Belud","Usukan","Ambong",25,13,12,9,16
+169/010/002,Sabah,"Kota Belud","Usukan","Kulambai",47,24,23,16,31
+169/010/003,Sabah,"Kota Belud","Usukan","Timbang Dayang",25,13,12,9,16
+169/010/004,Sabah,"Kota Belud","Usukan","Sambirai",48,24,24,17,31
+169/010/005,Sabah,"Kota Belud","Usukan","Pangkalan Abai",41,21,20,14,27
+169/010/006,Sabah,"Kota Belud","Usukan","Pompod",29,15,14,10,19
+169/010/007,Sabah,"Kota Belud","Usukan","Kota Belud",41,21,20,14,27
+169/010/008,Sabah,"Kota Belud","Usukan","Pirasan",38,19,19,13,25
+169/010/009,Sabah,"Kota Belud","Usukan","Suang Punggor",25,13,12,9,16
+169/010/010,Sabah,"Kota Belud","Usukan","Kuala Abai",29,15,14,10,19
+169/010/011,Sabah,"Kota Belud","Usukan","Siasai",30,15,15,11,19
+169/011/001,Sabah,"Kota Belud","Kadamaian","Kelawat",27,14,13,9,18
+169/011/002,Sabah,"Kota Belud","Kadamaian","Kinasaraban",25,13,12,9,16
+169/011/003,Sabah,"Kota Belud","Kadamaian","Tamu Darat",34,17,17,12,22
+169/011/004,Sabah,"Kota Belud","Kadamaian","Piasau",27,14,13,9,18
+169/011/005,Sabah,"Kota Belud","Kadamaian","Tangkurus",25,13,12,9,16
+169/011/006,Sabah,"Kota Belud","Kadamaian","Lasau",26,13,13,9,17
+169/011/007,Sabah,"Kota Belud","Kadamaian","Sayap",25,13,12,9,16
+169/011/008,Sabah,"Kota Belud","Kadamaian","Taginambur",43,22,21,15,28
+169/011/009,Sabah,"Kota Belud","Kadamaian","Narinang",25,13,12,9,16
+169/011/010,Sabah,"Kota Belud","Kadamaian","Kebayau",25,13,12,9,16
+169/011/011,Sabah,"Kota Belud","Kadamaian","Kiau",25,13,12,9,16
+169/011/012,Sabah,"Kota Belud","Kadamaian","Gaur-Gaur",29,15,14,10,19
+169/011/013,Sabah,"Kota Belud","Kadamaian","Tambulian",25,13,12,9,16
+169/011/014,Sabah,"Kota Belud","Kadamaian","Nahaba",25,13,12,9,16
+169/011/015,Sabah,"Kota Belud","Kadamaian","Melangkap",25,13,12,9,16
+169/011/016,Sabah,"Kota Belud","Kadamaian","Kaung",25,13,12,9,16
+170/012/001,Sabah,"Tuaran","Sulaman","Penimbawan",25,13,12,9,16
+170/012/002,Sabah,"Tuaran","Sulaman","Serusup",27,14,13,9,18
+170/012/003,Sabah,"Tuaran","Sulaman","Kindu",52,26,26,18,34
+170/012/004,Sabah,"Tuaran","Sulaman","Indai",28,14,14,10,18
+170/012/005,Sabah,"Tuaran","Sulaman","Batangan",33,17,16,12,21
+170/012/006,Sabah,"Tuaran","Sulaman","Tambalang",90,45,45,31,59
+170/012/007,Sabah,"Tuaran","Sulaman","Baru-Baru",25,13,12,9,16
+170/013/001,Sabah,"Tuaran","Pantai Dalit","Tuaran Bandar",45,23,22,16,29
+170/013/002,Sabah,"Tuaran","Pantai Dalit","Marabahai",41,21,20,14,27
+170/013/003,Sabah,"Tuaran","Pantai Dalit","Mengkabong",60,30,30,21,39
+170/013/004,Sabah,"Tuaran","Pantai Dalit","Berungis",60,30,30,21,39
+170/013/005,Sabah,"Tuaran","Pantai Dalit","Gayang",30,15,15,11,19
+170/013/006,Sabah,"Tuaran","Pantai Dalit","Nongkoulud",48,24,24,17,31
+170/013/007,Sabah,"Tuaran","Pantai Dalit","Telipok",102,51,51,36,66
+170/014/001,Sabah,"Tuaran","Tamparuli","Tenghilan",56,28,28,20,36
+170/014/002,Sabah,"Tuaran","Tamparuli","Rani",38,19,19,13,25
+170/014/003,Sabah,"Tuaran","Tamparuli","Rungus",25,13,12,9,16
+170/014/004,Sabah,"Tuaran","Tamparuli","Rengalis",30,15,15,11,19
+170/014/005,Sabah,"Tuaran","Tamparuli","Topokon",26,13,13,9,17
+170/014/006,Sabah,"Tuaran","Tamparuli","Sawah",45,23,22,16,29
+170/014/007,Sabah,"Tuaran","Tamparuli","Tamparuli",69,35,34,24,45
+170/014/008,Sabah,"Tuaran","Tamparuli","Mengkaladoi",54,27,27,19,35
+170/014/009,Sabah,"Tuaran","Tamparuli","Gayaratau",25,13,12,9,16
+170/014/010,Sabah,"Tuaran","Tamparuli","Kilang Bata",25,13,12,9,16
+170/014/011,Sabah,"Tuaran","Tamparuli","Telibong",35,18,17,12,23
+170/015/001,Sabah,"Tuaran","Kiulu","Rangalau",25,13,12,9,16
+170/015/002,Sabah,"Tuaran","Kiulu","Kiulu",60,30,30,21,39
+170/015/003,Sabah,"Tuaran","Kiulu","Malangang",25,13,12,9,16
+170/015/004,Sabah,"Tuaran","Kiulu","Togop",25,13,12,9,16
+170/015/005,Sabah,"Tuaran","Kiulu","Kelawat",25,13,12,9,16
+170/015/006,Sabah,"Tuaran","Kiulu","Bongol",25,13,12,9,16
+170/015/007,Sabah,"Tuaran","Kiulu","Simpangan",25,13,12,9,16
+170/015/008,Sabah,"Tuaran","Kiulu","Taginambur",25,13,12,9,16
+170/015/009,Sabah,"Tuaran","Kiulu","Pukak",25,13,12,9,16
+170/015/010,Sabah,"Tuaran","Kiulu","Mantob",25,13,12,9,16
+170/015/011,Sabah,"Tuaran","Kiulu","Pahu",25,13,12,9,16
+170/015/012,Sabah,"Tuaran","Kiulu","Tiong Simpodon",25,13,12,9,16
+170/015/013,Sabah,"Tuaran","Kiulu","Poring",25,13,12,9,16
+170/015/014,Sabah,"Tuaran","Kiulu","Tomis",25,13,12,9,16
+170/015/015,Sabah,"Tuaran","Kiulu","Tudan",25,13,12,9,16
+171/016/001,Sabah,"Sepanggar","Karambunai","Karambunai",85,43,42,30,55
+171/016/002,Sabah,"Sepanggar","Karambunai","Gudon",70,35,35,25,45
+171/016/003,Sabah,"Sepanggar","Karambunai","Taman Indah Permai",153,77,76,54,99
+171/016/004,Sabah,"Sepanggar","Karambunai","Kibagu",73,37,36,26,47
+171/016/005,Sabah,"Sepanggar","Karambunai","Telipok Laut",37,19,18,13,24
+171/016/006,Sabah,"Sepanggar","Karambunai","Telipok Darat",91,46,45,32,59
+171/016/007,Sabah,"Sepanggar","Karambunai","Pulau Sepanggar",25,13,12,9,16
+171/017/001,Sabah,"Sepanggar","Darau","Likas Baru",74,37,37,26,48
+171/017/002,Sabah,"Sepanggar","Darau","Likas Darat",26,13,13,9,17
+171/017/003,Sabah,"Sepanggar","Darau","Kampong Likas",64,32,32,22,42
+171/017/004,Sabah,"Sepanggar","Darau","Bangka-Bangka",55,28,27,19,36
+171/017/005,Sabah,"Sepanggar","Darau","Kurol Melangi",25,13,12,9,16
+171/017/006,Sabah,"Sepanggar","Darau","Darau",42,21,21,15,27
+171/017/007,Sabah,"Sepanggar","Darau","Warisan",88,44,44,31,57
+171/017/008,Sabah,"Sepanggar","Darau","Rampayan",57,29,28,20,37
+171/018/001,Sabah,"Sepanggar","Inanam","Inanam Laut",52,26,26,18,34
+171/018/002,Sabah,"Sepanggar","Inanam","Tobobon",81,41,40,28,53
+171/018/003,Sabah,"Sepanggar","Inanam","Kokol",26,13,13,9,17
+171/018/004,Sabah,"Sepanggar","Inanam","Menggatal",63,32,31,22,41
+171/018/005,Sabah,"Sepanggar","Inanam","Pulutan",28,14,14,10,18
+171/018/006,Sabah,"Sepanggar","Inanam","Inanam Darat",75,38,37,26,49
+171/018/007,Sabah,"Sepanggar","Inanam","Poring-Poring",25,13,12,9,16
+171/018/008,Sabah,"Sepanggar","Inanam","Kolam Ayer",28,14,14,10,18
+171/018/009,Sabah,"Sepanggar","Inanam","Cenderakasih",90,45,45,31,59
+171/018/010,Sabah,"Sepanggar","Inanam","Pekan Inanam",76,38,38,27,49
+171/018/011,Sabah,"Sepanggar","Inanam","Bantayan",66,33,33,23,43
+172/019/001,Sabah,"Kota Kinabalu","Likas","Bandar Utara",25,13,12,9,16
+172/019/002,Sabah,"Kota Kinabalu","Likas","Bandar Selatan",25,13,12,9,16
+172/019/003,Sabah,"Kota Kinabalu","Likas","Likas Barat",25,13,12,9,16
+172/019/004,Sabah,"Kota Kinabalu","Likas","Likas",25,13,12,9,16
+172/019/005,Sabah,"Kota Kinabalu","Likas","Likas Tengah",25,13,12,9,16
+172/019/006,Sabah,"Kota Kinabalu","Likas","Likas Selatan",25,13,12,9,16
+172/019/007,Sabah,"Kota Kinabalu","Likas","Likas Park",28,14,14,10,18
+172/019/008,Sabah,"Kota Kinabalu","Likas","Dah Yeh Villa",48,24,24,17,31
+172/020/001,Sabah,"Kota Kinabalu","Api-Api","Kampong Ayer",36,18,18,13,23
+172/020/002,Sabah,"Kota Kinabalu","Api-Api","Jalan Istana",25,13,12,9,16
+172/020/003,Sabah,"Kota Kinabalu","Api-Api","Jalan Kebajikan",32,16,16,11,21
+172/020/004,Sabah,"Kota Kinabalu","Api-Api","Sunny Garden",36,18,18,13,23
+172/020/005,Sabah,"Kota Kinabalu","Api-Api","Jalan Bandaran",41,21,20,14,27
+172/021/001,Sabah,"Kota Kinabalu","Luyang","Jalan Rumah Sakit",25,13,12,9,16
+172/021/002,Sabah,"Kota Kinabalu","Luyang","Luyang",27,14,13,9,18
+172/021/003,Sabah,"Kota Kinabalu","Luyang","Foh Sang",59,30,29,21,38
+172/021/004,Sabah,"Kota Kinabalu","Luyang","Jindo",35,18,17,12,23
+172/021/005,Sabah,"Kota Kinabalu","Luyang","Bukit Padang",31,16,15,11,20
+172/021/006,Sabah,"Kota Kinabalu","Luyang","Kepayan Ridge",45,23,22,16,29
+172/021/007,Sabah,"Kota Kinabalu","Luyang","Taman Fu Yun",34,17,17,12,22
+172/021/008,Sabah,"Kota Kinabalu","Luyang","Jalan Penampang",25,13,12,9,16
+172/021/009,Sabah,"Kota Kinabalu","Luyang","Lido",58,29,29,20,38
+173/022/001,Sabah,"Putatan","Tanjong Aru","Pulau Gaya",66,33,33,23,43
+173/022/002,Sabah,"Putatan","Tanjong Aru","Sembulan Utara",60,30,30,21,39
+173/022/003,Sabah,"Putatan","Tanjong Aru","Sembulan Selatan",61,31,30,21,40
+173/022/004,Sabah,"Putatan","Tanjong Aru","Tanjung Aru Timor",43,22,21,15,28
+173/022/005,Sabah,"Putatan","Tanjong Aru","Tanjung Aru Barat",27,14,13,9,18
+173/022/006,Sabah,"Putatan","Tanjong Aru","Lapangan Terbang",25,13,12,9,16
+173/022/007,Sabah,"Putatan","Tanjong Aru","Tanjung Aru Baru",30,15,15,11,19
+173/023/001,Sabah,"Putatan","Petagas","Petagas",57,29,28,20,37
+173/023/002,Sabah,"Putatan","Petagas","Ulu Putatan",38,19,19,13,25
+173/023/003,Sabah,"Putatan","Petagas","Bandar Putatan",57,29,28,20,37
+173/023/004,Sabah,"Putatan","Petagas","Papason",75,38,37,26,49
+173/023/005,Sabah,"Putatan","Petagas","Tengah Padang",25,13,12,9,16
+173/023/006,Sabah,"Putatan","Petagas","Tombovo",28,14,14,10,18
+173/024/001,Sabah,"Putatan","Tanjung Keramat","Muhibbah",105,53,52,37,68
+173/024/002,Sabah,"Putatan","Tanjung Keramat","Pasir Putih",137,69,68,48,89
+173/024/003,Sabah,"Putatan","Tanjung Keramat","Lok Kawi",68,34,34,24,44
+173/024/004,Sabah,"Putatan","Tanjung Keramat","Taman Pantai Lok Kawi",50,25,25,18,32
+174/025/001,Sabah,"Penampang","Kapayan","Kapayan Barat",25,13,12,9,16
+174/025/002,Sabah,"Penampang","Kapayan","Kapayan",106,53,53,37,69
+174/025/003,Sabah,"Penampang","Kapayan","Kapayan Timor",93,47,46,33,60
+174/025/004,Sabah,"Penampang","Kapayan","Kobusak",93,47,46,33,60
+174/025/005,Sabah,"Penampang","Kapayan","Nosob",138,69,69,48,90
+174/025/006,Sabah,"Penampang","Kapayan","Donggongon",67,34,33,23,44
+174/025/007,Sabah,"Penampang","Kapayan","Hungab",56,28,28,20,36
+174/026/001,Sabah,"Penampang","Moyog","Buit",25,13,12,9,16
+174/026/002,Sabah,"Penampang","Moyog","Guunsing",25,13,12,9,16
+174/026/003,Sabah,"Penampang","Moyog","Penampang Utara",59,30,29,21,38
+174/026/004,Sabah,"Penampang","Moyog","Nambazan",33,17,16,12,21
+174/026/005,Sabah,"Penampang","Moyog","Kurai",25,13,12,9,16
+174/026/006,Sabah,"Penampang","Moyog","Limbanak",48,24,24,17,31
+174/026/007,Sabah,"Penampang","Moyog","Terian",25,13,12,9,16
+174/026/008,Sabah,"Penampang","Moyog","Moyog",25,13,12,9,16
+174/026/009,Sabah,"Penampang","Moyog","Inobong",77,39,38,27,50
+174/026/010,Sabah,"Penampang","Moyog","Tanaki",25,13,12,9,16
+174/026/011,Sabah,"Penampang","Moyog","Buayan",25,13,12,9,16
+174/026/012,Sabah,"Penampang","Moyog","Longkogungan",25,13,12,9,16
+174/026/013,Sabah,"Penampang","Moyog","Babagon",27,14,13,9,18
+175/027/001,Sabah,"Papar","Limbahau","Dambai",39,20,19,14,25
+175/027/002,Sabah,"Papar","Limbahau","Labak",55,28,27,19,36
+175/027/003,Sabah,"Papar","Limbahau","Kaiduan",25,13,12,9,16
+175/027/004,Sabah,"Papar","Limbahau","Gana",38,19,19,13,25
+175/027/005,Sabah,"Papar","Limbahau","Ovai",25,13,12,9,16
+175/027/006,Sabah,"Papar","Limbahau","Surati",25,13,12,9,16
+175/027/007,Sabah,"Papar","Limbahau","Limbahau",46,23,23,16,30
+175/027/008,Sabah,"Papar","Limbahau","Biau",39,20,19,14,25
+175/027/009,Sabah,"Papar","Limbahau","Rampazan",32,16,16,11,21
+175/028/001,Sabah,"Papar","Kawang","Pengalat",72,36,36,25,47
+175/028/002,Sabah,"Papar","Kawang","Kawang",40,20,20,14,26
+175/028/003,Sabah,"Papar","Kawang","Kinarut",87,44,43,30,57
+175/028/004,Sabah,"Papar","Kawang","Kampung Laut",78,39,39,27,51
+175/028/005,Sabah,"Papar","Kawang","Pengalat Kecil",33,17,16,12,21
+175/028/006,Sabah,"Papar","Kawang","Beringgis",33,17,16,12,21
+175/029/001,Sabah,"Papar","Pantai Manis","Buang Sayang",46,23,23,16,30
+175/029/002,Sabah,"Papar","Pantai Manis","Kuala",86,43,43,30,56
+175/029/003,Sabah,"Papar","Pantai Manis","Kelanahan",61,31,30,21,40
+175/029/004,Sabah,"Papar","Pantai Manis","Bandar Papar",33,17,16,12,21
+175/029/005,Sabah,"Papar","Pantai Manis","Benoni",60,30,30,21,39
+176/030/001,Sabah,"Kimanis","Bongawan","Batu Enam",53,27,26,19,34
+176/030/002,Sabah,"Kimanis","Bongawan","Kabang",29,15,14,10,19
+176/030/003,Sabah,"Kimanis","Bongawan","Gadong",25,13,12,9,16
+176/030/004,Sabah,"Kimanis","Bongawan","Bongawan",35,18,17,12,23
+176/030/005,Sabah,"Kimanis","Bongawan","Kimanis Mandahan",28,14,14,10,18
+176/030/006,Sabah,"Kimanis","Bongawan","Kimanis Estate",48,24,24,17,31
+176/030/007,Sabah,"Kimanis","Bongawan","Simpangan",32,16,16,11,21
+176/030/008,Sabah,"Kimanis","Bongawan","Kuala Pus",25,13,12,9,16
+176/030/009,Sabah,"Kimanis","Bongawan","Bongawan Estate",25,13,12,9,16
+176/030/010,Sabah,"Kimanis","Bongawan","Seladan",74,37,37,26,48
+176/031/001,Sabah,"Kimanis","Membakut","Binsulok",30,15,15,11,19
+176/031/002,Sabah,"Kimanis","Membakut","Pimping",58,29,29,20,38
+176/031/003,Sabah,"Kimanis","Membakut","Brunei",34,17,17,12,22
+176/031/004,Sabah,"Kimanis","Membakut","Bandau",46,23,23,16,30
+176/031/005,Sabah,"Kimanis","Membakut","Membakut",25,13,12,9,16
+176/031/006,Sabah,"Kimanis","Membakut","Lumat",25,13,12,9,16
+176/031/007,Sabah,"Kimanis","Membakut","Mawao",36,18,18,13,23
+176/031/008,Sabah,"Kimanis","Membakut","Sinuka",25,13,12,9,16
+176/031/009,Sabah,"Kimanis","Membakut","Dindong",25,13,12,9,16
+177/032/001,Sabah,"Beaufort","Klias","Kota Klias",35,18,17,12,23
+177/032/002,Sabah,"Beaufort","Klias","Malabau",33,17,16,12,21
+177/032/003,Sabah,"Beaufort","Klias","Kabulu",25,13,12,9,16
+177/032/004,Sabah,"Beaufort","Klias","Takuli",25,13,12,9,16
+177/032/005,Sabah,"Beaufort","Klias","Limbawang",58,29,29,20,38
+177/032/006,Sabah,"Beaufort","Klias","Klias Baru",53,27,26,19,34
+177/032/007,Sabah,"Beaufort","Klias","Bandar Beaufort",25,13,12,9,16
+177/032/008,Sabah,"Beaufort","Klias","Bingkul",42,21,21,15,27
+177/032/009,Sabah,"Beaufort","Klias","Jimpangah",25,13,12,9,16
+177/032/010,Sabah,"Beaufort","Klias","Halogilat",25,13,12,9,16
+177/032/011,Sabah,"Beaufort","Klias","Taman Wawasan",25,13,12,9,16
+177/032/012,Sabah,"Beaufort","Klias","Klias Estate",25,13,12,9,16
+177/033/001,Sabah,"Beaufort","Kuala Penyu","Tenambak",26,13,13,9,17
+177/033/002,Sabah,"Beaufort","Kuala Penyu","Temporong",25,13,12,9,16
+177/033/003,Sabah,"Beaufort","Kuala Penyu","Sitombok",44,22,22,15,29
+177/033/004,Sabah,"Beaufort","Kuala Penyu","Palu Palu",25,13,12,9,16
+177/033/005,Sabah,"Beaufort","Kuala Penyu","Bundu",32,16,16,11,21
+177/033/006,Sabah,"Beaufort","Kuala Penyu","Melampai",35,18,17,12,23
+177/033/007,Sabah,"Beaufort","Kuala Penyu","Mansud",25,13,12,9,16
+177/033/008,Sabah,"Beaufort","Kuala Penyu","Karukan",25,13,12,9,16
+177/033/009,Sabah,"Beaufort","Kuala Penyu","Kilugus",25,13,12,9,16
+177/033/010,Sabah,"Beaufort","Kuala Penyu","Tanjung Aru",25,13,12,9,16
+177/033/011,Sabah,"Beaufort","Kuala Penyu","Malikai",25,13,12,9,16
+177/033/012,Sabah,"Beaufort","Kuala Penyu","Menumbok",46,23,23,16,30
+178/034/001,Sabah,"Sipitang","Lumadan","Kabajang",25,13,12,9,16
+178/034/002,Sabah,"Sipitang","Lumadan","Gadong",46,23,23,16,30
+178/034/003,Sabah,"Sipitang","Lumadan","Lupak",26,13,13,9,17
+178/034/004,Sabah,"Sipitang","Lumadan","Padas Valley",25,13,12,9,16
+178/034/005,Sabah,"Sipitang","Lumadan","Beaufort Selatan",39,20,19,14,25
+178/034/006,Sabah,"Sipitang","Lumadan","Lumadan",25,13,12,9,16
+178/034/007,Sabah,"Sipitang","Lumadan","Bukau",25,13,12,9,16
+178/034/008,Sabah,"Sipitang","Lumadan","Suasa",25,13,12,9,16
+178/034/009,Sabah,"Sipitang","Lumadan","Padas Damit",33,17,16,12,21
+178/034/010,Sabah,"Sipitang","Lumadan","Bankalalak",25,13,12,9,16
+178/034/011,Sabah,"Sipitang","Lumadan","Weston",26,13,13,9,17
+178/034/012,Sabah,"Sipitang","Lumadan","Lubok",25,13,12,9,16
+178/034/013,Sabah,"Sipitang","Lumadan","Lingkungan",28,14,14,10,18
+178/035/001,Sabah,"Sipitang","Sindumin","Banting",25,13,12,9,16
+178/035/002,Sabah,"Sipitang","Sindumin","Sindumin",25,13,12,9,16
+178/035/003,Sabah,"Sipitang","Sindumin","Marintaman",25,13,12,9,16
+178/035/004,Sabah,"Sipitang","Sindumin","Bandar Sipitang",56,28,28,20,36
+178/035/005,Sabah,"Sipitang","Sindumin","Mesapol",49,25,24,17,32
+178/035/006,Sabah,"Sipitang","Sindumin","Usuk",25,13,12,9,16
+178/035/007,Sabah,"Sipitang","Sindumin","Ulu Sipitang",25,13,12,9,16
+178/035/008,Sabah,"Sipitang","Sindumin","Pantai",53,27,26,19,34
+178/035/009,Sabah,"Sipitang","Sindumin","Melamam",25,13,12,9,16
+178/035/010,Sabah,"Sipitang","Sindumin","Mendolong",25,13,12,9,16
+178/035/011,Sabah,"Sipitang","Sindumin","Kelangsat",25,13,12,9,16
+178/035/012,Sabah,"Sipitang","Sindumin","Bole",25,13,12,9,16
+178/035/013,Sabah,"Sipitang","Sindumin","Meligan",25,13,12,9,16
+178/035/014,Sabah,"Sipitang","Sindumin","Long Pasia",25,13,12,9,16
+178/035/015,Sabah,"Sipitang","Sindumin","Iburu",25,13,12,9,16
+178/035/016,Sabah,"Sipitang","Sindumin","Tanjung Pagar",33,17,16,12,21
+178/035/017,Sabah,"Sipitang","Sindumin","Kuala Muaya",25,13,12,9,16
+179/036/001,Sabah,"Ranau","Kundasang","Bundu Tuhan",38,19,19,13,25
+179/036/002,Sabah,"Ranau","Kundasang","Kundasang",92,46,46,32,60
+179/036/003,Sabah,"Ranau","Kundasang","Pinausok",25,13,12,9,16
+179/036/004,Sabah,"Ranau","Kundasang","Peranchangan",25,13,12,9,16
+179/036/005,Sabah,"Ranau","Kundasang","Pinawantai",25,13,12,9,16
+179/036/006,Sabah,"Ranau","Kundasang","Timbua",35,18,17,12,23
+179/036/007,Sabah,"Ranau","Kundasang","Nawanon",25,13,12,9,16
+179/036/008,Sabah,"Ranau","Kundasang","Ulu Sugut",34,17,17,12,22
+179/036/009,Sabah,"Ranau","Kundasang","Mangkapoh",25,13,12,9,16
+179/036/010,Sabah,"Ranau","Kundasang","Karagasan",25,13,12,9,16
+179/036/011,Sabah,"Ranau","Kundasang","Kaingaran",25,13,12,9,16
+179/036/012,Sabah,"Ranau","Kundasang","Kilanas",25,13,12,9,16
+179/036/013,Sabah,"Ranau","Kundasang","Langsat",25,13,12,9,16
+179/037/001,Sabah,"Ranau","Karanaan","Paka",32,16,16,11,21
+179/037/002,Sabah,"Ranau","Karanaan","Pekan Ranau",31,16,15,11,20
+179/037/003,Sabah,"Ranau","Karanaan","Tambiau",25,13,12,9,16
+179/037/004,Sabah,"Ranau","Karanaan","Tagudon",25,13,12,9,16
+179/037/005,Sabah,"Ranau","Karanaan","Karanaan",25,13,12,9,16
+179/037/006,Sabah,"Ranau","Karanaan","Tungou",25,13,12,9,16
+179/037/007,Sabah,"Ranau","Karanaan","Randagong",25,13,12,9,16
+179/037/008,Sabah,"Ranau","Karanaan","Lipasu",29,15,14,10,19
+179/037/009,Sabah,"Ranau","Karanaan","Mohimboyon",25,13,12,9,16
+179/037/010,Sabah,"Ranau","Karanaan","Toboh",25,13,12,9,16
+179/037/011,Sabah,"Ranau","Karanaan","Ratau",25,13,12,9,16
+179/037/012,Sabah,"Ranau","Karanaan","Kamburongoh",25,13,12,9,16
+179/037/013,Sabah,"Ranau","Karanaan","Sumaang",39,20,19,14,25
+179/037/014,Sabah,"Ranau","Karanaan","Kimolohing",25,13,12,9,16
+179/037/015,Sabah,"Ranau","Karanaan","Kinarasan",25,13,12,9,16
+179/037/016,Sabah,"Ranau","Karanaan","Waang",25,13,12,9,16
+179/037/017,Sabah,"Ranau","Karanaan","Tudan",25,13,12,9,16
+179/038/001,Sabah,"Ranau","Paginatan","Lohan",79,40,39,28,51
+179/038/002,Sabah,"Ranau","Paginatan","Bongkud",26,13,13,9,17
+179/038/003,Sabah,"Ranau","Paginatan","Kilimu",42,21,21,15,27
+179/038/004,Sabah,"Ranau","Paginatan","Libang",25,13,12,9,16
+179/038/005,Sabah,"Ranau","Paginatan","Kituntul",27,14,13,9,18
+179/038/006,Sabah,"Ranau","Paginatan","Nalapak",25,13,12,9,16
+179/038/007,Sabah,"Ranau","Paginatan","Suminimpod",25,13,12,9,16
+179/038/008,Sabah,"Ranau","Paginatan","Longut",25,13,12,9,16
+179/038/009,Sabah,"Ranau","Paginatan","Paus",25,13,12,9,16
+179/038/010,Sabah,"Ranau","Paginatan","Paginatan",26,13,13,9,17
+179/038/011,Sabah,"Ranau","Paginatan","Kinapulidan",25,13,12,9,16
+179/038/012,Sabah,"Ranau","Paginatan","Tinanom",25,13,12,9,16
+179/038/013,Sabah,"Ranau","Paginatan","Tampios",25,13,12,9,16
+179/038/014,Sabah,"Ranau","Paginatan","Miruru",25,13,12,9,16
+179/038/015,Sabah,"Ranau","Paginatan","Tiang",25,13,12,9,16
+179/038/016,Sabah,"Ranau","Paginatan","Noopung",25,13,12,9,16
+179/038/017,Sabah,"Ranau","Paginatan","Narawang",25,13,12,9,16
+179/038/018,Sabah,"Ranau","Paginatan","Marakau",25,13,12,9,16
+179/038/019,Sabah,"Ranau","Paginatan","Kandawayon",25,13,12,9,16
+179/038/020,Sabah,"Ranau","Paginatan","Sagindai",25,13,12,9,16
+179/038/021,Sabah,"Ranau","Paginatan","Nampasan",25,13,12,9,16
+179/038/022,Sabah,"Ranau","Paginatan","Matupang",25,13,12,9,16
+180/039/001,Sabah,"Keningau","Tambunan","Kirokot",25,13,12,9,16
+180/039/002,Sabah,"Keningau","Tambunan","Patau",25,13,12,9,16
+180/039/003,Sabah,"Keningau","Tambunan","Kinabaan",33,17,16,12,21
+180/039/004,Sabah,"Keningau","Tambunan","Sensuron",35,18,17,12,23
+180/039/005,Sabah,"Keningau","Tambunan","Timbou",25,13,12,9,16
+180/039/006,Sabah,"Keningau","Tambunan","Toboh",52,26,26,18,34
+180/039/007,Sabah,"Keningau","Tambunan","Kaingaran",25,13,12,9,16
+180/039/008,Sabah,"Keningau","Tambunan","Tambunan Bandar",82,41,41,29,53
+180/039/009,Sabah,"Keningau","Tambunan","Lubong",61,31,30,21,40
+180/039/010,Sabah,"Keningau","Tambunan","Nambayan",25,13,12,9,16
+180/039/011,Sabah,"Keningau","Tambunan","Kuala Monsok",25,13,12,9,16
+180/039/012,Sabah,"Keningau","Tambunan","Geras",25,13,12,9,16
+180/039/013,Sabah,"Keningau","Tambunan","Tiong",25,13,12,9,16
+180/039/014,Sabah,"Keningau","Tambunan","Namadan",25,13,12,9,16
+180/039/015,Sabah,"Keningau","Tambunan","Monsorulong",25,13,12,9,16
+180/039/016,Sabah,"Keningau","Tambunan","Rompon",25,13,12,9,16
+180/040/001,Sabah,"Keningau","Bingkor","Ranggom",28,14,14,10,18
+180/040/002,Sabah,"Keningau","Bingkor","Apin-Apin",40,20,20,14,26
+180/040/003,Sabah,"Keningau","Bingkor","Marampong",42,21,21,15,27
+180/040/004,Sabah,"Keningau","Bingkor","Bunga Raya",25,13,12,9,16
+180/040/005,Sabah,"Keningau","Bingkor","Kukuangoh",25,13,12,9,16
+180/040/006,Sabah,"Keningau","Bingkor","Tuntumulod",44,22,22,15,29
+180/040/007,Sabah,"Keningau","Bingkor","Bingkor",44,22,22,15,29
+180/040/008,Sabah,"Keningau","Bingkor","Baginda",34,17,17,12,22
+180/040/009,Sabah,"Keningau","Bingkor","Tuarid Taud",69,35,34,24,45
+180/040/010,Sabah,"Keningau","Bingkor","Keningau Station",52,26,26,18,34
+180/040/011,Sabah,"Keningau","Bingkor","Keningau Bandar",47,24,23,16,31
+180/041/001,Sabah,"Keningau","Liawan","Luagan",68,34,34,24,44
+180/041/002,Sabah,"Keningau","Liawan","Liawan",59,30,29,21,38
+180/041/003,Sabah,"Keningau","Liawan","Patikang Laut",37,19,18,13,24
+180/041/004,Sabah,"Keningau","Liawan","Sinagang",27,14,13,9,18
+180/041/005,Sabah,"Keningau","Liawan","Meninipir",35,18,17,12,23
+180/041/006,Sabah,"Keningau","Liawan","Bayangan",25,13,12,9,16
+180/041/007,Sabah,"Keningau","Liawan","Mesjid",47,24,23,16,31
+180/041/008,Sabah,"Keningau","Liawan","Limbawan",49,25,24,17,32
+180/041/009,Sabah,"Keningau","Liawan","Motou",46,23,23,16,30
+180/041/010,Sabah,"Keningau","Liawan","Banjar",70,35,35,25,45
+181/042/001,Sabah,"Tenom","Melalap","Pamilaan",25,13,12,9,16
+181/042/002,Sabah,"Tenom","Melalap","Melalap",48,24,24,17,31
+181/042/003,Sabah,"Tenom","Melalap","Lagud",37,19,18,13,24
+181/042/004,Sabah,"Tenom","Melalap","Kalang",49,25,24,17,32
+181/042/005,Sabah,"Tenom","Melalap","Tenom Utara",25,13,12,9,16
+181/042/006,Sabah,"Tenom","Melalap","Tenom Selatan",36,18,18,13,23
+181/042/007,Sabah,"Tenom","Melalap","Saga",25,13,12,9,16
+181/042/008,Sabah,"Tenom","Melalap","Mandalom",37,19,18,13,24
+181/042/009,Sabah,"Tenom","Melalap","Pangi",25,13,12,9,16
+181/042/010,Sabah,"Tenom","Melalap","Paguokon",33,17,16,12,21
+181/043/001,Sabah,"Tenom","Kemabong","Chinta Mata",35,18,17,12,23
+181/043/002,Sabah,"Tenom","Kemabong","Sapong",25,13,12,9,16
+181/043/003,Sabah,"Tenom","Kemabong","Mansasoh",25,13,12,9,16
+181/043/004,Sabah,"Tenom","Kemabong","Enubai",25,13,12,9,16
+181/043/005,Sabah,"Tenom","Kemabong","Paal",44,22,22,15,29
+181/043/006,Sabah,"Tenom","Kemabong","Baru Jumpa",25,13,12,9,16
+181/043/007,Sabah,"Tenom","Kemabong","Kemabong",71,36,35,25,46
+181/043/008,Sabah,"Tenom","Kemabong","Tomani",59,30,29,21,38
+181/043/009,Sabah,"Tenom","Kemabong","Rundum",25,13,12,9,16
+181/043/010,Sabah,"Tenom","Kemabong","Kapulu",25,13,12,9,16
+181/043/011,Sabah,"Tenom","Kemabong","Katuboh",25,13,12,9,16
+181/043/012,Sabah,"Tenom","Kemabong","Ulu Tomani",37,19,18,13,24
+182/044/001,Sabah,"Pensiangan","Tulid","Sinulihan",31,16,15,11,20
+182/044/002,Sabah,"Pensiangan","Tulid","Mansiat",38,19,19,13,25
+182/044/003,Sabah,"Pensiangan","Tulid","Tulid",27,14,13,9,18
+182/044/004,Sabah,"Pensiangan","Tulid","Sungoi",25,13,12,9,16
+182/044/005,Sabah,"Pensiangan","Tulid","Marapok",35,18,17,12,23
+182/044/006,Sabah,"Pensiangan","Tulid","Magatang",40,20,20,14,26
+182/044/007,Sabah,"Pensiangan","Tulid","Menawo",30,15,15,11,19
+182/044/008,Sabah,"Pensiangan","Tulid","Simbuan",25,13,12,9,16
+182/044/009,Sabah,"Pensiangan","Tulid","Lanas",25,13,12,9,16
+182/045/001,Sabah,"Pensiangan","Sook","Malima",41,21,20,14,27
+182/045/002,Sabah,"Pensiangan","Sook","Sook",39,20,19,14,25
+182/045/003,Sabah,"Pensiangan","Sook","Barasanon",25,13,12,9,16
+182/045/004,Sabah,"Pensiangan","Sook","Ansip",78,39,39,27,51
+182/045/005,Sabah,"Pensiangan","Sook","Mambulu",25,13,12,9,16
+182/045/006,Sabah,"Pensiangan","Sook","Karamatoi",25,13,12,9,16
+182/045/007,Sabah,"Pensiangan","Sook","Dalit",31,16,15,11,20
+182/045/008,Sabah,"Pensiangan","Sook","Kalampun",25,13,12,9,16
+182/045/009,Sabah,"Pensiangan","Sook","Malaing",25,13,12,9,16
+182/045/010,Sabah,"Pensiangan","Sook","Lumiri",25,13,12,9,16
+182/045/011,Sabah,"Pensiangan","Sook","Bonor",25,13,12,9,16
+182/045/012,Sabah,"Pensiangan","Sook","Tiulon",36,18,18,13,23
+182/046/001,Sabah,"Pensiangan","Nabawan","Nabawan",146,73,73,51,95
+182/046/002,Sabah,"Pensiangan","Nabawan","Pandewan",25,13,12,9,16
+182/046/003,Sabah,"Pensiangan","Nabawan","Ponontomon",25,13,12,9,16
+182/046/004,Sabah,"Pensiangan","Nabawan","Saliu",25,13,12,9,16
+182/046/005,Sabah,"Pensiangan","Nabawan","Sabinait",25,13,12,9,16
+182/046/006,Sabah,"Pensiangan","Nabawan","Sapulot",29,15,14,10,19
+182/046/007,Sabah,"Pensiangan","Nabawan","Tataluan",25,13,12,9,16
+182/046/008,Sabah,"Pensiangan","Nabawan","Saliku",25,13,12,9,16
+182/046/009,Sabah,"Pensiangan","Nabawan","Longongon",29,15,14,10,19
+182/046/010,Sabah,"Pensiangan","Nabawan","Pensiangan",25,13,12,9,16
+182/046/011,Sabah,"Pensiangan","Nabawan","Sibangali",25,13,12,9,16
+182/046/012,Sabah,"Pensiangan","Nabawan","Pohon Batu",25,13,12,9,16
+182/046/013,Sabah,"Pensiangan","Nabawan","Salinatan",25,13,12,9,16
+182/046/014,Sabah,"Pensiangan","Nabawan","Babalitan",25,13,12,9,16
+182/046/015,Sabah,"Pensiangan","Nabawan","Saliliran",25,13,12,9,16
+183/047/001,Sabah,"Beluran","Telupid","Ulu Sapi",32,16,16,11,21
+183/047/002,Sabah,"Beluran","Telupid","Lidong",25,13,12,9,16
+183/047/003,Sabah,"Beluran","Telupid","Nangoh",31,16,15,11,20
+183/047/004,Sabah,"Beluran","Telupid","Kiabau",25,13,12,9,16
+183/047/005,Sabah,"Beluran","Telupid","Barayong",25,13,12,9,16
+183/047/006,Sabah,"Beluran","Telupid","Wonod",41,21,20,14,27
+183/047/007,Sabah,"Beluran","Telupid","Telupid",58,29,29,20,38
+183/047/008,Sabah,"Beluran","Telupid","Tongkungan",25,13,12,9,16
+183/048/001,Sabah,"Beluran","Sugut","Jambongan Utara",25,13,12,9,16
+183/048/002,Sabah,"Beluran","Sugut","Golong",25,13,12,9,16
+183/048/003,Sabah,"Beluran","Sugut","Paitan Barat",25,13,12,9,16
+183/048/004,Sabah,"Beluran","Sugut","Terusan Sugut",25,13,12,9,16
+183/048/005,Sabah,"Beluran","Sugut","Alungai",25,13,12,9,16
+183/048/006,Sabah,"Beluran","Sugut","Lingkabau Utara",25,13,12,9,16
+183/048/007,Sabah,"Beluran","Sugut","Lingkabau Selatan",25,13,12,9,16
+183/048/008,Sabah,"Beluran","Sugut","Sungai-Sungai",25,13,12,9,16
+183/048/009,Sabah,"Beluran","Sugut","Pamol",35,18,17,12,23
+183/048/010,Sabah,"Beluran","Sugut","Botitian",25,13,12,9,16
+183/048/011,Sabah,"Beluran","Sugut","Malalin",25,13,12,9,16
+183/048/012,Sabah,"Beluran","Sugut","Bawang",25,13,12,9,16
+183/048/013,Sabah,"Beluran","Sugut","Tanjung Nipis",25,13,12,9,16
+183/048/014,Sabah,"Beluran","Sugut","Lubang Buaya",25,13,12,9,16
+183/048/015,Sabah,"Beluran","Sugut","Obah",25,13,12,9,16
+183/048/016,Sabah,"Beluran","Sugut","Pantai Boring",25,13,12,9,16
+183/048/017,Sabah,"Beluran","Sugut","Tampat",25,13,12,9,16
+183/048/018,Sabah,"Beluran","Sugut","Dalamas",25,13,12,9,16
+183/048/019,Sabah,"Beluran","Sugut","Nakadong",25,13,12,9,16
+183/048/020,Sabah,"Beluran","Sugut","Abuan",25,13,12,9,16
+183/048/021,Sabah,"Beluran","Sugut","Binsulung",25,13,12,9,16
+183/049/001,Sabah,"Beluran","Labuk","Kaniogan",25,13,12,9,16
+183/049/002,Sabah,"Beluran","Labuk","Tetabuan",25,13,12,9,16
+183/049/003,Sabah,"Beluran","Labuk","Kolapis",25,13,12,9,16
+183/049/004,Sabah,"Beluran","Labuk","Klagan",25,13,12,9,16
+183/049/005,Sabah,"Beluran","Labuk","Sapi",25,13,12,9,16
+183/049/006,Sabah,"Beluran","Labuk","Sungai Nangka",38,19,19,13,25
+183/049/007,Sabah,"Beluran","Labuk","Pekan Beluran",50,25,25,18,32
+183/049/008,Sabah,"Beluran","Labuk","Muanad",55,28,27,19,36
+184/050/001,Sabah,"Libaran","Gum-Gum","Semawang",25,13,12,9,16
+184/050/002,Sabah,"Libaran","Gum-Gum","Dandulit",25,13,12,9,16
+184/050/003,Sabah,"Libaran","Gum-Gum","Gum-Gum",65,33,32,23,42
+184/050/004,Sabah,"Libaran","Gum-Gum","Sandala",25,13,12,9,16
+184/050/005,Sabah,"Libaran","Gum-Gum","Jalan Labuk",62,31,31,22,40
+184/050/006,Sabah,"Libaran","Gum-Gum","Sungai Dusun",25,13,12,9,16
+184/050/007,Sabah,"Libaran","Gum-Gum","Jaya Bakti",25,13,12,9,16
+184/050/008,Sabah,"Libaran","Gum-Gum","Pulau Libaran",25,13,12,9,16
+184/050/009,Sabah,"Libaran","Gum-Gum","Sungai Tiram",25,13,12,9,16
+184/050/010,Sabah,"Libaran","Gum-Gum","Batu 25 Jalan Labuk",25,13,12,9,16
+184/051/001,Sabah,"Libaran","Sungai Manila","Sungai Batang",73,37,36,26,47
+184/051/002,Sabah,"Libaran","Sungai Manila","Sungai Manila",99,50,49,35,64
+184/051/003,Sabah,"Libaran","Sungai Manila","Batu 8 Jalan Labuk",39,20,19,14,25
+184/051/004,Sabah,"Libaran","Sungai Manila","Sungai Padas",25,13,12,9,16
+184/051/005,Sabah,"Libaran","Sungai Manila","Rancangan Lubuh",25,13,12,9,16
+184/051/006,Sabah,"Libaran","Sungai Manila","Tanjung Pisau",25,13,12,9,16
+184/052/001,Sabah,"Libaran","Sungai Sibuga","Sibuga",28,14,14,10,18
+184/052/002,Sabah,"Libaran","Sungai Sibuga","Sungai Kayu",42,21,21,15,27
+184/052/003,Sabah,"Libaran","Sungai Sibuga","Taman Airport",134,67,67,47,87
+184/052/004,Sabah,"Libaran","Sungai Sibuga","Nunuyan",25,13,12,9,16
+184/052/005,Sabah,"Libaran","Sungai Sibuga","Taman Merpati",71,36,35,25,46
+184/052/006,Sabah,"Libaran","Sungai Sibuga","Batu Putih Baru",49,25,24,17,32
+184/052/007,Sabah,"Libaran","Sungai Sibuga","Tinosa",101,51,50,35,66
+184/052/008,Sabah,"Libaran","Sungai Sibuga","Taman Fajar",67,34,33,23,44
+184/052/009,Sabah,"Libaran","Sungai Sibuga","Pulau Pamaguan",25,13,12,9,16
+185/053/001,Sabah,"Batu Sapi","Sekong","Jalan Sibuga",121,61,60,42,79
+185/053/002,Sabah,"Batu Sapi","Sekong","Kampung Gas",49,25,24,17,32
+185/053/003,Sabah,"Batu Sapi","Sekong","Jalan Batu Sapi",47,24,23,16,31
+185/053/004,Sabah,"Batu Sapi","Sekong","Tronglit",25,13,12,9,16
+185/053/005,Sabah,"Batu Sapi","Sekong","Sekong",25,13,12,9,16
+185/053/006,Sabah,"Batu Sapi","Sekong","Lupak Meluas",63,32,31,22,41
+185/053/007,Sabah,"Batu Sapi","Sekong","Pulau Sanghai",25,13,12,9,16
+185/054/001,Sabah,"Batu Sapi","Karamunting","Cecily",31,16,15,11,20
+185/054/002,Sabah,"Batu Sapi","Karamunting","Tanah Merah",27,14,13,9,18
+185/054/003,Sabah,"Batu Sapi","Karamunting","Jalan Leila",31,16,15,11,20
+185/054/004,Sabah,"Batu Sapi","Karamunting","Kampung Gelam",35,18,17,12,23
+185/054/005,Sabah,"Batu Sapi","Karamunting","Karamunting",60,30,30,21,39
+185/054/006,Sabah,"Batu Sapi","Karamunting","Bokara",41,21,20,14,27
+186/055/001,Sabah,"Sandakan","Elopura","Taman Indah Jaya",113,57,56,40,73
+186/055/002,Sabah,"Sandakan","Elopura","Beatrice",31,16,15,11,20
+186/055/003,Sabah,"Sandakan","Elopura","Batu 1 Jalan Utara",25,13,12,9,16
+186/055/004,Sabah,"Sandakan","Elopura","Batu 2 Jalan Utara",43,22,21,15,28
+186/055/005,Sabah,"Sandakan","Elopura","Trig Hill",29,15,14,10,19
+186/055/006,Sabah,"Sandakan","Elopura","Jalan Utara",59,30,29,21,38
+186/055/007,Sabah,"Sandakan","Elopura","Pecky Valley",29,15,14,10,19
+186/055/008,Sabah,"Sandakan","Elopura","Sungai Anip",34,17,17,12,22
+186/055/009,Sabah,"Sandakan","Elopura","Batu 3 Jalan Utara",38,19,19,13,25
+186/055/010,Sabah,"Sandakan","Elopura","Batu 5 Jalan Utara",33,17,16,12,21
+186/056/001,Sabah,"Sandakan","Tanjong Papat","Happy Valley",25,13,12,9,16
+186/056/002,Sabah,"Sandakan","Tanjong Papat","Sandakan Pekan",35,18,17,12,23
+186/056/003,Sabah,"Sandakan","Tanjong Papat","Cathay",25,13,12,9,16
+186/056/004,Sabah,"Sandakan","Tanjong Papat","Pasar",25,13,12,9,16
+186/056/005,Sabah,"Sandakan","Tanjong Papat","Sim-Sim",54,27,27,19,35
+186/056/006,Sabah,"Sandakan","Tanjong Papat","Pulau Berhala",48,24,24,17,31
+186/056/007,Sabah,"Sandakan","Tanjong Papat","Jalan Dua",25,13,12,9,16
+187/057/001,Sabah,"Kinabatangan","Kuamut","Mananam",29,15,14,10,19
+187/057/002,Sabah,"Kinabatangan","Kuamut","Sogo-Sogo",25,13,12,9,16
+187/057/003,Sabah,"Kinabatangan","Kuamut","Entilibon",47,24,23,16,31
+187/057/004,Sabah,"Kinabatangan","Kuamut","Karamuak",25,13,12,9,16
+187/057/005,Sabah,"Kinabatangan","Kuamut","Kuamut",25,13,12,9,16
+187/057/006,Sabah,"Kinabatangan","Kuamut","Tongod",48,24,24,17,31
+187/057/007,Sabah,"Kinabatangan","Kuamut","Penangah",43,22,21,15,28
+187/057/008,Sabah,"Kinabatangan","Kuamut","Masaum",25,13,12,9,16
+187/057/009,Sabah,"Kinabatangan","Kuamut","Inarad",25,13,12,9,16
+187/057/010,Sabah,"Kinabatangan","Kuamut","Saguan",35,18,17,12,23
+187/058/001,Sabah,"Kinabatangan","Lamag","Buang Sayang",25,13,12,9,16
+187/058/002,Sabah,"Kinabatangan","Lamag","Bukit Garam",53,27,26,19,34
+187/058/003,Sabah,"Kinabatangan","Lamag","Lamag",25,13,12,9,16
+187/058/004,Sabah,"Kinabatangan","Lamag","Balat",25,13,12,9,16
+187/058/005,Sabah,"Kinabatangan","Lamag","Kota Kinabatangan",89,45,44,31,58
+187/058/006,Sabah,"Kinabatangan","Lamag","Usaha Jaya",27,14,13,9,18
+187/059/001,Sabah,"Kinabatangan","Sukau","Tanjung Aru",29,15,14,10,19
+187/059/002,Sabah,"Kinabatangan","Sukau","Mumiang",25,13,12,9,16
+187/059/003,Sabah,"Kinabatangan","Sukau","Lubukan",25,13,12,9,16
+187/059/004,Sabah,"Kinabatangan","Sukau","Suan Lamba",42,21,21,15,27
+187/059/005,Sabah,"Kinabatangan","Sukau","Batu Puteh",34,17,17,12,22
+187/059/006,Sabah,"Kinabatangan","Sukau","Paris",52,26,26,18,34
+187/059/007,Sabah,"Kinabatangan","Sukau","Bilit",25,13,12,9,16
+187/059/008,Sabah,"Kinabatangan","Sukau","Sukau",25,13,12,9,16
+187/059/009,Sabah,"Kinabatangan","Sukau","Abai",25,13,12,9,16
+187/059/010,Sabah,"Kinabatangan","Sukau","Tundun Bohangin",25,13,12,9,16
+187/059/011,Sabah,"Kinabatangan","Sukau","Litang",25,13,12,9,16
+188/060/001,Sabah,"Lahad Datu","Tungku","Segangan",25,13,12,9,16
+188/060/002,Sabah,"Lahad Datu","Tungku","Silabukan",51,26,25,18,33
+188/060/003,Sabah,"Lahad Datu","Tungku","Ulu Tungku",25,13,12,9,16
+188/060/004,Sabah,"Lahad Datu","Tungku","Tungku",75,38,37,26,49
+188/060/005,Sabah,"Lahad Datu","Tungku","FELDA Sahabat",124,62,62,43,81
+188/060/006,Sabah,"Lahad Datu","Tungku","Tambisan",25,13,12,9,16
+188/060/007,Sabah,"Lahad Datu","Tungku","Tanjung Labian",25,13,12,9,16
+188/061/001,Sabah,"Lahad Datu","Segama","Belacon",26,13,13,9,17
+188/061/002,Sabah,"Lahad Datu","Segama","Dam Road",32,16,16,11,21
+188/061/003,Sabah,"Lahad Datu","Segama","North Road",25,13,12,9,16
+188/061/004,Sabah,"Lahad Datu","Segama","Tengah Nipah",64,32,32,22,42
+188/061/005,Sabah,"Lahad Datu","Segama","Ulu Segama",26,13,13,9,17
+188/061/006,Sabah,"Lahad Datu","Segama","Segama",42,21,21,15,27
+188/061/007,Sabah,"Lahad Datu","Segama","Tabanac",73,37,36,26,47
+188/061/008,Sabah,"Lahad Datu","Segama","Singgahmata",76,38,38,27,49
+188/061/009,Sabah,"Lahad Datu","Segama","Jalan Segama",45,23,22,16,29
+188/062/001,Sabah,"Lahad Datu","Silam","Sepagaya",132,66,66,46,86
+188/062/002,Sabah,"Lahad Datu","Silam","Sakar",25,13,12,9,16
+188/062/003,Sabah,"Lahad Datu","Silam","Bandar Lahad Datu",47,24,23,16,31
+188/062/004,Sabah,"Lahad Datu","Silam","Lapangan Terbang",60,30,30,21,39
+188/062/005,Sabah,"Lahad Datu","Silam","Panji Baru",53,27,26,19,34
+188/062/006,Sabah,"Lahad Datu","Silam","Taman Fajar",39,20,19,14,25
+188/062/007,Sabah,"Lahad Datu","Silam","Silam",45,23,22,16,29
+188/063/001,Sabah,"Lahad Datu","Kunak","Mostyn",34,17,17,12,22
+188/063/002,Sabah,"Lahad Datu","Kunak","Madai",48,24,24,17,31
+188/063/003,Sabah,"Lahad Datu","Kunak","Kampung Kunak",25,13,12,9,16
+188/063/004,Sabah,"Lahad Datu","Kunak","Giram",30,15,15,11,19
+188/063/005,Sabah,"Lahad Datu","Kunak","Pengkalan Kunak",36,18,18,13,23
+188/063/006,Sabah,"Lahad Datu","Kunak","Kunak Jaya",51,26,25,18,33
+188/063/007,Sabah,"Lahad Datu","Kunak","Pangi",27,14,13,9,18
+188/063/008,Sabah,"Lahad Datu","Kunak","Pekan Kunak",94,47,47,33,61
+189/064/001,Sabah,"Semporna","Sulabayan","Pulau",25,13,12,9,16
+189/064/002,Sabah,"Semporna","Sulabayan","Bum-Bum Utara",59,30,29,21,38
+189/064/003,Sabah,"Semporna","Sulabayan","Sisipan",36,18,18,13,23
+189/064/004,Sabah,"Semporna","Sulabayan","Bum-Bum Selatan",40,20,20,14,26
+189/064/005,Sabah,"Semporna","Sulabayan","Sulabayan",25,13,12,9,16
+189/064/006,Sabah,"Semporna","Sulabayan","Denawan",25,13,12,9,16
+189/064/007,Sabah,"Semporna","Sulabayan","Larapan",28,14,14,10,18
+189/064/008,Sabah,"Semporna","Sulabayan","Selakan",25,13,12,9,16
+189/064/009,Sabah,"Semporna","Sulabayan","Terusan",43,22,21,15,28
+189/064/010,Sabah,"Semporna","Sulabayan","Hampalan",25,13,12,9,16
+189/064/011,Sabah,"Semporna","Sulabayan","Tongkalloh",25,13,12,9,16
+189/064/012,Sabah,"Semporna","Sulabayan","Pulau Omadal",25,13,12,9,16
+189/065/001,Sabah,"Semporna","Senallang","Pekan Semporna",25,13,12,9,16
+189/065/002,Sabah,"Semporna","Senallang","Tampi-Tampi",39,20,19,14,25
+189/065/003,Sabah,"Semporna","Senallang","Kabogan",35,18,17,12,23
+189/065/004,Sabah,"Semporna","Senallang","Pakalangan",25,13,12,9,16
+189/065/005,Sabah,"Semporna","Senallang","Tagasan",50,25,25,18,32
+189/065/006,Sabah,"Semporna","Senallang","Mantaritip",34,17,17,12,22
+189/065/007,Sabah,"Semporna","Senallang","Musallah",25,13,12,9,16
+189/065/008,Sabah,"Semporna","Senallang","Inabah Kamal",38,19,19,13,25
+189/065/009,Sabah,"Semporna","Senallang","Pulau Mabul",25,13,12,9,16
+189/065/010,Sabah,"Semporna","Senallang","Bukit Lalang",27,14,13,9,18
+189/065/011,Sabah,"Semporna","Senallang","Kubang Baru",25,13,12,9,16
+189/066/001,Sabah,"Semporna","Bugaya","Semporna Darat",25,13,12,9,16
+189/066/002,Sabah,"Semporna","Bugaya","Sungai Tohok",40,20,20,14,26
+189/066/003,Sabah,"Semporna","Bugaya","Bugaya",51,26,25,18,33
+189/066/004,Sabah,"Semporna","Bugaya","Tanjung Kapor",56,28,28,20,36
+189/066/005,Sabah,"Semporna","Bugaya","Bubul",92,46,46,32,60
+189/066/006,Sabah,"Semporna","Bugaya","Kampong Ayer",65,33,32,23,42
+189/066/007,Sabah,"Semporna","Bugaya","Lihak-Lihak",40,20,20,14,26
+189/066/008,Sabah,"Semporna","Bugaya","Simunul",135,68,67,47,88
+189/066/009,Sabah,"Semporna","Bugaya","Bangau-Bangau",60,30,30,21,39
+190/067/001,Sabah,"Tawau","Balung","Kinabutan",44,22,22,15,29
+190/067/002,Sabah,"Tawau","Balung","Andrassy",28,14,14,10,18
+190/067/003,Sabah,"Tawau","Balung","Balung",83,42,41,29,54
+190/067/004,Sabah,"Tawau","Balung","Kinabutan Besar",58,29,29,20,38
+190/067/005,Sabah,"Tawau","Balung","Bukit Quoin",25,13,12,9,16
+190/067/006,Sabah,"Tawau","Balung","Ranggu",34,17,17,12,22
+190/068/001,Sabah,"Tawau","Apas","Tawau Lama",29,15,14,10,19
+190/068/002,Sabah,"Tawau","Apas","Tinagat",103,52,51,36,67
+190/068/003,Sabah,"Tawau","Apas","Apas",38,19,19,13,25
+190/068/004,Sabah,"Tawau","Apas","Wakuba",25,13,12,9,16
+190/068/005,Sabah,"Tawau","Apas","Titingan",96,48,48,34,62
+190/068/006,Sabah,"Tawau","Apas","Inderasabah",25,13,12,9,16
+190/068/007,Sabah,"Tawau","Apas","Batu 4",72,36,36,25,47
+190/069/001,Sabah,"Tawau","Sri Tanjong","Kuhara",51,26,25,18,33
+190/069/002,Sabah,"Tawau","Sri Tanjong","Sin On",66,33,33,23,43
+190/069/003,Sabah,"Tawau","Sri Tanjong","Fajar",41,21,20,14,27
+190/069/004,Sabah,"Tawau","Sri Tanjong","Sabindo",30,15,15,11,19
+190/069/005,Sabah,"Tawau","Sri Tanjong","Kabota",36,18,18,13,23
+190/069/006,Sabah,"Tawau","Sri Tanjong","Batu 3",58,29,29,20,38
+190/069/007,Sabah,"Tawau","Sri Tanjong","Da Hua",37,19,18,13,24
+190/069/008,Sabah,"Tawau","Sri Tanjong","Kapital",25,13,12,9,16
+190/069/009,Sabah,"Tawau","Sri Tanjong","Jalan Chester",37,19,18,13,24
+190/069/010,Sabah,"Tawau","Sri Tanjong","Takada",68,34,34,24,44
+191/070/001,Sabah,"Kalabakan","Kukusan","Muhibbah Raya",75,38,37,26,49
+191/070/002,Sabah,"Kalabakan","Kukusan","Sentosa",80,40,40,28,52
+191/070/003,Sabah,"Kalabakan","Kukusan","Kukusan",46,23,23,16,30
+191/070/004,Sabah,"Kalabakan","Kukusan","Padang Terbang",25,13,12,9,16
+191/070/005,Sabah,"Kalabakan","Kukusan","Banyan",32,16,16,11,21
+191/071/001,Sabah,"Kalabakan","Tanjung Batu","Pasir Putih",115,58,57,40,75
+191/071/002,Sabah,"Kalabakan","Tanjung Batu","Tanjung Batu",68,34,34,24,44
+191/071/003,Sabah,"Kalabakan","Tanjung Batu","Keramat",185,93,92,65,120
+191/072/001,Sabah,"Kalabakan","Merotai","Brumas",25,13,12,9,16
+191/072/002,Sabah,"Kalabakan","Merotai","Kijang",25,13,12,9,16
+191/072/003,Sabah,"Kalabakan","Merotai","Bombalai",77,39,38,27,50
+191/072/004,Sabah,"Kalabakan","Merotai","Air Panas",57,29,28,20,37
+191/072/005,Sabah,"Kalabakan","Merotai","Semarak",77,39,38,27,50
+191/072/006,Sabah,"Kalabakan","Merotai","Merotai",109,55,54,38,71
+191/073/001,Sabah,"Kalabakan","Sebatik","Luasong",25,13,12,9,16
+191/073/002,Sabah,"Kalabakan","Sebatik","Kalabakan",57,29,28,20,37
+191/073/003,Sabah,"Kalabakan","Sebatik","Umas-Umas",79,40,39,28,51
+191/073/004,Sabah,"Kalabakan","Sebatik","Sarudung Laut",25,13,12,9,16
+191/073/005,Sabah,"Kalabakan","Sebatik","Sebatik",25,13,12,9,16
+191/073/006,Sabah,"Kalabakan","Sebatik","Tamang",26,13,13,9,17
+191/073/007,Sabah,"Kalabakan","Sebatik","Bergosong",25,13,12,9,16
+193/003/001,Sarawak,"Santubong","Tanjong Datu","Telok Melano",25,13,12,9,16
+193/003/002,Sarawak,"Santubong","Tanjong Datu","Pueh",25,13,12,9,16
+193/003/003,Sarawak,"Santubong","Tanjong Datu","Sebat",25,13,12,9,16
+193/003/004,Sarawak,"Santubong","Tanjong Datu","Sematan",46,23,23,16,30
+193/003/005,Sarawak,"Santubong","Tanjong Datu","Seling",36,18,18,13,23
+193/003/006,Sarawak,"Santubong","Tanjong Datu","Stunggang",40,20,20,14,26
+193/003/007,Sarawak,"Santubong","Tanjong Datu","Lundu",66,33,33,23,43
+193/003/008,Sarawak,"Santubong","Tanjong Datu","Perigi",25,13,12,9,16
+193/003/009,Sarawak,"Santubong","Tanjong Datu","Sekambal",25,13,12,9,16
+193/003/010,Sarawak,"Santubong","Tanjong Datu","Bajo",25,13,12,9,16
+193/003/011,Sarawak,"Santubong","Tanjong Datu","Kampung Sebemban",25,13,12,9,16
+193/003/012,Sarawak,"Santubong","Tanjong Datu","Temelan",25,13,12,9,16
+193/003/013,Sarawak,"Santubong","Tanjong Datu","Sampadi",26,13,13,9,17
+193/003/014,Sarawak,"Santubong","Tanjong Datu","Stoh",25,13,12,9,16
+193/003/015,Sarawak,"Santubong","Tanjong Datu","Rambungan",25,13,12,9,16
+193/004/001,Sarawak,"Santubong","Pantai Damai","Telaga Air",57,29,28,20,37
+193/004/002,Sarawak,"Santubong","Pantai Damai","Salak",25,13,12,9,16
+193/004/003,Sarawak,"Santubong","Pantai Damai","Temenggong",25,13,12,9,16
+193/004/004,Sarawak,"Santubong","Pantai Damai","Jaya Bakti",25,13,12,9,16
+193/004/005,Sarawak,"Santubong","Pantai Damai","Santubong",37,19,18,13,24
+193/004/006,Sarawak,"Santubong","Pantai Damai","Buntal",74,37,37,26,48
+193/004/007,Sarawak,"Santubong","Pantai Damai","Rampangi",293,147,146,103,190
+193/004/008,Sarawak,"Santubong","Pantai Damai","Sejinjang",28,14,14,10,18
+193/004/009,Sarawak,"Santubong","Pantai Damai","Astana",106,53,53,37,69
+193/004/010,Sarawak,"Santubong","Pantai Damai","Demak Baru",35,18,17,12,23
+193/004/011,Sarawak,"Santubong","Pantai Damai","Semarang",80,40,40,28,52
+193/004/012,Sarawak,"Santubong","Pantai Damai","Bintawa",137,69,68,48,89
+193/005/001,Sarawak,"Santubong","Demak Laut","Tanjong Embang",31,16,15,11,20
+193/005/002,Sarawak,"Santubong","Demak Laut","Muara Tebas",42,21,21,15,27
+193/005/003,Sarawak,"Santubong","Demak Laut","Geobilt",25,13,12,9,16
+193/005/004,Sarawak,"Santubong","Demak Laut","Bako",87,44,43,30,57
+193/005/005,Sarawak,"Santubong","Demak Laut","Sejingkat",77,39,38,27,50
+193/005/006,Sarawak,"Santubong","Demak Laut","Senari",25,13,12,9,16
+193/005/007,Sarawak,"Santubong","Demak Laut","Tanjong Bako",25,13,12,9,16
+193/005/008,Sarawak,"Santubong","Demak Laut","Pinggan Jaya",25,13,12,9,16
+193/005/009,Sarawak,"Santubong","Demak Laut","Tabuan Melayu",178,89,89,62,116
+193/005/010,Sarawak,"Santubong","Demak Laut","Muara Tabuan",36,18,18,13,23
+193/005/011,Sarawak,"Santubong","Demak Laut","Tabuan Hulu",58,29,29,20,38
+194/006/001,Sarawak,"Petra Jaya","Tupong","Tupong",75,38,37,26,49
+194/006/002,Sarawak,"Petra Jaya","Tupong","Gita",175,88,87,61,114
+194/006/003,Sarawak,"Petra Jaya","Tupong","Sungai Tengah",257,129,128,90,167
+194/006/004,Sarawak,"Petra Jaya","Tupong","Rahmat",42,21,21,15,27
+194/006/005,Sarawak,"Petra Jaya","Tupong","Sinjan",36,18,18,13,23
+194/006/006,Sarawak,"Petra Jaya","Tupong","Sejoli",67,34,33,23,44
+194/006/007,Sarawak,"Petra Jaya","Tupong","Paroh",25,13,12,9,16
+194/006/008,Sarawak,"Petra Jaya","Tupong","Matang",427,214,213,149,278
+194/006/009,Sarawak,"Petra Jaya","Tupong","Sri Wangi",52,26,26,18,34
+194/007/001,Sarawak,"Petra Jaya","Samariang","Samariang",121,61,60,42,79
+194/007/002,Sarawak,"Petra Jaya","Samariang","Lintang",55,28,27,19,36
+194/007/003,Sarawak,"Petra Jaya","Samariang","Kandis",134,67,67,47,87
+194/007/004,Sarawak,"Petra Jaya","Samariang","Semerah Padi",168,84,84,59,109
+194/007/005,Sarawak,"Petra Jaya","Samariang","Sukma",173,87,86,61,112
+194/007/006,Sarawak,"Petra Jaya","Samariang","Kampong Tunku",92,46,46,32,60
+194/007/007,Sarawak,"Petra Jaya","Samariang","Bedil",37,19,18,13,24
+194/007/008,Sarawak,"Petra Jaya","Samariang","Astana Lot",55,28,27,19,36
+194/008/001,Sarawak,"Petra Jaya","Satok","Segedup",53,27,26,19,34
+194/008/002,Sarawak,"Petra Jaya","Satok","Patingan",25,13,12,9,16
+194/008/003,Sarawak,"Petra Jaya","Satok","Satok",73,37,36,26,47
+194/008/004,Sarawak,"Petra Jaya","Satok","Masjid",25,13,12,9,16
+194/008/005,Sarawak,"Petra Jaya","Satok","Maderasah",25,13,12,9,16
+194/008/006,Sarawak,"Petra Jaya","Satok","Reservoir",33,17,16,12,21
+194/008/007,Sarawak,"Petra Jaya","Satok","Nanas",133,67,66,47,86
+194/008/008,Sarawak,"Petra Jaya","Satok","Patinggi Ali",82,41,41,29,53
+197/015/001,Sarawak,"Kota Samarahan","Asajaya","Beliong",25,13,12,9,16
+197/015/002,Sarawak,"Kota Samarahan","Asajaya","Tanjung Apong",25,13,12,9,16
+197/015/003,Sarawak,"Kota Samarahan","Asajaya","Tambirat",65,33,32,23,42
+197/015/004,Sarawak,"Kota Samarahan","Asajaya","Tambey",25,13,12,9,16
+197/015/005,Sarawak,"Kota Samarahan","Asajaya","Sui",25,13,12,9,16
+197/015/006,Sarawak,"Kota Samarahan","Asajaya","Sambir",27,14,13,9,18
+197/015/007,Sarawak,"Kota Samarahan","Asajaya","Sebandi Matang",25,13,12,9,16
+197/015/008,Sarawak,"Kota Samarahan","Asajaya","Sebandi Ulu",25,13,12,9,16
+197/015/009,Sarawak,"Kota Samarahan","Asajaya","Subi",25,13,12,9,16
+197/015/010,Sarawak,"Kota Samarahan","Asajaya","Moyan",42,21,21,15,27
+197/015/011,Sarawak,"Kota Samarahan","Asajaya","Reba",25,13,12,9,16
+197/015/012,Sarawak,"Kota Samarahan","Asajaya","Moyan Ulu",25,13,12,9,16
+197/015/013,Sarawak,"Kota Samarahan","Asajaya","Moyan Ledang",25,13,12,9,16
+197/015/014,Sarawak,"Kota Samarahan","Asajaya","Serpan",26,13,13,9,17
+197/015/015,Sarawak,"Kota Samarahan","Asajaya","Serpan Ulu",25,13,12,9,16
+197/015/016,Sarawak,"Kota Samarahan","Asajaya","Asajaya",42,21,21,15,27
+197/015/017,Sarawak,"Kota Samarahan","Asajaya","Asajaya Laut",32,16,16,11,21
+197/015/018,Sarawak,"Kota Samarahan","Asajaya","Tebun",25,13,12,9,16
+197/015/019,Sarawak,"Kota Samarahan","Asajaya","Sampun",25,13,12,9,16
+197/016/001,Sarawak,"Kota Samarahan","Muara Tuang","Empila",162,81,81,57,105
+197/016/002,Sarawak,"Kota Samarahan","Muara Tuang","Tanju",25,13,12,9,16
+197/016/003,Sarawak,"Kota Samarahan","Muara Tuang","Batu Blat",62,31,31,22,40
+197/016/004,Sarawak,"Kota Samarahan","Muara Tuang","Tuang",294,147,147,103,191
+197/016/005,Sarawak,"Kota Samarahan","Muara Tuang","Semaran",43,22,21,15,28
+197/016/006,Sarawak,"Kota Samarahan","Muara Tuang","Ladang Samarahan",80,40,40,28,52
+197/016/007,Sarawak,"Kota Samarahan","Muara Tuang","Melaban",57,29,28,20,37
+197/017/001,Sarawak,"Kota Samarahan","Stakan","Merdang",210,105,105,74,136
+197/017/002,Sarawak,"Kota Samarahan","Stakan","Quop",54,27,27,19,35
+197/017/003,Sarawak,"Kota Samarahan","Stakan","Sidanu",148,74,74,52,96
+197/017/004,Sarawak,"Kota Samarahan","Stakan","Pengkalan Kuap",41,21,20,14,27
+197/017/005,Sarawak,"Kota Samarahan","Stakan","Stakan",279,140,139,98,181
+200/024/001,Sarawak,"Batang Sadong","Sadong Jaya","Sepayor",25,13,12,9,16
+200/024/002,Sarawak,"Batang Sadong","Sadong Jaya","Semera",82,41,41,29,53
+200/024/003,Sarawak,"Batang Sadong","Sadong Jaya","Jemukan",31,16,15,11,20
+200/024/004,Sarawak,"Batang Sadong","Sadong Jaya","Jemukan Ulu",25,13,12,9,16
+200/024/005,Sarawak,"Batang Sadong","Sadong Jaya","Sadong Jaya",37,19,18,13,24
+200/024/006,Sarawak,"Batang Sadong","Sadong Jaya","Sadong Jaya Ulu",25,13,12,9,16
+200/024/007,Sarawak,"Batang Sadong","Sadong Jaya","Jaie",33,17,16,12,21
+200/024/008,Sarawak,"Batang Sadong","Sadong Jaya","Iboi",25,13,12,9,16
+200/024/009,Sarawak,"Batang Sadong","Sadong Jaya","Pelandok",25,13,12,9,16
+200/025/001,Sarawak,"Batang Sadong","Simunjan","Rangkang",25,13,12,9,16
+200/025/002,Sarawak,"Batang Sadong","Simunjan","Putin",25,13,12,9,16
+200/025/003,Sarawak,"Batang Sadong","Simunjan","Rangawan",25,13,12,9,16
+200/025/004,Sarawak,"Batang Sadong","Simunjan","Terasi",25,13,12,9,16
+200/025/005,Sarawak,"Batang Sadong","Simunjan","Senangeh",25,13,12,9,16
+200/025/006,Sarawak,"Batang Sadong","Simunjan","Sungai Buloh",25,13,12,9,16
+200/025/007,Sarawak,"Batang Sadong","Simunjan","Ensengei",25,13,12,9,16
+200/025/008,Sarawak,"Batang Sadong","Simunjan","Simunjan",70,35,35,25,45
+200/025/009,Sarawak,"Batang Sadong","Simunjan","Temiang",38,19,19,13,25
+200/025/010,Sarawak,"Batang Sadong","Simunjan","Sageng",68,34,34,24,44
+200/025/011,Sarawak,"Batang Sadong","Simunjan","Sekendu",25,13,12,9,16
+200/025/012,Sarawak,"Batang Sadong","Simunjan","Sungai Apin",25,13,12,9,16
+200/025/013,Sarawak,"Batang Sadong","Simunjan","Tanjong Beluku",25,13,12,9,16
+200/025/014,Sarawak,"Batang Sadong","Simunjan","Slangking",25,13,12,9,16
+200/026/001,Sarawak,"Batang Sadong","Gedong","Kepayang",25,13,12,9,16
+200/026/002,Sarawak,"Batang Sadong","Gedong","Ensengai",25,13,12,9,16
+200/026/003,Sarawak,"Batang Sadong","Gedong","Sateman",25,13,12,9,16
+200/026/004,Sarawak,"Batang Sadong","Gedong","Pangkor",43,22,21,15,28
+200/026/005,Sarawak,"Batang Sadong","Gedong","Gedong",107,54,53,37,70
+200/026/006,Sarawak,"Batang Sadong","Gedong","Tegelam",25,13,12,9,16
+200/026/007,Sarawak,"Batang Sadong","Gedong","Keniong",53,27,26,19,34
+201/027/001,Sarawak,"Batang Lupar","Sebuyau","Seruyu",25,13,12,9,16
+201/027/002,Sarawak,"Batang Lupar","Sebuyau","Sebangan",81,41,40,28,53
+201/027/003,Sarawak,"Batang Lupar","Sebuyau","Sebuyau",142,71,71,50,92
+201/027/004,Sarawak,"Batang Lupar","Sebuyau","Entangor",25,13,12,9,16
+201/027/005,Sarawak,"Batang Lupar","Sebuyau","Senayang",41,21,20,14,27
+201/027/006,Sarawak,"Batang Lupar","Sebuyau","Tungkah",58,29,29,20,38
+201/028/001,Sarawak,"Batang Lupar","Lingga","Lingga",41,21,20,14,27
+201/028/002,Sarawak,"Batang Lupar","Lingga","Meludam",98,49,49,34,64
+201/028/003,Sarawak,"Batang Lupar","Lingga","Seduku",29,15,14,10,19
+201/028/004,Sarawak,"Batang Lupar","Lingga","Stumbin",47,24,23,16,31
+201/028/005,Sarawak,"Batang Lupar","Lingga","Ladong",69,35,34,24,45
+201/028/006,Sarawak,"Batang Lupar","Lingga","Lamanak",57,29,28,20,37
+201/029/001,Sarawak,"Batang Lupar","Beting Maro","Beladin",179,90,89,63,116
+201/029/002,Sarawak,"Batang Lupar","Beting Maro","Undai",90,45,45,31,59
+201/029/003,Sarawak,"Batang Lupar","Beting Maro","Pusa",107,54,53,37,70
+217/067/001,Sarawak,"Bintulu","Jepak","Kuala Tatau",44,22,22,15,29
+217/067/002,Sarawak,"Bintulu","Jepak","Sri Dagang",43,22,21,15,28
+217/067/003,Sarawak,"Bintulu","Jepak","Jepak",182,91,91,64,118
+217/067/004,Sarawak,"Bintulu","Jepak","Segan",56,28,28,20,36
+217/067/005,Sarawak,"Bintulu","Jepak","Sungai Nyigu",77,39,38,27,50
+217/067/006,Sarawak,"Bintulu","Jepak","RPR Sebiew",67,34,33,23,44
+217/068/001,Sarawak,"Bintulu","Tanjong Batu","Bintulu Town",59,30,29,21,38
+217/068/002,Sarawak,"Bintulu","Tanjong Batu","Bukit Orang",84,42,42,29,55
+217/068/003,Sarawak,"Bintulu","Tanjong Batu","Tanjung Batu",145,73,72,51,94
+217/068/004,Sarawak,"Bintulu","Tanjong Batu","Li Hua",414,207,207,145,269
+217/068/005,Sarawak,"Bintulu","Tanjong Batu","Desa Damai",89,45,44,31,58
+217/068/006,Sarawak,"Bintulu","Tanjong Batu","Batu Lima",25,13,12,9,16
+217/069/001,Sarawak,"Bintulu","Kemena","Sebauh",63,32,31,22,41
+217/069/002,Sarawak,"Bintulu","Kemena","Labang",64,32,32,22,42
+217/069/003,Sarawak,"Bintulu","Kemena","Hulu Suai",57,29,28,20,37
+217/069/004,Sarawak,"Bintulu","Kemena","Sekaloh",53,27,26,19,34
+217/069/005,Sarawak,"Bintulu","Kemena","Sungai Sebauh",49,25,24,17,32
+217/069/006,Sarawak,"Bintulu","Kemena","Sebungan",50,25,25,18,32
+217/069/007,Sarawak,"Bintulu","Kemena","Pandan",63,32,31,22,41
+217/069/008,Sarawak,"Bintulu","Kemena","Goyang",25,13,12,9,16
+217/069/009,Sarawak,"Bintulu","Kemena","Subis Satu",36,18,18,13,23
+217/070/001,Sarawak,"Bintulu","Samalaju","Sibiew Similajau",184,92,92,64,120
+217/070/002,Sarawak,"Bintulu","Samalaju","Tanjung Kidurong",148,74,74,52,96
+217/070/003,Sarawak,"Bintulu","Samalaju","Suai",79,40,39,28,51
+217/070/004,Sarawak,"Bintulu","Samalaju","Melor",51,26,25,18,33
+217/070/005,Sarawak,"Bintulu","Samalaju","Mawar",60,30,30,21,39
+217/070/006,Sarawak,"Bintulu","Samalaju","RPR Kidurong",104,52,52,36,68
+217/070/007,Sarawak,"Bintulu","Samalaju","LKTS Suai",29,15,14,10,19
+218/071/001,Sarawak,"Sibuti","Bekenu","Batu Niah",44,22,22,15,29
+218/071/002,Sarawak,"Sibuti","Bekenu","Niah",75,38,37,26,49
+218/071/003,Sarawak,"Sibuti","Bekenu","Saeh",66,33,33,23,43
+218/071/004,Sarawak,"Sibuti","Bekenu","Kelulit",27,14,13,9,18
+218/071/005,Sarawak,"Sibuti","Bekenu","Tiris",33,17,16,12,21
+218/071/006,Sarawak,"Sibuti","Bekenu","Bungai",48,24,24,17,31
+218/071/007,Sarawak,"Sibuti","Bekenu","Bekanu",51,26,25,18,33
+218/071/008,Sarawak,"Sibuti","Bekenu","Bakas",80,40,40,28,52
+218/071/009,Sarawak,"Sibuti","Bekenu","Hulu Sibuti",25,13,12,9,16
+218/072/001,Sarawak,"Sibuti","Lambir","Peninjau",82,41,41,29,53
+218/072/002,Sarawak,"Sibuti","Lambir","Satap",65,33,32,23,42
+218/072/003,Sarawak,"Sibuti","Lambir","Bakam",92,46,46,32,60
+218/072/004,Sarawak,"Sibuti","Lambir","Lambir",106,53,53,37,69
+218/072/005,Sarawak,"Sibuti","Lambir","Airport",465,233,232,163,302
+218/072/006,Sarawak,"Sibuti","Lambir","Tukau",25,13,12,9,16
+218/072/007,Sarawak,"Sibuti","Lambir","Ramd",25,13,12,9,16
+219/073/001,Sarawak,"Miri","Piasau","Kubu",25,13,12,9,16
+219/073/002,Sarawak,"Miri","Piasau","Bazaar",73,37,36,26,47
+219/073/003,Sarawak,"Miri","Piasau","Merbau",39,20,19,14,25
+219/073/004,Sarawak,"Miri","Piasau","Merpati",25,13,12,9,16
+219/073/005,Sarawak,"Miri","Piasau","Permaisuri",49,25,24,17,32
+219/073/006,Sarawak,"Miri","Piasau","Bintang",33,17,16,12,21
+219/073/007,Sarawak,"Miri","Piasau","Lutong",117,59,58,41,76
+219/073/008,Sarawak,"Miri","Piasau","Tanjong",40,20,20,14,26
+219/073/009,Sarawak,"Miri","Piasau","Luak",130,65,65,46,84
+219/074/001,Sarawak,"Miri","Pujut","Pujut",506,253,253,177,329
+219/074/002,Sarawak,"Miri","Pujut","Krokop",195,98,97,68,127
+219/075/001,Sarawak,"Miri","Senadin","Kuala Baram",900,450,450,315,585
+219/075/002,Sarawak,"Miri","Senadin","Lopeng",109,55,54,38,71
+219/075/003,Sarawak,"Miri","Senadin","Riam",144,72,72,50,94

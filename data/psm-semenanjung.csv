@@ -1,0 +1,458 @@
+ID,Nama Negeri,Nama Parlimen,Nama DUN,Nama Lokaliti,Jumlah Ahli,Lelaki,Perempuan,Bawah 40,Atas 40
+001/001/001,Perlis,"Padang Besar","Titi Tinggi","Cawangan PSM Titi Tinggi",2,1,1,1,1
+001/002/001,Perlis,"Padang Besar","Beseri","Cawangan PSM Beseri",2,1,1,1,1
+001/003/001,Perlis,"Padang Besar","Chuping","Cawangan PSM Chuping",2,1,1,1,1
+001/004/001,Perlis,"Padang Besar","Mata Ayer","Cawangan PSM Mata Ayer",2,1,1,1,1
+001/005/001,Perlis,"Padang Besar","Santan","Cawangan PSM Santan",2,1,1,1,1
+002/006/001,Perlis,"Kangar","Bintong","Cawangan PSM Bintong",2,1,1,1,1
+002/007/001,Perlis,"Kangar","Sena","Cawangan PSM Sena",2,1,1,1,1
+002/008/001,Perlis,"Kangar","Indera Kayangan","Cawangan PSM Indera Kayangan",2,1,1,1,1
+002/009/001,Perlis,"Kangar","Kuala Perlis","Cawangan PSM Kuala Perlis",2,1,1,1,1
+002/010/001,Perlis,"Kangar","Kayang","Cawangan PSM Kayang",2,1,1,1,1
+003/011/001,Perlis,"Arau","Pauh","Cawangan PSM Pauh",5,3,2,2,3
+003/012/001,Perlis,"Arau","Tambun Tulang","Cawangan PSM Tambun Tulang",2,1,1,1,1
+003/013/001,Perlis,"Arau","Guar Sanji","Cawangan PSM Guar Sanji",2,1,1,1,1
+003/014/001,Perlis,"Arau","Simpang Empat","Cawangan PSM Simpang Empat",2,1,1,1,1
+003/015/001,Perlis,"Arau","Sanglang","Cawangan PSM Sanglang",2,1,1,1,1
+004/001/001,Kedah,"Langkawi","Ayer Hangat","Cawangan PSM Ayer Hangat",4,2,2,2,2
+004/002/001,Kedah,"Langkawi","Kuah","Cawangan PSM Kuah",4,2,2,2,2
+005/003/001,Kedah,"Jerlun","Kota Siputeh","Cawangan PSM Kota Siputeh",3,2,1,1,2
+005/004/001,Kedah,"Jerlun","Ayer Hitam","Cawangan PSM Ayer Hitam",3,2,1,1,2
+006/005/001,Kedah,"Kubang Pasu","Bukit Kayu Hitam","Cawangan PSM Bukit Kayu Hitam",7,4,3,3,4
+006/006/001,Kedah,"Kubang Pasu","Jitra","Cawangan PSM Jitra",9,5,4,4,5
+007/007/001,Kedah,"Padang Terap","Kuala Nerang","Cawangan PSM Kuala Nerang",3,2,1,1,2
+007/008/001,Kedah,"Padang Terap","Pedu","Cawangan PSM Pedu",2,1,1,1,1
+008/009/001,Kedah,"Pokok Sena","Bukit Lada","Cawangan PSM Bukit Lada",4,2,2,2,2
+008/010/001,Kedah,"Pokok Sena","Bukit Pinang","Cawangan PSM Bukit Pinang",4,2,2,2,2
+008/011/001,Kedah,"Pokok Sena","Derga","Cawangan PSM Derga",4,2,2,2,2
+009/012/001,Kedah,"Alor Setar","Suka Menanti","Cawangan PSM Suka Menanti",5,3,2,2,3
+009/013/001,Kedah,"Alor Setar","Kota Darul Aman","Cawangan PSM Kota Darul Aman",2,1,1,1,1
+009/014/001,Kedah,"Alor Setar","Alor Mengkudu","Cawangan PSM Alor Mengkudu",4,2,2,2,2
+010/015/001,Kedah,"Kuala Kedah","Anak Bukit","Cawangan PSM Anak Bukit",4,2,2,2,2
+010/016/001,Kedah,"Kuala Kedah","Kubang Rotan","Cawangan PSM Kubang Rotan",5,3,2,2,3
+010/017/001,Kedah,"Kuala Kedah","Pengkalan Kundor","Cawangan PSM Pengkalan Kundor",5,3,2,2,3
+011/018/001,Kedah,"Pendang","Tokai","Cawangan PSM Tokai",3,2,1,1,2
+011/019/001,Kedah,"Pendang","Sungai Tiang","Cawangan PSM Sungai Tiang",4,2,2,2,2
+012/020/001,Kedah,"Jerai","Sungai Limau","Cawangan PSM Sungai Limau",3,2,1,1,2
+012/021/001,Kedah,"Jerai","Guar Chempedak","Cawangan PSM Guar Chempedak",3,2,1,1,2
+012/022/001,Kedah,"Jerai","Gurun","Cawangan PSM Gurun",7,4,3,3,4
+013/023/001,Kedah,"Sik","Belantek","Cawangan PSM Belantek",2,1,1,1,1
+013/024/001,Kedah,"Sik","Jeneri","Cawangan PSM Jeneri",3,2,1,1,2
+014/025/001,Kedah,"Merbok","Bukit Selambau","Cawangan PSM Bukit Selambau",20,12,8,9,11
+014/026/001,Kedah,"Merbok","Tanjong Dawai","Cawangan PSM Tanjong Dawai",8,5,3,4,4
+015/027/001,Kedah,"Sungai Petani","Pantai Merdeka","Cawangan PSM Pantai Merdeka",5,3,2,2,3
+015/028/001,Kedah,"Sungai Petani","Bakar Arang","Cawangan PSM Bakar Arang",12,7,5,5,7
+015/029/001,Kedah,"Sungai Petani","Sidam","Cawangan PSM Sidam",16,10,6,7,9
+016/030/001,Kedah,"Baling","Bayu","Cawangan PSM Bayu",4,2,2,2,2
+016/031/001,Kedah,"Baling","Kupang","Cawangan PSM Kupang",4,2,2,2,2
+016/032/001,Kedah,"Baling","Kuala Ketil","Cawangan PSM Kuala Ketil",6,4,2,3,3
+017/033/001,Kedah,"Padang Serai","Merbau Pulas","Cawangan PSM Merbau Pulas",13,8,5,6,7
+017/034/001,Kedah,"Padang Serai","Lunas","Cawangan PSM Lunas",23,14,9,10,13
+018/035/001,Kedah,"Kulim-Bandar Baharu","Kulim","Cawangan PSM Kulim",11,7,4,5,6
+018/036/001,Kedah,"Kulim-Bandar Baharu","Bandar Baharu","Cawangan PSM Bandar Baharu",5,3,2,2,3
+019/001/001,Kelantan,"Tumpat","Pengkalan Kubor","Cawangan PSM Pengkalan Kubor",3,2,1,1,2
+019/002/001,Kelantan,"Tumpat","Kelaboran","Cawangan PSM Kelaboran",3,2,1,1,2
+019/003/001,Kelantan,"Tumpat","Pasir Pekan","Cawangan PSM Pasir Pekan",3,2,1,1,2
+019/004/001,Kelantan,"Tumpat","Wakaf Bharu","Cawangan PSM Wakaf Bharu",3,2,1,1,2
+020/005/001,Kelantan,"Pengkalan Chepa","Kijang","Cawangan PSM Kijang",2,1,1,1,1
+020/006/001,Kelantan,"Pengkalan Chepa","Chempaka","Cawangan PSM Chempaka",4,2,2,2,2
+020/007/001,Kelantan,"Pengkalan Chepa","Panchor","Cawangan PSM Panchor",5,3,2,2,3
+021/008/001,Kelantan,"Kota Bharu","Tanjong Mas","Cawangan PSM Tanjong Mas",5,3,2,2,3
+021/009/001,Kelantan,"Kota Bharu","Kota Lama","Cawangan PSM Kota Lama",2,1,1,1,1
+021/010/001,Kelantan,"Kota Bharu","Bunut Payong","Cawangan PSM Bunut Payong",3,2,1,1,2
+022/011/001,Kelantan,"Pasir Mas","Tendong","Cawangan PSM Tendong",3,2,1,1,2
+022/012/001,Kelantan,"Pasir Mas","Pengkalan Pasir","Cawangan PSM Pengkalan Pasir",3,2,1,1,2
+022/013/001,Kelantan,"Pasir Mas","Meranti","Cawangan PSM Meranti",2,1,1,1,1
+023/014/001,Kelantan,"Rantau Panjang","Chetok","Cawangan PSM Chetok",2,1,1,1,1
+023/015/001,Kelantan,"Rantau Panjang","Gual Periok","Cawangan PSM Gual Periok",3,2,1,1,2
+023/016/001,Kelantan,"Rantau Panjang","Apam Putra","Cawangan PSM Apam Putra",3,2,1,1,2
+024/017/001,Kelantan,"Kubang Kerian","Salor","Cawangan PSM Salor",3,2,1,1,2
+024/018/001,Kelantan,"Kubang Kerian","Pasir Tumboh","Cawangan PSM Pasir Tumboh",5,3,2,2,3
+024/019/001,Kelantan,"Kubang Kerian","Demit","Cawangan PSM Demit",4,2,2,2,2
+025/020/001,Kelantan,"Bachok","Tawang","Cawangan PSM Tawang",4,2,2,2,2
+025/021/001,Kelantan,"Bachok","Pantai Irama","Cawangan PSM Pantai Irama",4,2,2,2,2
+025/022/001,Kelantan,"Bachok","Jelawat","Cawangan PSM Jelawat",3,2,1,1,2
+026/023/001,Kelantan,"Ketereh","Melor","Cawangan PSM Melor",2,1,1,1,1
+026/024/001,Kelantan,"Ketereh","Kadok","Cawangan PSM Kadok",2,1,1,1,1
+026/025/001,Kelantan,"Ketereh","Kok Lanas","Cawangan PSM Kok Lanas",4,2,2,2,2
+027/026/001,Kelantan,"Tanah Merah","Bukit Panau","Cawangan PSM Bukit Panau",5,3,2,2,3
+027/027/001,Kelantan,"Tanah Merah","Gual Ipoh","Cawangan PSM Gual Ipoh",2,1,1,1,1
+027/028/001,Kelantan,"Tanah Merah","Kemahang","Cawangan PSM Kemahang",2,1,1,1,1
+028/029/001,Kelantan,"Pasir Puteh","Selising","Cawangan PSM Selising",2,1,1,1,1
+028/030/001,Kelantan,"Pasir Puteh","Limbongan","Cawangan PSM Limbongan",3,2,1,1,2
+028/031/001,Kelantan,"Pasir Puteh","Semerak","Cawangan PSM Semerak",2,1,1,1,1
+028/032/001,Kelantan,"Pasir Puteh","Gaal","Cawangan PSM Gaal",2,1,1,1,1
+029/033/001,Kelantan,"Machang","Pulai Chondong","Cawangan PSM Pulai Chondong",2,1,1,1,1
+029/034/001,Kelantan,"Machang","Temangan","Cawangan PSM Temangan",2,1,1,1,1
+029/035/001,Kelantan,"Machang","Kemuning","Cawangan PSM Kemuning",3,2,1,1,2
+030/036/001,Kelantan,"Jeli","Bukit Bunga","Cawangan PSM Bukit Bunga",2,1,1,1,1
+030/037/001,Kelantan,"Jeli","Air Lanas","Cawangan PSM Air Lanas",3,2,1,1,2
+030/038/001,Kelantan,"Jeli","Kuala Balah","Cawangan PSM Kuala Balah",2,1,1,1,1
+031/039/001,Kelantan,"Kuala Krai","Mengkebang","Cawangan PSM Mengkebang",2,1,1,1,1
+031/040/001,Kelantan,"Kuala Krai","Guchil","Cawangan PSM Guchil",2,1,1,1,1
+031/041/001,Kelantan,"Kuala Krai","Manek Urai","Cawangan PSM Manek Urai",2,1,1,1,1
+031/042/001,Kelantan,"Kuala Krai","Dabong","Cawangan PSM Dabong",2,1,1,1,1
+032/043/001,Kelantan,"Gua Musang","Nenggiri","Cawangan PSM Nenggiri",2,1,1,1,1
+032/044/001,Kelantan,"Gua Musang","Paloh","Cawangan PSM Paloh",2,1,1,1,1
+032/045/001,Kelantan,"Gua Musang","Galas","Cawangan PSM Galas",4,2,2,2,2
+033/001/001,Terengganu,"Besut","Kuala Besut","Cawangan PSM Kuala Besut",2,1,1,1,1
+033/002/001,Terengganu,"Besut","Kota Putera","Cawangan PSM Kota Putera",3,2,1,1,2
+033/003/001,Terengganu,"Besut","Jertih","Cawangan PSM Jertih",2,1,1,1,1
+033/004/001,Terengganu,"Besut","Hulu Besut","Cawangan PSM Hulu Besut",2,1,1,1,1
+034/005/001,Terengganu,"Setiu","Jabi","Cawangan PSM Jabi",2,1,1,1,1
+034/006/001,Terengganu,"Setiu","Permaisuri","Cawangan PSM Permaisuri",3,2,1,1,2
+034/007/001,Terengganu,"Setiu","Langkap","Cawangan PSM Langkap",2,1,1,1,1
+034/008/001,Terengganu,"Setiu","Batu Rakit","Cawangan PSM Batu Rakit",3,2,1,1,2
+035/009/001,Terengganu,"Kuala Nerus","Tepuh","Cawangan PSM Tepuh",4,2,2,2,2
+035/010/001,Terengganu,"Kuala Nerus","Buluh Gading","Cawangan PSM Buluh Gading",2,1,1,1,1
+035/011/001,Terengganu,"Kuala Nerus","Seberang Takir","Cawangan PSM Seberang Takir",3,2,1,1,2
+035/012/001,Terengganu,"Kuala Nerus","Bukit Tunggal","Cawangan PSM Bukit Tunggal",2,1,1,1,1
+036/013/001,Terengganu,"Kuala Terengganu","Wakaf Mempelam","Cawangan PSM Wakaf Mempelam",3,2,1,1,2
+036/014/001,Terengganu,"Kuala Terengganu","Bandar","Cawangan PSM Bandar",2,1,1,1,1
+036/015/001,Terengganu,"Kuala Terengganu","Ladang","Cawangan PSM Ladang",2,1,1,1,1
+036/016/001,Terengganu,"Kuala Terengganu","Batu Buruk","Cawangan PSM Batu Buruk",4,2,2,2,2
+037/017/001,Terengganu,"Marang","Alur Limbat","Cawangan PSM Alur Limbat",3,2,1,1,2
+037/018/001,Terengganu,"Marang","Bukit Payung","Cawangan PSM Bukit Payung",3,2,1,1,2
+037/019/001,Terengganu,"Marang","Ru Rendang","Cawangan PSM Ru Rendang",3,2,1,1,2
+037/020/001,Terengganu,"Marang","Pengkalan Berangan","Cawangan PSM Pengkalan Berangan",3,2,1,1,2
+038/021/001,Terengganu,"Hulu Terengganu","Telemung","Cawangan PSM Telemung",2,1,1,1,1
+038/022/001,Terengganu,"Hulu Terengganu","Manir","Cawangan PSM Manir",2,1,1,1,1
+038/023/001,Terengganu,"Hulu Terengganu","Kuala Berang","Cawangan PSM Kuala Berang",2,1,1,1,1
+038/024/001,Terengganu,"Hulu Terengganu","Ajil","Cawangan PSM Ajil",2,1,1,1,1
+039/025/001,Terengganu,"Dungun","Bukit Besi","Cawangan PSM Bukit Besi",2,1,1,1,1
+039/026/001,Terengganu,"Dungun","Rantau Abang","Cawangan PSM Rantau Abang",3,2,1,1,2
+039/027/001,Terengganu,"Dungun","Sura","Cawangan PSM Sura",3,2,1,1,2
+039/028/001,Terengganu,"Dungun","Paka","Cawangan PSM Paka",4,2,2,2,2
+040/029/001,Terengganu,"Kemaman","Kemasik","Cawangan PSM Kemasik",3,2,1,1,2
+040/030/001,Terengganu,"Kemaman","Kijal","Cawangan PSM Kijal",4,2,2,2,2
+040/031/001,Terengganu,"Kemaman","Cukai","Cawangan PSM Cukai",4,2,2,2,2
+040/032/001,Terengganu,"Kemaman","Air Putih","Cawangan PSM Air Putih",5,3,2,2,3
+041/001/001,Pulau Pinang,"Kepala Batas","Penaga","Cawangan PSM Penaga",2,1,1,1,1
+041/002/001,Pulau Pinang,"Kepala Batas","Bertam","Cawangan PSM Bertam",3,2,1,1,2
+041/003/001,Pulau Pinang,"Kepala Batas","Pinang Tunggal","Cawangan PSM Pinang Tunggal",6,4,2,3,3
+042/004/001,Pulau Pinang,"Tasek Gelugor","Permatang Berangan","Cawangan PSM Permatang Berangan",4,2,2,2,2
+042/005/001,Pulau Pinang,"Tasek Gelugor","Sungai Dua","Cawangan PSM Sungai Dua",3,2,1,1,2
+042/006/001,Pulau Pinang,"Tasek Gelugor","Telok Ayer Tawar","Cawangan PSM Telok Ayer Tawar",4,2,2,2,2
+043/007/001,Pulau Pinang,"Bagan","Sungai Puyu","Cawangan PSM Sungai Puyu",6,4,2,3,3
+043/008/001,Pulau Pinang,"Bagan","Bagan Jermal","Cawangan PSM Bagan Jermal",5,3,2,2,3
+043/009/001,Pulau Pinang,"Bagan","Bagan Dalam","Cawangan PSM Bagan Dalam",4,2,2,2,2
+044/010/001,Pulau Pinang,"Permatang Pauh","Seberang Jaya","Cawangan PSM Seberang Jaya",11,7,4,5,6
+044/011/001,Pulau Pinang,"Permatang Pauh","Permatang Pasir","Cawangan PSM Permatang Pasir",3,2,1,1,2
+044/012/001,Pulau Pinang,"Permatang Pauh","Penanti","Cawangan PSM Penanti",3,2,1,1,2
+045/013/001,Pulau Pinang,"Bukit Mertajam","Berapit","Cawangan PSM Berapit",4,2,2,2,2
+045/014/001,Pulau Pinang,"Bukit Mertajam","Machang Bubuk","Cawangan PSM Machang Bubuk",13,8,5,6,7
+045/015/001,Pulau Pinang,"Bukit Mertajam","Padang Lalang","Cawangan PSM Padang Lalang",5,3,2,2,3
+046/016/001,Pulau Pinang,"Batu Kawan","Perai","Cawangan PSM Perai",6,4,2,3,3
+046/017/001,Pulau Pinang,"Batu Kawan","Bukit Tengah","Cawangan PSM Bukit Tengah",9,5,4,4,5
+046/018/001,Pulau Pinang,"Batu Kawan","Bukit Tambun","Cawangan PSM Bukit Tambun",10,6,4,5,5
+047/019/001,Pulau Pinang,"Nibong Tebal","Jawi","Cawangan PSM Jawi",8,5,3,4,4
+047/020/001,Pulau Pinang,"Nibong Tebal","Sungai Bakap","Cawangan PSM Sungai Bakap",9,5,4,4,5
+047/021/001,Pulau Pinang,"Nibong Tebal","Sungai Acheh","Cawangan PSM Sungai Acheh",4,2,2,2,2
+048/022/001,Pulau Pinang,"Bukit Bendera","Tanjong Bunga","Cawangan PSM Tanjong Bunga",6,4,2,3,3
+048/023/001,Pulau Pinang,"Bukit Bendera","Air Putih","Cawangan PSM Air Putih",2,1,1,1,1
+048/024/001,Pulau Pinang,"Bukit Bendera","Kebun Bunga","Cawangan PSM Kebun Bunga",4,2,2,2,2
+048/025/001,Pulau Pinang,"Bukit Bendera","Pulau Tikus","Cawangan PSM Pulau Tikus",4,2,2,2,2
+049/026/001,Pulau Pinang,"Tanjong","Padang Kota","Cawangan PSM Padang Kota",2,1,1,1,1
+049/027/001,Pulau Pinang,"Tanjong","Pengkalan Kota","Cawangan PSM Pengkalan Kota",2,1,1,1,1
+049/028/001,Pulau Pinang,"Tanjong","Komtar","Cawangan PSM Komtar",2,1,1,1,1
+050/029/001,Pulau Pinang,"Jelutong","Datok Keramat","Cawangan PSM Datok Keramat",3,2,1,1,2
+050/030/001,Pulau Pinang,"Jelutong","Sungai Pinang","Cawangan PSM Sungai Pinang",8,5,3,4,4
+050/031/001,Pulau Pinang,"Jelutong","Batu Lancang","Cawangan PSM Batu Lancang",4,2,2,2,2
+051/032/001,Pulau Pinang,"Bukit Gelugor","Seri Delima","Cawangan PSM Seri Delima",5,3,2,2,3
+051/033/001,Pulau Pinang,"Bukit Gelugor","Air Itam","Cawangan PSM Air Itam",3,2,1,1,2
+051/034/001,Pulau Pinang,"Bukit Gelugor","Paya Terubong","Cawangan PSM Paya Terubong",18,11,7,8,10
+052/035/001,Pulau Pinang,"Bayan Baru","Batu Uban","Cawangan PSM Batu Uban",11,7,4,5,6
+052/036/001,Pulau Pinang,"Bayan Baru","Pantai Jerejak","Cawangan PSM Pantai Jerejak",5,3,2,2,3
+052/037/001,Pulau Pinang,"Bayan Baru","Batu Maung","Cawangan PSM Batu Maung",7,4,3,3,4
+053/038/001,Pulau Pinang,"Balik Pulau","Bayan Lepas","Cawangan PSM Bayan Lepas",9,5,4,4,5
+053/039/001,Pulau Pinang,"Balik Pulau","Pulau Betong","Cawangan PSM Pulau Betong",3,2,1,1,2
+053/040/001,Pulau Pinang,"Balik Pulau","Telok Bahang","Cawangan PSM Telok Bahang",2,1,1,1,1
+054/001/001,Perak,"Gerik","Pengkalan Hulu","Cawangan PSM Pengkalan Hulu",2,1,1,1,1
+054/002/001,Perak,"Gerik","Temengor","Cawangan PSM Temengor",3,2,1,1,2
+055/003/001,Perak,"Lenggong","Kenering","Cawangan PSM Kenering",2,1,1,1,1
+055/004/001,Perak,"Lenggong","Kota Tampan","Cawangan PSM Kota Tampan",2,1,1,1,1
+056/005/001,Perak,"Larut","Selama","Cawangan PSM Selama",2,1,1,1,1
+056/006/001,Perak,"Larut","Kubu Gajah","Cawangan PSM Kubu Gajah",2,1,1,1,1
+056/007/001,Perak,"Larut","Batu Kurau","Cawangan PSM Batu Kurau",3,2,1,1,2
+057/008/001,Perak,"Parit Buntar","Titi Serong","Cawangan PSM Titi Serong",5,3,2,2,3
+057/009/001,Perak,"Parit Buntar","Kuala Kurau","Cawangan PSM Kuala Kurau",3,2,1,1,2
+058/010/001,Perak,"Bagan Serai","Alor Pongsu","Cawangan PSM Alor Pongsu",4,2,2,2,2
+058/011/001,Perak,"Bagan Serai","Gunong Semanggol","Cawangan PSM Gunong Semanggol",3,2,1,1,2
+058/012/001,Perak,"Bagan Serai","Selinsing","Cawangan PSM Selinsing",4,2,2,2,2
+059/013/001,Perak,"Bukit Gantang","Kuala Sepetang","Cawangan PSM Kuala Sepetang",5,3,2,2,3
+059/014/001,Perak,"Bukit Gantang","Changkat Jering","Cawangan PSM Changkat Jering",5,3,2,2,3
+059/015/001,Perak,"Bukit Gantang","Trong","Cawangan PSM Trong",2,1,1,1,1
+060/016/001,Perak,"Taiping","Kamunting","Cawangan PSM Kamunting",6,4,2,3,3
+060/017/001,Perak,"Taiping","Pokok Assam","Cawangan PSM Pokok Assam",4,2,2,2,2
+060/018/001,Perak,"Taiping","Aulong","Cawangan PSM Aulong",8,5,3,4,4
+061/019/001,Perak,"Padang Rengas","Chenderoh","Cawangan PSM Chenderoh",2,1,1,1,1
+061/020/001,Perak,"Padang Rengas","Lubok Merbau","Cawangan PSM Lubok Merbau",2,1,1,1,1
+062/021/001,Perak,"Sungai Siput","Lintang","Cawangan PSM Lintang",5,3,2,2,3
+062/022/001,Perak,"Sungai Siput","Jalong","Cawangan PSM Jalong",10,6,4,5,5
+063/023/001,Perak,"Tambun","Manjoi","Cawangan PSM Manjoi",17,10,7,8,9
+063/024/001,Perak,"Tambun","Hulu Kinta","Cawangan PSM Hulu Kinta",14,8,6,6,8
+064/025/001,Perak,"Ipoh Timor","Canning","Cawangan PSM Canning",6,4,2,3,3
+064/026/001,Perak,"Ipoh Timor","Tebing Tinggi","Cawangan PSM Tebing Tinggi",6,4,2,3,3
+064/027/001,Perak,"Ipoh Timor","Pasir Pinji","Cawangan PSM Pasir Pinji",3,2,1,1,2
+065/028/001,Perak,"Ipoh Barat","Bercham","Cawangan PSM Bercham",11,7,4,5,6
+065/029/001,Perak,"Ipoh Barat","Kepayang","Cawangan PSM Kepayang",4,2,2,2,2
+065/030/001,Perak,"Ipoh Barat","Buntong","Cawangan PSM Buntong",13,8,5,6,7
+066/031/001,Perak,"Batu Gajah","Jelapang","Cawangan PSM Jelapang",10,6,4,5,5
+066/032/001,Perak,"Batu Gajah","Menglembu","Cawangan PSM Menglembu",7,4,3,3,4
+066/033/001,Perak,"Batu Gajah","Tronoh","Cawangan PSM Tronoh",6,4,2,3,3
+067/034/001,Perak,"Kuala Kangsar","Bukit Chandan","Cawangan PSM Bukit Chandan",3,2,1,1,2
+067/035/001,Perak,"Kuala Kangsar","Manong","Cawangan PSM Manong",3,2,1,1,2
+068/036/001,Perak,"Beruas","Pengkalan Baharu","Cawangan PSM Pengkalan Baharu",2,1,1,1,1
+068/037/001,Perak,"Beruas","Pantai Remis","Cawangan PSM Pantai Remis",9,5,4,4,5
+068/038/001,Perak,"Beruas","Astaka","Cawangan PSM Astaka",7,4,3,3,4
+069/039/001,Perak,"Parit","Belanja","Cawangan PSM Belanja",2,1,1,1,1
+069/040/001,Perak,"Parit","Bota","Cawangan PSM Bota",5,3,2,2,3
+070/041/001,Perak,"Kampar","Malim Nawar","Cawangan PSM Malim Nawar",4,2,2,2,2
+070/042/001,Perak,"Kampar","Keranji","Cawangan PSM Keranji",5,3,2,2,3
+070/043/001,Perak,"Kampar","Tualang Sekah","Cawangan PSM Tualang Sekah",4,2,2,2,2
+071/044/001,Perak,"Gopeng","Sungai Rapat","Cawangan PSM Sungai Rapat",9,5,4,4,5
+071/045/001,Perak,"Gopeng","Simpang Pulai","Cawangan PSM Simpang Pulai",11,7,4,5,6
+071/046/001,Perak,"Gopeng","Teja","Cawangan PSM Teja",5,3,2,2,3
+072/047/001,Perak,"Tapah","Chenderiang","Cawangan PSM Chenderiang",5,3,2,2,3
+072/048/001,Perak,"Tapah","Ayer Kuning","Cawangan PSM Ayer Kuning",6,4,2,3,3
+073/049/001,Perak,"Pasir Salak","Sungai Manik","Cawangan PSM Sungai Manik",4,2,2,2,2
+073/050/001,Perak,"Pasir Salak","Kampong Gajah","Cawangan PSM Kampong Gajah",3,2,1,1,2
+074/051/001,Perak,"Lumut","Pasir Panjang","Cawangan PSM Pasir Panjang",11,7,4,5,6
+074/052/001,Perak,"Lumut","Pangkor","Cawangan PSM Pangkor",3,2,1,1,2
+075/053/001,Perak,"Bagan Datuk","Rungkup","Cawangan PSM Rungkup",2,1,1,1,1
+075/054/001,Perak,"Bagan Datuk","Hutan Melintang","Cawangan PSM Hutan Melintang",11,7,4,5,6
+076/055/001,Perak,"Teluk Intan","Pasir Bedamar","Cawangan PSM Pasir Bedamar",5,3,2,2,3
+076/056/001,Perak,"Teluk Intan","Changkat Jong","Cawangan PSM Changkat Jong",10,6,4,5,5
+077/057/001,Perak,"Tanjong Malim","Sungkai","Cawangan PSM Sungkai",4,2,2,2,2
+077/058/001,Perak,"Tanjong Malim","Slim","Cawangan PSM Slim",4,2,2,2,2
+077/059/001,Perak,"Tanjong Malim","Behrang","Cawangan PSM Behrang",9,5,4,4,5
+078/001/001,Pahang,"Cameron Highlands","Tanah Rata","Cawangan PSM Tanah Rata",5,3,2,2,3
+078/002/001,Pahang,"Cameron Highlands","Jelai","Cawangan PSM Jelai",2,1,1,1,1
+079/003/001,Pahang,"Lipis","Padang Tengku","Cawangan PSM Padang Tengku",2,1,1,1,1
+079/004/001,Pahang,"Lipis","Cheka","Cawangan PSM Cheka",2,1,1,1,1
+079/005/001,Pahang,"Lipis","Benta","Cawangan PSM Benta",2,1,1,1,1
+080/006/001,Pahang,"Raub","Batu Talam","Cawangan PSM Batu Talam",2,1,1,1,1
+080/007/001,Pahang,"Raub","Tras","Cawangan PSM Tras",5,3,2,2,3
+080/008/001,Pahang,"Raub","Dong","Cawangan PSM Dong",2,1,1,1,1
+081/009/001,Pahang,"Jerantut","Tahan","Cawangan PSM Tahan",2,1,1,1,1
+081/010/001,Pahang,"Jerantut","Damak","Cawangan PSM Damak",4,2,2,2,2
+081/011/001,Pahang,"Jerantut","Pulau Tawar","Cawangan PSM Pulau Tawar",2,1,1,1,1
+082/012/001,Pahang,"Indera Mahkota","Beserah","Cawangan PSM Beserah",9,5,4,4,5
+082/013/001,Pahang,"Indera Mahkota","Semambu","Cawangan PSM Semambu",13,8,5,6,7
+083/014/001,Pahang,"Kuantan","Teruntum","Cawangan PSM Teruntum",3,2,1,1,2
+083/015/001,Pahang,"Kuantan","Tanjung Lumpur","Cawangan PSM Tanjung Lumpur",5,3,2,2,3
+083/016/001,Pahang,"Kuantan","Inderapura","Cawangan PSM Inderapura",2,1,1,1,1
+084/017/001,Pahang,"Paya Besar","Sungai Lembing","Cawangan PSM Sungai Lembing",2,1,1,1,1
+084/018/001,Pahang,"Paya Besar","Lepar","Cawangan PSM Lepar",4,2,2,2,2
+084/019/001,Pahang,"Paya Besar","Panching","Cawangan PSM Panching",5,3,2,2,3
+085/020/001,Pahang,"Pekan","Pulau Manis","Cawangan PSM Pulau Manis",3,2,1,1,2
+085/021/001,Pahang,"Pekan","Peramu Jaya","Cawangan PSM Peramu Jaya",5,3,2,2,3
+085/022/001,Pahang,"Pekan","Bebar","Cawangan PSM Bebar",2,1,1,1,1
+085/023/001,Pahang,"Pekan","Chini","Cawangan PSM Chini",2,1,1,1,1
+086/024/001,Pahang,"Maran","Luit","Cawangan PSM Luit",2,1,1,1,1
+086/025/001,Pahang,"Maran","Kuala Sentul","Cawangan PSM Kuala Sentul",2,1,1,1,1
+086/026/001,Pahang,"Maran","Chenor","Cawangan PSM Chenor",2,1,1,1,1
+087/027/001,Pahang,"Kuala Krau","Jenderak","Cawangan PSM Jenderak",2,1,1,1,1
+087/028/001,Pahang,"Kuala Krau","Kerdau","Cawangan PSM Kerdau",2,1,1,1,1
+087/029/001,Pahang,"Kuala Krau","Jengka","Cawangan PSM Jengka",3,2,1,1,2
+088/030/001,Pahang,"Temerloh","Mentakab","Cawangan PSM Mentakab",6,4,2,3,3
+088/031/001,Pahang,"Temerloh","Lanchang","Cawangan PSM Lanchang",4,2,2,2,2
+088/032/001,Pahang,"Temerloh","Kuala Semantan","Cawangan PSM Kuala Semantan",4,2,2,2,2
+089/033/001,Pahang,"Bentong","Bilut","Cawangan PSM Bilut",3,2,1,1,2
+089/034/001,Pahang,"Bentong","Ketari","Cawangan PSM Ketari",5,3,2,2,3
+089/035/001,Pahang,"Bentong","Sabai","Cawangan PSM Sabai",3,2,1,1,2
+089/036/001,Pahang,"Bentong","Pelangai","Cawangan PSM Pelangai",2,1,1,1,1
+090/037/001,Pahang,"Bera","Guai","Cawangan PSM Guai",2,1,1,1,1
+090/038/001,Pahang,"Bera","Triang","Cawangan PSM Triang",4,2,2,2,2
+090/039/001,Pahang,"Bera","Kemayan","Cawangan PSM Kemayan",3,2,1,1,2
+091/040/001,Pahang,"Rompin","Bukit Ibam","Cawangan PSM Bukit Ibam",2,1,1,1,1
+091/041/001,Pahang,"Rompin","Muadzam Shah","Cawangan PSM Muadzam Shah",3,2,1,1,2
+091/042/001,Pahang,"Rompin","Tioman","Cawangan PSM Tioman",3,2,1,1,2
+092/001/001,Selangor,"Sabak Bernam","Sungai Air Tawar","Cawangan PSM Sungai Air Tawar",2,1,1,1,1
+092/002/001,Selangor,"Sabak Bernam","Sabak","Cawangan PSM Sabak",3,2,1,1,2
+093/003/001,Selangor,"Sungai Besar","Sungai Panjang","Cawangan PSM Sungai Panjang",3,2,1,1,2
+093/004/001,Selangor,"Sungai Besar","Sekinchan","Cawangan PSM Sekinchan",2,1,1,1,1
+094/005/001,Selangor,"Hulu Selangor","Hulu Bernam","Cawangan PSM Hulu Bernam",5,3,2,2,3
+094/006/001,Selangor,"Hulu Selangor","Kuala Kubu Baharu","Cawangan PSM Kuala Kubu Baharu",8,5,3,4,4
+094/007/001,Selangor,"Hulu Selangor","Batang Kali","Cawangan PSM Batang Kali",20,12,8,9,11
+095/008/001,Selangor,"Tanjong Karang","Sungai Burong","Cawangan PSM Sungai Burong",2,1,1,1,1
+095/009/001,Selangor,"Tanjong Karang","Permatang","Cawangan PSM Permatang",5,3,2,2,3
+096/010/001,Selangor,"Kuala Selangor","Bukit Melawati","Cawangan PSM Bukit Melawati",8,5,3,4,4
+096/011/001,Selangor,"Kuala Selangor","Ijok","Cawangan PSM Ijok",6,4,2,3,3
+096/012/001,Selangor,"Kuala Selangor","Jeram","Cawangan PSM Jeram",9,5,4,4,5
+097/013/001,Selangor,"Selayang","Kuang","Cawangan PSM Kuang",11,7,4,5,6
+097/014/001,Selangor,"Selayang","Rawang","Cawangan PSM Rawang",25,15,10,11,14
+097/015/001,Selangor,"Selayang","Taman Templer","Cawangan PSM Taman Templer",14,8,6,6,8
+098/016/001,Selangor,"Gombak","Sungai Tua","Cawangan PSM Sungai Tua",11,7,4,5,6
+098/017/001,Selangor,"Gombak","Gombak Setia","Cawangan PSM Gombak Setia",17,10,7,8,9
+098/018/001,Selangor,"Gombak","Hulu Kelang","Cawangan PSM Hulu Kelang",9,5,4,4,5
+099/019/001,Selangor,"Ampang","Bukit Antarabangsa","Cawangan PSM Bukit Antarabangsa",13,8,5,6,7
+099/020/001,Selangor,"Ampang","Lembah Jaya","Cawangan PSM Lembah Jaya",9,5,4,4,5
+100/021/001,Selangor,"Pandan","Pandan Indah","Cawangan PSM Pandan Indah",12,7,5,5,7
+100/022/001,Selangor,"Pandan","Teratai","Cawangan PSM Teratai",14,8,6,6,8
+101/023/001,Selangor,"Hulu Langat","Dusun Tua","Cawangan PSM Dusun Tua",13,8,5,6,7
+101/024/001,Selangor,"Hulu Langat","Semenyih","Cawangan PSM Semenyih",27,16,11,12,15
+102/025/001,Selangor,"Bangi","Kajang","Cawangan PSM Kajang",30,18,12,14,16
+102/026/001,Selangor,"Bangi","Sungai Ramal","Cawangan PSM Sungai Ramal",29,17,12,13,16
+102/027/001,Selangor,"Bangi","Balakong","Cawangan PSM Balakong",20,12,8,9,11
+103/028/001,Selangor,"Puchong","Seri Kembangan","Cawangan PSM Seri Kembangan",13,8,5,6,7
+103/029/001,Selangor,"Puchong","Seri Serdang","Cawangan PSM Seri Serdang",28,17,11,13,15
+104/030/001,Selangor,"Subang","Kinrara","Cawangan PSM Kinrara",39,23,16,18,21
+104/031/001,Selangor,"Subang","Subang Jaya","Cawangan PSM Subang Jaya",29,17,12,13,16
+105/032/001,Selangor,"Petaling Jaya","Seri Setia","Cawangan PSM Seri Setia",28,17,11,13,15
+105/033/001,Selangor,"Petaling Jaya","Taman Medan","Cawangan PSM Taman Medan",14,8,6,6,8
+105/034/001,Selangor,"Petaling Jaya","Bukit Gasing","Cawangan PSM Bukit Gasing",11,7,4,5,6
+106/035/001,Selangor,"Damansara","Kampung Tunku","Cawangan PSM Kampung Tunku",7,4,3,3,4
+106/036/001,Selangor,"Damansara","Bandar Utama","Cawangan PSM Bandar Utama",13,8,5,6,7
+106/037/001,Selangor,"Damansara","Bukit Lanjan","Cawangan PSM Bukit Lanjan",32,19,13,14,18
+107/038/001,Selangor,"Sungai Buloh","Paya Jaras","Cawangan PSM Paya Jaras",18,11,7,8,10
+107/039/001,Selangor,"Sungai Buloh","Kota Damansara","Cawangan PSM Kota Damansara",20,12,8,9,11
+108/040/001,Selangor,"Shah Alam","Kota Anggerik","Cawangan PSM Kota Anggerik",34,20,14,15,19
+108/041/001,Selangor,"Shah Alam","Batu Tiga","Cawangan PSM Batu Tiga",17,10,7,8,9
+109/042/001,Selangor,"Kapar","Meru","Cawangan PSM Meru",18,11,7,8,10
+109/043/001,Selangor,"Kapar","Sementa","Cawangan PSM Sementa",13,8,5,6,7
+109/044/001,Selangor,"Kapar","Selat Klang","Cawangan PSM Selat Klang",8,5,3,4,4
+110/045/001,Selangor,"Klang","Bandar Baru Klang","Cawangan PSM Bandar Baru Klang",19,11,8,9,10
+110/046/001,Selangor,"Klang","Pelabuhan Klang","Cawangan PSM Pelabuhan Klang",15,9,6,7,8
+110/047/001,Selangor,"Klang","Pandamaran","Cawangan PSM Pandamaran",18,11,7,8,10
+111/048/001,Selangor,"Kota Raja","Sentosa","Cawangan PSM Sentosa",47,28,19,21,26
+111/049/001,Selangor,"Kota Raja","Sungai Kandis","Cawangan PSM Sungai Kandis",19,11,8,9,10
+111/050/001,Selangor,"Kota Raja","Kota Kemuning","Cawangan PSM Kota Kemuning",27,16,11,12,15
+112/051/001,Selangor,"Kuala Langat","Sijangkang","Cawangan PSM Sijangkang",17,10,7,8,9
+112/052/001,Selangor,"Kuala Langat","Banting","Cawangan PSM Banting",11,7,4,5,6
+112/053/001,Selangor,"Kuala Langat","Morib","Cawangan PSM Morib",8,5,3,4,4
+113/054/001,Selangor,"Sepang","Tanjong Sepat","Cawangan PSM Tanjong Sepat",4,2,2,2,2
+113/055/001,Selangor,"Sepang","Dengkil","Cawangan PSM Dengkil",33,20,13,15,18
+113/056/001,Selangor,"Sepang","Sungai Pelek","Cawangan PSM Sungai Pelek",10,6,4,5,5
+114/000/001,WP Kuala Lumpur,"Kepong","","Cawangan PSM Kepong",11,7,4,5,6
+115/000/001,WP Kuala Lumpur,"Batu","","Cawangan PSM Batu",28,17,11,13,15
+116/000/001,WP Kuala Lumpur,"Wangsa Maju","","Cawangan PSM Wangsa Maju",23,14,9,10,13
+117/000/001,WP Kuala Lumpur,"Segambut","","Cawangan PSM Segambut",31,19,12,14,17
+118/000/001,WP Kuala Lumpur,"Setiawangsa","","Cawangan PSM Setiawangsa",17,10,7,8,9
+119/000/001,WP Kuala Lumpur,"Titiwangsa","","Cawangan PSM Titiwangsa",12,7,5,5,7
+120/000/001,WP Kuala Lumpur,"Bukit Bintang","","Cawangan PSM Bukit Bintang",16,10,6,7,9
+121/000/001,WP Kuala Lumpur,"Lembah Pantai","","Cawangan PSM Lembah Pantai",21,13,8,9,12
+122/000/001,WP Kuala Lumpur,"Seputeh","","Cawangan PSM Seputeh",45,27,18,20,25
+123/000/001,WP Kuala Lumpur,"Cheras","","Cawangan PSM Cheras",16,10,6,7,9
+124/000/001,WP Kuala Lumpur,"Bandar Tun Razak","","Cawangan PSM Bandar Tun Razak",23,14,9,10,13
+125/000/001,WP Putrajaya,"Putrajaya","","Cawangan PSM Putrajaya",8,5,3,4,4
+126/001/001,Negeri Sembilan,"Jelebu","Chennah","Cawangan PSM Chennah",2,1,1,1,1
+126/002/001,Negeri Sembilan,"Jelebu","Pertang","Cawangan PSM Pertang",2,1,1,1,1
+126/003/001,Negeri Sembilan,"Jelebu","Sungai Lui","Cawangan PSM Sungai Lui",2,1,1,1,1
+126/004/001,Negeri Sembilan,"Jelebu","Klawang","Cawangan PSM Klawang",2,1,1,1,1
+127/005/001,Negeri Sembilan,"Jempol","Serting","Cawangan PSM Serting",3,2,1,1,2
+127/006/001,Negeri Sembilan,"Jempol","Palong","Cawangan PSM Palong",2,1,1,1,1
+127/007/001,Negeri Sembilan,"Jempol","Jeram Padang","Cawangan PSM Jeram Padang",4,2,2,2,2
+127/008/001,Negeri Sembilan,"Jempol","Bahau","Cawangan PSM Bahau",4,2,2,2,2
+128/009/001,Negeri Sembilan,"Seremban","Lenggeng","Cawangan PSM Lenggeng",4,2,2,2,2
+128/010/001,Negeri Sembilan,"Seremban","Nilai","Cawangan PSM Nilai",18,11,7,8,10
+128/011/001,Negeri Sembilan,"Seremban","Lobak","Cawangan PSM Lobak",5,3,2,2,3
+128/012/001,Negeri Sembilan,"Seremban","Temiang","Cawangan PSM Temiang",2,1,1,1,1
+128/013/001,Negeri Sembilan,"Seremban","Sikamat","Cawangan PSM Sikamat",5,3,2,2,3
+128/014/001,Negeri Sembilan,"Seremban","Ampangan","Cawangan PSM Ampangan",3,2,1,1,2
+129/015/001,Negeri Sembilan,"Kuala Pilah","Juasseh","Cawangan PSM Juasseh",2,1,1,1,1
+129/016/001,Negeri Sembilan,"Kuala Pilah","Seri Menanti","Cawangan PSM Seri Menanti",2,1,1,1,1
+129/017/001,Negeri Sembilan,"Kuala Pilah","Senaling","Cawangan PSM Senaling",2,1,1,1,1
+129/018/001,Negeri Sembilan,"Kuala Pilah","Pilah","Cawangan PSM Pilah",2,1,1,1,1
+129/019/001,Negeri Sembilan,"Kuala Pilah","Johol","Cawangan PSM Johol",2,1,1,1,1
+130/020/001,Negeri Sembilan,"Rasah","Labu","Cawangan PSM Labu",7,4,3,3,4
+130/021/001,Negeri Sembilan,"Rasah","Bukit Kepayang","Cawangan PSM Bukit Kepayang",14,8,6,6,8
+130/022/001,Negeri Sembilan,"Rasah","Rahang","Cawangan PSM Rahang",3,2,1,1,2
+130/023/001,Negeri Sembilan,"Rasah","Mambau","Cawangan PSM Mambau",9,5,4,4,5
+130/024/001,Negeri Sembilan,"Rasah","Seremban Jaya","Cawangan PSM Seremban Jaya",10,6,4,5,5
+131/025/001,Negeri Sembilan,"Rembau","Paroi","Cawangan PSM Paroi",13,8,5,6,7
+131/026/001,Negeri Sembilan,"Rembau","Chembong","Cawangan PSM Chembong",4,2,2,2,2
+131/027/001,Negeri Sembilan,"Rembau","Rantau","Cawangan PSM Rantau",9,5,4,4,5
+131/028/001,Negeri Sembilan,"Rembau","Kota","Cawangan PSM Kota",2,1,1,1,1
+132/029/001,Negeri Sembilan,"Port Dickson","Chuah","Cawangan PSM Chuah",3,2,1,1,2
+132/030/001,Negeri Sembilan,"Port Dickson","Lukut","Cawangan PSM Lukut",7,4,3,3,4
+132/031/001,Negeri Sembilan,"Port Dickson","Bagan Pinang","Cawangan PSM Bagan Pinang",4,2,2,2,2
+132/032/001,Negeri Sembilan,"Port Dickson","Linggi","Cawangan PSM Linggi",4,2,2,2,2
+132/033/001,Negeri Sembilan,"Port Dickson","Sri Tanjung","Cawangan PSM Sri Tanjung",3,2,1,1,2
+133/034/001,Negeri Sembilan,"Tampin","Gemas","Cawangan PSM Gemas",3,2,1,1,2
+133/035/001,Negeri Sembilan,"Tampin","Gemencheh","Cawangan PSM Gemencheh",4,2,2,2,2
+133/036/001,Negeri Sembilan,"Tampin","Repah","Cawangan PSM Repah",5,3,2,2,3
+134/001/001,Melaka,"Masjid Tanah","Kuala Linggi","Cawangan PSM Kuala Linggi",2,1,1,1,1
+134/002/001,Melaka,"Masjid Tanah","Tanjung Bidara","Cawangan PSM Tanjung Bidara",2,1,1,1,1
+134/003/001,Melaka,"Masjid Tanah","Ayer Limau","Cawangan PSM Ayer Limau",2,1,1,1,1
+134/004/001,Melaka,"Masjid Tanah","Lendu","Cawangan PSM Lendu",2,1,1,1,1
+134/005/001,Melaka,"Masjid Tanah","Taboh Naning","Cawangan PSM Taboh Naning",2,1,1,1,1
+135/006/001,Melaka,"Alor Gajah","Rembia","Cawangan PSM Rembia",6,4,2,3,3
+135/007/001,Melaka,"Alor Gajah","Gadek","Cawangan PSM Gadek",4,2,2,2,2
+135/008/001,Melaka,"Alor Gajah","Machap Jaya","Cawangan PSM Machap Jaya",3,2,1,1,2
+135/009/001,Melaka,"Alor Gajah","Durian Tunggal","Cawangan PSM Durian Tunggal",6,4,2,3,3
+135/010/001,Melaka,"Alor Gajah","Asahan","Cawangan PSM Asahan",2,1,1,1,1
+136/011/001,Melaka,"Tangga Batu","Sungai Udang","Cawangan PSM Sungai Udang",4,2,2,2,2
+136/012/001,Melaka,"Tangga Batu","Pantai Kundor","Cawangan PSM Pantai Kundor",2,1,1,1,1
+136/013/001,Melaka,"Tangga Batu","Paya Rumput","Cawangan PSM Paya Rumput",8,5,3,4,4
+136/014/001,Melaka,"Tangga Batu","Kelebang","Cawangan PSM Kelebang",3,2,1,1,2
+137/015/001,Melaka,"Hang Tuah Jaya","Pengkalan Batu","Cawangan PSM Pengkalan Batu",3,2,1,1,2
+137/016/001,Melaka,"Hang Tuah Jaya","Ayer Keroh","Cawangan PSM Ayer Keroh",7,4,3,3,4
+137/017/001,Melaka,"Hang Tuah Jaya","Bukit Katil","Cawangan PSM Bukit Katil",3,2,1,1,2
+137/018/001,Melaka,"Hang Tuah Jaya","Ayer Molek","Cawangan PSM Ayer Molek",2,1,1,1,1
+138/019/001,Melaka,"Kota Melaka","Kesidang","Cawangan PSM Kesidang",8,5,3,4,4
+138/020/001,Melaka,"Kota Melaka","Kota Laksamana","Cawangan PSM Kota Laksamana",4,2,2,2,2
+138/021/001,Melaka,"Kota Melaka","Duyong","Cawangan PSM Duyong",3,2,1,1,2
+138/022/001,Melaka,"Kota Melaka","Bandar Hilir","Cawangan PSM Bandar Hilir",2,1,1,1,1
+138/023/001,Melaka,"Kota Melaka","Telok Mas","Cawangan PSM Telok Mas",4,2,2,2,2
+139/024/001,Melaka,"Jasin","Bemban","Cawangan PSM Bemban",6,4,2,3,3
+139/025/001,Melaka,"Jasin","Rim","Cawangan PSM Rim",3,2,1,1,2
+139/026/001,Melaka,"Jasin","Serkam","Cawangan PSM Serkam",2,1,1,1,1
+139/027/001,Melaka,"Jasin","Merlimau","Cawangan PSM Merlimau",3,2,1,1,2
+139/028/001,Melaka,"Jasin","Sungai Rambai","Cawangan PSM Sungai Rambai",2,1,1,1,1
+140/001/001,Johor,"Segamat","Buloh Kasap","Cawangan PSM Buloh Kasap",4,2,2,2,2
+140/002/001,Johor,"Segamat","Jementah","Cawangan PSM Jementah",6,4,2,3,3
+141/003/001,Johor,"Sekijang","Pemanis","Cawangan PSM Pemanis",3,2,1,1,2
+141/004/001,Johor,"Sekijang","Kemelah","Cawangan PSM Kemelah",5,3,2,2,3
+142/005/001,Johor,"Labis","Tenang","Cawangan PSM Tenang",3,2,1,1,2
+142/006/001,Johor,"Labis","Bekok","Cawangan PSM Bekok",4,2,2,2,2
+143/007/001,Johor,"Pagoh","Bukit Kepong","Cawangan PSM Bukit Kepong",3,2,1,1,2
+143/008/001,Johor,"Pagoh","Bukit Pasir","Cawangan PSM Bukit Pasir",6,4,2,3,3
+144/009/001,Johor,"Ledang","Gambir","Cawangan PSM Gambir",4,2,2,2,2
+144/010/001,Johor,"Ledang","Tangkak","Cawangan PSM Tangkak",7,4,3,3,4
+144/011/001,Johor,"Ledang","Serom","Cawangan PSM Serom",4,2,2,2,2
+145/012/001,Johor,"Bakri","Bentayan","Cawangan PSM Bentayan",3,2,1,1,2
+145/013/001,Johor,"Bakri","Simpang Jeram","Cawangan PSM Simpang Jeram",5,3,2,2,3
+145/014/001,Johor,"Bakri","Bukit Naning","Cawangan PSM Bukit Naning",2,1,1,1,1
+146/015/001,Johor,"Muar","Maharani","Cawangan PSM Maharani",5,3,2,2,3
+146/016/001,Johor,"Muar","Sungai Balang","Cawangan PSM Sungai Balang",3,2,1,1,2
+147/017/001,Johor,"Parit Sulong","Semerah","Cawangan PSM Semerah",4,2,2,2,2
+147/018/001,Johor,"Parit Sulong","Sri Medan","Cawangan PSM Sri Medan",3,2,1,1,2
+148/019/001,Johor,"Ayer Hitam","Yong Peng","Cawangan PSM Yong Peng",4,2,2,2,2
+148/020/001,Johor,"Ayer Hitam","Semarang","Cawangan PSM Semarang",2,1,1,1,1
+149/021/001,Johor,"Sri Gading","Parit Yaani","Cawangan PSM Parit Yaani",6,4,2,3,3
+149/022/001,Johor,"Sri Gading","Parit Raja","Cawangan PSM Parit Raja",9,5,4,4,5
+150/023/001,Johor,"Batu Pahat","Penggaram","Cawangan PSM Penggaram",8,5,3,4,4
+150/024/001,Johor,"Batu Pahat","Senggarang","Cawangan PSM Senggarang",4,2,2,2,2
+150/025/001,Johor,"Batu Pahat","Rengit","Cawangan PSM Rengit",2,1,1,1,1
+151/026/001,Johor,"Simpang Renggam","Machap","Cawangan PSM Machap",4,2,2,2,2
+151/027/001,Johor,"Simpang Renggam","Layang-Layang","Cawangan PSM Layang-Layang",3,2,1,1,2
+152/028/001,Johor,"Kluang","Mengkibol","Cawangan PSM Mengkibol",12,7,5,5,7
+152/029/001,Johor,"Kluang","Mahkota","Cawangan PSM Mahkota",9,5,4,4,5
+153/030/001,Johor,"Sembrong","Paloh","Cawangan PSM Paloh",4,2,2,2,2
+153/031/001,Johor,"Sembrong","Kahang","Cawangan PSM Kahang",3,2,1,1,2
+154/032/001,Johor,"Mersing","Endau","Cawangan PSM Endau",3,2,1,1,2
+154/033/001,Johor,"Mersing","Tenggaroh","Cawangan PSM Tenggaroh",4,2,2,2,2
+155/034/001,Johor,"Tenggara","Panti","Cawangan PSM Panti",5,3,2,2,3
+155/035/001,Johor,"Tenggara","Pasir Raja","Cawangan PSM Pasir Raja",4,2,2,2,2
+156/036/001,Johor,"Kota Tinggi","Sedili","Cawangan PSM Sedili",2,1,1,1,1
+156/037/001,Johor,"Kota Tinggi","Johor Lama","Cawangan PSM Johor Lama",2,1,1,1,1
+157/038/001,Johor,"Pengerang","Penawar","Cawangan PSM Penawar",3,2,1,1,2
+157/039/001,Johor,"Pengerang","Tanjung Surat","Cawangan PSM Tanjung Surat",2,1,1,1,1
+158/040/001,Johor,"Tebrau","Tiram","Cawangan PSM Tiram",21,13,8,9,12
+158/041/001,Johor,"Tebrau","Puteri Wangsa","Cawangan PSM Puteri Wangsa",29,17,12,13,16
+159/042/001,Johor,"Pasir Gudang","Johor Jaya","Cawangan PSM Johor Jaya",16,10,6,7,9
+159/043/001,Johor,"Pasir Gudang","Permas","Cawangan PSM Permas",21,13,8,9,12
+160/044/001,Johor,"Johor Bahru","Larkin","Cawangan PSM Larkin",11,7,4,5,6
+160/045/001,Johor,"Johor Bahru","Stulang","Cawangan PSM Stulang",8,5,3,4,4
+161/046/001,Johor,"Pulai","Perling","Cawangan PSM Perling",25,15,10,11,14
+161/047/001,Johor,"Pulai","Kempas","Cawangan PSM Kempas",11,7,4,5,6
+162/048/001,Johor,"Iskandar Puteri","Skudai","Cawangan PSM Skudai",18,11,7,8,10
+162/049/001,Johor,"Iskandar Puteri","Kota Iskandar","Cawangan PSM Kota Iskandar",37,22,15,17,20
+163/050/001,Johor,"Kulai","Bukit Permai","Cawangan PSM Bukit Permai",10,6,4,5,5
+163/051/001,Johor,"Kulai","Bukit Batu","Cawangan PSM Bukit Batu",9,5,4,4,5
+163/052/001,Johor,"Kulai","Senai","Cawangan PSM Senai",14,8,6,6,8
+164/053/001,Johor,"Pontian","Benut","Cawangan PSM Benut",2,1,1,1,1
+164/054/001,Johor,"Pontian","Pulai Sebatang","Cawangan PSM Pulai Sebatang",4,2,2,2,2
+165/055/001,Johor,"Tanjung Piai","Pekan Nanas","Cawangan PSM Pekan Nanas",4,2,2,2,2
+165/056/001,Johor,"Tanjung Piai","Kukup","Cawangan PSM Kukup",3,2,1,1,2

@@ -24,7 +24,7 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   await pg.goto(base + '/index.html'); await pg.waitForTimeout(1200);
   await pg.click('[data-gab="PN"]'); await pg.waitForTimeout(300);
   const cip = await pg.$$eval('#gab-pn .poster__chip[data-parti]', (l) => l.map((x) => x.getAttribute('data-parti')).join(','));
-  semak(cip === 'PAS,BERSATU', 'cip PN: ' + cip); semak(!/Bersatu/.test(await pg.textContent('#gab-pn .gab__rakan')), 'BERSATU bukan lagi NPC');
+  semak(cip === 'PAS,BERSATU,PEJUANG', 'cip PN: ' + cip); semak(!/Bersatu/.test(await pg.textContent('#gab-pn .gab__rakan')), 'BERSATU bukan lagi NPC');
   await pg.click('#gab-pn .poster__chip[data-parti="BERSATU"]'); await pg.waitForTimeout(2500);
   semak(await pg.$eval('#s-parti', (x) => x.value) === 'BERSATU', 'cip BERSATU terus ke pendaftaran');
   semak(/Perlembagaan BERSATU/.test(await pg.textContent('#h-parti')), 'nota BERSATU');
@@ -48,7 +48,7 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   await pg.getByText('Terus main').click().catch(() => {}); await pg.waitForTimeout(300);
   semak((await pg.getAttribute('.brand__img', 'src')).indexOf('logo-bersatu') >= 0, 'logo BERSATU pada dashboard');
   await pg.evaluate(() => { MyPolitikSave.applyEffects({}, { kiraTindakan: false, patch: { ap: 10, myr: 20000, tahun: 2027, bulan: 9, reputasi: 70, jawatan: 'Ketua Bahagian', jawatanList: [{ kod: 'ketua_bahagian', jawatan: 'Ketua Bahagian', peringkat: 'bahagian', kumpulan: 'utama', pangkat: 7, tahun: 2027 }] } }); NusaUI.render(); });
-  await pg.click('[data-tab="profil"]'); await pg.waitForTimeout(500);
+  await pg.click('[data-tab="profil"]:visible'); await pg.waitForTimeout(500);
   const pf = await pg.textContent('.bst-kad');
   semak(/Kesepaduan PN/.test(pf) && /Persidangan Bahagian/.test(pf) && /PAS/.test(pf) && /Fasal 13\.6/.test(pf), 'kad BERSATU: ' + pf.slice(0, 120));
   await pg.click('[data-bst="runding"]'); await pg.waitForTimeout(400);
@@ -62,7 +62,7 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   await pg.evaluate(() => MyPolitikI18n.setLanguage('EN')); await pg.waitForTimeout(700);
   const bocorSemua = [];
   for (const tab of ['profil', 'tindakan', 'pemilihan', 'mesyuarat']) {
-    await pg.click('[data-tab="' + tab + '"]').catch(() => {}); await pg.waitForTimeout(500);
+    await pg.click('[data-tab="' + tab + '"]:visible').catch(() => {}); await pg.waitForTimeout(500);
     const b = await pg.evaluate(([src, tb]) => { const re = new RegExp(src, 'i'), out = []; const k = document.querySelector('#panel-' + tb); if (!k) { return ['(tiada panel ' + tb + ')']; } const w = document.createTreeWalker(k, 4); let n; while ((n = w.nextNode())) { const t = n.textContent.trim(); const pe = n.parentElement; if (t && re.test(t) && pe && pe.offsetParent !== null && !pe.closest('select')) { out.push(t.slice(0, 120)); } } return out; }, [BM.source, tab]);
     b.forEach((x) => bocorSemua.push(tab + ': ' + x));
   }

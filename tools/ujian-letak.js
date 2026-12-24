@@ -37,7 +37,7 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   await pg.evaluate(() => { MyPolitikSave.applyEffects({}, { kiraTindakan: false, patch: { tahun: 2027, bulan: 1, reputasi: 60,
     pru: Object.assign(MyPolitikPRU.getPRU(MyPolitikSave.loadPlayer()), { status: { jenis: 'MP', kerusi: 'Kangar', sejakTahun: 2026, sejakBulan: 3, kerajaan: true }, statusKedua: { jenis: 'ADUN', kerusi: 'Kuala Perlis', sejakTahun: 2026, sejakBulan: 3, kerajaan: true } }),
     kabinet: Object.assign(MyPolitikKabinet.getKabinet(MyPolitikSave.loadPlayer()), { hasGovernmentRole: true, roleLevel: 'TIMBALAN_MENTERI', portfolioName: 'Timbalan Menteri Pendidikan' }) } }); NusaUI.render(); });
-  await pg.click('[data-tab="profil"]'); await pg.waitForTimeout(500);
+  await pg.click('[data-tab="profil"]:visible'); await pg.waitForTimeout(500);
   const kd = await pg.textContent('#panel-profil').catch(() => '');
   semak(/Jawatan & Mandat/.test(kd) && /Wakil rakyat & kerajaan/.test(kd) && /Ahli Parlimen Kangar/.test(kd) && /ADUN Kuala Perlis/.test(kd) && /Timbalan Menteri Pendidikan/.test(kd), 'kad Wakil Rakyat & Kerajaan (' + kd.slice(0, 120) + ')');
   semak(await pg.$$eval('.letak-kad [data-letak]', (l) => l.length) === 3, '3 butang Letak Jawatan');
@@ -51,7 +51,7 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   semak(await pg.$$eval('.letak-kad [data-letak]', (l) => l.length) === 1, 'tinggal butang ADUN');
   // v13.19: jawatan parti
   await pg.evaluate(() => { MyPolitikSave.applyEffects({}, { kiraTindakan: false, patch: { tahun: 2027, bulan: 12, jawatan: 'Ketua Bahagian', jawatanList: [{ kod: 'ketua_bahagian', jawatan: 'Ketua Bahagian', peringkat: 'bahagian', kumpulan: 'utama', pangkat: 7, tahun: 2026 }] } }); NusaUI.render(); });
-  await pg.click('[data-tab="profil"]'); await pg.waitForTimeout(400);
+  await pg.click('[data-tab="profil"]:visible'); await pg.waitForTimeout(400);
   semak(/Jawatan parti/.test(await pg.textContent('.letak-kad')) && /beban Stress \+\d+ sebulan/.test(await pg.textContent('.letak-kad')), 'bahagian jawatan parti');
   await pg.click('[data-letak-parti="ketua_bahagian"]'); await pg.waitForTimeout(400);
   semak(/Letak jawatan Ketua Bahagian\?/.test(await pg.textContent('#modal')) && /Reputasi −1/.test(await pg.textContent('#modal')), 'skrin pengesahan jawatan parti');
@@ -59,20 +59,20 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   await pg.click('#modal-kaki button:has-text("Ya, letak jawatan")'); await pg.waitForTimeout(500);
   semak(await pg.evaluate(() => MyPolitikSave.loadPlayer().jawatan === 'Ahli Biasa'), 'jawatan parti dilepaskan');
   // senarai semak MB di tab Profil (v14.19)
-  await pg.click('[data-tab="profil"]').catch(() => {}); await pg.waitForTimeout(500);
+  await pg.click('[data-tab="profil"]:visible').catch(() => {}); await pg.waitForTimeout(500);
   const tk = await pg.evaluate(() => document.body.innerText);
   semak(/Anda ADUN di negeri ini/.test(tk) && /Dicalonkan Presiden parti|Pengerusi Badan Perhubungan Negeri/.test(tk), 'senarai semak MB');
   // EN
   await pg.evaluate(() => { MyPolitikSave.applyEffects({}, { kiraTindakan: false, patch: { jawatan: 'Ketua Bahagian', jawatanList: [{ kod: 'ketua_bahagian', jawatan: 'Ketua Bahagian', peringkat: 'bahagian', kumpulan: 'utama', pangkat: 7, tahun: 2026 }] } }); NusaUI.render(); });
   await pg.evaluate(() => MyPolitikI18n.setLanguage('EN')); await pg.waitForTimeout(700);
-  await pg.click('[data-tab="profil"]').catch(() => {}); await pg.waitForTimeout(500);
+  await pg.click('[data-tab="profil"]:visible').catch(() => {}); await pg.waitForTimeout(500);
   const bocor = await pg.evaluate((src) => { const re = new RegExp(src, 'i'), out = []; document.querySelectorAll('.letak-kad').forEach((k) => { const w = document.createTreeWalker(k, 4); let n; while ((n = w.nextNode())) { const t = n.textContent.trim(); if (t && re.test(t)) { out.push(t); } } }); return out; }, BM.source);
   semak(bocor.length === 0, 'EN: tiada BM bocor dalam kad Letak:\n    ' + bocor.slice(0, 15).join('\n    '));
   await pg.click('.letak-kad [data-letak="ADUN"]'); await pg.waitForTimeout(400);
   const bocor2 = await pg.evaluate((src) => { const re = new RegExp(src, 'i'), out = []; const k = document.querySelector('#modal'); const w = document.createTreeWalker(k, 4); let n; while ((n = w.nextNode())) { const t = n.textContent.trim(); if (t && re.test(t)) { out.push(t); } } return out; }, BM.source);
   semak(bocor2.length === 0, 'EN: tiada BM bocor dalam skrin pengesahan:\n    ' + bocor2.slice(0, 15).join('\n    '));
   await pg.click('#modal-kaki button >> nth=1'); await pg.waitForTimeout(300);
-  await pg.click('[data-tab="profil"]').catch(() => {}); await pg.waitForTimeout(500);
+  await pg.click('[data-tab="profil"]:visible').catch(() => {}); await pg.waitForTimeout(500);
   const bocor3 = await pg.evaluate((src) => { const re = new RegExp(src, 'i'), out = []; document.querySelectorAll('.mbsemak').forEach((k) => { const w = document.createTreeWalker(k.parentNode, 4); let n; while ((n = w.nextNode())) { const t = n.textContent.trim(); if (t && re.test(t)) { out.push(t); } } }); return out; }, BM.source);
   semak(bocor3.length === 0, 'EN: tiada BM bocor dalam senarai semak MB:\n    ' + bocor3.slice(0, 15).join('\n    '));
   semak(ralat.length === 0, 'ralat JavaScript: ' + ralat.slice(0, 3).join(' | '));

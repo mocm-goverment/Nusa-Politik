@@ -46,20 +46,20 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   semak(await pg.evaluate(() => { const p = MyPolitikSave.loadPlayer(); return p.parti === 'PPP' && p.sayap === 'putera'; }), 'profil PPP, sayap Putera');
   semak(!/\bUMNO\b/.test(await pg.evaluate(() => document.body.innerText)), 'tiada perkataan UMNO dalam dashboard PPP');
   await pg.evaluate(() => { MyPolitikSave.applyEffects({}, { kiraTindakan: false, patch: { jawatan: 'Ketua Bahagian', jawatanList: [{ kod: 'ketua_bahagian', jawatan: 'Ketua Bahagian', peringkat: 'bahagian', kumpulan: 'utama', pangkat: 7, tahun: 2026 }], ap: 20, myr: 50000, ip: 500 } }); NusaUI.render(); });
-  await pg.click('[data-tab="profil"]'); await pg.waitForTimeout(500);
+  await pg.click('[data-tab="profil"]:visible'); await pg.waitForTimeout(500);
   const pf = await pg.textContent('#panel-profil');
   semak(/PPP: Tuntut Kerusi BN/.test(pf) && /Pengaruh dalam BN/.test(pf) && /Rundingan kerusi PRU/.test(pf), 'kad PPP');
   await pg.click('[data-ppp="lobi"]'); await pg.waitForTimeout(500);
   semak(await pg.evaluate(() => MyPolitikPPP.pengaruh(MyPolitikSave.loadPlayer())) === 26, 'lobi menaikkan Pengaruh');
   // krisis kepimpinan
   await pg.evaluate(() => { const p = MyPolitikSave.loadPlayer(), m = p.ppp; m.krisis = { tahun: 2026, i: 2026 * 12 + 1, sehingga: 2026 * 12 + 3, pilihan: null }; MyPolitikSave.applyEffects({}, { kiraTindakan: false, patch: { ppp: m } }); NusaUI.render(); });
-  await pg.click('[data-tab="profil"]'); await pg.waitForTimeout(400);
+  await pg.click('[data-tab="profil"]:visible'); await pg.waitForTimeout(400);
   await pg.click('[data-ppp="krisis"][data-pilih-ppp="berkecuali"]'); await pg.waitForTimeout(400);
   semak(await pg.evaluate(() => MyPolitikSave.loadPlayer().ppp.krisis.pilihan === 'berkecuali'), 'pendirian krisis direkodkan');
   semak(await pg.evaluate(() => [...document.querySelectorAll('[data-perlembagaan]')].every((x) => getComputedStyle(x).display === 'none')), 'tiada butang Perlembagaan untuk PPP');
   if (process.env.SKRIN) { await (await pg.$('.ppp-kad')).screenshot({ path: process.env.SKRIN }).catch(() => {}); }
   await pg.evaluate(() => MyPolitikI18n.setLanguage('EN')); await pg.waitForTimeout(700);
-  await pg.click('[data-tab="profil"]').catch(() => {}); await pg.waitForTimeout(500);
+  await pg.click('[data-tab="profil"]:visible').catch(() => {}); await pg.waitForTimeout(500);
   const bocor = await pg.evaluate((src) => { const re = new RegExp(src, 'i'), out = []; const k = document.querySelector('.ppp-kad'); if (!k) { return ['(tiada kad)']; } const w = document.createTreeWalker(k, 4); let n; while ((n = w.nextNode())) { const t = n.nodeValue.trim(); if (t && re.test(t)) { out.push(t.slice(0, 90)); } } return out; }, BM.source);
   semak(bocor.length === 0, 'EN: tiada BM bocor dalam kad PPP:\n    ' + bocor.slice(0, 15).join('\n    '));
   semak(ralat.length === 0, 'ralat JavaScript: ' + ralat.slice(0, 3).join(' | '));

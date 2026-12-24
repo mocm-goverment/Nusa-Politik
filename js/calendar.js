@@ -124,6 +124,18 @@
     FASA: [bulanPBB(F0[0], 1, 2), bulanPBB(F0[1], 3, 3), antaraBulan(4, 4), bulanPBB(F0[2], 5, 5), bulanPBB(F0[3], 6, 6), bulanPBB(F0[4], 7, 12)],
     TETINGKAP: { sayap_cawangan: tt('sayap_cawangan', 3, 3), cawangan: tt('cawangan', 3, 3), sayap_bahagian: tt('sayap_bahagian', 5, 5), bahagian: tt('bahagian', 5, 5), sayap_pau: tt('sayap_pau', 6, 6), pau: tt('pau', 6, 6) }, ppp: true
   };
+  /* v14.96: kalendar PSM (ANDAIAN): Cawangan bulan 3, Kawasan bulan 5, Kongres Nasional bulan 7. */
+  CONFIG.PSM = {
+    FASA: [bulanPBB(F0[0], 1, 2), bulanPBB(F0[1], 3, 3), antaraBulan(4, 4), bulanPBB(F0[2], 5, 5), antaraBulan(6, 6), bulanPBB(F0[3], 7, 7), bulanPBB(F0[4], 8, 12)],
+    TETINGKAP: { sayap_cawangan: tt('sayap_cawangan', 3, 3), cawangan: tt('cawangan', 3, 3), sayap_bahagian: tt('sayap_bahagian', 5, 5), bahagian: tt('bahagian', 5, 5), sayap_pau: tt('sayap_pau', 7, 7), pau: tt('pau', 7, 7) }, ppp: true
+  };
+  /* v16.15: kalendar BERSAMA (ANDAIAN): tiada mesyuarat cawangan / bahagian; Konvensyen BERSAMA bulan 7. */
+  CONFIG.BERSAMA = { FASA: [bulanPBB(F0[0], 1, 6), bulanPBB(F0[3], 7, 7), bulanPBB(F0[4], 8, 12)], TETINGKAP: { pau: tt('pau', 7, 7) }, ppp: true };
+  /* v16.16: kalendar MUDA (ANDAIAN): tiada Cawangan; Bahagian bulan 5, Perhimpunan Agung MUDA bulan 7. */
+  CONFIG.MUDA = { FASA: [bulanPBB(F0[0], 1, 4), bulanPBB(F0[2], 5, 5), antaraBulan(6, 6), bulanPBB(F0[3], 7, 7), bulanPBB(F0[4], 8, 12)], TETINGKAP: { bahagian: tt('bahagian', 5, 5), pau: tt('pau', 7, 7) }, ppp: true };
+  /* v16.17: kalendar PEJUANG: Perhimpunan Agung Tahunan November (2026). ANDAIAN: Cawangan bulan 6, Bahagian bulan 8. */
+  CONFIG.PEJUANG = { FASA: [bulanPBB(F0[0], 1, 5), bulanPBB(F0[1], 6, 6), antaraBulan(7, 7), bulanPBB(F0[2], 8, 8), antaraBulan(9, 10), bulanPBB(F0[3], 11, 11), bulanPBB(F0[4], 12, 12)],
+    TETINGKAP: { sayap_cawangan: tt('sayap_cawangan', 6, 6), cawangan: tt('cawangan', 6, 6), sayap_bahagian: tt('sayap_bahagian', 8, 8), bahagian: tt('bahagian', 8, 8), sayap_pau: tt('sayap_pau', 11, 11), pau: tt('pau', 11, 11) }, ppp: true };
   /* v13.34: kalendar PKR (Perlembagaan PKR): Kongres Nasional Tahunan sebelum akhir Jun (Fasal 18.1); Mesyuarat Agung Tahunan Cabang sebelum Kongres (Fasal 34.1).
      ANDAIAN takwim: Ranting bulan 3, Cabang bulan 4, Kongres Nasional bulan 5 (pemilihan 2025: Cabang April-Mei, Kongres 23 Mei). */
   CONFIG.PKR = {
@@ -156,12 +168,17 @@
   CONFIG.BERSATU = { FASA: fasaUMNO(6, 6, 8, 11), TETINGKAP: tetingkapUMNO(6, 6, 8, 11), amanah: true, bersatu: true };
   /** v13.5: musim pemilihan khas UMNO selepas PRU (Fasal 10.16). k = { c, b, a } (bulan Cawangan, Bahagian, PAU). */
   function takwimKhas(k) { var c2 = Math.max(k.c, Math.min(k.b - 1, k.c + 1)); return { FASA: fasaUMNO(k.c, c2, k.b, k.a), TETINGKAP: tetingkapUMNO(k.c, c2, k.b, k.a), khas: true }; }
+  /** v14.99: takwim tetap bagi kod parti (tanpa musim khas UMNO); null = takwim UMNO lalai. */
+  function takwimParti(k) {
+    if (k === 'PBB') { return CONFIG.PBB; } if (k === 'MCA') { return CONFIG.MCA; } if (k === 'MIC') { return CONFIG.MIC; } if (k === 'PPP') { return CONFIG.PPP; } if (k === 'PBRS') { return CONFIG.PBRS; } if (k === 'PAS') { return CONFIG.PAS; } if (k === 'BERSATU') { return CONFIG.BERSATU; } if (k === 'PKR') { return CONFIG.PKR; } if (k === 'DAP') { return CONFIG.DAP; } if (k === 'BERJASA') { return CONFIG.BERJASA; } if (k === 'PSM') { return CONFIG.PSM; } if (k === 'BERSAMA') { return CONFIG.BERSAMA; } if (k === 'MUDA') { return CONFIG.MUDA; } if (k === 'PEJUANG') { return CONFIG.PEJUANG; } if (/^(GAGASAN|PBS|UPKO|LDP|PHRS|PCS|WARISAN|PSENDIRI|BERSAMA|MUDA|PEJUANG)$/.test(k)) { return CONFIG.PPP; }   /* v16.11: parti sendiri juga 3/5/9 */   /* v13.54: GRS (ANDAIAN takwim 3/5/9) */ if (k === 'AMANAH') { return CONFIG.AMANAH; }
+    return null;
+  }
   /** Set takwim aktif mengikut parti pemain (PBB atau lalai UMNO). */
   function takwimSet() {
     var k = null;
     try { k = root.MyPolitikParti && root.MyPolitikParti.kini ? root.MyPolitikParti.kini() : null; } catch (e) { k = null; }
     if (!k) { try { var pp = S && S.loadPlayer ? S.loadPlayer() : null; k = pp && pp.parti; } catch (e2) { k = null; } }
-    if (k === 'PBB') { return CONFIG.PBB; } if (k === 'MCA') { return CONFIG.MCA; } if (k === 'MIC') { return CONFIG.MIC; } if (k === 'PPP') { return CONFIG.PPP; } if (k === 'PBRS') { return CONFIG.PBRS; } if (k === 'PAS') { return CONFIG.PAS; } if (k === 'BERSATU') { return CONFIG.BERSATU; } if (k === 'PKR') { return CONFIG.PKR; } if (k === 'DAP') { return CONFIG.DAP; } if (k === 'BERJASA') { return CONFIG.BERJASA; } if (/^(GAGASAN|PBS|UPKO|LDP|PHRS|PCS|WARISAN)$/.test(k)) { return CONFIG.PPP; }   /* v13.54: GRS (ANDAIAN takwim 3/5/9) */ if (k === 'AMANAH') { return CONFIG.AMANAH; }
+    var tp = takwimParti(k); if (tp) { return tp; }
     if (!k || k === 'UMNO') { var U = root.MyPolitikUMNO, kh = U && U.takwimKini ? U.takwimKini() : null; if (kh === 'lama') { return CONFIG.LAMA; } if (kh) { return takwimKhas(kh); } }      // v13.5: simpanan lama di tengah musim / musim pemilihan khas (dicache)
     return CONFIG;
   }
@@ -188,12 +205,14 @@
      3. TETINGKAP MESYUARAT / PENGUNDIAN
      ------------------------------------------------------------------------ */
   /** { mula, tamat, nama, status:'belum_tiba'|'dibuka'|'tamat', label:'Bulan 4-6' } */
+  /** v16.17: bulan 6 sebenar dalam takwim 6/8/11 (Amanah, BERSATU, PEJUANG) ditulis '6 (Jun)' supaya js/parti.js tidak menukarnya kepada bulan 8 (bulan 6 UMNO). */
+  function bulanTeks(n) { var T = takwimSet(); return Number(n) === 6 && (T.amanah || T === CONFIG.PEJUANG) ? '6 (Jun)' : String(n); }
   function getTetingkap(peringkat, bulan) {
     var t = takwimSet().TETINGKAP[normPeringkat(peringkat)];
     if (!t) { return null; }
     bulan = sah(bulan === undefined ? getBulan() : bulan);
     return {
-      mula: t.mula, tamat: t.tamat, nama: t.nama, label: t.mula === t.tamat ? 'Bulan ' + t.mula : 'Bulan ' + t.mula + '-' + t.tamat,   // v14.60: elak "Bulan 6-6"
+      mula: t.mula, tamat: t.tamat, nama: t.nama, label: t.mula === t.tamat ? 'Bulan ' + bulanTeks(t.mula) : 'Bulan ' + t.mula + '-' + t.tamat,   // v14.60: elak "Bulan 6-6"
       status: bulan < t.mula ? 'belum_tiba' : (bulan > t.tamat ? 'tamat' : 'dibuka')
     };
   }
@@ -329,6 +348,24 @@
       else if (bulan === 4) { out.push({ jenis: 'fasa_bulan', mesej: 'Bulan 4 (' + nb + '): Mesyuarat & Pemilihan Bahagian dan Sayap dibuka. Hanya bulan ini.' }); }
       else if (bulan === 5) { out.push({ jenis: 'fasa_bulan', mesej: 'Bulan 5 (' + nb + '): Perhimpunan Agung UMNO (PAU) dan Pemilihan Pusat. Hanya bulan ini.' }); }
       else if (bulan === 6) { out.push({ jenis: 'fasa_bulan', mesej: 'Bulan 6 (Jun): Pasca-PAU. Kembali ke akar umbi dan laksana tanggungjawab jawatan anda.' }); }
+    } else if (takwimSet() === CONFIG.PEJUANG) {                                       // v16.17
+      if (bulan === 6) { out.push({ jenis: 'fasa_bulan', mesej: 'Bulan 6 (Jun): Mesyuarat Cawangan dan sayap PEJUANG dibuka. Hanya bulan ini.' }); }
+      else if (bulan === 8) { out.push({ jenis: 'fasa_bulan', mesej: 'Bulan 8 (Ogos): Mesyuarat Bahagian dan sayap PEJUANG dibuka. Hanya bulan ini.' }); }
+      else if (bulan === 11) { out.push({ jenis: 'fasa_bulan', mesej: 'Bulan 11 (November): Perhimpunan Agung Tahunan PEJUANG. Hanya bulan ini.' }); }
+    } else if (takwimSet() === CONFIG.MUDA) {                                          // v16.16
+      if (bulan === 1) { out.push({ jenis: 'fasa_bulan', mesej: 'Bulan 1 (' + nb + ' ' + tahun + '): ' + f.tajuk + '. ' + f.ringkas + '. Bonus +' + Math.round(CONFIG.BONUS_AKAR_UMBI * 100) + '% IP dan sokongan bagi tindakan sehingga bulan 4.' }); }
+      else if (bulan === 5) { out.push({ jenis: 'fasa_bulan', mesej: 'Bulan 5 (Mei): Mesyuarat Bahagian MUDA dibuka kepada semua ahli. Hanya bulan ini.' }); }
+      else if (bulan === 7) { out.push({ jenis: 'fasa_bulan', mesej: 'Bulan 7 (Julai): ' + (muat('MyPolitikElection', 'election.js') && muat('MyPolitikElection', 'election.js').adalahTahunPemilihan(tahun) ? 'Perhimpunan Agung MUDA memilih 25 ahli JKEP. Hanya bulan ini.' : 'Perhimpunan Agung MUDA. Hanya bulan ini.') }); }
+    } else if (takwimSet() === CONFIG.BERSAMA) {                                       // v16.15
+      if (bulan === 1) { out.push({ jenis: 'fasa_bulan', mesej: 'Bulan 1 (' + nb + ' ' + tahun + '): ' + f.tajuk + '. ' + f.ringkas + '. Bonus +' + Math.round(CONFIG.BONUS_AKAR_UMBI * 100) + '% IP dan sokongan bagi tindakan sehingga bulan 6.' }); }
+      else if (bulan === 7) { out.push({ jenis: 'fasa_bulan', mesej: 'Bulan 7 (Julai): ' + (muat('MyPolitikElection', 'election.js') && muat('MyPolitikElection', 'election.js').adalahTahunPemilihan(tahun) ? 'Konvensyen BERSAMA dan undi digital semua ahli. Hanya bulan ini.' : 'Konvensyen BERSAMA. Hanya bulan ini.') }); }
+      else if (bulan === 8) { out.push({ jenis: 'fasa_bulan', mesej: 'Bulan 8 (Ogos): Selepas Konvensyen. Teruskan tugasan Kancil dan laksana tanggungjawab jawatan anda.' }); }
+    } else if (takwimSet() === CONFIG.PSM) {                                           // v14.96: PSM (bulan sudah dalam bulan PSM; (Julai) dilindungi daripada penukaran js/parti.js)
+      if (bulan === 1) { out.push({ jenis: 'fasa_bulan', mesej: 'Bulan 1 (' + nb + ' ' + tahun + '): ' + f.tajuk + '. ' + f.ringkas + '. Bonus +' + Math.round(CONFIG.BONUS_AKAR_UMBI * 100) + '% IP dan sokongan bagi tindakan sehingga bulan 2.' }); }
+      else if (bulan === 3) { out.push({ jenis: 'fasa_bulan', mesej: 'Bulan 3 (' + nb + '): Musim Mesyuarat & Pemilihan Cawangan dan Sayap dibuka. Hanya bulan ini.' }); }
+      else if (bulan === 5) { out.push({ jenis: 'fasa_bulan', mesej: 'Bulan 5 (' + nb + '): Mesyuarat & Pemilihan Bahagian dan Sayap dibuka. Hanya bulan ini.' }); }
+      else if (bulan === 7) { out.push({ jenis: 'fasa_bulan', mesej: 'Bulan 7 (Julai): Perhimpunan Agung UMNO (PAU) dan Pemilihan Pusat. Hanya bulan ini.' }); }
+      else if (bulan === 8) { out.push({ jenis: 'fasa_bulan', mesej: 'Bulan 8 (Ogos): Pasca-PAU. Kembali ke akar umbi dan laksana tanggungjawab jawatan anda.' }); }
     } else if (takwimSet() === CONFIG.BERJASA) {                                       // v13.53: BERJASA (bulan sudah dalam bulan BERJASA; (Jun) dilindungi daripada penukaran js/parti.js)
       if (bulan === 1) { out.push({ jenis: 'fasa_bulan', mesej: 'Bulan 1 (' + nb + ' ' + tahun + '): ' + f.tajuk + '. ' + f.ringkas + '. Bonus +' + Math.round(CONFIG.BONUS_AKAR_UMBI * 100) + '% IP dan sokongan bagi tindakan sehingga bulan 2. Mandat perwakilan tahun lalu telah tamat; bertanding semula di Cawangan (bulan 3).' }); }
       else if (bulan === 3) { out.push({ jenis: 'fasa_bulan', mesej: 'Bulan 3 (' + nb + '): Musim Mesyuarat & Pemilihan Cawangan dan Sayap dibuka. Hanya bulan ini.' }); }
@@ -443,16 +480,38 @@
    * Pulangan: { ok, bulanLama, tahunLama, bulan, tahun, tahunBaharu, fasa, regenerasi, perubahan,
    *             peristiwa:[{jenis,mesej}], mesej, profil } atau { ok:false, kod, ralat }
    */
+  /** v14.86 (maklum balas pemain, baris 71: "Tunai 132,000 + pendapatan 10,000 = 138,000?"): pendapatan dalam pratonton ialah anggaran
+      sebelum perbelanjaan / peristiwa bulanan lain. Pulang penyata sebenar: awal, pendapatan, butiran (log bulan ini), lain-lain, akhir. */
+  function penyesuaianTunai(asal, akhir, rg, logAtas) {
+    if (!asal || !akhir) { return null; }
+    var baru = [], L = akhir.log || [];
+    for (var i = 0; i < L.length; i++) { if (logAtas && L[i].masa === logAtas.masa && L[i].tindakan === logAtas.tindakan && L[i].nama === logAtas.nama) { break; } baru.push(L[i]); }
+    var pendapatan = 0, kump = {}, urut = [];
+    baru.forEach(function (e) {
+      var m = e.perubahan && Number(e.perubahan.myr) || 0; if (!m) { return; }
+      if (e.tindakan === 'regenerasi') { pendapatan += m; return; }
+      var n = String(e.nama || e.tindakan || 'Lain-lain').slice(0, 60); if (!(n in kump)) { kump[n] = 0; urut.push(n); } kump[n] += m;
+    });
+    if (!pendapatan) { pendapatan = Number(rg && rg.myr) || 0; }
+    var jum = (Number(akhir.myr) || 0) - (Number(asal.myr) || 0), butiran = urut.map(function (n) { return { nama: n, myr: Math.round(kump[n]) }; }).filter(function (x) { return x.myr; });
+    var lain = Math.round(jum - pendapatan - butiran.reduce(function (a, x) { return a + x.myr; }, 0));
+    var lainP = lain + butiran.slice(4).reduce(function (a, x) { return a + x.myr; }, 0);
+    var f = function (n) { return (n < 0 ? '−' : '+') + 'RM ' + Math.abs(Math.round(n)).toLocaleString('en'); };
+    var mesej = !butiran.length && !lain ? '' : '💵 Tunai: RM ' + Math.round(asal.myr).toLocaleString('en') + ' → RM ' + Math.round(akhir.myr).toLocaleString('en') + ' (pendapatan ' + f(pendapatan) +
+      butiran.slice(0, 4).map(function (x) { return ' · ' + x.nama + ' ' + f(x.myr); }).join('') + (lainP ? ' · lain-lain ' + f(lainP) : '') + ').';
+    return { awal: asal.myr, akhir: akhir.myr, pendapatan: pendapatan, butiran: butiran, lain: lain, mesej: mesej };
+  }
   function majuBulan() {
     var p = S && S.loadPlayer();
     if (!p) { return gagal('tiada_profil', 'Tiada profil pemain.'); }
     if (p.tamat) { return gagal('kerjaya_tamat', 'Kerjaya anda telah tamat. Mulakan permainan baharu.'); }     // v5.0
     if (p.harta && p.harta.menunggu) { return gagal('harta_menunggu', 'Jawab Pengisytiharan Harta SPRM yang wajib dahulu (tab Harta).'); }   // v8.13
     if ((p.pru && p.pru.aktif) || (p.prk && p.prk.aktif)) { return gagal('pru_aktif', 'Pilihan raya sedang berlangsung. Selesaikan pencalonan, kempen dan keputusan dahulu.'); }     // v7.3
-    var asal = snapshot(p), bulanLama = sah(p.bulan), tahunLama = p.tahun, peristiwa = [];
+    var asal = snapshot(p), bulanLama = sah(p.bulan), tahunLama = p.tahun, peristiwa = [], logAtas = (p.log || [])[0] || null;   // v14.86: penyesuaian tunai
 
     peristiwa = peristiwa.concat(tutupMusim(p));
     p = S.loadPlayer();
+    var BRm = muat('MyPolitikBerita', 'berita.js'), edisi = null; try { edisi = BRm ? BRm.susun(p) : null; } catch (eB) { edisi = null; }   // v16.10: akhbar bulan yang tamat
     var tahunBaharu = bulanLama >= 12, bulan = tahunBaharu ? 1 : bulanLama + 1, tahun = tahunBaharu ? tahunLama + 1 : tahunLama;
     var rg = regenerasi(p), E = muat('MyPolitikElection', 'election.js'), r;
 
@@ -490,6 +549,16 @@
     if (GRm && GRm.prosesBulan) { peristiwa = peristiwa.concat(GRm.prosesBulan().peristiwa || []); }
     var BJm = muat('MyPolitikBERJASA', 'berjasa.js');                                          // v13.53: BERJASA (Parti Kecil: Kekuatan Parti, had umur ANGKASA)
     if (BJm && BJm.prosesBulan) { peristiwa = peristiwa.concat(BJm.prosesBulan().peristiwa || []); }
+    var PSd = muat('MyPolitikPartiSendiri', 'parti-sendiri.js');                                // v16.11: parti pemain sendiri (ROS, Kekuatan)
+    if (PSd && PSd.prosesBulan) { peristiwa = peristiwa.concat(PSd.prosesBulan().peristiwa || []); }
+    var PJm = muat('MyPolitikPejuang', 'pejuang.js');                                          // v16.17: PEJUANG
+    if (PJm && PJm.prosesBulan) { peristiwa = peristiwa.concat(PJm.prosesBulan().peristiwa || []); }
+    var MUm = muat('MyPolitikMuda', 'muda.js');                                                // v16.16: MUDA
+    if (MUm && MUm.prosesBulan) { peristiwa = peristiwa.concat(MUm.prosesBulan().peristiwa || []); }
+    var BSm = muat('MyPolitikBersama', 'bersama.js');                                          // v16.15: BERSAMA
+    if (BSm && BSm.prosesBulan) { peristiwa = peristiwa.concat(BSm.prosesBulan().peristiwa || []); }
+    var PSMm = muat('MyPolitikPSM', 'psm.js');                                                 // v14.96: PSM (Parti Kecil)
+    if (PSMm && PSMm.prosesBulan) { peristiwa = peristiwa.concat(PSMm.prosesBulan().peristiwa || []); }
     var PPPm = muat('MyPolitikPPP', 'ppp.js');                                                 // v13.8: PPP (Tuntut Kerusi BN, krisis kepimpinan & ROS)
     if (PPPm && PPPm.prosesBulan) { peristiwa = peristiwa.concat(PPPm.prosesBulan().peristiwa || []); }
     var MICm = muat('MyPolitikMIC', 'mic.js');                                                 // v13.3: peraturan khas MIC
@@ -498,6 +567,8 @@
     if (UMm && UMm.prosesBulan) { peristiwa = peristiwa.concat(UMm.prosesBulan().peristiwa || []); }
     var PASm = muat('MyPolitikPAS', 'pas.js');                                                 // v13.31: PAS (sokongan perwakilan Kawasan)
     if (PASm && PASm.prosesBulan) { peristiwa = peristiwa.concat(PASm.prosesBulan().peristiwa || []); }
+    var DHm = muat('MyPolitikDHPP', 'dhpp.js');                                                // v14.91: DHPP (keahlian, pemilihan, Muktamar, peristiwa)
+    if (DHm && DHm.prosesBulan) { peristiwa = peristiwa.concat(DHm.prosesBulan().peristiwa || []); }
     var PKRm = muat('MyPolitikPKR', 'pkr.js');                                                 // v13.34: PKR (sokongan perwakilan Cabang)
     if (PKRm && PKRm.prosesBulan) { peristiwa = peristiwa.concat(PKRm.prosesBulan().peristiwa || []); }
     var BSm = muat('MyPolitikBersatu', 'bersatu.js');                                         // v13.89: BERSATU (Kesepaduan PN, penggal Presiden)
@@ -549,6 +620,8 @@
     if (KKW && KKW.prosesBulan) { peristiwa = peristiwa.concat(KKW.prosesBulan().peristiwa || []); }
     var PMO = muat('MyPolitikPM', 'pm.js');                                                      // v13.75: Pejabat Perdana Menteri (sebelum Dewan Rakyat)
     if (PMO && PMO.prosesBulan) { peristiwa = peristiwa.concat(PMO.prosesBulan().peristiwa || []); }
+    var KNg = muat('MyPolitikKrisisNegara', 'krisis-negara.js');                                 // v16.33: Krisis Negara (selepas pm.js)
+    if (KNg) { peristiwa = peristiwa.concat(KNg.prosesBulan().peristiwa || []); }
     var PPM = muat('MyPolitikPejabatPM', 'pejabat-pm.js');                                       // v14.36: Istana, negeri, KPI menteri (selepas pm.js)
     if (PPM && PPM.prosesBulan) { peristiwa = peristiwa.concat(PPM.prosesBulan().peristiwa || []); }
     var TPMm = muat('MyPolitikTPM', 'tpm.js');                                                   // v14.37: Pejabat TPM (portfolio rangkap, acara Pemangku PM)
@@ -568,6 +641,10 @@
     if (HRT && HRT.prosesBulan) { peristiwa = peristiwa.concat(HRT.prosesBulan().peristiwa || []); }
     var KWG = muat('MyPolitikKewangan', 'kewangan.js');                                         // v14.39: bank, saham, pendapatan tambahan
     if (KWG && KWG.prosesBulan) { peristiwa = peristiwa.concat(KWG.prosesBulan().peristiwa || []); }
+    var RZB = muat('MyPolitikRizab', 'rizab.js');                                               // v14.92: dana rizab (Laporan Ketua Audit Negara, pemberi maklumat)
+    if (RZB && RZB.prosesBulan) { peristiwa = peristiwa.concat(RZB.prosesBulan().peristiwa || []); }
+    var PRN8 = muat('MyPolitikPrestasi', 'prestasi.js');                                        // v16.08: Prestasi Negeri (petunjuk, projek mega, KPI)
+    if (PRN8 && PRN8.prosesBulan) { peristiwa = peristiwa.concat(PRN8.prosesBulan().peristiwa || []); }
     var SPR = muat('MyPolitikSPRM', 'sprm.js');                                                 // v14.40: rasuah besar, siasatan SPRM, mahkamah, penjara
     if (SPR && SPR.prosesBulan) { peristiwa = peristiwa.concat(SPR.prosesBulan().peristiwa || []); }
     var RWY = muat('MyPolitikRiwayat', 'riwayat.js');                                           // v14.41: riwayat kerjaya (penanda untuk Rumusan Kerjaya)
@@ -600,6 +677,8 @@
     if (FBN && FBN.prosesBulan) { peristiwa = peristiwa.concat(FBN.prosesBulan().peristiwa || []); }
     var MS2 = muat('MyPolitikMesyuarat2', 'mesyuarat2.js');                                    // v14.79: resolusi, mesyuarat AJK bulanan, usul tidak percaya
     if (MS2 && MS2.prosesBulan) { peristiwa = peristiwa.concat(MS2.prosesBulan().peristiwa || []); }
+    var PPN = muat('MyPolitikPopulariti', 'populariti.js');                                     // v14.88: Populariti Parti (hanyut, Tadbir Urus, skandal)
+    if (PPN && PPN.prosesBulan) { PPN.prosesBulan(); }
     var LLN = muat('MyPolitikLaluan', 'laluan.js');                                              // v14.84: krisis majoriti tengah penggal (Akuan Berkanun)
     if (LLN && LLN.prosesBulan) { peristiwa = peristiwa.concat(LLN.prosesBulan().peristiwa || []); }
     var PDK = muat('MyPolitikPendidikan', 'pendidikan.js');                                    // v13.13: pengajian separuh masa & Doktor Kehormat
@@ -617,10 +696,32 @@
     if (SLm && SLm.prosesBulan) { peristiwa = peristiwa.concat(SLm.prosesBulan().peristiwa || []); }
     var SNm = muat('MyPolitikSenat', 'senat.js');                                              // v14.21: Senator Dewan Negara
     if (SNm && SNm.prosesBulan) { peristiwa = peristiwa.concat(SNm.prosesBulan().peristiwa || []); }
+    var SOSm = muat('MyPolitikSosial', 'sosial.js');                                            // v14.95: media sosial (pengikut, pengurus)
+    if (SOSm && SOSm.prosesBulan) { peristiwa = peristiwa.concat(SOSm.prosesBulan().peristiwa || []); }
+    var BBm = muat('MyPolitikBebas', 'bebas.js');                                              // v15.17: wakil Bebas (mesra kerajaan / pembangkang)
+    if (BBm && BBm.prosesBulan) { peristiwa = peristiwa.concat(BBm.prosesBulan().peristiwa || []); }
+    var BDm = muat('MyPolitikBadan', 'badan.js');                                              // v15.04: Badan UMNO (UMNOSiswa, KULN, Majlis Ulama, lantikan Presiden)
+    if (BDm && BDm.prosesBulan) { peristiwa = peristiwa.concat(BDm.prosesBulan().peristiwa || []); }
+    var VTm = muat('MyPolitikVeteran', 'veteran.js');                                          // v15.03: Veteran UMNO (pemilihan Bahagian / Konvensyen, kesan bulanan)
+    if (VTm && VTm.prosesBulan) { peristiwa = peristiwa.concat(VTm.prosesBulan().peristiwa || []); }
+    var GPLm = muat('MyPolitikGPSParlimen', 'gps-parlimen.js');                               // v16.34: parti GPS di Parlimen
+    var KPTm = muat('MyPolitikKewanganParti', 'kewangan-parti.js'); if (KPTm) { peristiwa = peristiwa.concat(KPTm.prosesBulan().peristiwa || []); }   // v16.37: dana parti
+    var KHm = muat('MyPolitikKhidmat', 'pejabat-khidmat.js'); if (KHm) { peristiwa = peristiwa.concat(KHm.prosesBulan().peristiwa || []); }   // v16.41
+    var TKm = muat('MyPolitikTukarKerajaan', 'tukar-kerajaan.js'); if (TKm) { peristiwa = peristiwa.concat(TKm.prosesBulan().peristiwa || []); }   // v16.38
+    if (GPLm) { peristiwa = peristiwa.concat(GPLm.prosesBulan().peristiwa || []); }
+    var PTRm = muat('MyPolitikPutaran', 'putaran.js');                                         // v14.94: putaran pemimpin sayap (NPC)
+    if (PTRm && PTRm.prosesBulan) { peristiwa = peristiwa.concat(PTRm.prosesBulan().peristiwa || []); }
+    var KRBm = muat('MyPolitikKerabat', 'kerabat.js');                                         // v14.93: Kerabat Diraja (skandal → Hubungan Istana)
+    if (KRBm && KRBm.prosesBulan) { peristiwa = peristiwa.concat(KRBm.prosesBulan().peristiwa || []); }
     var KLm = muat('MyPolitikKeluarga', 'keluarga.js');                                        // v14.18: Keluarga dan Dinasti Politik
     if (KLm && KLm.prosesBulan) { peristiwa = peristiwa.concat(KLm.prosesBulan({ apAkhir: asal.ap }).peristiwa || []); }   // v14.64: AP habis pada akhir bulan menjejaskan Keharmonian
     var GKm = muat('MyPolitikGerakan', 'gerakan.js');                                          // v14.10: Gerakan Parti Negeri (susut bonus)
     if (GKm && GKm.prosesBulan) { peristiwa = peristiwa.concat(GKm.prosesBulan().peristiwa || []); }
+    var MJm = muat('MyPolitikMeja', 'meja.js');                             // v16.26: janji gabungan
+    if (MJm && MJm.prosesBulan) { peristiwa = peristiwa.concat(MJm.prosesBulan().peristiwa || []); }
+    ['MyPolitikPegawai|pegawai.js', 'MyPolitikKeluargaPilihan|keluarga-pilihan.js'].forEach(function (z) { var q = z.split('|'), M = muat(q[0], q[1]); if (M && M.prosesBulan) { peristiwa = peristiwa.concat(M.prosesBulan().peristiwa || []); } });   // v16.29
+    var PGm = muat('MyPolitikPemerintah', 'pemerintah.js');                      // v16.27: rekod PM dan MB
+    if (PGm) { PGm.prosesBulan(); }
     var SKm = muat('MyPolitikSokong', 'sokong.js');                                           // v14.8: sokong calon pertandingan lain
     if (SKm && SKm.prosesBulan) { peristiwa = peristiwa.concat(SKm.prosesBulan().peristiwa || []); }
     var PRK = muat('MyPolitikPRK', 'prk.js');                                                   // v7.6: sentimen nasional & PRK pertengahan penggal
@@ -628,10 +729,12 @@
 
     var PDN = muat('MyPolitikPendapatan', 'pendapatan.js');                                 // v14.42: rekod pendapatan sebenar bulan yang tamat (hujung, selepas semua aliran)
     if (PDN && PDN.tutupBulan) { PDN.tutupBulan({ bulan: bulanLama, tahun: tahunLama }); }
+    if (edisi) { BRm.terbit(edisi); }                                                            // v16.10
     peristiwa = peristiwa.concat(mesejMasuk(bulan, tahun, tahunBaharu));
-    var akhir = S.loadPlayer();
+    var akhir = S.loadPlayer(), tunai = penyesuaianTunai(asal, akhir, rg, logAtas);
+    if (tunai && tunai.mesej) { peristiwa.push({ jenis: 'tunai', mesej: tunai.mesej }); }
     return {
-      ok: true, bulanLama: bulanLama, tahunLama: tahunLama, bulan: bulan, tahun: tahun, tahunBaharu: tahunBaharu,
+      ok: true, tunai: tunai, bulanLama: bulanLama, tahunLama: tahunLama, bulan: bulan, tahun: tahun, tahunBaharu: tahunBaharu,
       fasa: getFasa(bulan), regenerasi: rg,
       perubahan: { ip: akhir.ip - asal.ip, myr: akhir.myr - asal.myr, ap: akhir.ap - asal.ap, reputasi: akhir.reputasi - asal.reputasi },
       peristiwa: peristiwa,
@@ -646,7 +749,7 @@
     apTetapan: apTetapan,
     getBulan: getBulan,
     getFasa: getFasa,
-    getTetingkap: getTetingkap,
+    bulanTeks: bulanTeks, getTetingkap: getTetingkap,
     statusTetingkap: statusTetingkap,
     peringkatDipegang: peringkatDipegang,
     pendapatanBulanan: pendapatanBulanan,
@@ -655,6 +758,7 @@
     getTakwim: getTakwim,
     takwimSet: takwimSet,
     takwimKhas: takwimKhas,
+    takwimParti: takwimParti,
     pratonton: pratonton,
     majuBulan: majuBulan
   };

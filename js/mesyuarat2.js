@@ -219,6 +219,12 @@
     hasil.sorakan = sorakan; hasil.mesej = '🎙️ Sorakan dewan ' + sorakan + ' (' + teks.join(', ') + '). ' + hasil.mesej;
     return hasil;
   }
+  /** v16.31: hasil mini game. Bahagian: skor perbahasan (null = langkau) menjadi pengaruh. PAU: bilangan blok menyokong menentukan undi (null = undian biasa). */
+  function bahasMini(peringkat, usulId, peranan, pendirian, skor, o) {
+    var p = S().loadPlayer(), x = p ? cariUsul(p, peringkat, usulId) : { ralat: 'Tiada profil.' }, MG = modul('MyPolitikMini', 'mini-game.js'), b = {}, hasil; if (x.ralat) { return gagal(x.ralat); } if (!MG || (peranan !== 'pembahas' && peranan !== 'pembawa')) { return gagal('Peranan tidak sah.'); }
+    if (peringkat === 'pau') { if (pendirian !== 'sokong') { return gagal('Pendirian tidak sah.'); } if (skor != null) { b.sokonganTetap = MG.sokonganBlok(clamp(Number(skor) || 0, 0, 6), rngO(o)); } } else { b.bonusBahas = MG.bonusDebat(skor == null ? null : Number(skor) || 0); }
+    b.rng = o && o.rng; hasil = M().pilihPeranan(peringkat, usulId, peranan, pendirian, b); return hasil;
+  }
   /* ---------- D: pindaan ---------- */
   function adaPindaan(u) { return !!(u && u.jenis === 'usul' && u.status !== 'selesai' && !u.pindaan && (Number(u.penentang) || 0) >= CONFIG.PINDAAN.penentangMin && (Number(u.nilai) || 0) > 0); }
   function jawabPindaan(peringkat, usulId, terima) {
@@ -401,6 +407,6 @@
     };
   }
   return { CONFIG: CONFIG, TERGEMPAR: TERGEMPAR, AGENDA_AJK: AGENDA_AJK, getM2: getM2, pilihanIsu: pilihanIsu, semakDraf: semakDraf, gubalUsul: gubalUsul, cariPenyokong: cariPenyokong, sisipAgenda: sisipAgenda,
-    lobi: lobi, sediaBahas: sediaBahas, bahas: bahas, adaPindaan: adaPindaan, jawabPindaan: jawabPindaan, ubahSuai: ubahSuai, selepasTutup: selepasTutup, pantau: pantau,
+    lobi: lobi, sediaBahas: sediaBahas, bahas: bahas, bahasMini: bahasMini, adaPindaan: adaPindaan, jawabPindaan: jawabPindaan, ubahSuai: ubahSuai, selepasTutup: selepasTutup, pantau: pantau,
     jawabAJK: jawabAJK, kumpulTandatangan: kumpulTandatangan, egm: egm, jawabSasaran: jawabSasaran, prosesBulan: prosesBulan, ringkasan: ringkasan, sasaranTP: sasaranTP, bonusPemilihan: bonusPemilihan };
 });

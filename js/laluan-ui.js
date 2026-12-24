@@ -92,7 +92,7 @@
   var st = W.document.createElement('style');
   st.textContent = '.ll-kad{border:2px solid var(--line,#111);border-radius:10px;padding:6px 8px;margin:8px 0}.ll-h{font-weight:800;font-size:.85rem;margin:0 0 4px}' +
     '.ll-t{width:100%;border-collapse:collapse;font-size:.8rem}.ll-t td,.ll-t th{border-bottom:1px dashed #bbb;padding:3px 4px;text-align:left}.ll-t .r{text-align:right}.ll-t tr.is-anda{background:rgba(245,180,0,.18)}' +
-    '.ll-tag{display:inline-block;border:1.5px solid currentColor;border-radius:999px;padding:0 6px;font-size:.7rem;font-weight:700;margin:1px 0}.neg{color:#b3261e}' +
+    '.ll-tag{display:inline-block;border:1.5px solid currentColor;border-radius:10px;padding:0 6px;line-height:1.35;font-size:.7rem;font-weight:700;margin:1px 0}.neg{color:#b3261e}' +
     '.ll-bar{display:flex;height:20px;border:2px solid var(--line,#111);border-radius:6px;overflow:hidden;font-size:.68rem;font-weight:800;background:#ddd;margin:6px 0 2px}.ll-bar span{display:flex;align-items:center;justify-content:center;color:#fff;white-space:nowrap;overflow:hidden}' +
     '.ll-langkah{display:flex;gap:4px;margin:6px 0}.ll-langkah span{flex:1;text-align:center;border:2px solid var(--line,#111);border-radius:8px;font-size:.72rem;padding:3px}.ll-langkah .is-on{background:#F2B705;color:#111}.ll-kos{font-size:.75rem;opacity:.8}';
   W.document.head.appendChild(st);

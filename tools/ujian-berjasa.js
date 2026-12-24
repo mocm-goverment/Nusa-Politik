@@ -28,7 +28,7 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   await pg.click('[data-gab="LAIN"]'); await pg.waitForTimeout(300);
   const ln = await pg.evaluate(() => { const p = document.querySelector('#gab-lain'); return p && !p.hidden ? p.textContent : ''; });
   semak(/BERJASA/.test(ln) && /tanpa gabungan/.test(ln), 'panel Lain-lain: ' + ln.slice(0, 120));
-  semak(await pg.$$eval('#gab-lain img, [data-gab="LAIN"] img', (l) => l.length === 3 && l.every((i) => i.complete && i.naturalWidth > 0)), 'logo BERJASA dimuat');
+  semak(await pg.$$eval('#gab-lain img, [data-gab="LAIN"] img', (l) => l.length === 6 && l.every((i) => i.complete && i.naturalWidth > 0)), 'logo BERJASA dimuat (v14.96: + PSM)');
   await pg.click('#gab-lain .poster__chip[data-parti="BERJASA"]'); await pg.waitForTimeout(2500);
   semak(await pg.$eval('#s-parti', (x) => x.value) === 'BERJASA', 'cip BERJASA terus ke pendaftaran BERJASA');
   semak(/tanpa gabungan/.test(await pg.textContent('#h-parti')), 'nota BERJASA pada skrin pendaftaran');
@@ -55,7 +55,7 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   await pg.getByText('Terus main').click().catch(() => {}); await pg.waitForTimeout(300);
   semak((await pg.getAttribute('.brand__img', 'src')).indexOf('logo-berjasa') >= 0, 'logo BERJASA pada dashboard');
   await pg.evaluate(() => { MyPolitikSave.applyEffects({}, { kiraTindakan: false, patch: { ap: 10, myr: 20000 } }); NusaUI.render(); });
-  await pg.click('[data-tab="profil"]'); await pg.waitForTimeout(500);
+  await pg.click('[data-tab="profil"]:visible'); await pg.waitForTimeout(500);
   const pf = await pg.textContent('.bj-kad');
   semak(/Parti Kecil/.test(pf) && /Kekuatan Parti/.test(pf) && /Pakatan pilihan raya/.test(pf) && /Penentu kerajaan/.test(pf), 'kad BERJASA');
   await pg.click('[data-bj="dakwah"]'); await pg.waitForTimeout(400);
@@ -69,7 +69,7 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   await pg.evaluate(() => { const p = MyPolitikSave.loadPlayer(); MyPolitikSave.applyEffects({}, { kiraTindakan: false, patch: { ap: 10,
     pru: Object.assign({}, MyPolitikPRU.getPRU(p), { riwayat: [{ tahun: p.tahun, bulan: p.bulan, jenis: 'PRU' }], status: { jenis: 'MP', kerusi: 'Kota Bharu', kerajaan: false, sejakTahun: p.tahun, sejakBulan: p.bulan }, sejarah: [{ jenis: 'PARLIMEN', kerusi: 'Kota Bharu', hasil: 'menang', majoriti: 820, tahun: p.tahun, bulan: p.bulan }] }),
     kerusiNasional: { tahun: p.tahun, bulan: p.bulan, parti: 2, rakan: 0, pembangkang: 216, bebas: 4, kerajaan: false } } }); NusaUI.render(); });
-  await pg.click('[data-tab="profil"]'); await pg.waitForTimeout(400);
+  await pg.click('[data-tab="profil"]:visible'); await pg.waitForTimeout(400);
   semak(await pg.$$eval('[data-bj^="sokong:"]', (l) => l.length === 3 && l.every((b) => !b.disabled)), 'butang Penentu kerajaan BN / PN / PH aktif');
   const kr = await pg.evaluate(() => { const h = window.NusaPaparan.htmlKerusi(MyPolitikSave.loadPlayer()); const d = document.createElement('div'); d.innerHTML = h; return d.textContent; });
   semak(/BERJASA \(★ parti anda\)/.test(kr) && /Kerajaan Perpaduan/.test(kr) && /Perikatan Nasional/.test(kr), 'kad kerusi BERJASA: ' + kr.slice(0, 200));
@@ -77,7 +77,7 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   await pg.evaluate(() => MyPolitikI18n.setLanguage('EN')); await pg.waitForTimeout(700);
   const bocorSemua = [];
   for (const tab of ['profil', 'tindakan', 'pemilihan', 'mesyuarat', 'dewan']) {
-    await pg.click('[data-tab="' + tab + '"]').catch(() => {}); await pg.waitForTimeout(500);
+    await pg.click('[data-tab="' + tab + '"]:visible').catch(() => {}); await pg.waitForTimeout(500);
     const b = await pg.evaluate(([src, tb]) => { const re = new RegExp(src, 'i'), out = []; const k = document.querySelector('#panel-' + tb); if (!k) { return ['(tiada panel ' + tb + ')']; } const w = document.createTreeWalker(k, 4); let n; while ((n = w.nextNode())) { const t = n.textContent.trim(); const pe = n.parentElement; if (t && re.test(t) && pe && pe.offsetParent !== null && !pe.closest('select')) { out.push(t.slice(0, 120)); } } return out; }, [BM.source, tab]);
     b.forEach((x) => bocorSemua.push(tab + ': ' + x));
   }

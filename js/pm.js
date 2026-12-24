@@ -173,6 +173,20 @@
     return { ok: true, mesej: 'Darurat diisytihar selama ' + D.bulan + ' bulan. Usul Undi Tidak Percaya tidak boleh dikemukakan; populariti ' + D.pop + ', Reputasi ' + D.reputasi + '.' };
   }
 
+  /* ---------- v16.36 (maklum balas baris 134): PM membubarkan Parlimen ---------- */
+  function bolehBubar(p) {
+    var P = modul('MyPolitikPRU', 'pru.js'), pr = P ? P.getPRU(p) : null, m = getPM(p), ini = idx(p); if (!isPrimeMinister(p)) { return 'Hanya Perdana Menteri.'; } if (!pr) { return 'Modul pilihan raya tidak dimuatkan.'; }
+    if (pr.aktif) { return 'Pilihan raya sedang berjalan.'; } if (daruratAktif(p)) { return 'Parlimen tidak boleh dibubarkan semasa darurat.'; }
+    var sejak = (pr.riwayat || []).filter(function (x) { return x && x.jenis !== 'PRN'; }).map(function (x) { return x.tahun * 12 + x.bulan; }).pop() || pr.mulaIdx; if (ini - sejak < 12) { return 'Tunggu sekurang-kurangnya 12 bulan selepas PRU.'; }
+    if (m.bubarIdx && ini - m.bubarIdx < 6) { return 'Istana menolak permohonan lalu. Cuba semula selepas 6 bulan.'; } return '';
+  }
+  function bubarParlimen(o) {
+    var p = S().loadPlayer(), e = bolehBubar(p); if (e) { return { ok: false, ralat: e }; } var m = getPM(p), PPM = modul('MyPolitikPejabatPM', 'pejabat-pm.js'), P = modul('MyPolitikPRU', 'pru.js');
+    if (PPM && PPM.perkenanDarurat && !PPM.perkenanDarurat(p, { rng: rng(o) })) { m.bubarIdx = idx(p); var t = simpan(m, { reputasi: -2 }, { tindakan: 'pm_bubar_tolak', nama: 'Istana menolak pembubaran Parlimen', peringkat: 'ahli' }); return t && t.ok ? { ok: true, jaya: false, mesej: 'Istana tidak memperkenan pembubaran Parlimen. Reputasi −2.' } : { ok: false, ralat: t && t.ralat }; }
+    var pr = P.getPRU(p); if (pr.jenisPBB === 'PRN') { pr.jenisPBB = 'PRU'; S().applyEffects({}, { kiraTindakan: false, patch: { pru: pr } }); }     // Sabah / Sarawak: ini PRU, bukan PRN
+    var r = P.isytihar('pm', o); return r && r.ok ? { ok: true, jaya: true, peristiwa: r.peristiwa, mesej: 'Parlimen dibubarkan. Pilihan raya umum dalam 14 hari.' } : { ok: false, ralat: 'Gagal membubarkan Parlimen.' };
+  }
+
   /* ---------- Bulanan (calendar.js, sebelum dewan.js) ---------- */
   /* ---------- v14.59: rangkap Menteri Kewangan ---------- */
   function rangkapMOF(p) { var k = kab(p); return !!(k.rangkap && k.rangkap.id === 'mof'); }
@@ -194,8 +208,9 @@
     var sas = 20;                                                                       // sasaran krisis
     if (p.kdn && typeof p.kdn.publicOrderMeter === 'number' && p.kdn.publicOrderMeter < 50) { sas += 50 - p.kdn.publicOrderMeter; }
     if (p.mof && typeof p.mof.inflationRate === 'number' && p.mof.inflationRate > 3) { sas += Math.round((p.mof.inflationRate - 3) * 8); }
+    var KNg = modul('MyPolitikKrisisNegara', 'krisis-negara.js'); if (KNg) { sas += KNg.tekanan(p); }   // v16.33: Krisis Negara menggantikan acara krisis rawak
     m.nationalCrisisLevel = clamp(Math.round(m.nationalCrisisLevel + (sas - m.nationalCrisisLevel) * 0.2), 0, 100);
-    if (r() < C.ACARA_PELUANG) { var a = ACARA[Math.floor(r() * ACARA.length)]; m.nationalCrisisLevel = clamp(m.nationalCrisisLevel + C.ACARA_KRISIS, 0, 100); ev.push({ jenis: 'kabinet', mesej: 'Krisis nasional: ' + a + ' (krisis +' + C.ACARA_KRISIS + ').' }); }
+    if (r() < C.ACARA_PELUANG && !KNg) { var a = ACARA[Math.floor(r() * ACARA.length)]; m.nationalCrisisLevel = clamp(m.nationalCrisisLevel + C.ACARA_KRISIS, 0, 100); ev.push({ jenis: 'kabinet', mesej: 'Krisis nasional: ' + a + ' (krisis +' + C.ACARA_KRISIS + ').' }); }
     if (m.nationalCrisisLevel >= C.KRISIS_TINGGI) { d.pop += C.KRISIS_POP; m.cabinetStability = clamp(m.cabinetStability + C.KRISIS_STABIL, 0, 100); }
     if (m.cabinetStability < C.STABIL_RENDAH) { m.goyah += C.GOYAH_TAMBAH; ev.push({ jenis: 'kabinet', mesej: 'Puak dalam kerajaan mula berpaling: ' + C.GOYAH_TAMBAH + ' lagi MP goyah.' }); }
     else if (m.goyah > 0 && m.cabinetStability >= 50) { m.goyah = Math.max(0, m.goyah - 1); }
@@ -230,11 +245,11 @@
       agih: { boleh: ini - m.agihIdx >= C.AGIH.selang, selang: C.AGIH.selang },
       rombak: rb,
       dasar: DASAR.map(function (d) { return { id: d.id, ikon: d.ikon, nama: d.nama, huraian: d.huraian, kesan: d.kesan }; }), dasarBoleh: m.dasarTahun !== (parseInt(p.tahun, 10) || 0),
-      tegasBoleh: m.tegasBulan !== ini, rangkap: { mof: rangkapMOF(p), dipilih: !!kab(p).rangkap, sebab: bolehRangkap(p) }, darurat: { aktif: daruratAktif(p), hingga: m.daruratHingga, boleh: !sbD, sebab: sbD } };
+      tegasBoleh: m.tegasBulan !== ini, rangkap: { mof: rangkapMOF(p), bubar: bolehBubar(p), dipilih: !!kab(p).rangkap, sebab: bolehRangkap(p) }, darurat: { aktif: daruratAktif(p), hingga: m.daruratHingga, boleh: !sbD, sebab: sbD } };
   }
 
   return { CONFIG: CONFIG, BLOK: BLOK, DASAR: DASAR, setRng: function (f) { rngLalai = f || Math.random; },
     getPM: getPM, isPrimeMinister: isPrimeMinister, kerusiBlok: kerusiBlok, majoriti: majoriti, majoritiKurang: majoritiKurang, daruratAktif: daruratAktif,
-    jawabTuntutan: jawabTuntutan, agihPortfolio: agihPortfolio, rombakKabinet: rombakKabinet, umumDasar: umumDasar, langkahTegas: langkahTegas, isytiharDarurat: isytiharDarurat,
+    jawabTuntutan: jawabTuntutan, agihPortfolio: agihPortfolio, rombakKabinet: rombakKabinet, umumDasar: umumDasar, langkahTegas: langkahTegas, bolehBubar: bolehBubar, bubarParlimen: bubarParlimen, isytiharDarurat: isytiharDarurat,
     prosesBulan: prosesBulan, ringkasan: ringkasan, pilihRangkap: pilihRangkap, rangkapMOF: rangkapMOF };
 });

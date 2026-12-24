@@ -21,8 +21,9 @@
     var n = J.nilai(p, pilih), C = J.CONFIG;
     var h = meter('Kecekapan', n.kecekapan + '/100', n.kecekapan, 'Penarafan Tadbir Urus awal ' + n.tadbir) +
       meter('Kesetiaan kepada anda', n.kesetiaan + '/100', n.kesetiaan, 'Tekanan Politik setiap bulan ' + (n.tekananBulanan > 0 ? '+' : '') + n.tekananBulanan) +
-      meter('Kuota rakan gabungan', n.rakan + '/' + C.KUOTA_RAKAN, n.rakan / C.KUOTA_RAKAN * 100, n.rakan >= C.KUOTA_RAKAN ? 'Kuota dipenuhi' : 'Kurang ' + (C.KUOTA_RAKAN - n.rakan) + ': Hubungan Gabungan -' + (C.KUOTA_RAKAN - n.rakan) * C.PENALTI_RAKAN) +
+      meter('Kuota rakan gabungan', n.rakan + '/' + n.kuotaRakan, n.rakan / n.kuotaRakan * 100, n.rakan >= n.kuotaRakan ? 'Kuota dipenuhi' : 'Kurang ' + (n.kuotaRakan - n.rakan) + ': Hubungan Gabungan -' + (n.kuotaRakan - n.rakan) * C.PENALTI_RAKAN) +
       meter('Wakil Sabah dan Sarawak', n.borneo + '/' + C.KUOTA_BORNEO, n.borneo / C.KUOTA_BORNEO * 100, n.borneo >= C.KUOTA_BORNEO ? 'Wakil Borneo mencukupi' : 'Hubungan Gabungan -' + C.PENALTI_BORNEO);
+    if (n.janjiTPM) { h += '<p class="note">' + (n.mungkir ? '⚠️ ' : '🤝 ') + '<span>' + esc('Perjanjian gabungan: jawatan Timbalan PM dijanjikan kepada ' + n.janjiTPM + '.') + '</span>' + (n.mungkir ? ' <span>' + esc('Mungkir janji: Hubungan Gabungan -' + C.MUNGKIR_TPM + '.') + '</span>' : '') + '</p>'; }   // v16.26
     return h;
   }
   /** v13.46: semakan struktur parti (di bawah senarai portfolio). */
@@ -38,10 +39,11 @@
     return h;
   }
   function labelCalon(c) { return (c.jenis === 'anda' ? c.jawatan + ': ' : '') + c.nama + ' · K' + c.kecekapan + ' · S' + c.kesetiaan + (c.pencabar ? ' · Pencabar' : ''); }
-  function pilihan(k, nilaiKini, auto) {
+  function pilihan(k, nilaiKini, auto, nm) {
+    var agama = J.portfolioAgama(nm);   // v16.25
     var kump = [['anda', k.parti], ['rakan', k.rakan], ['borneo', k.borneo]];
     return '<option value="">' + (auto ? 'Automatik' : '— Pilih —') + '</option>' + kump.map(function (g) {
-      return '<optgroup label="' + esc(J.JENIS_LABEL[g[0]]) + '">' + g[1].map(function (c) { return '<option value="' + esc(c.id) + '"' + (nilaiKini === c.id ? ' selected' : '') + '>' + esc(labelCalon(c)) + '</option>'; }).join('') + '</optgroup>';
+      return '<optgroup label="' + esc(J.JENIS_LABEL[g[0]]) + '">' + g[1].filter(function (c) { return !agama || J.orangIslam(c.nama); }).map(function (c) { return '<option value="' + esc(c.id) + '"' + (nilaiKini === c.id ? ' selected' : '') + '>' + esc(labelCalon(c)) + '</option>'; }).join('') + '</optgroup>';
     }).join('');
   }
   function notaTPM(c, n) {
@@ -65,7 +67,7 @@
       return '<label class="jm-port"><span>' + esc(nm) + '</span><select data-jm-port="' + esc(nm) + '">' + pilihan(k, pilih.m[nm], false) + '</select></label>';
     }).join('') + '</fieldset>';
     h += '<details class="jm-slot jm-lain"><summary>Portfolio lain (' + lain.length + ' · pilihan)</summary>' + lain.map(function (nm) {
-      return '<label class="jm-port"><span>' + esc(nm) + '</span><select data-jm-port="' + esc(nm) + '">' + pilihan(k, pilih.m[nm], true) + '</select></label>';
+      return '<label class="jm-port"><span>' + esc(nm) + '</span><select data-jm-port="' + esc(nm) + '">' + pilihan(k, pilih.m[nm], true, nm) + '</select></label>';
     }).join('') + '</details>';
     h += '<div data-jm-semak>' + htmlSemak(p) + '</div></div><div class="jm-imbangan" data-jm-meter>' + htmlMeter(p) + '</div></div>' +
       '<button type="button" class="btn btn--primary btn--block" data-jm="umum">📜 Umumkan Jemaah Menteri</button></section>';
@@ -78,12 +80,7 @@
       var b = J.bolehRombak(p);
       h += '<button type="button" class="btn btn--sm" data-jm="rombak"' + (b.boleh ? '' : ' disabled') + '>🔄 Rombak kabinet (' + J.CONFIG.ROMBAK_AP + ' AP)</button>' + (b.boleh ? '' : ' <small class="note">' + esc(b.sebab) + '</small>');
     }
-    h += '<details class="jm-senarai">'   // v14.19: senarai penuh dilipat (sebelum ini 2,000 px terbuka)
-      + '<summary>Senarai penuh (' + l.length + ' jawatan)</summary><div class="jm-jadual"><table><thead><tr><th>Portfolio</th><th>Menteri</th><th>Timbalan Menteri</th></tr></thead><tbody>' +
-      l.map(function (r) {
-        var m = r.anda ? '<b>Anda</b>' : esc(r.menteri) + ' ' + tag(r.jenis) + (r.jawatanParti ? '<small class="jm-jp">' + esc(r.jawatanParti) + '</small>' : ''), t = r.timbalan === undefined ? '–' : (r.andaT ? '<b>Anda</b>' : esc(r.timbalan) + ' ' + tag(r.jenisT));
-        return '<tr' + (r.anda || r.andaT ? ' class="is-anda"' : '') + '><td>' + esc(r.portfolio) + '</td><td>' + m + '</td><td>' + t + '</td></tr>';
-      }).join('') + '</tbody></table></div></details></section>';
+    h += (W.NusaWakilUI ? W.NusaWakilUI.kabinet(p) : '') + '</section>';   // v16.09: senarai, peta kerusi, 222 kerusi (js/wakil-ui.js)
     return h;
   }
   function kad(p) {
@@ -112,5 +109,5 @@
     if (UI().render) { UI().render(); }
   });
 
-  W.MyPolitikJemaahUI = { kad: kad };
+  W.MyPolitikJemaahUI = { kad: kad, tag: tag };
 })(window);

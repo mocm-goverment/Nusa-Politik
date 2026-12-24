@@ -31,7 +31,7 @@ const gagal = []; const semak = (ok, msg) => { if (!ok) { gagal.push(msg); } };
   await pg.fill('#f-nama', 'Awang Uji'); await pg.fill('#f-umur', '25'); await pg.check('input[name=jantina][value=P]').catch(() => pg.check('input[name=jantina] >> nth=1'));
   const sy = await pg.$$eval('#sayap-grid .sy', (l) => l.map((x) => x.dataset.kod + ':' + (getComputedStyle(x).display === 'none' ? 'x' : 'o') + (x.querySelector('input').disabled ? '-' : '+')).join());
   semak(/puteri:x/.test(sy) && /wanita:o\+/.test(sy), 'sayap PBB: tiada Puteri, Wanita dibuka (' + sy + ')');
-  semak(await pg.$eval('#sayap-grid', (g) => getComputedStyle(g).display === 'grid' && getComputedStyle(g.querySelector('.sy input')).opacity === '0'), 'v13.14: grid sayap bergaya (kad, bukan senarai radio)');
+  semak(await pg.$eval('#sayap-grid', (g) => /^(grid|flex)$/.test(getComputedStyle(g).display) && getComputedStyle(g.querySelector('.sy input')).opacity === '0'), 'v13.14: grid sayap bergaya (kad, bukan senarai radio; v15.00: flex pada telefon)');
   await pg.click('#btn-submit'); await pg.waitForTimeout(3500);
   semak(/dashboard\.html/.test(pg.url()), 'beralih ke dashboard');
   await pg.evaluate(() => { try { MyPolitikTutorial.skip(); } catch (e) { /* abaikan */ } }); await pg.waitForTimeout(400);
@@ -39,8 +39,8 @@ const gagal = []; const semak = (ok, msg) => { if (!ok) { gagal.push(msg); } };
   semak((await pg.getAttribute('.brand__img', 'src')).indexOf('logo-pbb') >= 0, 'logo PBB pada dashboard');
   for (let i = 0; i < 4; i++) { const b = await pg.$('#modal.is-open button'); if (!b) { break; } await b.click(); await pg.waitForTimeout(400); }
   await pg.evaluate(() => { try { MyPolitikTutorial.skip(); } catch (e) { /* abaikan */ } }); await pg.waitForTimeout(400);
-  for (const t of ['tindakan', 'profil', 'pemilihan', 'mesyuarat']) { await pg.click('[data-tab="' + t + '"]'); await pg.waitForTimeout(400); }
-  await pg.click('[data-tab="profil"]'); await pg.waitForTimeout(400);
+  for (const t of ['tindakan', 'profil', 'pemilihan', 'mesyuarat']) { await pg.click('[data-tab="' + t + '"]:visible'); await pg.waitForTimeout(400); }
+  await pg.click('[data-tab="profil"]:visible'); await pg.waitForTimeout(400);
   for (const tb of ['tindakan', 'profil', 'pemilihan', 'mesyuarat']) {
     const tk = await pg.textContent('#panel-' + tb);
     semak(!/\bMKT\b|\bPAU\b|Majlis Kerja Tertinggi/.test(tk), 'istilah PBB: tiada MKT / PAU dalam tab ' + tb + (/\bMKT\b|\bPAU\b|Majlis Kerja Tertinggi/.test(tk) ? ' (' + (tk.match(/.{20}(\bMKT\b|\bPAU\b|Majlis Kerja Tertinggi).{20}/) || [''])[0] + ')' : ''));
@@ -65,12 +65,12 @@ const gagal = []; const semak = (ok, msg) => { if (!ok) { gagal.push(msg); } };
   semak(/Kerusi Parlimen Anda/.test(await pg.textContent('#panel-profil')) && /Pilihan raya seterusnya/.test(await pg.textContent('#panel-profil')), 'kad Kerusi Parlimen Anda dalam tab Profil (v9.4)');
   const pem = await pg.textContent('#panel-profil');
   semak(/Pindah Ranting/.test(pem) && !/belum dibuka/.test(pem) && /Hanya antara Cawangan dan Ranting di Sarawak/.test(pem), 'kad Pindah Cawangan PBB dibuka (v9.5)');
-  await pg.click('[data-tab="peta"]'); await pg.waitForTimeout(4000);
+  await pg.click('[data-tab="peta"]:visible'); await pg.waitForTimeout(4000);
   semak((await pg.$$eval('#peta-host svg path', (p) => p.length)) === 82, 'peta DUN Sarawak (82 kawasan)');
   semak(!/UMNO/.test(await pg.evaluate(() => document.body.innerText)), 'tiada perkataan UMNO tertinggal dalam dashboard PBB');
   /* v11.2: krisis tempatan kelihatan dan boleh diselesaikan di peta Sarawak */
   await pg.evaluate(() => { const S = MyPolitikSave, p = S.loadPlayer(); S.applyEffects({}, { kiraTindakan: false, patch: { jawatanList: (p.jawatanList || []).concat([{ kod: 'ajk_cawangan', jawatan: 'AJK Cawangan', peringkat: 'cawangan', tahun: p.tahun, bulan: p.bulan }]), krisisPeta: null } }); MyPolitikKrisisPeta.prosesBulan({ rng: () => 0 }); });
-  await pg.click('[data-tab="tindakan"]'); await pg.waitForTimeout(300); await pg.click('[data-tab="peta"]'); await pg.waitForTimeout(800);
+  await pg.click('[data-tab="tindakan"]:visible'); await pg.waitForTimeout(300); await pg.click('[data-tab="peta"]:visible'); await pg.waitForTimeout(800);
   await pg.evaluate(() => { const b = document.querySelector('#peta-host [data-act="metrik"][data-v="kekuatan"]'); if (b) { b.click(); } }); await pg.waitForTimeout(500);   // paksa toolbar dilukis semula
   semak((await pg.$$('#peta-host .mpm-krisis [data-act="krisis"]')).length === 1, 'bar krisis tempatan di Peta Pengaruh Sarawak');
   await pg.click('#peta-host .mpm-krisis [data-act="krisis"]'); await pg.waitForTimeout(500); await pg.click('#modal [data-pilih="abai"]'); await pg.waitForTimeout(800);
@@ -87,13 +87,13 @@ const gagal = []; const semak = (ok, msg) => { if (!ok) { gagal.push(msg); } };
   // v13.14: bar kerusi DUN Sarawak berlabel GPS (bukan BN); GPS kalah = pembangkang
   await pg.evaluate(() => { const p = MyPolitikSave.loadPlayer(), pru = MyPolitikPRU.getPRU(p); pru.status = { jenis: 'ADUN', kerusi: 'Uji', sejakTahun: 2026, sejakBulan: 6, kerajaan: false };
     MyPolitikSave.applyEffects({}, { kiraTindakan: false, patch: { pru: pru } }); NusaUI.render(); });
-  await pg.click('[data-tab="dewan"]').catch(() => {}); await pg.waitForTimeout(500);
+  await pg.click('[data-tab="dewan"]:visible').catch(() => {}); await pg.waitForTimeout(500);
   const dw = await pg.evaluate(() => { const b = document.querySelector('.dw-hemi .dw-hemi-leg'); return b ? b.textContent + ' | ' + b.closest('section').textContent : ''; });   // v13.25: carta hemisikal
   semak(/GPS/.test(dw.split(' | ')[0]) && !/\bBN\b/.test(dw.split(' | ')[0]) && /GPS \(pembangkang\) \d+/.test(dw), 'carta kerusi DUN berlabel GPS (' + dw.slice(0, 160) + ')');
   // v13.83: Kabinet Negeri Sarawak (10 Menteri) dalam lobi dan Pejabat Menteri, EN
   const BOC = () => pg.evaluate(() => { const re = /\b(Menteri|Timbalan|dan|Sarawak Minister|Pembangunan|Kerajaan|Perdagangan|Pelancongan|Pendidikan|Wanita|bulan|tindakan)\b/, out = []; document.querySelectorAll('#modal, .exco-tab, .exco-tx').forEach((k) => { const w = document.createTreeWalker(k, 4); let n; while ((n = w.nextNode())) { const t = n.textContent.trim(); if (t && re.test(t)) { out.push(t); } } }); return out; });
   await pg.evaluate(() => { MyPolitikI18n.setLanguage('EN'); MyPolitikSave.applyEffects({}, { kiraTindakan: false, patch: { tahun: 2027, bulan: 1, ip: 300, myr: 50000, ap: 10 } }); MyPolitikKabinet.bukaLobi('DUN'); NusaUI.render(); });
-  await pg.waitForTimeout(600); await pg.click('[data-tab="tindakan"]').catch(() => {}); await pg.waitForTimeout(400);
+  await pg.waitForTimeout(600); await pg.click('[data-tab="tindakan"]:visible').catch(() => {}); await pg.waitForTimeout(400);
   await pg.click('[data-pru="lobi"]').catch(() => {}); await pg.waitForTimeout(600);
   const lb = await pg.textContent('#modal').catch(() => '');
   semak((lb.match(/Sarawak/g) || []).length >= 10 && /Deputy Premier/.test(lb) && /Premier's Department/.test(lb), 'lobi 10 Menteri Sarawak (EN) (' + lb.slice(0, 200) + ')');
@@ -102,7 +102,7 @@ const gagal = []; const semak = (ok, msg) => { if (!ok) { gagal.push(msg); } };
   await pg.click('#modal button[data-pilih="TANGGUH"]').catch(() => {}); await pg.waitForTimeout(400);
   await pg.evaluate(() => { const p = MyPolitikSave.loadPlayer(), k = MyPolitikKabinet.getKabinet(p), d = MyPolitikKabinet.cariPortfolio('sw_wilayah'); Object.assign(k, { hasGovernmentRole: true, roleLevel: 'EXCO_NEGERI', portfolioName: d.nama, portfolioId: d.id, lobi: null, acara: null });
     MyPolitikSave.applyEffects({}, { kiraTindakan: false, patch: { kabinet: k } }); NusaUI.render(); });
-  await pg.click('[data-tab="tindakan"]').catch(() => {}); await pg.waitForTimeout(400);
+  await pg.click('[data-tab="tindakan"]:visible').catch(() => {}); await pg.waitForTimeout(400);
   await pg.click('[data-pru="exco-tab"][data-id="pejabat"]').catch(() => {}); await pg.waitForTimeout(400);
   semak(await pg.$$eval('.exco-tx', (l) => l.length) === 3, 'Pejabat Menteri Sarawak: 3 tindakan');
   const bp = await BOC(); semak(bp.length === 0, 'EN: BM bocor di Pejabat Menteri Sarawak:\n    ' + bp.slice(0, 10).join('\n    '));

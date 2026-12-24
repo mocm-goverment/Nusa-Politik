@@ -27,6 +27,7 @@ const pn=await pg.evaluate(()=>MyPolitikPendapatan.penyata(MyPolitikSave.loadPla
 const nama=pn.kumpulan.reduce((a,k)=>a.concat(k.item.map(i=>i.nama)),[]);
 ['Elaun Ahli Parlimen','Elaun Menteri Penuh','Pendapatan kerjaya','Pengarah syarikat','Royalti buku','Faedah akaun simpanan','Dividen saham','Ansuran pinjaman peribadi','Sewa hartanah','Penyelenggaraan aset','Kos operasi jawatan pusat'].forEach(n=>semak(nama.indexOf(n)>=0||n==='Kos operasi jawatan pusat','penyata tiada '+n+': '+nama.join(', ')));
 semak(await pg.$$eval('.kw-isi .pn-ln',x=>x.length)>=9,'baris penyata Harta › Pendapatan');
+semak(await pg.$$eval('.kw-isi .pn-kotak',x=>x.length)===1&&await pg.$$eval('.kw-isi .pn-dana',x=>x.length)===1,'v15.02: kotak dana bersih & baris Dana di Harta › Pendapatan');
 semak(await pg.$$eval('.kw-isi .pn-bar',x=>x.length)===10,'10 bar sejarah');semak(await pg.$$eval('.kw-isi .pn-bar.is-rugi',x=>x.length)===1,'1 bulan rugi');
 await bocor('.kw-isi','Harta › Pendapatan');
 if(process.env.SHOT){await (await pg.$('.kw-isi')).screenshot({path:process.env.SHOT.replace('.png','-harta.png')});}
@@ -34,15 +35,21 @@ if(process.env.SHOT){await (await pg.$('.kw-isi')).screenshot({path:process.env.
 await pg.evaluate(()=>document.getElementById('btn-tahun').click());await pg.waitForSelector('#modal.is-open .pn-modal',{timeout:5000}).catch(()=>{});
 semak(!!(await pg.$('#modal.is-open .pn-modal[open]')),'penyata dalam tetingkap Teruskan');
 semak(await pg.$$eval('#modal.is-open .pn-ln',x=>x.length)===await pg.$$eval('.kw-isi .pn-ln',x=>x.length),'baris sama dengan Harta › Pendapatan');
-const jum=await pg.$eval('#modal.is-open .kv:has(+ .pn-modal) b',e=>e.textContent).catch(()=>'');semak(jum.replace(/[^0-9]/g,'')===String(Math.abs(pn.bersih)),'jumlah bersih tetingkap = penyata: '+jum+' vs '+pn.bersih);
+const jum=await pg.$eval('#modal.is-open .pn-kotak strong',e=>e.textContent).catch(()=>'');semak(jum.replace(/[^0-9]/g,'')===String(Math.abs(pn.bersih)),'jumlah bersih tetingkap = penyata: '+jum+' vs '+pn.bersih);
+/* v15.02 (baris 83): kotak dana bersih + baki sekarang → selepas */
+const myr0=await pg.evaluate(()=>MyPolitikSave.loadPlayer().myr);
+const kt=await pg.$eval('#modal.is-open .pn-kotak b',e=>e.textContent).catch(()=>'');semak(kt.replace(/[^0-9→]/g,'')===String(Math.round(myr0))+'→'+String(Math.round(myr0+pn.bersih)),'v15.02: tetingkap Dana sekarang → selepas: '+kt);
+semak(!(await pg.$('#modal.is-open .pn-dana')),'v15.02: tetingkap tanpa baris Dana berganda');
 await bocor('#modal.is-open','Tetingkap Teruskan');
 if(process.env.SHOT){await (await pg.$('#modal.is-open .modal__box, #modal.is-open')).screenshot({path:process.env.SHOT.replace('.png','-modal.png')});}
-const m0=await pg.evaluate(()=>MyPolitikSave.loadPlayer().myr);
+const m0=await pg.evaluate(()=>{window.__teks=[];new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.textContent)window.__teks.push(n.textContent);}))).observe(document.body,{childList:true,subtree:true});return MyPolitikSave.loadPlayer().myr;});
 await pg.click('#modal.is-open button.btn--gold');await pg.waitForTimeout(800);
 for(let i=0;i<6;i++){const b=await pg.$('#modal.is-open button');if(!b)break;await b.click();await pg.waitForTimeout(250);}
 const st=await pg.evaluate(()=>{const p=MyPolitikSave.loadPlayer();return {sj:p.pendapatan.sejarah,myr:p.myr,bk:p.pendapatan.bulanKerja};});
 semak(st.sj.length===11&&st.sj[10].b===2&&st.sj[10].t===2027,'bulan 2/2027 direkod: '+JSON.stringify(st.sj.slice(-1)));
+semak(await pg.evaluate(()=>window.__teks.some(t=>/(Dana|Funds) [+−]RM [\d,]+ \(RM/.test(t))),'v15.02: toast menyebut perubahan dana: '+(await pg.evaluate(()=>window.__teks.filter(t=>/RM/.test(t)).slice(0,2).join(' || '))));
 semak(st.sj[10].bersih===st.myr-m0,'bersih sebenar = perubahan dana: '+st.sj[10].bersih+' vs '+(st.myr-m0));
 semak(st.bk===60,'Menteri: bulan bekerja tidak bertambah');
+semak(pn.bersih===st.myr-m0,'v15.02: jangkaan bersih penyata = perubahan dana sebenar: '+pn.bersih+' vs '+(st.myr-m0));
 semak(!err.length,'Ralat JavaScript: '+err.join(' | '));
 await br.close();srv.close();if(gagal.length){console.log('GAGAL:\n - '+gagal.join('\n - '));process.exit(1);}else{console.log('Ujian Pendapatan lulus.');}})();

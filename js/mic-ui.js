@@ -85,7 +85,7 @@
       } else {
         var l = M.lantikanSemasa(p);
         h += kv('Kedekatan dengan Presiden', M.dekat(p) + '%');
-        if (l) { h += kv('Lantikan anda', esc(l.jawatan) + ' · IP +' + l.ip + ' sebulan'); }
+        if (l) { h += kv('Lantikan anda', esc(l.jawatan) + ' · IP +' + NusaIP(l.ip) + ' sebulan'); }
         else {
           h += '<p class="note">Presiden melantik Setiausaha Agung, Bendahari Agung dan Ketua Penerangan daripada CWC (Perkara 49), sehingga 9 ahli CWC (Perkara 46.15) dan Pengerusi Negeri (Perkara 42.3). Peluang ikut kedekatan anda dengan Presiden.</p>';
           C.LANTIKAN.forEach(function (d) {

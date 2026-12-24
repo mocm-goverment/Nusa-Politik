@@ -22,7 +22,7 @@
   var SIFAT = { rajin: '📚 Rajin', memberontak: '🔥 Memberontak', influencer: '📱 Influencer', peramah: '🤝 Peramah' };
   var TAHAP = { kecil: '🍼 Kecil', sekolah: '🏫 Sekolah', universiti: '🎓 Universiti', kerja: '🧰 Bekerja' };
   var KERJAYA = { politik: '🗳️ Politik', profesional: '🩺 Profesional', peniaga: '💼 Peniaga', aktivis: '🤝 Aktivis' };
-  var FOKUS = [['politik', '🗳️ Politik', 'Minat politik +' + C.MASA.minat + ' (umur ' + C.BIMBING.umurMin + '+)'], ['pelajaran', '📚 Pelajaran', 'Pendidikan +' + C.MASA.didik], ['perniagaan', '💼 Perniagaan', 'Laluan Peniaga +1'], ['masyarakat', '🤝 Masyarakat', 'Laluan Aktivis +1']];
+  var FOKUS = [['politik', '🗳️ Politik', 'Minat politik +' + C.MASA.minat + ' (umur ' + C.BIMBING.umurMin + '+)', 'Minat ' + C.DAFTAR.minat + ' membuka pendaftaran sayap parti. Minat 60 pada umur ' + C.KERJAYA_UMUR + ': anak memilih kerjaya politik.'], ['pelajaran', '📚 Pelajaran', 'Pendidikan +' + C.MASA.didik, 'Pendidikan ' + C.UNI.didik + ' pada umur ' + C.UNI.umur + ': anak masuk universiti dan boleh jadi profesional (Reputasi +1).'], ['perniagaan', '💼 Perniagaan', 'Laluan Peniaga +1', 'Umur 12 hingga 22. Pada umur 23 anak boleh jadi peniaga: Dana +RM 5,000.'], ['masyarakat', '🤝 Masyarakat', 'Laluan Aktivis +1', 'Umur 12 hingga 22. Pada umur 23 anak boleh jadi aktivis: Sokongan Akar Umbi +3.']];
   var GAYA = [['sederhana', 'Sederhana'], ['selesa', 'Selesa'], ['mewah', 'Mewah']];
   var KJ_SAUDARA = { kontraktor: '🏗️ Kontraktor', guru: '🍎 Guru', penjawat: '🏢 Penjawat awam', politik: '🗳️ Ahli politik' };
   function tag(t) { return '<span class="kl-tag">' + esc(t) + '</span>'; }
@@ -77,44 +77,69 @@
       h += '<h3 class="kl-h">💍 Pasangan</h3>';
       if (k.pasangan) {
         var gp = k.pasangan.j === 'P' && W.MyPolitikGelaran && W.MyPolitikGelaran.gelaranPasangan ? (W.MyPolitikGelaran.gelaranPasangan(p) + ' ').replace(/^ $/, '') : '';
-        h += baris('<b>' + nm(gp + k.pasangan.nama) + '</b> ' + (k.latar ? tag(k.latar.ikon + ' ' + k.latar.nama) : '') + '<small>' + esc(k.umurPasangan + ' tahun · berkahwin ' + k.pasangan.tahun) + '</small><small>' + latarTeks(k.latarKod) + '</small>', '');
+        h += baris('<b>' + nm(gp + k.pasangan.nama) + '</b> ' + (k.latar ? tag(k.latar.ikon + ' ' + k.latar.nama) : '') + '<small>' + esc(k.umurPasangan + ' tahun · berkahwin ' + k.pasangan.tahun) + '</small><small>' + latarTeks(k.latarKod) + '</small>', K.getK(p).pasangan && !K.getK(p).pasangan.namaDitukar ? btnS('namaPasangan', '✏️ Nama') : '');   // v14.89
         h += baris('<b>🍽️ Makan malam berdua</b><small>' + kesanTeks({ ap: -C.MAKAN.ap, myr: -C.MAKAN.myr, harmoni: C.MAKAN.harmoni }) + ' · <span>sekali sebulan</span></small>', btnS('makan', 'Laksana', k.makan));
         var psg = K.getK(p).pasangan || {};
-        h += baris('<b>🎽 Pasangan dalam parti</b><small>' + (psg.sayap ? '<span>' + esc(K.labelSayap(psg.sayap, p.parti)) + '</span> · <span>' + esc(psg.aras ? (W.MyPolitikJawatan && W.MyPolitikJawatan.cariDef ? (W.MyPolitikJawatan.cariDef(['', 'sayap_ajk_cawangan_', 'sayap_naib_cawangan_', 'sayap_cawangan_', 'sayap_ajk_bahagian_', 'sayap_bahagian_'][psg.aras] + psg.sayap) || {}).jawatan || 'Ahli' : 'Ahli') : 'Ahli') + '</span>' : '<span>Pasangan boleh menyertai sayap parti (1 AP) dan naik jawatan sendiri pada tahun pemilihan.</span>') + '</small>', psg.sayap ? '' : btnS('psayap', 'Sertai sayap', v.semakPasanganSayap));
+        var psgB = psg.sayap ? K.bakiTransisi(p, psg) : 0, psgKe = psgB && W.MyPolitikSayap && W.MyPolitikSayap.cadangan ? W.MyPolitikSayap.cadangan(psg.j, (p.tahun - psg.lahir) + psgB, p.parti) : null;   // v15.14
+        h += baris('<b>🎽 Pasangan dalam parti</b><small>' + (psg.sayap ? '<span>' + esc(psg.sayap === 'utama' ? 'Dewan Induk ' + (p.parti || '') : K.labelSayap(psg.sayap, p.parti)) + '</span> · <span>' + esc(K.jawatanAhli(psg) || 'Ahli') + '</span>' + (psg.bekas ? ' · <span>' + esc('bekas ' + psg.bekas) + '</span>' : '') + (psgB ? ' · <span>' + esc('🔄 beralih ke ' + (psgKe === 'utama' ? 'Dewan Induk' : K.labelSayap(psgKe, p.parti)) + ' dalam ' + psgB + ' tahun') + '</span>' : '') : '<span>Pasangan boleh menyertai sayap parti (1 AP) dan naik jawatan sendiri pada tahun pemilihan.</span>') + '</small>', psg.sayap ? '' : btnS('psayap', 'Sertai sayap', v.semakPasanganSayap));
         if (v.yayasan) { h += baris('<b>🏛️ ' + nm(v.yayasan.nama) + '</b><small><span class="kl-u">Akar Umbi +' + C.YAYASAN.akar + ' setahun</span> · <span class="kl-r">Risiko isu dana yayasan jika Integriti di bawah ' + C.YAYASAN.integriti + '</span></small>', ''); }
         else if (k.kerajaan) { h += baris('<b>🏛️ Yayasan kebajikan pasangan</b><small>' + kesanTeks({ myr: -C.YAYASAN.myr }) + ' · <span class="kl-u">Akar Umbi +' + C.YAYASAN.akar + ' setahun</span> · <span>PM / TPM / MB sahaja</span></small>', btnS('yayasan', 'Tubuhkan', v.semakYayasan)); }
         h += baris('<b>📣 Ajak pasangan berkempen</b><small><span>musim pemilihan parti / kempen PRU</span> · <span class="kl-u">Kekuatan kempen +' + (k.latarKod === 'aktivis' ? C.LATAR.aktivis.kempen : C.KEMPEN_PASANGAN.mata) + '</span> · ' + kesanTeks({ harmoni: C.KEMPEN_PASANGAN.harmoni }) + '</small>', btnS('kempen', 'Laksana', k.kempenPasangan));
       } else {
         var s0 = k.kahwin;
         h += '<p class="note">Berkahwin: umur ' + C.KAHWIN.umurMin + ' hingga ' + C.KAHWIN.umurMaks + ', ' + C.KAHWIN.ap + ' AP, ' + rm(C.KAHWIN.myr) + ', Reputasi +' + C.KAHWIN.reputasi + '. Pilih seorang daripada dua calon.</p><div class="kl-calon">';
-        k.calon.forEach(function (c, i) { var L = C.LATAR[c.latar]; h += '<div><b>' + nm(c.nama) + '</b><br>' + tag(L.ikon + ' ' + L.nama) + '<small>' + esc(c.umur + ' tahun') + '</small><small>' + latarTeks(c.latar) + '</small>' + btnS('kahwin:' + i, '💍 Kahwin', s0.boleh ? null : s0.sebab, 'btn--gold') + '</div>'; });
+        k.calon.forEach(function (c, i) { var L = C.LATAR[c.latar]; h += '<div><b>' + nm(c.nama) + '</b><br>' + tag(L.ikon + ' ' + L.nama) + '<small>' + esc(c.umur + ' tahun') + '</small><small>' + latarTeks(c.latar) + '</small>' + btnS('kahwin:' + i, '💍 Kahwin', s0.boleh ? null : s0.sebab, 'btn--gold') + ' ' + btnS('namaCalon:' + i, '✏️ Nama') + '</div>'; });   // v14.89
         h += '</div>';
         if (k.bekas.length) { h += '<p class="note"><span>Bekas pasangan:</span> ' + nm(k.bekas.map(function (b) { return b.nama; }).join(', ')) + '</p>'; }
       }
       h += '<h3 class="kl-h">🧒 <span>Anak</span> (' + k.anak.length + ')</h3>';
+      if (k.pasangan && K.notaGelaran) { var ngl = K.notaGelaran(p); if (ngl) { h += '<p class="note">' + esc(ngl) + '</p>'; } }   // v16.25
       if (k.anak.length) {
         k.anak.forEach(function (a) {
           var tg = tag(String(a.umur)) + (SIFAT[a.sifat] ? tag(SIFAT[a.sifat]) : '') + (a.kerjaya ? tag(KERJAYA[a.kerjaya]) : a.tahap && TAHAP[a.tahap] ? tag(TAHAP[a.tahap]) : '') + (a.pegawai ? tag('🎖️ Pegawai Khas') : '') + (a.wakil ? tag('🏛️ ADUN ' + a.wakil.kerusi) : '') + (a.calonPRU ? tag('🔁 Calon DUN ' + a.calonPRU.kerusi) : '') + (a.tadah ? tag('⚠️ Parti lawan') : '');
-          var info = (a.sayap ? '<span>' + esc(a.jawatan) + '</span> · <span>' + esc(a.label) + '</span> · ' : (a.umur >= C.DAFTAR.umur ? '<span>belum masuk parti</span> · ' : '')) + '<span>Minat politik ' + a.minat + '</span> · <span>Pendidikan ' + (a.didik || 0) + '</span> · <span>Kesediaan waris ' + a.kesediaan + '</span>';
+          var info = (a.sayap ? '<span>' + esc(a.jawatan) + '</span> · <span>' + esc(a.label) + '</span> · ' + (a.bekas ? '<span>' + esc('bekas ' + a.bekas) + '</span> · ' : '') + (a.bakiTransisi ? '<span>' + esc('🔄 beralih ke ' + (a.keSayap === 'utama' ? 'Dewan Induk' : K.labelSayap(a.keSayap, p.parti)) + ' dalam ' + a.bakiTransisi + ' tahun') + '</span> · ' : '') : (a.umur >= C.DAFTAR.umur ? '<span>belum masuk parti</span> · ' : '')) + '<span>Minat politik ' + a.minat + '</span> · <span>Pendidikan ' + (a.didik || 0) + '</span> · <span>Laluan Peniaga ' + ((a.laluan || {}).perniagaan || 0) + '</span> · <span>Laluan Aktivis ' + ((a.laluan || {}).masyarakat || 0) + '</span> · <span>Kesediaan waris ' + a.kesediaan + '</span>';
           var b = (!a.sayap && a.bolehDaftarUmur ? btn('daftar:' + a.id, 'Daftar parti', a.daftar, 'btn--gold') : '') +
             (a.umur >= C.PEGAWAI.umur ? (a.pegawai ? ' ' + btnS('berhenti:' + a.id, 'Tamatkan Pegawai Khas') : ' ' + btnS('pegawai:' + a.id, 'Lantik Pegawai Khas', a.semakPegawai)) : '') +
             (a.sayap && a.sayap !== 'utama' && a.aras < 5 ? ' ' + (a.sokong ? tag('✓ Disokong') : btnS('sokong:' + a.id, 'Sokong kempen', a.semakSokong)) : '') +
-            (a.sayap && a.aras >= C.SERAH.arasMin && !a.wakil && !a.calonPRU && v.wakil ? ' ' + btnS('serah:' + a.id, '🔁 Serah kerusi', a.semakSerah) : '') +
+            (a.umur >= C.SERAH.umur && !a.wakil && !a.calonPRU && v.wakil ? ' ' + btnS('serah:' + a.id, '🔁 Serah kerusi', a.semakSerah) + (a.tahapSerah !== 'A' ? ' <small class="neg">' + esc(a.tahapSerah === 'C' ? '⚠️ Tiada asas parti: Reputasi ' + C.SERAH.tahap.C.rep + ', peluang dipilih ' + Math.round(C.SERAH.tahap.C.pilih * 100) + '%' : '⚠️ Asas parti rendah: Reputasi ' + C.SERAH.tahap.B.rep + ', peluang dipilih ' + Math.round(C.SERAH.tahap.B.pilih * 100) + '%') + '</small>' : '') : '') +   // v15.12
             (!a.kahwin && a.umur >= C.MENANTU.umur ? ' ' + btnS('jodoh:' + a.id, '💒 Jodohkan', a.semakJodoh) : '') +
-            (a.sifat === 'influencer' && a.umur >= C.DIGITAL.umur && !a.semakDigital ? ' ' + btnS('digital:' + a.id, '📱 Kempen digital', null) : '');
+            (a.sifat === 'influencer' && a.umur >= C.DIGITAL.umur && !a.semakDigital ? ' ' + btnS('digital:' + a.id, '📱 Kempen digital', null) : '') +
+            (a.umur < K.NAMA.umurAnak ? ' ' + btnS('namaAnak:' + a.id, '✏️ Nama') : '');   // v14.89
           var mn = a.menantu ? '<small>💍 <span>Menantu:</span> ' + nm(a.menantu.nama) + ' · <span>' + esc(K.LABEL_MENANTU[a.menantu.jenis] || '') + '</span>' + (a.menantu.besan ? ' · <span>Besan:</span> ' + nm(a.menantu.besan) + ' (' + esc(a.menantu.jawatanBesan) + ')' + (a.menantu.jatuh ? ' · <span class="kl-r">terpalit skandal</span>' : '') : '') + '</small>' : '';
           var cc = a.cucu && a.cucu.length ? '<small>👶 <span>Cucu:</span> ' + a.cucu.map(function (c) { return nm(c.nama.split(/\s+(bin|binti|a\/l|a\/p)\s+/)[0]) + ' (' + c.umur + ')'; }).join(', ') + '</small>' : '';
           h += baris('<b>' + (a.j === 'L' ? '👦 ' : '👧 ') + nm(a.nama) + '</b> ' + tg + '<small>' + info + '</small>' + mn + cc + bar(a.minat), b);
         });
         h += '<div class="kl-ev"><b>👨‍👩‍👧 Masa bersama anak</b> <small>' + kesanTeks({ ap: -C.MASA.ap, harmoni: C.MASA.harmoni }) + ' · <span>sekali sebulan untuk semua anak</span></small><div class="kl-calon kl-fokus">' +
-          FOKUS.map(function (f) { return '<button type="button" class="btn btn--sm' + (f[0] === k.masaFokus ? ' btn--gold' : '') + '" data-kl="masa:' + f[0] + '"' + (k.masa ? ' disabled title="' + esc(k.masa) + '"' : '') + '><b>' + esc(f[1]) + '</b><small>' + esc(f[2]) + '</small></button>'; }).join('') + '</div></div>';
+          FOKUS.map(function (f) { return '<button type="button" class="btn btn--sm' + (f[0] === k.masaFokus ? ' btn--gold' : '') + '" data-kl="masa:' + f[0] + '"' + (k.masa ? ' disabled title="' + esc(k.masa) + '"' : '') + '><b>' + esc(f[1]) + '</b><small>' + esc(f[2]) + '</small><small>' + esc(f[3]) + '</small><small><b>Anak terkesan sekarang: ' + K.bilTerkesan(p, f[0]) + '</b></small></button>'; }).join('') + '</div>' +
+          '<p class="note" style="margin:6px 0 0">Semua pilihan menaikkan Keharmonian keluarga. Minat politik dan Pendidikan juga menaikkan Kesediaan waris untuk Teruskan Dinasti.</p></div>';
         h += '<small class="note">🎓 Pegawai Khas (anak ' + C.PEGAWAI.umur + '+, jawatan kerajaan atau Ketua Bahagian ke atas): AP +' + C.PEGAWAI.ap + ' sebulan, gaji RM ' + rmT(C.PEGAWAI.gaji) + ', risiko nepotisme ' + Math.round(C.PEGAWAI.nepotisme * 100) + '% sebulan. 🎽 Sokong kempen anak (' + C.SOKONG.ap + ' AP, RM ' + rmT(C.SOKONG.myr) + '): peluang naik jawatan sayap +' + Math.round(C.SOKONG.peluang * 100) + '% pada pemilihan seterusnya (' + K.pemilihanSeterusnya(p) + '), risiko nepotisme lebih tinggi.</small>';
-        h += '<small class="note">🔁 Serah kerusi (anda Ahli Parlimen / ADUN; anak AJK Sayap Bahagian ke atas): anak dicadangkan sebagai calon DUN pada PRU akan datang. Kritikan "politik dinasti": Reputasi ' + tanda(C.SERAH.rep) + ', ' + Math.round(C.SERAH.akarRisiko * 100) + '% Akar Umbi ' + tanda(C.SERAH.akar) + '. 💒 Jodohkan (anak ' + C.MENANTU.umur + '+): ' + C.MENANTU.ap + ' AP, RM ' + rmT(C.MENANTU.myr) + '.</small>';
+        h += '<small class="note">🔁 Serah kerusi (anda Ahli Parlimen / ADUN; anak 21+): anak dicadangkan sebagai calon DUN pada PRU akan datang. Kritikan "politik dinasti": AJK Sayap Bahagian ke atas Reputasi ' + tanda(C.SERAH.tahap.A.rep) + ', ahli sayap ' + tanda(C.SERAH.tahap.B.rep) + ', ahli biasa ' + tanda(C.SERAH.tahap.C.rep) + ' (peluang dipilih ' + Math.round(C.SERAH.tahap.C.pilih * 100) + '%). 💒 Jodohkan (anak ' + C.MENANTU.umur + '+): ' + C.MENANTU.ap + ' AP, RM ' + rmT(C.MENANTU.myr) + '.</small>';
       } else if (k.pasangan) { h += '<p class="note">Belum ada anak. Peluang dapat anak setiap Januari.</p>'; }
       h += '<h3 class="kl-h">🧓 Ibu bapa &amp; adik-beradik</h3>';
-      (v.ibubapa || []).forEach(function (o) { h += '<div class="kv"><span>' + esc(o.label) + '</span><b>' + esc(o.hidup ? o.umur + ' tahun' : 'Allahyarham / mendiang (' + o.wafat + ')') + '</b></div>'; });
-      (v.saudara || []).forEach(function (x) { h += '<div class="kv"><span>' + nm(x.nama) + '</span><b>' + esc(KJ_SAUDARA[x.kerjaya] || '') + '</b></div>'; });
-      h += '<p class="note">Adik-beradik guru: sokongan awal kempen PRU +1 setiap seorang (maksimum ' + C.SAUDARA.guruMaks + '). Adik-beradik kontraktor boleh meminta projek (risiko SPRM).</p>';
+      /* v15.11: ibu bapa bernama + tindakan; adik-beradik: hubungan, umur, tindakan ikut kerjaya */
+      var SDc = v.SD || {};
+      (v.ibubapa || []).forEach(function (o) { h += '<div class="kv"><span>' + (o.kod === 'ayah' ? '👴 ' : '👵 ') + '<span>' + esc(o.label) + '</span>' + (o.nama ? ' · <b>' + (o.hidup ? '' : '<span>' + esc(o.gelar || 'Allahyarham') + (o.j === 'P' || o.kod === 'ibu' ? (o.gelar === 'mendiang' ? '' : 'ah') : '') + '</span> ') + nm(o.nama) + '</b>' : '') + '</span><b>' + (o.hidup ? '<span>' + esc(o.umur + ' tahun') + '</span>' + (o.kerjaya ? ' · <span>' + esc(o.kerjaya) + '</span>' : '') : '<span>' + esc(o.wafat ? 'wafat ' + o.wafat : 'telah wafat') + '</span>') + '</b></div>'; });
+      if ((v.ibubapa || []).some(function (o) { return o.hidup; })) {
+        h += '<div class="kl-ev"><div class="kl-calon">' + btnS('ortu:ziarah', '🏡 Ziarah ibu bapa · ' + SDc.ziarah.ap + ' AP', v.semakZiarah) + btnS('ortu:restu', '🤲 Minta restu sebelum PRU · ' + SDc.restu.ap + ' AP', v.semakRestu) + '</div>' +
+          '<small><span>Ziarah (sekali sebulan): Keharmonian +' + SDc.ziarah.harmoni + ', Stres ' + SDc.ziarah.stres + '</span> · <span>Restu (musim kempen PRU): sokongan pengundi +' + SDc.restu.vs + '%, Akar Umbi +' + SDc.restu.akar + '</span></small></div>';
+      }
+      var AKSI_SD = { penjawat: [['maklumat', '📂 Minta maklumat dalaman']], politik: [['kempen', '🤝 Kempen bersama'], ['sokong', '📣 Sokong pencalonan dia']], guru: [['tuisyen', '📚 Program tuisyen kampung']], kontraktor: [['jarak', '🚫 Isytihar jarak']] };
+      var KET_SD = { penjawat: 'Maklumat dalaman: IP +' + NusaIP(SDc.maklumat.ip) + ', Integriti ' + SDc.maklumat.integriti + ', ' + Math.round(SDc.maklumat.bocor * 100) + '% bocor (Imej Awam −' + SDc.maklumat.imej + ', hubungan ' + SDc.maklumat.hub + ').',
+        politik: 'Kempen bersama: sokongan kempen +' + SDc.kempen.vs + '. Sokong pencalonan: ' + Math.round(SDc.sokong.peluang * 100) + '% naik jawatan, risiko nepotisme. Hubungan di bawah ' + SDc.kritik.hub + ': boleh menjadi pengkritik.',
+        guru: 'Tuisyen (sekali setahun): Akar Umbi +' + SDc.tuisyen.akar + ', Sokongan Belia +' + SDc.tuisyen.belia + '. Guru: sokongan awal kempen PRU +1 (maksimum ' + C.SAUDARA.guruMaks + ').',
+        kontraktor: 'Isytihar jarak: Integriti +' + SDc.jarak.integriti + ', tiada lagi permintaan projek kerajaan, hubungan ' + SDc.jarak.hub + '.' };
+      (v.saudara || []).forEach(function (x) {
+        var kap = x.kerjaya === 'politik' && x.aras ? ' (' + x.aras + ')' : '', ak = (AKSI_SD[x.kerjaya] || []).filter(function (a) { return !(a[0] === 'jarak' && x.jarak); });
+        h += '<div class="kl-ev kl-sd"><b><span>' + esc(x.label) + '</span> · ' + nm(x.nama) + '</b> <small><span>' + esc(x.umur + ' tahun') + '</span> · <span>' + esc(KJ_SAUDARA[x.kerjaya] || '') + '</span>' + (kap ? ' <span>' + esc(kap) + '</span>' : '') +
+          (x.pengkritik ? ' · <span class="neg">pengkritik anda</span>' : x.jarak ? ' · <span>jarak diisytiharkan</span>' : '') + ' · <span>' + esc('hubungan ' + x.hub) + '</span></small>' + bar(x.hub) +
+          '<div class="kl-calon">' + btnS('sd:' + x.id + ':jumpa', '☕ Jumpa · ' + SDc.jumpa.ap + ' AP', x.semak.jumpa) + ak.map(function (a) { var C0 = SDc[a[0]] || {}; return btnS('sd:' + x.id + ':' + a[0], a[1] + (C0.ap ? ' · ' + C0.ap + ' AP' : '') + (C0.myr ? ' · RM ' + rmT(C0.myr) : ''), x.semak[a[0]]); }).join('') + '</div>' +
+          (KET_SD[x.kerjaya] ? '<small>' + esc(KET_SD[x.kerjaya]) + '</small>' : '') + '</div>';
+      });
+      if ((v.saudara || []).length) {
+        h += '<div class="kl-ev"><b>🎉 <span>Rumah terbuka ' + esc(v.perayaan || 'Hari Raya') + '</span></b> <small><span>' + SDc.terbuka.ap + ' AP · RM ' + rmT(SDc.terbuka.myr) + ' · sekali setahun</span></small><div class="kl-calon">' + btnS('ortu:terbuka', '🎉 Adakan rumah terbuka', v.semakTerbuka) + '</div>' +
+          '<small><span>Semua hubungan adik-beradik +' + SDc.terbuka.hub + '</span> · <span>Akar Umbi +' + SDc.terbuka.akar + '</span> · <span>Keharmonian +' + SDc.terbuka.harmoni + '</span></small></div>';
+        h += '<p class="note">☕ Jumpa (sekali sebulan setiap seorang): hubungan +' + SDc.jumpa.hub + ', Keharmonian +' + SDc.jumpa.harmoni + '. Hubungan −' + SDc.turun.n + ' sebulan jika tidak berjumpa ' + SDc.turun.bulan + ' bulan. Pertikaian harta pusaka jika hubungan di bawah ' + SDc.pusaka.hub + ' apabila ibu bapa meninggal.</p>';
+      }
       h += '<h3 class="kl-h">🏦 Harta &amp; amanah</h3>';
       h += baris('<b>🏠 ' + esc(v.rumah ? (v.rumah.jenis === 'banglo' ? 'Banglo' : 'Rumah teres') + ' (' + v.rumah.tahun + ')' : 'Belum memiliki rumah') + '</b><small><span>Teres RM ' + rmT(C.RUMAH.teres.myr) + ': belanja −' + Math.round((1 - C.RUMAH.teres.belanja) * 100) + '%</span> · <span>Banglo RM ' + rmT(C.RUMAH.banglo.myr) + ': belanja −' + Math.round((1 - C.RUMAH.banglo.belanja) * 100) + '%, Keharmonian +' + C.RUMAH.banglo.harmoni + ' sebulan</span></small>',
         (v.rumah ? '' : btnS('rumah:teres', 'Teres', v.semakRumah && v.semakRumah.teres) + ' ') + btnS('rumah:banglo', 'Banglo', v.semakRumah && v.semakRumah.banglo));
@@ -160,11 +185,12 @@
       if (pilihan >= c.length) { pilihan = 0; }
       var h = '<h2 class="legasi__sub">🏛️ Teruskan Dinasti</h2><p class="note">Pilih waris untuk meneruskan perjuangan keluarga.' + (c[0].jana ? ' Tiada anak berumur ' + C.WARIS.umur + ' tahun ke atas dalam rekod: dua calon waris dijana.' : '') + '</p><div class="kl-waris">';
       c.forEach(function (w, i) {
-        var info = (w.kesediaan != null ? 'Kesediaan ' + w.kesediaan + ' · ' : '') + 'Minat ' + w.minat + ' · ' + (w.jawatan ? 'jawatan sayap dikekalkan (' + esc(w.jawatan) + ')' : w.sayap ? 'bermula sebagai ahli' : 'belum masuk parti: bermula sebagai ahli biasa') + ' · ⭐ Anak Tokoh';
-        h += '<label class="sl-pil' + (i === pilihan ? ' is-on' : '') + '" data-kl="waris:' + i + '" style="display:block;cursor:pointer"><b>' + (w.j === 'L' ? '👦 ' : '👧 ') + nm(w.nama) + '</b> <span class="badge-office">umur ' + w.umur + '</span>' + (w.hubungan !== 'anak' ? ' <span class="badge-office">Anak saudara</span>' : '') + '<small>' + info + '</small></label>';
+        var info = (w.kesediaan != null ? 'Kesediaan ' + w.kesediaan + ' · ' : '') + 'Minat ' + w.minat + ' · ' + (w.jawatan ? (w.sayap && w.sayap !== 'utama' ? 'jawatan sayap dikekalkan (' : 'jawatan dikekalkan (') + esc(w.jawatan) + ')' : w.sayap ? 'bermula sebagai ahli' : 'belum masuk parti: bermula sebagai ahli biasa') + ' · ⭐ Anak Tokoh';
+        var kk = (w.wakil ? '<span class="badge">🏛️ ADUN ' + esc(w.wakil) + '</span> ' : '') + (w.lantik ? '<span class="badge">' + esc(w.lantik.nama) + '</span>' : '');   // v16.39 (baris 136)
+        h += '<label class="sl-pil' + (i === pilihan ? ' is-on' : '') + '" data-kl="waris:' + i + '" style="display:block;cursor:pointer"><b>' + (w.j === 'L' ? '👦 ' : '👧 ') + nm(w.nama) + '</b> <span class="badge">umur ' + w.umur + '</span>' + (w.hubungan !== 'anak' ? ' <span class="badge">Anak saudara</span>' : '') + (kk ? '<div style="margin:4px 0"><small>Jawatan dikekalkan</small> ' + kk + '</div>' : '') + '<small>' + info + '</small></label>';
       });
       var W0 = C.WARIS, rep = Math.round(W0.reputasiAsas + W0.reputasiKadar * (Number(p.reputasi) || 0)), dana = 1000 + Math.round(W0.danaKadar * Math.max(0, Number(p.myr) || 0));
-      h += '</div><div class="legasi__jadual"><div class="kv"><span>Parti dan bahagian</span><b>' + esc(p.parti || '') + ' · ' + esc(p.bahagian || '') + '</b></div><div class="kv"><span>Reputasi</span><b>' + rep + '% (' + W0.reputasiAsas + ' + ' + Math.round(W0.reputasiKadar * 100) + '%)</b></div><div class="kv"><span>Dana peribadi (pusaka ' + Math.round(W0.danaKadar * 100) + '%)</span><b>' + rm(dana) + '</b></div><div class="kv"><span>Jawatan</span><b>Hanya jawatan sayap waris sendiri</b></div><div class="kv"><span>⭐ Anak Tokoh (' + W0.tokohTahun + ' tahun)</span><b>Pemilihan cawangan dan bahagian +' + W0.tokohBonus + '; risiko tuduhan nepotisme</b></div></div>';
+      h += '</div><div class="legasi__jadual"><div class="kv"><span>Parti dan bahagian</span><b>' + esc(p.parti || '') + ' · ' + esc(p.bahagian || '') + '</b></div><div class="kv"><span>Reputasi</span><b>' + rep + '% (' + W0.reputasiAsas + ' + ' + Math.round(W0.reputasiKadar * 100) + '%)</b></div><div class="kv"><span>Dana peribadi (pusaka ' + Math.round(W0.danaKadar * 100) + '%)</span><b>' + rm(dana) + '</b></div><div class="kv"><span>Jawatan</span><b>Jawatan yang waris pegang sendiri</b></div><div class="kv"><span>⭐ Anak Tokoh (' + W0.tokohTahun + ' tahun)</span><b>Pemilihan cawangan dan bahagian +' + W0.tokohBonus + '; risiko tuduhan nepotisme</b></div></div>';
       h += '<div class="legasi__butang">' + '<button type="button" class="btn btn--sm btn--gold" data-kl="teruskan"><span>🏛️ Teruskan sebagai</span> ' + nm(c[pilihan].nama) + '</button>' + '</div>';
       return '<div class="kl-legasi">' + h + '</div>';
     } catch (e) { return ''; }
@@ -175,6 +201,29 @@
     var b = l.querySelector('.legasi__butang'); if (b) { b.insertAdjacentHTML('beforebegin', html); } else { l.insertAdjacentHTML('beforeend', html); }
   }
 
+  /** v14.89 (baris 80): modal input nama (Simpan / 🎲 Rawak). Pulang nama atau null. */
+  async function mintaNama(tajuk, label, awal, rawak) {
+    var md = UI().modal; if (!md) { return null; }
+    var nilai = awal || '';
+    for (var i = 0; i < 12; i++) {
+      var isi = '<label class="kl-nama"><span>' + esc(label) + '</span><input type="text" id="kl-nama-input" maxlength="40" autocomplete="off" data-i18n-skip value="' + esc(nilai) + '"></label>' +
+        '<ul class="acara__pil"><li><button type="button" class="acara__opsi" data-pilih="simpan"><b>💾 Simpan</b></button></li>' + (rawak ? '<li><button type="button" class="acara__opsi" data-pilih="rawak"><b>🎲 Rawak</b></button></li>' : '') + '</ul>';
+      var pend = function (ev) { if (ev.target && ev.target.id === 'kl-nama-input') { nilai = ev.target.value; } };
+      W.document.addEventListener('input', pend);
+      var v = await md({ tajuk: tajuk, isi: isi, butang: [] });
+      W.document.removeEventListener('input', pend);
+      if (v === 'rawak') { nilai = rawak(); continue; }
+      return v === 'simpan' ? nilai : null;
+    }
+    return null;
+  }
+  async function namaUI(a) {
+    var p = S.loadPlayer(), k = K.getK(p), n, r;
+    if (a === 'namaPasangan') { n = await mintaNama('✏️ Nama pasangan', 'Nama penuh pasangan (sekali sahaja)', k.pasangan.nama, function () { return K.namaRawak(k.pasangan.j, false); }); if (n !== null) { lapor(K.tukarNamaPasangan(n)); } return; }
+    if (a.indexOf('namaCalon:') === 0) { var i = Number(a.slice(10)), c = K.calonPasangan(p)[i]; n = await mintaNama('✏️ Nama calon pasangan', 'Nama penuh pasangan', c.nama, function () { return K.namaRawak(c.j, false); }); if (n !== null) { lapor(K.namaCalon(i, n)); } return; }
+    if (a.indexOf('namaAnak:') === 0) { var id = a.slice(9), an = k.anak.filter(function (z) { return z.id === id; })[0]; if (!an) { return; }
+      n = await mintaNama('✏️ Nama anak', 'Nama pertama (bin/binti atau nama keluarga ditambah automatik)', K.namaPertamaAnak(p, k, an), function () { return K.namaRawak(an.j, true); }); if (n !== null) { lapor(K.namakanAnak(id, n)); } }
+  }
   /** v14.77: modal pilih calon menantu. */
   function jodoh(id) {
     var p = S.loadPlayer(), k = K.getK(p), an = k.anak.filter(function (z) { return z.id === id; })[0]; if (!an) { return; }
@@ -188,6 +237,7 @@
   W.document.addEventListener('click', function (ev) {
     var b = ev.target && ev.target.closest ? ev.target.closest('[data-kl]') : null; if (!b || b.disabled) { return; }
     var a = b.getAttribute('data-kl');
+    if (a === 'namaPasangan' || a.indexOf('namaCalon:') === 0 || a.indexOf('namaAnak:') === 0) { namaUI(a); return; }   // v14.89
     if (a.indexOf('kahwin') === 0) { lapor(K.kahwin({ pilih: a === 'kahwin:1' ? 1 : 0 })); return; }
     if (a === 'makan') { lapor(K.makanMalam()); return; }
     if (a === 'kempen') { lapor(K.kempenPasangan()); return; }
@@ -202,6 +252,8 @@
     if (a === 'psayap') { lapor(K.pasanganSertai()); return; }
     if (a === 'yayasan') { lapor(K.tubuhYayasan()); return; }
     if (a.indexOf('serah:') === 0) { lapor(K.serahKerusi(a.slice(6))); return; }
+    if (a.indexOf('sd:') === 0) { var q = a.split(':'); lapor(K.aksiSaudara(q[1], q[2])); return; }   // v15.11
+    if (a.indexOf('ortu:') === 0) { lapor(K.aksiOrtu(a.slice(5))); return; }
     if (a.indexOf('digital:') === 0) { lapor(K.kempenDigital(a.slice(8))); return; }
     if (a.indexOf('rumah:') === 0) { lapor(K.beliRumah(a.slice(6))); return; }
     if (a === 'isytihar') { lapor(K.isytiharHarta()); return; }
@@ -220,5 +272,5 @@
   /** Mesej selepas muat semula (waris baharu). */
   try { var m = W.sessionStorage.getItem('nusa_dinasti_mesej'); if (m) { W.sessionStorage.removeItem('nusa_dinasti_mesej'); W.setTimeout(function () { if (UI().toast) { UI().toast(m, 'ok'); } }, 600); } } catch (e) { /* abaikan */ }
 
-  W.MyPolitikKeluargaUI = { kad: kad, pokok: pokok, legasi: legasi, pasangLegasi: pasangLegasi };
+  W.MyPolitikKeluargaUI = { kad: kad, pokok: pokok, legasi: legasi, pasangLegasi: pasangLegasi, mintaNama: mintaNama };
 })(window);

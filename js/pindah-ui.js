@@ -18,7 +18,7 @@
 
   function kad(p) {
     try {
-      if (p.tamat) { return ''; }
+      if (p.tamat || p.mulaBebas) { return ''; }
       var r = PD.ringkasan(p), C = PD.CONFIG;
       var h = '<section class="card"><h2 class="card__title" style="margin:0 0 4px">🏠 Pindah Cawangan</h2>' +
         '<p class="note" style="font-size:.78rem">' + sp('Tukar keahlian ke cawangan lain. Jawatan Cawangan dan Bahagian hilang, sokongan bermula semula. Simulasi sahaja.') + '</p>';
@@ -41,7 +41,7 @@
   async function senaraiNegeri() {
     var CFG = W.MYPOLITIK_CONFIG || {};
     var pM = S.loadPlayer();
-    if (!senarai && pM && (pM.parti === 'MCA' || pM.parti === 'MIC' || pM.parti === 'PPP' || pM.parti === 'PBRS' || pM.parti === 'PAS' || pM.parti === 'PKR' || pM.parti === 'DAP' || pM.parti === 'AMANAH' || pM.parti === 'BERSATU' || pM.parti === 'BERJASA' || /^(GAGASAN|PBS|UPKO|LDP|PHRS|PCS|WARISAN)$/.test(pM.parti))) {                                   // v13.1: MCA: kawasan operasi MCA sahaja; v13.3: MIC
+    if (!senarai && pM && (pM.parti === 'MCA' || pM.parti === 'MIC' || pM.parti === 'PPP' || pM.parti === 'PBRS' || pM.parti === 'PAS' || pM.parti === 'PKR' || pM.parti === 'DAP' || pM.parti === 'AMANAH' || pM.parti === 'BERSATU' || pM.parti === 'BERJASA' || pM.parti === 'PSM' || /^(GAGASAN|PBS|UPKO|LDP|PHRS|PCS|WARISAN|PSENDIRI|BERSAMA|MUDA|PEJUANG)$/.test(pM.parti))) {                                   // v13.1: MCA: kawasan operasi MCA sahaja; v13.3: MIC
       var rM = await fetch(W.MyPolitikParti.info(pM.parti).data, { cache: 'no-cache' }); if (!rM.ok) { throw new Error('HTTP ' + rM.status); }
       var hM = D.rowsToHierarchy(D.teksKeBaris(await rM.text())); senarai = { tab: null, data: hM, nama: hM.negeri.map(function (n) { return n.nama; }) };
     }

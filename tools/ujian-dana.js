@@ -31,8 +31,9 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   await pg.click('[data-menu="slot"]'); await pg.waitForTimeout(400); await pg.click('#slp-imp summary'); await pg.fill('#slp-teks', kod); await pg.waitForTimeout(200); await pg.click('#slp-btn-import'); await pg.waitForTimeout(3000);
   await pg.evaluate(() => { try { MyPolitikTutorial.skip(); } catch (e) { /* abaikan */ } });
   for (let i = 0; i < 4; i++) { const b = await pg.$('#modal.is-open button'); if (!b) { break; } await b.click(); await pg.waitForTimeout(300); }
+  await pg.waitForSelector('#s-isu [data-act="isu-dana"]', { state: 'attached', timeout: 15000 }).catch(() => {});
   semak(await pg.$$eval('#s-isu [data-act="isu-dana"]', (l) => l.length) === 2, '2 butang Selesai sendiri di Isu Tempatan');
-  await pg.click('[data-tab="tindakan"]').catch(() => {}); await pg.waitForTimeout(500);
+  await pg.click('[data-tab="tindakan"]:visible').catch(() => {}); await pg.waitForTimeout(500);
   semak(await pg.$$eval('[data-act="kawasan-dana"]', (l) => l.length) === 1, 'butang Dana peribadi di Keluhan Rakyat');
   if (process.env.SKRIN) { const k = await pg.$('#s-isu'); if (k) { await k.screenshot({ path: process.env.SKRIN }).catch(() => {}); } }
   await pg.evaluate(() => MyPolitikI18n.setLanguage('EN')); await pg.waitForTimeout(600);

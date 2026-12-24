@@ -51,5 +51,10 @@ await klik('[data-kw="audit"][data-id="kerjasama"]');st=await pg.evaluate(()=>My
 await pg.evaluate(()=>{const p=MyPolitikSave.loadPlayer(),x=MyPolitikSPRM.getSPRM(p);x.surat={bulan:p.tahun*12+p.bulan};MyPolitikSave.applyEffects({},{kiraTindakan:false,patch:{sprm:x,ap:5}});NusaUI.render();});await pg.waitForTimeout(300);
 await pg.evaluate(()=>{const d=document.querySelector('details[data-lipat="pf-harta"]');if(d){d.open=true;}});await bocor('Integriti surat');await klik('[data-kw="surat"][data-id="kerjasama"]');
 st=await pg.evaluate(()=>MyPolitikSPRM.keadaan(MyPolitikSave.loadPlayer()));semak(!st.surat&&st.risiko===28,'surat kerjasama: '+st.risiko);
+/* v16.30 Halang siasatan */
+await pg.evaluate(()=>{const p=MyPolitikSave.loadPlayer(),x=MyPolitikSPRM.getSPRM(p);x.risiko=60;x.sumber={rasuah:60};x.bukti=[{nilai:500000,tahun:p.tahun,bulan:p.bulan}];x.kes=null;x.surat=null;MyPolitikSave.applyEffects({},{kiraTindakan:false,patch:{sprm:x}});MyPolitikSPRM.setRng(()=>0.9);NusaUI.render();});await pg.waitForTimeout(300);
+await pg.evaluate(()=>{const d=document.querySelector('details[data-lipat="pf-harta"]');if(d){d.open=true;}});await bocor('Halang siasatan');await shot('halang');await klik('[data-kw="halang"][data-id="musnah"]');
+if(!process.env.BM){const mh=await pg.$eval('#modal.is-open',e=>e.innerText);semak(!/ditahan|tahun|Teruskan/.test(mh),'modal BM: '+mh);}
+await pg.click('#modal.is-open .btn--gold');await pg.waitForTimeout(400);semak(await pg.evaluate(()=>(MyPolitikSPRM.getSPRM(MyPolitikSave.loadPlayer()).kes||{}).tahap)==='reman','halang gagal: reman');
 semak(!err.length,'Ralat JavaScript: '+err.join(' | '));
 await br.close();srv.close();if(gagal.length){console.log('GAGAL:\n - '+gagal.join('\n - '));process.exit(1);}else{console.log('Ujian Kewangan + SPRM lulus.');}})();

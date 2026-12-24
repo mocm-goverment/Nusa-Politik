@@ -32,7 +32,7 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   await pg.click('[data-menu="slot"]'); await pg.waitForTimeout(400); await pg.click('#slp-imp summary'); await pg.fill('#slp-teks', kod); await pg.waitForTimeout(200); await pg.click('#slp-btn-import'); await pg.waitForTimeout(3000);
   await pg.evaluate(() => { try { MyPolitikTutorial.skip(); } catch (e) { /* abaikan */ } });
   for (let i = 0; i < 4; i++) { const b = await pg.$('#modal.is-open button'); if (!b) { break; } await b.click(); await pg.waitForTimeout(300); }
-  await pg.evaluate(() => { const t = document.querySelector('#tab-dewan'); if (t) { t.hidden = false; } }); await pg.click('#tab-dewan').catch(() => {}); await pg.waitForTimeout(600);
+  await pg.evaluate(() => { const t = document.querySelector('#tab-dewan'); if (t) { t.hidden = false; } }); await pg.evaluate(() => document.querySelector('#tab-dewan').click()).catch(() => {}); await pg.waitForTimeout(600);
   const d = await pg.evaluate(() => { const h = document.querySelector('#panel-dewan .dw-hemi'); return h ? { n: h.querySelectorAll('circle').length, anda: h.querySelectorAll('circle[data-hemi-anda]').length, anim: h.classList.contains('dw-hemi--anim'), teks: h.textContent } : null; });
   semak(!!d, 'carta hemisikal dipapar di tab Dewan');
   if (d) {

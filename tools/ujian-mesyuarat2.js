@@ -37,7 +37,7 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   const SKIP = '.toast-stack,.toast,[class*=toast]{display:none!important}';
   await pg.addStyleTag({ content: '.tut-kad,.tut-blok,.tut-sorot,.tut-fab,#tut-petua{display:none!important}' });
   await pg.evaluate(() => { MyPolitikSave.applyEffects({}, { kiraTindakan: false, patch: { bulan: 3, ap: 20, myr: 50000, ip: 300, kesetiaan: Object.assign({}, MyPolitikSave.loadPlayer().kesetiaan, { ajk: 90 }) } }); NusaUI.render(); });
-  await pg.click('[data-tab="mesyuarat"]'); await pg.waitForTimeout(600);
+  await pg.click('[data-tab="mesyuarat"]:visible'); await pg.waitForTimeout(600);
   semak(!!(await pg.$('.m2-kad')), 'kad Gerak kerja mesyuarat');
   await pg.click('.m2-kad [data-m2="gubal:cawangan"]'); await pg.waitForTimeout(500);
   await pg.click('#modal [data-pilih] >> nth=0'); await pg.waitForTimeout(500);

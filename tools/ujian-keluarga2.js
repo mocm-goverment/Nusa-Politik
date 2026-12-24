@@ -38,7 +38,7 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
     keluarga: { kaum: 'melayu', pasangan: { nama: 'Salmah binti Ali', j: 'P', lahir: 1992, tahun: 2015, latar: 'aktivis' }, harmoni: 72, tahunProses: 2030, saudara: [{ nama: 'Faizal bin Osman', j: 'L', kerjaya: 'kontraktor' }, { nama: 'Rosnah binti Osman', j: 'P', kerjaya: 'guru' }],
       anak: [{ id: 'a1', nama: 'Aminah binti Rahim', j: 'P', lahir: 2001, minat: 70, sayap: 'wanita', sayapTahun: 2026, aras: 4, bimbing: 0, sifat: 'influencer', didik: 70, kerjaya: 'politik', kahwin: true, menantu: { nama: 'Hakim bin Kamal', j: 'L', jenis: 'besan', besan: "Dato' Kamal bin Hassan", jawatanBesan: 'Naib Presiden', tahun: 2028 }, cucu: [{ nama: 'Irfan bin Hakim', j: 'L', lahir: 2027 }] },
         { id: 'a2', nama: 'Danial bin Rahim', j: 'L', lahir: 2005, minat: 20, sayap: null, aras: 0, bimbing: 0, sifat: 'rajin', didik: 60, kerjaya: 'peniaga' }] } } }); NusaUI.render(); });
-  await pg.click('[data-tab="profil"]'); await pg.waitForTimeout(400);
+  await pg.click('[data-tab="profil"]:visible'); await pg.waitForTimeout(400);
   await pg.evaluate(() => { try { NusaUI.subProfil('keluarga', true); } catch (e) { /* abaikan */ } }); await pg.waitForTimeout(500);
   let kad = await pg.textContent('.kl-kad').catch(() => '');
   semak(/Ibu bapa/.test(kad) && /Faizal/.test(kad) && /Kontraktor/.test(kad) && /Menantu/.test(kad) && /Besan/.test(kad) && /Cucu/.test(kad) && /Amanah keluarga/.test(kad) && /Wawancara keluarga/.test(kad), 'kad: bahagian baharu (' + kad.slice(0, 300) + ')');

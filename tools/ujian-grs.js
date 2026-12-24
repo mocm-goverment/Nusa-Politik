@@ -63,7 +63,7 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   await pg.getByText('Terus main').click().catch(() => {}); await pg.waitForTimeout(300);
   semak((await pg.getAttribute('.brand__img', 'src')).indexOf('logo-gagasan') >= 0, 'logo Gagasan pada dashboard');
   await pg.evaluate(() => { MyPolitikSave.applyEffects({}, { kiraTindakan: false, patch: { ap: 10, myr: 30000 } }); NusaUI.render(); });
-  await pg.click('[data-tab="profil"]'); await pg.waitForTimeout(500);
+  await pg.click('[data-tab="profil"]:visible'); await pg.waitForTimeout(500);
   const pf = await pg.textContent('.grs-kad');
   semak(/Kerajaan Negeri Sabah/.test(pf) && /Kestabilan Gabungan/.test(pf) && /MA63/.test(pf) && /Sabah untuk Sabahan/.test(pf) && /DUN .*✔/.test(pf), 'kad GRS: ' + pf.slice(0, 200));
   await pg.click('[data-grs="jamuan"]'); await pg.waitForTimeout(400);
@@ -72,7 +72,7 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   semak(!/\bUMNO\b/.test(teks), 'tiada perkataan UMNO dalam dashboard Gagasan');
   // krisis ADUN lompat
   await pg.evaluate(() => { const p = MyPolitikSave.loadPlayer(); MyPolitikSave.applyEffects({}, { kiraTindakan: false, patch: { grs: Object.assign({}, p.grs, { kestabilan: 30 }) } }); MyPolitikGRS.prosesBulan({ rng: () => 0.01 }); NusaUI.render(); });
-  await pg.click('[data-tab="profil"]'); await pg.waitForTimeout(400);
+  await pg.click('[data-tab="profil"]:visible'); await pg.waitForTimeout(400);
   semak(await pg.$$eval('[data-grs^="krisis:"]', (l) => l.length === 3), 'butang krisis ADUN lompat');
   if (process.env.SKRIN) { await pg.addStyleTag({ content: '.toast-stack,.toast,#mpa-bar,.tut-fab{display:none!important}' }); const k = await pg.$('.grs-kad'); if (k) { await k.screenshot({ path: process.env.SKRIN }).catch(() => {}); } }
   await pg.click('[data-grs="krisis:pujuk"]'); await pg.waitForTimeout(400);
@@ -84,7 +84,7 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   await pg.evaluate(() => MyPolitikI18n.setLanguage('EN')); await pg.waitForTimeout(700);
   const bocorSemua = [];
   for (const tab of ['profil', 'tindakan', 'pemilihan', 'mesyuarat']) {
-    await pg.click('[data-tab="' + tab + '"]').catch(() => {}); await pg.waitForTimeout(500);
+    await pg.click('[data-tab="' + tab + '"]:visible').catch(() => {}); await pg.waitForTimeout(500);
     const b = await pg.evaluate(([src, tb]) => { const re = new RegExp(src, 'i'), out = []; const k = document.querySelector('#panel-' + tb); if (!k) { return ['(tiada panel ' + tb + ')']; } const w = document.createTreeWalker(k, 4); let n; while ((n = w.nextNode())) { const t = n.textContent.trim(); const pe = n.parentElement; if (t && re.test(t) && pe && pe.offsetParent !== null && !pe.closest('select')) { out.push(t.slice(0, 120)); } } return out; }, [BM.source, tab]);
     b.forEach((x) => bocorSemua.push(tab + ': ' + x));
   }
@@ -92,7 +92,7 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   semak(bocorSemua.length === 0, 'EN: tiada BM bocor dalam tab dashboard Gagasan (' + bocorSemua.length + '):\n    ' + bocorSemua.slice(0, 25).join('\n    '));
   // parti kecil LDP: kad Kekuatan + rundingan kuota (EN)
   await pg.evaluate(() => { MyPolitikI18n.setLanguage('BM'); const p = MyPolitikSave.loadPlayer(); MyPolitikSave.applyEffects({}, { kiraTindakan: false, patch: { parti: 'LDP', grs: { kestabilan: 55 } } }); NusaUI.render(); });
-  await pg.click('[data-tab="profil"]'); await pg.waitForTimeout(400);
+  await pg.click('[data-tab="profil"]:visible'); await pg.waitForTimeout(400);
   const lk = await pg.textContent('.grs-kad'); semak(/Parti kecil dalam GRS/.test(lk) && /Kekuatan Parti/.test(lk) && /Rundingan kuota GRS/.test(lk), 'kad LDP parti kecil');
   semak(ralat.length === 0, 'ralat JavaScript: ' + ralat.slice(0, 3).join(' | '));
   await br.close(); srv.close();

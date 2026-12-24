@@ -85,7 +85,13 @@
       { id: 'sw_utiliti', tahap: 'EXCO_NEGERI', nama: 'Menteri Utiliti dan Telekomunikasi Sarawak', ip: 120, myr: 2000, asas: 0.65, risiko: 'sederhana', kategori: 'infra', ikon: '💡', tindakan: 'exco_kerjaraya' },
       { id: 'sw_pelancongan', tahap: 'EXCO_NEGERI', nama: 'Menteri Pelancongan, Industri Kreatif dan Seni Persembahan Sarawak', ip: 120, myr: 2000, asas: 0.65, risiko: 'sederhana', kategori: 'infra', ikon: '🎭', tindakan: 'exco_pelancongan' },
       { id: 'sw_wanita', tahap: 'EXCO_NEGERI', nama: 'Menteri Wanita, Kanak-kanak dan Pembangunan Kesejahteraan Komuniti Sarawak', ip: 100, myr: 1500, asas: 0.75, risiko: 'rendah', kategori: 'kesihatan', ikon: '🤝', tindakan: 'exco_kebajikan' },
-      { id: 'sw_pendidikan', tahap: 'EXCO_NEGERI', nama: 'Menteri Pendidikan, Inovasi dan Pembangunan Bakat Sarawak', ip: 130, myr: 2200, asas: 0.62, risiko: 'sederhana', kategori: 'pendidikan', ikon: '🎓', tindakan: 'exco_pendidikan' }
+      { id: 'sw_pendidikan', tahap: 'EXCO_NEGERI', nama: 'Menteri Pendidikan, Inovasi dan Pembangunan Bakat Sarawak', ip: 130, myr: 2200, asas: 0.62, risiko: 'sederhana', kategori: 'pendidikan', ikon: '🎓', tindakan: 'exco_pendidikan' },
+      /* v16.29 (maklum balas baris 121): Timbalan Menteri negeri. Tahap dan elaun sama dengan EXCO_NEGERI; tidak dikira sebagai Menteri untuk gelaran Dato Sri. */
+      { id: 'sw_tm_infra', timbalan: true, tahap: 'EXCO_NEGERI', nama: 'Timbalan Menteri Pembangunan Infrastruktur Sarawak', ip: 80, myr: 1200, asas: 0.8, risiko: 'rendah', kategori: 'infra', ikon: '🏗️', tindakan: 'exco_kerjaraya' },
+      { id: 'sw_tm_perumahan', timbalan: true, tahap: 'EXCO_NEGERI', nama: 'Timbalan Menteri Kesihatan Awam dan Perumahan Sarawak', ip: 80, myr: 1200, asas: 0.8, risiko: 'rendah', kategori: 'kesihatan', ikon: '🏥', tindakan: 'exco_kebajikan' },
+      { id: 'sw_tm_pertanian', timbalan: true, tahap: 'EXCO_NEGERI', nama: 'Timbalan Menteri Industri Makanan dan Komoditi Sarawak', ip: 70, myr: 1000, asas: 0.82, risiko: 'rendah', kategori: 'ekonomi', ikon: '🌾', tindakan: 'exco_luarbandar' },
+      { id: 'sw_tm_pendidikan', timbalan: true, tahap: 'EXCO_NEGERI', nama: 'Timbalan Menteri Pendidikan dan Inovasi Sarawak', ip: 80, myr: 1200, asas: 0.8, risiko: 'rendah', kategori: 'pendidikan', ikon: '🎓', tindakan: 'exco_pendidikan' },
+      { id: 'sw_tm_belia', timbalan: true, tahap: 'EXCO_NEGERI', nama: 'Timbalan Menteri Belia dan Sukan Sarawak', ip: 70, myr: 1000, asas: 0.82, risiko: 'rendah', kategori: 'pendidikan', ikon: '⚽', tindakan: 'exco_belia' }
     ],
     /* v13.81: Kabinet Negeri Sabah (anggota bergelar Menteri), ikut susunan kabinet 2 Dis 2025. ANDAIAN: IP, kos dan peluang ialah nilai permainan.
        'tindakan' = set tindakan Pejabat EXCO yang dikongsi (TINDAKAN_EXCO). */
@@ -244,8 +250,11 @@
   function peluang(p, def) {
     var PD = modul('MyPolitikPendidikan', 'pendidikan.js'), bp = PD && PD.bonusLobi ? PD.bonusLobi(p, def) : 0;   // v14.76: + institusi dan bidang sepadan portfolio          // v13.13: pendidikan (Ijazah +2%, Sarjana +4%, PhD +6%)
     var PK = p && p.parti === 'PKR' ? modul('MyPolitikPKR', 'pkr.js') : null, kem = PK && PK.adjLantikan ? PK.adjLantikan(p) : 0;   // v13.36: kem lawan menguasai MPP
-    var kl = p && p.kabinet && p.kabinet.lobi, sn = kl && kl.sumber === 'SENAT' ? -0.10 : 0;   // v14.22: Senator tiada kerusi
-    return clamp(def.asas + ((Number(p.ip) || 0) - def.ip) / (def.ip * 8) + ((Number(p.reputasi) || 50) - 50) * 0.003 + bp + kem + sn, 0.1, 0.95);
+    var kl = p && p.kabinet && p.kabinet.lobi, SNl = kl && kl.sumber === 'SENAT' ? modul('MyPolitikSenat', 'senat.js') : null, sn = SNl ? SNl.kesanLobi(p) : 0;   // v14.22: Senator tiada kerusi; v16.24: ikut prestasi Senat (-10% hingga +10%)
+    var BDl = modul('MyPolitikBadan', 'badan.js'), ea = BDl && BDl.bonusLantikan ? BDl.bonusLantikan(p) : 0;   // v15.04: Executive Apprentice (KULN)
+    var PNl = modul('MyPolitikPrestasi', 'prestasi.js'), pnL = PNl ? PNl.bonusLobi(p, def) : 0;   // v16.08: indeks Prestasi Negeri
+    var MJl = modul('MyPolitikMeja', 'meja.js'), wk = (MJl ? MJl.bonusLobi(p, def) : 0) + ((modul('MyPolitikPegawai', 'pegawai.js') || { bonusLobi: function () { return 0; } }).bonusLobi(p));   // v16.26: wakil runding berjaya
+    return clamp(def.asas + ((Number(p.ip) || 0) - def.ip) / (def.ip * 8) + ((Number(p.reputasi) || 50) - 50) * 0.003 + bp + kem + sn + ea + pnL + wk, 0.1, 0.95);
   }
   /** v7.42: Parlimen: hanya portfolio dengan IP perlu <= IP pemain; paling HAMPIR dengan IP pemain dahulu, maks HAD_PILIHAN (rawak tetap bagi IP sama). */
   /** v9.2: kolam portfolio mengikut sumber; pemain PBB melobi portfolio Sarawak untuk kerusi DUN. */
@@ -272,7 +281,7 @@
       var sebab = [], kosMyr = S().kosSebenar ? S().kosSebenar(p, d.myr) : d.myr;     // v8.0: kos ikut tahap kesukaran
       if ((Number(p.ip) || 0) < d.ip) { sebab.push('IP tidak cukup (perlu ' + d.ip + ')'); }
       if ((Number(p.myr) || 0) < kosMyr) { sebab.push('Dana tidak cukup (perlu RM ' + kosMyr.toLocaleString('ms-MY') + ')'); }
-      return { id: d.id, nama: d.nama, tahap: d.tahap, tahapNama: namaTahap(p, d.tahap), ip: d.ip, myr: kosMyr, peluang: Math.round(peluang(p, d) * 100),
+      return { id: d.id, nama: d.nama, tahap: d.tahap, tahapNama: d.timbalan ? 'Timbalan Menteri Negeri' : namaTahap(p, d.tahap), ip: d.ip, myr: kosMyr, peluang: Math.round(peluang(p, d) * 100),
         elaun: TAHAP[d.tahap].elaun, risiko: d.risiko, boleh: !sebab.length, sebab: sebab.join('; '), ikon: d.ikon || '', kurangIP: Math.max(0, d.ip - (Number(p.ip) || 0)) };   // v13.69: bar IP
     });
   }
@@ -346,6 +355,7 @@
     else if (String(p.negeri || '').toLowerCase() === 'sarawak') { sebab = 'UMNO tiada cawangan di Sarawak.'; }
     else if (!sa) { sebab = 'Anda mesti ADUN.'; }
     else if (sa.kerajaan === false) { sebab = 'Parti anda tidak membentuk kerajaan negeri.'; }
+    else if ((pjNegeri(p) || {}).mbRakan) { sebab = 'Jawatan ' + labelKetua(p) + ' dipegang rakan gabungan yang lebih besar.'; }   // v16.28
     else if (PR.getPRU && [PR.getPRU(p).status, PR.getPRU(p).statusKedua].some(function (x) { return x && x.jenis === 'ADUN' && x.lain && !x.negeriSama; })) { sebab = 'Kerusi DUN anda bukan di negeri ini.'; }   // v8.17: calon kerusi negeri lain
     else {
       var srt = !!(NG && NG.serantau && NG.serantau(p));                         // v14.29: parti serantau (satu negeri): tiada Badan Perhubungan; Presiden parti
@@ -355,25 +365,26 @@
     return { boleh: !sebab, sebab: sebab };
   }
   /** Anggaran kerusi parti sendiri dalam DUN: bahagian rakan dalam BN ditentukan benih tetap (andaian 10%-30% kerusi BN). */
+  function pjNegeri(p) { var M = modul('MyPolitikMeja', 'meja.js'); return M && M.perjanjianNegeri ? M.perjanjianNegeri(p) : null; }
   function kerusiMB(p) {
     if (p && p.parti === 'PBB') { var W9 = SWk(); return W9 && W9.kerusiPremier ? W9.kerusiPremier(p) : null; }   // v9.1
     var A = modul('NusaPaparan', 'paparan.js'), g = A && A.kerusiGabungan ? A.kerusiGabungan(p) : null, d = g && g.dun;
     if (!d && A && A.kemaskiniKerusi) { try { A.kemaskiniKerusi(p); g = A.kerusiGabungan(S().loadPlayer()); d = g && g.dun; } catch (e) { d = null; } }
     if (!d) { return null; }
     var r = S().rngBerbenih ? S().rngBerbenih(String(p.id) + '|mb|' + p.tahun) : Math.random, kongsiRakan = 0.1 + r() * 0.2;
-    var rakan = Math.round(d.BN * kongsiRakan), parti = d.BN - rakan;
-    return { jumlah: d.jumlah, ambang: d.ambang, parti: parti, rakan: rakan, gabungan: d.BN, sendiri: parti >= d.ambang, kongsi: d.BN > 0 ? parti / d.BN : 1 };
+    var pj = pjNegeri(p), rakan = pj ? Math.round(pj.asal * kongsiRakan) + Math.max(0, d.BN - pj.asal) : Math.round(d.BN * kongsiRakan), parti = Math.max(0, d.BN - rakan);   // v16.28: rakan rundingan negeri (js/meja.js)
+    return { jumlah: d.jumlah, ambang: d.ambang, parti: parti, rakan: rakan, gabungan: d.BN, sendiri: parti >= d.ambang, janji: !!(pj && !pj.mbRakan), kongsi: d.BN > 0 ? parti / d.BN : 1 };
   }
   function peluangMB(p) {
     var k = kerusiMB(p), PR = modul('MyPolitikPRU', 'pru.js'), hub = Number(PR && PR.getPRU ? PR.getPRU(p).hubunganGabungan : 50) || 50;
     if (!k) { return 0.5; }
-    if (k.sendiri) { return 1; }
+    if (k.sendiri || k.janji) { return 1; }
     var W9 = p && p.parti === 'PBB' ? SWk() : null, adj = W9 && W9.pelarasPremier ? W9.pelarasPremier(p) : 0;       // v9.1: imbangan blok PBB
     return clamp(0.4 + (k.kongsi - 0.5) * 1.2 + (hub - 50) * 0.004 + ((Number(p.reputasi) || 50) - 50) * 0.002 + adj, 0.1, 0.9);
   }
   function maklumatMB(p) {
     var sy = syaratMB(p), k = kerusiMB(p);
-    return { boleh: sy.boleh, sebab: sy.sebab, label: labelKetua(p), negeri: p.negeri || '', sendiri: !!(k && k.sendiri), parti: k ? k.parti : 0, rakan: k ? k.rakan : 0, gabungan: k ? k.gabungan : 0, jumlah: k ? k.jumlah : 0, ambang: k ? k.ambang : 0,
+    return { boleh: sy.boleh, sebab: sy.sebab, label: labelKetua(p), negeri: p.negeri || '', sendiri: !!(k && k.sendiri), janji: !!(k && k.janji), parti: k ? k.parti : 0, rakan: k ? k.rakan : 0, gabungan: k ? k.gabungan : 0, jumlah: k ? k.jumlah : 0, ambang: k ? k.ambang : 0,
       kongsi: k ? Math.round(k.kongsi * 100) : 100, peluang: Math.round(peluangMB(p) * 100), calon: (function () { var LL = modul('MyPolitikLaluan', 'laluan.js'); return LL && sy.boleh ? LL.calonMB(p) : null; })() };   // v14.84
   }
   /** v13.12: senarai semak syarat MB / Ketua Menteri / Premier untuk ADUN (dipaparkan dalam kad Kabinet). null = bukan ADUN atau sudah MB. */
@@ -415,7 +426,7 @@
     if (!sy.boleh) { return { ok: false, ralat: sy.sebab }; }
     var m = maklumatMB(p), PR = modul('MyPolitikPRU', 'pru.js'), LLm = modul('MyPolitikLaluan', 'laluan.js'), cal = LLm && LLm.pencalonanMB ? LLm.pencalonanMB(p, o) : { lulus: true };
     if (!cal.lulus) {                                                                 // v14.84: tidak dicalonkan Presiden / tidak diperkenan Istana: EXCO Kanan (tiada penalti gabungan)
-      var knC = SW(p.parti) ? 'Menteri Kanan' : 'EXCO Kanan', rsC = lantikDi(p, k, 'EXCO_NEGERI', knC, 'lantik_exco_kanan');
+      var knC = SW(p.parti) ? 'Timbalan Premier' : 'EXCO Kanan', rsC = lantikDi(p, k, 'EXCO_NEGERI', knC, 'lantik_exco_kanan');
       return { ok: !!(rsC && rsC.ok), dilantik: false, sebab: cal.sebab, mesej: cal.mesej + ' Anda ditawarkan ' + knC + '.' };
     }
     var lulus = m.sendiri || r() < peluangMB(p);
@@ -425,14 +436,14 @@
     }
     if (PR && PR.getPRU) { var pru = PR.getPRU(p); pru.hubunganGabungan = clamp((Number(pru.hubunganGabungan) || 50) - 10, 0, 100); S().applyEffects({}, { kiraTindakan: false, patch: { pru: pru } }); }
     p = S().loadPlayer(); k = getKabinet(p);
-    var kn = SW(p.parti) ? 'Menteri Kanan' : 'EXCO Kanan', rs = lantikDi(p, k, 'EXCO_NEGERI', kn, 'lantik_exco_kanan');
+    var kn = SW(p.parti) ? 'Timbalan Premier' : 'EXCO Kanan', rs = lantikDi(p, k, 'EXCO_NEGERI', kn, 'lantik_exco_kanan');
     return { ok: !!(rs && rs.ok), dilantik: false, mesej: 'Rakan gabungan menolak tuntutan ' + m.label + '. Hubungan gabungan -10 dan anda ditawarkan ' + kn + '.' };
   }
   /** Terima terus EXCO Kanan tanpa menuntut (tiada risiko). */
   function terimaExcoKanan() {
     var p = S().loadPlayer(), k = getKabinet(p), sy = syaratMB(p);
     if (!sy.boleh) { return { ok: false, ralat: sy.sebab }; }
-    var kn = SW(p.parti) ? 'Menteri Kanan' : 'EXCO Kanan', res = lantikDi(p, k, 'EXCO_NEGERI', kn, 'lantik_exco_kanan');
+    var kn = SW(p.parti) ? 'Timbalan Premier' : 'EXCO Kanan', res = lantikDi(p, k, 'EXCO_NEGERI', kn, 'lantik_exco_kanan');
     return { ok: !!(res && res.ok), mesej: 'Dilantik sebagai ' + kn + '. Elaun bulanan bermula.' };
   }
   function lepaskanLobi() {
@@ -487,17 +498,34 @@
   }
   /** v8.0: tamatkan jawatan kerajaan tanpa penalti tambahan (cth. dipecat daripada parti). Pulang { mesej } atau null. */
   /** v14.22: lantikan terus Senator-Menteri (tawaran PM selepas PRU). tahap: 'MENTERI_PENUH' | 'TIMBALAN_MENTERI'. */
+  function kolamSenator(p, tahap) { return (PORTFOLIO.PARLIMEN || []).filter(function (d) { return d.tahap === tahap && (!/Hal Ehwal Agama/.test(d.nama) || bolehAgama(p)); }); }
   function lantikSenator(tahap, o) {
     var p = S().loadPlayer(), k = getKabinet(p), r = rng(o);
     if (k.hasGovernmentRole) { return { ok: false, ralat: 'Sudah memegang jawatan kerajaan.' }; }
-    var pool = (PORTFOLIO.PARLIMEN || []).filter(function (d) { return d.tahap === tahap; }); if (!pool.length) { return { ok: false, ralat: 'Tiada portfolio.' }; }
-    var d = pool[Math.floor(r() * pool.length)];
+    var pool = kolamSenator(p, tahap); if (!pool.length) { return { ok: false, ralat: 'Tiada portfolio.' }; }
+    var d = (o && o.portfolio ? pool.filter(function (x) { return x.id === o.portfolio; })[0] : null) || pool[Math.floor(r() * pool.length)];   // v16.24: portfolio pilihan pemain
     k.hasGovernmentRole = true; k.roleLevel = d.tahap; k.portfolioName = d.nama; k.portfolioId = d.id; k.governanceRating = CONFIG.RATING_AWAL; k.tekananPolitik = CONFIG.TEKANAN_AWAL;
     k.bulanBerjawatan = 0; k.ratingRendah = 0; k.senatorMenteri = true; k.lobi = null; k.acara = null;
     k.popularitiNasional = CONFIG.POP_AWAL; k.risikoRombak = 0; k.ratingLalu = CONFIG.RATING_AWAL; k.cdfBaki = CONFIG.CDF.BULANAN[d.tahap]; k.cdfBulan = 0; k.cdfJumlah = 0;
     k.sejarah = (k.sejarah || []).concat([{ tahun: p.tahun, bulan: p.bulan, nama: d.nama, hasil: 'dilantik' }]).slice(-10);
     var res = simpan(k, {}, { log: { tindakan: 'kabinet_senator', nama: 'Dilantik (Senator): ' + d.nama, peringkat: 'ahli' } });
     return res.ok ? { ok: true, portfolio: d.nama, tahap: d.tahap } : { ok: false, ralat: res.ralat };
+  }
+  /** v16.34: lantikan tengah penggal daripada bahagian GPS (js/gps-parlimen.js). */
+  function lantikBlok(tahap, o) {
+    var p = S().loadPlayer(), k = getKabinet(p), pool = kolamSenator(p, tahap); if (k.hasGovernmentRole) { return { ok: false, ralat: 'Sudah memegang jawatan kerajaan.' }; }
+    if (tahap === 'TIMBALAN_PM') { var rt = lantikDi(p, k, tahap, TAHAP.TIMBALAN_PM.nama, 'lantik_tpm'); return rt && rt.ok ? { ok: true, portfolio: TAHAP.TIMBALAN_PM.nama, tahap: tahap } : { ok: false, ralat: rt && rt.ralat }; }
+    if (!pool.length) { return { ok: false, ralat: 'Tiada portfolio.' }; }
+    var d = pool[Math.floor(rng(o)() * pool.length)]; k.governanceRating = CONFIG.RATING_AWAL; k.tekananPolitik = CONFIG.TEKANAN_AWAL; k.senatorMenteri = false;
+    var r = lantikDi(p, k, d.tahap, d.nama, 'lantik_kanan'); return r && r.ok ? { ok: true, portfolio: d.nama, tahap: d.tahap } : { ok: false, ralat: r && r.ralat };
+  }
+  /** v16.39 (baris 136): waris mengekalkan jawatan MB / KM atau Menteri yang sudah dipegang sebelum bapa bersara. */
+  function warisJawatan(kod, nama) {
+    var p = S().loadPlayer(), k = getKabinet(p), mb = kod === 'mb'; if (k.hasGovernmentRole) { return { ok: false, ralat: 'Sudah memegang jawatan kerajaan.' }; }
+    if (kod === 'exco') { var dx = PORTFOLIO.DUN[Math.floor(S().rngBerbenih(String(p.id) + '|excoBebas|' + p.tahun)() * PORTFOLIO.DUN.length)]; k.governanceRating = CONFIG.RATING_AWAL; k.tekananPolitik = CONFIG.TEKANAN_AWAL; var rx = lantikDi(p, k, 'EXCO_NEGERI', dx.nama, 'lantik_exco'); if (rx && rx.ok) { var kx = getKabinet(S().loadPlayer()); kx.portfolioId = dx.id; simpan(kx, {}); } return { ok: !!(rx && rx.ok), ralat: rx && rx.ralat }; }   // v16.41: wakil Bebas penentu kerajaan
+    k.governanceRating = CONFIG.RATING_AWAL; k.tekananPolitik = CONFIG.TEKANAN_AWAL; var r = lantikDi(p, k, mb ? 'MENTERI_BESAR' : 'MENTERI_PENUH', nama, 'lantik_waris'); if (!r || !r.ok) { return { ok: false, ralat: r && r.ralat }; } if (mb) { return { ok: true }; }
+    var kata = function (s) { return String(s).toLowerCase().split(/[^a-z]+/).filter(function (x) { return x.length > 3 && x !== 'menteri'; }); }, w = kata(nama), skor = function (d) { return kata(d.nama).filter(function (x) { return w.indexOf(x) >= 0; }).length; };
+    var d = kolamSenator(p, 'MENTERI_PENUH').slice().sort(function (a, b) { return (b.nama === nama) - (a.nama === nama) || skor(b) - skor(a); })[0], k2 = getKabinet(S().loadPlayer()); k2.portfolioId = d && skor(d) ? d.id : ''; k2.senatorMenteri = true; r = simpan(k2, {}); return { ok: !!(r && r.ok) };
   }
   function lucutJawatan(sebab) {
     var p = S() && S().loadPlayer();
@@ -650,7 +678,7 @@
   function statusMP(p) { var PR = modul('MyPolitikPRU', 'pru.js'); if (!PR || !PR.getPRU) { return null; } var pr = PR.getPRU(p); return [pr.status, pr.statusKedua].filter(function (x) { return x && x.jenis === 'MP'; })[0] || null; }
   /** PM dari parti sendiri? Hanya parti teraju gabungan; rakan gabungan yang lebih besar memegang PM (ANDAIAN). */
   function pmPartiSendiri(p) {
-    var teraju = { UMNO: 1, PKR: 1, PAS: 1, PBB: 1 }; if (!p || !teraju[p.parti]) { return false; }
+    var teraju = { UMNO: 1, PKR: 1, PAS: 1 }; if (!p || !teraju[p.parti]) { return false; }
     var kn = p.kerusiNasional || {}, PR = modul('MyPolitikPRU', 'pru.js'), n = PR && PR.getPRU ? PR.getPRU(p).nasional : null;
     if (n && n.rakanPM) { return false; }
     var u = kn.ubah || {}, tambah = Math.max(-(Number(u.PH) || 0), -(Number(u.PN) || 0), 0);
@@ -660,7 +688,7 @@
     var k = getKabinet(p), J = modul('MyPolitikJawatan', 'jawatan.js'), sebab = '';
     if (k.hasGovernmentRole) { sebab = 'Sudah memegang jawatan kerajaan.'; }
     else if (!k.lobi || k.lobi.sumber !== 'PARLIMEN') { sebab = 'Lobi kerajaan persekutuan tidak dibuka.'; }
-    else if (!J || !J.pegang(p, 'timbalan_presiden')) { sebab = 'Hanya Timbalan Presiden parti.'; }
+    else if (p.parti === 'PBB' ? !J || J.pangkatTertinggi(p) < 10.5 : !J || !J.pegang(p, 'timbalan_presiden')) { sebab = p.parti === 'PBB' ? 'Perlu Naib Presiden Kanan atau lebih.' : 'Hanya Timbalan Presiden parti.'; }   // v16.36 (baris 133)
     else if (!statusMP(p)) { sebab = 'Anda mesti Ahli Parlimen.'; }
     else if (k.tpmCuba) { sebab = 'Lobi Timbalan Perdana Menteri sudah dicuba bagi pembentukan kerajaan ini.'; }
     return { boleh: !sebab, sebab: sebab };
@@ -774,6 +802,7 @@
     if (x.rating) { bh.push('KPI ' + (x.rating > 0 ? '+' : '') + x.rating); } if (x.ip) { bh.push('IP ' + (x.ip > 0 ? '+' : '') + x.ip); } if (x.akar) { bh.push('Akar umbi ' + (x.akar > 0 ? '+' : '') + x.akar); }
     if (x.dana) { bh.push('Dana +RM ' + x.dana.toLocaleString('ms-MY')); } if (x.pop) { bh.push('Populariti ' + (x.pop > 0 ? '+' : '') + x.pop); }
     if (x.tekanan) { bh.push('Tekanan politik +' + x.tekanan); } if (x.rombak) { bh.push('Risiko rombakan +' + x.rombak); } if (x.ig) { bh.push('Risiko integriti +' + x.ig); }
+    var PNx = jaya === false ? null : modul('MyPolitikPrestasi', 'prestasi.js'), pnT = PNx ? PNx.selepasTindakan() : ''; if (pnT) { bh.push(pnT); }   // v16.08
     return { ok: true, jaya: jaya, mesej: (jaya === false ? 'Timbul dakwaan salah guna kuasa: ' : 'Dilaksanakan: ') + t.nama + '. ' + bh.join(' · ') + '.' };
   }
 
@@ -791,7 +820,7 @@
     CONFIG: CONFIG, TAHAP: TAHAP, PORTFOLIO: PORTFOLIO, ACARA: ACARA, SB: SB, SW: SW, PORTFOLIO_MB: PORTFOLIO_MB, TINDAKAN_EXCO: TINDAKAN_EXCO, cariPortfolio: cariPortfolio, bolehAgama: bolehAgama,
     kepimpinanNegeri: kepimpinanNegeri, pejabatEXCO: pejabatEXCO, tindakanEXCO: tindakanEXCO, pegangPortfolio: pegangPortfolio, ketuaKerajaan: ketuaKerajaan, susutRombak: susutRombak,
     setRng: function (f) { rngLalai = f || Math.random; },
-    getKabinet: getKabinet, lantikSenator: lantikSenator, lantikKanan: lantikKanan, lantikTM: lantikTM, syaratMB: syaratMB, syaratTPM: syaratTPM, peluangTPM: peluangTPM, maklumatTPM: maklumatTPM, lobiTPM: lobiTPM, pmPartiSendiri: pmPartiSendiri, TPM: TPM, bukaLobi: bukaLobi, senaraiPortfolio: senaraiPortfolio, lobiPortfolio: lobiPortfolio, lepaskanLobi: lepaskanLobi, maklumatMB: maklumatMB, semakMB: semakMB, tuntutMB: tuntutMB, terimaExcoKanan: terimaExcoKanan, salurCDF: salurCDF, pilihanCDF: pilihanCDF, labelKPI: labelKPI,
+    labelKetua: labelKetua, getKabinet: getKabinet, lantikSenator: lantikSenator, lantikBlok: lantikBlok, warisJawatan: warisJawatan, kolamSenator: kolamSenator, lantikKanan: lantikKanan, lantikTM: lantikTM, syaratMB: syaratMB, syaratTPM: syaratTPM, peluangTPM: peluangTPM, maklumatTPM: maklumatTPM, lobiTPM: lobiTPM, pmPartiSendiri: pmPartiSendiri, TPM: TPM, bukaLobi: bukaLobi, senaraiPortfolio: senaraiPortfolio, lobiPortfolio: lobiPortfolio, lepaskanLobi: lepaskanLobi, maklumatMB: maklumatMB, semakMB: semakMB, tuntutMB: tuntutMB, terimaExcoKanan: terimaExcoKanan, salurCDF: salurCDF, pilihanCDF: pilihanCDF, labelKPI: labelKPI,
     laras: laras, tamatPenggal: tamatPenggal, lucutJawatan: lucutJawatan, prosesBulan: prosesBulan, acaraSemasa: acaraSemasa, jawabAcara: jawabAcara, ringkasan: ringkasan
   };
 });

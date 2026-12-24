@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /* ==========================================================================
-   Nusa Politik — tools/ujian-bebas.js   (v13.87)
-   Ujian pelayar (Playwright): Calon Bebas PRU (pencalonan, pengesahan, kempen) dan EN tanpa BM bocor.
+   Nusa Politik — tools/ujian-bebas.js   (v15.17)
+   Ujian pelayar (Playwright): wakil Bebas pilih kedudukan (modal), lencana, kad Profil, tukar; EN tanpa BM bocor.
    ========================================================================== */
 'use strict';
 const fs = require('fs'), path = require('path'), http = require('http');
 let PW = null; for (const c of [process.env.PLAYWRIGHT_PATH, 'playwright', '/usr/lib/node_modules/playwright', '/usr/local/lib/node_modules/playwright'].filter(Boolean)) { try { PW = require(c); break; } catch (e) { /* seterusnya */ } }
-if (!PW) { console.log('Playwright tiada: ujian Calon Bebas dilangkau.'); process.exit(0); }
+if (!PW) { console.log('Playwright tiada: ujian sentuh dilangkau.'); process.exit(0); }
 const exe = [process.env.CHROMIUM_PATH, '/opt/pw-browsers/chromium'].filter(Boolean).filter((c) => fs.existsSync(c))[0];
 const ROOT = path.join(__dirname, '..');
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png', '.csv': 'text/csv', '.woff': 'font/woff', '.webmanifest': 'application/json' };
@@ -16,7 +16,7 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
 (async () => {
   await new Promise((r) => srv.listen(0, r)); const base = 'http://127.0.0.1:' + srv.address().port;
   const br = await PW.chromium.launch(exe ? { executablePath: exe, args: ['--no-sandbox'] } : {});
-  const pg = await (await br.newContext({ viewport: { width: 420, height: 900 } })).newPage();
+  const pg = await (await br.newContext({ viewport: { width: 400, height: 860 }, hasTouch: false })).newPage();
   const ralat = []; pg.on('pageerror', (e) => ralat.push(e.message));
   await pg.route('**/*', (rt) => { if (rt.request().url().startsWith(base)) { rt.continue(); } else { rt.abort(); } });
   await pg.goto(base + '/index.html'); await pg.waitForTimeout(1200);
@@ -26,34 +26,40 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   await pg.selectOption('#s-bahagian', { index: 1 }); await pg.waitForTimeout(300);
   await pg.selectOption('#s-dun', { index: 1 }); await pg.waitForTimeout(300);
   await pg.selectOption('#s-cawangan', { index: 1 }); await pg.waitForTimeout(300);
-  await pg.fill('#f-nama', 'Ahmad Uji'); await pg.fill('#f-umur', '45'); await pg.check('input[name=jantina][value=L]').catch(() => pg.check('input[name=jantina] >> nth=0'));
+  await pg.fill('#f-nama', 'Tengku Roslan Redzuan bin Tengku Abdullah'); await pg.fill('#f-umur', '45'); await pg.check('input[name=jantina][value=L]').catch(() => pg.check('input[name=jantina] >> nth=0'));
   await pg.waitForTimeout(300); await pg.click('#btn-submit'); await pg.waitForTimeout(3500);
   semak(/dashboard\.html/.test(pg.url()), 'beralih ke dashboard');
   await pg.evaluate(() => { try { MyPolitikTutorial.skip(); } catch (e) { /* abaikan */ } });
   for (let i = 0; i < 4; i++) { const b = await pg.$('#modal.is-open button'); if (!b) { break; } await b.click(); await pg.waitForTimeout(300); }
-  const BOCOR = async (sel) => pg.evaluate(([src, s]) => { const re = new RegExp(src, 'i'), out = []; document.querySelectorAll(s).forEach((k) => { const w = document.createTreeWalker(k, 4); let n; while ((n = w.nextNode())) { const t = n.textContent.trim(); if (t && re.test(t)) { out.push(t); } } }); return out; }, [BM.source, sel]);
-  const bocor = async () => pg.evaluate((src) => { const re = new RegExp(src, 'i'), out = []; document.querySelectorAll('#modal, #panel-pilihanraya').forEach((k) => { const w = document.createTreeWalker(k, 4); let n; while ((n = w.nextNode())) { const t = n.textContent.trim(); if (t && re.test(t) && n.parentElement && n.parentElement.offsetParent !== null) { out.push(t); } } }); return out; }, BM.source);
-  // ahli dipecat: PRU diisytihar, mod EN
-  await pg.evaluate(() => { const S = MyPolitikSave, p = S.loadPlayer(); S.applyEffects({}, { kiraTindakan: false, patch: { ip: 1000, myr: 40000, etika: Object.assign({}, MyPolitikEtika.getEtika(p), { status: 'dipecat' }) } });
-    MyPolitikI18n.setLanguage('EN'); MyPolitikPRU.isytihar('tamat_penggal'); NusaUI.render(); });
-  await pg.waitForTimeout(500); await pg.click('[data-tab="pilihanraya"]').catch(() => {}); await pg.waitForTimeout(400);
-  await pg.click('[data-pru="buka"]').catch(() => {}); await pg.waitForTimeout(700);
-  const isi = await pg.textContent('#modal').catch(() => '');
-  semak(/Independent candidate/.test(isi) && /Deposit RM 5,000|Deposit RM 10,000/.test(isi), 'pilihan Bebas dalam modal (' + isi.slice(0, 300) + ')');
-  let b = await bocor(); semak(b.length === 0, 'EN: BM bocor (pencalonan):\n    ' + b.slice(0, 8).join('\n    '));
-  if (process.env.SKRIN) { await (await pg.$('#modal .modal__kotak, #modal > *')).screenshot({ path: process.env.SKRIN }).catch(() => {}); }
-  await pg.click('#modal [data-pilih="BEBAS_DUN"]').catch(() => {}); await pg.waitForTimeout(700);
-  semak(await pg.evaluate(() => { const a = MyPolitikPRU.getPRU(MyPolitikSave.loadPlayer()).aktif; return !!(a && a.bebas && a.fasa === 'manifesto'); }), 'Bebas didaftar (dipecat: tanpa pengesahan)');
-  // manifesto: tutup modal; mula kempen terus melalui API
-  for (let i = 0; i < 3; i++) { const x = await pg.$('#modal.is-open [data-nilai="false"], #modal.is-open .modal__tutup'); if (!x) { break; } await x.click().catch(() => {}); await pg.waitForTimeout(300); }
-  await pg.evaluate(() => { const P = MyPolitikPRU; P.mulaKempen(P.JANJI.slice(0, 3).map((j) => j.id), 5000); NusaUI.render(); });
-  await pg.waitForTimeout(500); await pg.click('[data-tab="pilihanraya"]').catch(() => {}); await pg.waitForTimeout(400);
-  const kad = await pg.textContent('#panel-pilihanraya').catch(() => '');
-  semak(/You \(Independent\)/.test(kad) && /UMNO candidate/.test(kad), 'pecahan undi Bebas (' + kad.slice(0, 300) + ')');
-  b = await bocor(); semak(b.length === 0, 'EN: BM bocor (kempen):\n    ' + b.slice(0, 8).join('\n    '));
-  if (process.env.SKRIN2) { await (await pg.$('#panel-pilihanraya')).screenshot({ path: process.env.SKRIN2 }).catch(() => {}); }
-  semak(ralat.length === 0, 'ralat JS: ' + ralat.join(' | '));
+  if (process.env.EN) { await pg.evaluate(() => localStorage.setItem('nusaLang', 'EN')); await pg.reload(); await pg.waitForTimeout(1500); for (let i = 0; i < 5; i++) { const b = await pg.$('#modal.is-open button'); if (!b) { break; } await b.click(); await pg.waitForTimeout(300); } }
+  await pg.evaluate(() => { const pr = MyPolitikPRU.getPRU(MyPolitikSave.loadPlayer()); pr.status = { jenis: 'MP', kerusi: 'Damansara', sejakTahun: 2026, kerajaan: false, bebas: true }; pr.mulaIdx = 2026 * 12 + 1; MyPolitikSave.applyEffects({}, { kiraTindakan: false, patch: { ap: 10, pru: pr } }); NusaUI.render(); });
+  await pg.waitForTimeout(300);
+  const tanya = pg.evaluate(() => MyPolitikBebasUI.tanya()); await pg.waitForSelector('#modal.is-open [data-pilih="kerajaan"]', { timeout: 5000 });
+  const BM = /\b(Kedudukan anda|Mesra kerajaan|Pembangkang bebas|peruntukan kawasan|wajib menyokong|Bebas mengundi|Imej Awam|Sebagai wakil)\b/;
+  const bocorModal = await pg.$eval('#modal.is-open', (m) => m.innerText); if (process.env.EN) { semak(!BM.test(bocorModal), 'BM bocor (modal): ' + bocorModal.slice(0, 300)); }
+  if (process.env.SHOT) { await (await pg.$('#modal.is-open')).screenshot({ path: process.env.SHOT.replace('.png', '-modal.png') }); }
+  await pg.click('#modal.is-open [data-pilih="kerajaan"]'); await tanya; await pg.waitForTimeout(400);
+  semak(await pg.evaluate(() => MyPolitikSave.loadPlayer().pru.status.kerajaan === true), 'pilih mesra kerajaan');
+  await pg.click('[data-tab="profil"]:visible'); await pg.waitForTimeout(400); await pg.evaluate(() => { try { NusaUI.subProfil('jawatan', true); } catch (e) { /* abai */ } }); await pg.waitForTimeout(400);
+  const kadB = await pg.$('[data-bebas="tukar"]'); semak(!!kadB, 'kad Wakil Rakyat Bebas dengan butang tukar');
+  const teks = await pg.evaluate(() => document.body.innerText); semak(/mesra kerajaan|government-friendly/i.test(teks), 'lencana mesra kerajaan');
+  if (kadB) { const vis = await kadB.isVisible(); semak(vis, "kad Bebas kelihatan dalam Profil"); await pg.evaluate(() => document.querySelector('[data-bebas="tukar"]').click()); await pg.waitForTimeout(400); semak(await pg.evaluate(() => MyPolitikSave.loadPlayer().pru.status.sikap === 'pembangkang'), 'tukar ke pembangkang'); }
+  if (process.env.EN) { const tk = await pg.evaluate(() => { const c = document.querySelector('[data-bebas]'); return c ? c.closest('section').innerText : ''; }); semak(!BM.test(tk), 'BM bocor (kad): ' + tk.slice(0, 300)); }
+  // v15.18: pemain dipecat (Bebas): tiada unsur parti di bar atas, kad kerusi & sentimen pengundi
+  await pg.evaluate(() => { const p = MyPolitikSave.loadPlayer(), e = MyPolitikEtika.getEtika(p); e.status = 'dipecat'; MyPolitikSave.applyEffects({}, { kiraTindakan: false, patch: { etika: e } }); NusaUI.render(); });
+  await pg.waitForTimeout(400);
+  semak(await pg.evaluate(() => /^(Bebas|Independent)$/.test((document.querySelector('.brand__sub') || {}).textContent || '') && /logo-nusa/.test(document.querySelector('img.brand__img').getAttribute('src'))), 'bar atas: logo Nusa + Bebas');
+  await pg.evaluate(() => { try { NusaUI.gotoTab('pilihanraya'); } catch (e) { document.querySelector('[data-tab="pilihanraya"]') && document.querySelector('[data-tab="pilihanraya"]').click(); } }); await pg.waitForTimeout(600);
+  const tPR = await pg.evaluate(() => document.body.innerText);
+  semak(!/★ parti anda|★ your party/.test(tPR), 'tiada "★ parti anda"'); semak(!/Sokongan AJK|AJK Support|Populariti parti|Party popularity/.test(tPR), 'tiada Sokongan AJK / Populariti parti');
+  // v15.18: Dewan Rakyat: kerusi pemain dalam blok Bebas/lain, tiada "Bukan kerajaan" / "Blok anda"
+  await pg.evaluate(() => { const p = MyPolitikSave.loadPlayer(); MyPolitikSave.applyEffects({}, { kiraTindakan: false, patch: { kerusiNasional: { tahun: p.tahun, bulan: p.bulan, parti: 60, rakan: 25, pembangkang: 130, bebas: 7, kerajaan: false } } }); NusaUI.render(); });
+  await pg.evaluate(() => { try { NusaUI.gotoTab('dewan'); } catch (e) { const t = document.querySelector('[data-tab="dewan"]'); if (t) { t.click(); } } }); await pg.waitForTimeout(700);
+  const dw = await pg.evaluate(() => { const c = document.querySelector('#panel-dewan circle[data-hemi-anda]'); return { t: (document.querySelector('#panel-dewan') || document.body).innerText, anda: c ? c.textContent : '' }; });
+  semak(/Bebas|Independent/.test(dw.anda), 'titik kerusi anda dalam blok Bebas/lain: ' + dw.anda);
+  semak(!/Bukan kerajaan|Not in government|Blok anda|Your bloc/.test(dw.t), 'tiada "Bukan kerajaan" / "Blok anda" di Dewan');
+  semak(/Ahli Parlimen Bebas \(pembangkang\)|Independent MP \(opposition\)/.test(dw.t), 'kad pembangkang: Ahli Parlimen Bebas (pembangkang)');
+  semak(!ralat.length, 'Ralat JavaScript: ' + ralat.join(' | '));
   await br.close(); srv.close();
-  if (gagal.length) { console.log('GAGAL:\n - ' + gagal.join('\n - ')); process.exit(1); }
-  console.log('Ujian Calon Bebas lulus.');
-})().catch((e) => { console.error(e); process.exit(1); });
+  if (gagal.length) { console.log('GAGAL:\n - ' + gagal.join('\n - ')); process.exit(1); } else { console.log('Ujian wakil Bebas lulus.'); }
+})();

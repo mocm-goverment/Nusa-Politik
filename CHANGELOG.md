@@ -1,5 +1,698 @@
 # Catatan Perubahan
 
+## v16.41 — Mula sebagai calon Bebas (maklum balas baris 137, mockup v16-mula-bebas dipersetujui)
+
+- Borang pendaftaran: **Bagaimana anda mahu bermula?** Sertai parti atau Calon Bebas (Wilayah: Semenanjung, Sabah dan Labuan, atau Sarawak).
+- **Pejabat Khidmat** (Tindakan › Kawasan): Dikenali, Kepercayaan, Sukarelawan. Empat tindakan, sekali sebulan setiap satu. Turut dibuka kepada pemain yang dipecat parti.
+- **Pilihan raya**: undi penyokong yang kekal dengan calon Bebas 75% hingga 97% (dahulu 75% tetap); jentera +1 setiap 3 sukarelawan (maks 65); PRK: Populariti asas 30 hingga 50.
+- **Penentu kerajaan**: apabila tiada gabungan mencapai majoriti sendiri: peruntukan kawasan, jawatan (Timbalan Menteri atau EXCO), atau tolak.
+- Mechanics Bebas sedia ada kekal: deposit, 1/8, kedudukan di Dewan, Pengerusi GLC, sertai parti, parti sendiri. Menyertai parti kali pertama tidak dikira sebagai lompat parti.
+- Dua pencapaian baharu: Tiga Penggal Bebas, Penentu Kerajaan.
+- ANDAIAN: pemain Bebas menggunakan data kawasan UMNO (atau PBB di Sarawak) untuk senarai cawangan sahaja.
+
+## v16.40 — Letak jawatan, PAU bersambung, dana parti untuk Gerakan (maklum balas baris 139, 140, 142)
+
+- **Letak jawatan** (139): Duta (Reputasi −3), TYT (−5) dan Senator (−2) boleh meletak jawatan dan kembali ke politik sebagai ahli biasa. Pemain yang menunggu kekosongan TYT boleh menarik balik tanpa kesan.
+- **PAU** (140): selepas mesyuarat sayap ditutup, mesyuarat utama musim yang sama bermula terus. Ringkasan mesyuarat sayap tidak lagi menawarkan butang bulan seterusnya. Terpakai untuk Cawangan, Bahagian dan PAU.
+- **Dana parti** (142): Presiden boleh membayar Jelajah Negeri, Buka Cawangan dan Program Komuniti dengan dana parti.
+- ANDAIAN: kesan Reputasi letak jawatan ialah nilai permainan.
+
+## v16.39 — Waris mengekalkan jawatan (maklum balas baris 136)
+
+- Waris yang sudah menjadi **ADUN**, **MB / Ketua Menteri**, **Menteri** atau **Pengerusi Badan Perhubungan Negeri** kekal dalam jawatan itu. Skrin Legasi menunjukkan jawatan yang dikekalkan.
+- Dunia politik diteruskan: kerusi Parlimen dan DUN, jadual PRU, rekod pemerintah, populariti parti, dana parti dan Gerakan Parti Negeri.
+- Rekod peribadi bapa (sejarah pilihan raya, jawatan bapa) tidak diwarisi.
+- ANDAIAN: waris yang menjadi Menteri tetapi bukan Ahli Parlimen dilantik Senator dengan penggal baharu.
+
+## v16.38 — Tukar kerajaan di tengah penggal (maklum balas baris 130, mockup v16-tukar-kerajaan dipersetujui)
+
+- Kad **Tarik sokongan** (Tindakan › Kerajaan) untuk Presiden parti yang menjadi Ahli Parlimen kerajaan di bawah PM daripada gabungan lain.
+- **Syarat**: parti terbesar dalam gabungan sendiri, penggal 12 bulan, tiada pilihan raya dalam 6 bulan, sekali setiap penggal.
+- **Rundingan senyap**: tiga pusingan (2 AP, satu blok setiap pusingan). Risiko bocor 15%, 35%, 55%; bocor = dipecat daripada Kabinet, Reputasi −6, Hubungan −25.
+- **Istana**: peluang 22% pada 112 akuan, +10% bagi setiap akuan lebihan (maksimum 92%).
+- **Berjaya**: PM, Kestabilan Kabinet 45, Populariti −6, Akar Umbi −5, janji dalam 3 bulan, gelaran "kerajaan pintu belakang" 12 bulan, istiadat angkat sumpah.
+- **Gagal**: Reputasi −12, Perwakilan −10, jawatan hilang, Hubungan −25; kemudian PM kekal 60%, Parlimen dibubarkan 25%, berdamai 15%.
+- ANDAIAN: rundingan yang dibatalkan tetap menggunakan peluang penggal itu; rundingan yang dibiarkan ada risiko bocor 10% sebulan.
+
+## v16.37 — Kewangan Parti (maklum balas baris 125, mockup v16-kewangan-parti dipersetujui)
+
+- Kad **Kewangan Parti** (Tindakan › Parti): Penyata, Sumber, Barangan, Belanja, Bendahari. Presiden mengurus, Naib Presiden ke atas melihat sahaja. Termasuk parti sendiri.
+- **Sumber**: yuran seumur hidup / tahunan / percuma (tukar sekali setahun); satu derma sebulan (orang ramai, syarikat diisytihar, tanpa resit Risiko SPRM +15).
+- **Barangan**: satu tempahan sebulan, hasil masuk bulan depan ikut Permintaan.
+- **Belanja**: satu program sebulan (1 AP); Dana calon sekali setiap PRU (Populariti PRU +3). Bajet tahunan: dalam bajet Perwakilan +1, melebihi −3.
+- **Audit Disember**: derma tanpa resit perlu dijawab (dedahkan, sembunyikan 40% terbongkar, salahkan Bendahari). Tidak dijawab dalam sebulan = disembunyikan.
+- **Kekuatan parti** (mula 50) mengubah Populariti parti sehingga ±4. Parti sendiri menggunakan Kekuatan sedia ada.
+- ANDAIAN: parti sederhana 0.5x dan parti kecil 0.15x jumlah parti besar. Presiden NPC mengurus dana secara seimbang.
+
+## v16.36 — Bubar Parlimen, sejarah pemimpin, TPM untuk PBB (maklum balas baris 132 hingga 135)
+
+- **Laluan anak** (132): Laluan Peniaga dan Laluan Aktivis dipaparkan pada setiap anak.
+- **TPM untuk PBB** (133): Naib Presiden Kanan ke atas boleh melobi selepas PRU, atau memohon melalui GPS di Parlimen › Jawatan (300 IP, RM 20,000; separuh hilang jika gagal; sekali setiap 6 bulan). PM tidak lagi dikira daripada PBB.
+- **Bubar Parlimen** (134): Pejabat PM › Kuasa. Syarat: 12 bulan selepas PRU, tiada darurat, perkenan Istana. Jika ditolak: Reputasi −2 dan tunggu 6 bulan. Di Sabah dan Sarawak, pembubaran sentiasa memulakan PRU, bukan PRN.
+- **Sejarah pemimpin** (135): PM, ketua kerajaan negeri dan Presiden parti. Pertukaran Presiden direkod mulai versi ini; tiga pemimpin sebelum rekod pertama dijana (rekaan).
+- ANDAIAN: peluang TPM bagi PBB 15% asas (+15% bagi Timbalan Presiden ke atas); tempoh pemimpin awal 3 hingga 8 tahun.
+
+## v16.35 — Susun atur lebih kemas (maklum balas baris 124, 129, 131, mockup v16-susun-atur dipersetujui)
+
+- **Komputer** (900px ke atas): lajur watak melekat di kiri (butang Butiran untuk maklumat penuh), tab dan kandungan di tengah, status dan "Akan datang" di kanan. Butang notifikasi dan muzik di bar atas.
+- **Telefon**: tab Tindakan bermula dengan "Perlu perhatian" dan menu kumpulan. Kad dalam setiap kumpulan menjadi baris yang boleh dibuka; keadaan diingati sepanjang sesi.
+- **Gaya**: latar krim tanpa corak, satu gaya kad, tajuk tanpa huruf besar penuh, Ringkasan Profil sebagai senarai. Kod dalam `css/susun.css` dan `js/susun.js`.
+- **Dua jawatan ADUN** (129): kerusi DUN lain di Sabah / Sarawak boleh dipohon semasa PRU, lalu status lama kekal di sebelah status baharu. Kini disekat, dan simpanan dengan dua kerusi sejenis dibaiki (kerusi terbaharu dikekalkan).
+- **Keluarga dalam Struktur** (131): pasangan, anak dan adik-beradik ditunjukkan pada jawatan mereka. Jawatan adik-beradik dalam carta v16.30 turut dibetulkan (Ketua Cawangan, bukan AJK Bahagian).
+- Ujian automatik melihat semua kad terbuka; tingkah laku sebenar diuji dalam `tools/ujian-susun.js` (`__UJI_SUSUN__`).
+
+## v16.34 — Parti GPS di Parlimen (maklum balas baris 110, mockup v16-gps-parlimen dipersetujui)
+
+- Kad **GPS di Parlimen** (Tindakan › Kerajaan) untuk PBB, PRS, SUPP dan PDP: Kuota, Blok, Jawatan.
+- **Kuota** (PRU15): PBB 14, SUPP 7, PRS 6, PDP 4. PRS, SUPP dan PDP perlu berunding jika kerusi mereka milik parti GPS lain (12 bulan sebelum PRU, 3 AP). Penyandang tidak terjejas.
+- **Blok**: Hubungan dengan PM, Kuasa tawar-menawar, tiga tuntutan (tiga peringkat setiap satu). Satu tindakan sebulan.
+- **Jawatan**: Menteri 5 dan Timbalan Menteri 6 dibahagi ikut parti; peluang 20% hingga 70%, mohon sekali setiap 6 bulan.
+- **Majlis Tertinggi GPS**: undi berkala untuk Presiden PRS, SUPP dan PDP (kekal, bersyarat, ancam tarik sokongan).
+- ANDAIAN: bilangan menteri, peluang dan pilihan kerusi setiap parti dipermudahkan. GPS sentiasa dalam kerajaan persekutuan.
+
+## v16.33 — Krisis Negara (maklum balas baris 106 bahagian 7, mockup v16-krisis-negara dipersetujui)
+
+- Sembilan krisis dalam lima kategori. Fasa: amaran awal, Mesyuarat Kabinet, tindakan bulanan (dua langkah, 2 AP), pemulihan. Kad di tab Tindakan dan sub-tab baharu Pejabat PM › Krisis.
+- Tahap 0 hingga 100: naik 10 sebulan (4 selepas tiga bulan), tamat di bawah 15 atau selepas 10 bulan (gred D). Kejutan bertindih 35% sebulan, paling banyak dua setiap krisis. Kritikal tiga bulan: 3 MP goyah.
+- Dana kecemasan RM 3.0 bilion setahun; baki daripada rizab MOF jika ada. Tebatan mengurangkan risiko krisis yang sama separuh selama 3 tahun.
+- Peranan lain: Menteri berkaitan, MB / KM / Premier, wakil rakyat kerajaan dan pembangkang (sekali sebulan). NPC mengurus krisis jika pemain bukan PM.
+- Acara rawak "Krisis nasional" lama (js/pm.js) digantikan. Tahap krisis nasional kini turut dipengaruhi krisis aktif.
+- Imbangan disimulasi: kira-kira 4 hingga 5 krisis setiap 10 tahun; pengurusan baik tamat dalam 2 hingga 3 bulan.
+- ANDAIAN: semua krisis, kos dan kekerapan ialah rekaan permainan.
+
+## v16.32 — PAS di Sabah, Labuan dan Sarawak (maklum balas pemain di Threads, 24/12)
+
+- **Kawasan operasi PAS**: tambah 25 kawasan Parlimen Sabah, Labuan dan 8 di Sarawak (jumlah 199). Kedudukan dan ID Semenanjung tidak berubah, jadi simpanan lama selamat.
+- **Kuota PAS di Borneo**: Sabah 5 DUN dan 2 Parlimen; Sarawak 3 DUN dan 3 Parlimen. Kerusi lain perlu dirunding.
+- **Kekuatan kerusi**: Karambunai 0, kerusi kuota -6, kerusi lain -10. DUN dipertandingkan dalam PRN Sabah atau PRN Sarawak, Parlimen dalam PRU.
+- Rujukan: PAS menang DUN Karambunai dalam PRN Sabah 29/11/2025 (5 kerusi ditandingi). PAS Sarawak menyasarkan Beting Maro, Samariang dan Sebuyau, kemudian tidak bertanding dalam PRN 2026.
+- ANDAIAN: pilihan 8 Kawasan Sarawak, kerusi kuota selain yang disebut di atas, bilangan ahli dan ofset ialah angka permainan.
+
+## v16.31 — Enam mini game 3D untuk tab Pemilihan dan Mesyuarat
+
+- **Pemilihan**: Pidato Calon (2 AP, sekali, 6 hingga 16 mata kempen, langkau 11), Santuni Perwakilan (1 AP, had 3 kali, sokongan 0 hingga 5), Malam kira undi (paparan sahaja; keputusan tidak berubah).
+- **Mesyuarat**: Pengerusi (Akar Umbi -4 hingga +4 dan Reputasi), Perbahasan Usul (bonus -10 hingga +15, langkau +3), Pujuk blok perwakilan (6 blok, 3 pujukan, lulus jika lebih 3).
+- Peraturan dalam `js/mini-game.js`, paparan dalam `js/mini-3d.js`, babak 3D dalam `tools/dewan3d/mini.mjs`. Tanpa WebGL, permainan masih berjalan tanpa latar 3D. Batal sebelum mula tidak menggunakan AP.
+- Imbangan disimulasi: peluang lulus dengan memujuk blok hampir sama dengan cara biasa (sokongan 50: 48% berbanding 51%).
+- ANDAIAN: semua angka ialah angka permainan.
+
+## v16.30 — Dana permulaan, sandaran mingguan, halang siasatan (maklum balas baris 84, 99, 112, 125, 126, 127, 128)
+
+- **Pembantu Peribadi** (127): AP +1 dan gaji berkuat kuasa pada bulan diambil (sekali sebulan) dan dipaparkan dalam pratonton bulan.
+- **Dana permulaan** (112): Sederhana RM 1,000, Selesa RM 10,000 (Akar Umbi -4), Berada RM 50,000 (Akar Umbi -8). Banglo RM 1.2 juta kepada RM 800,000.
+- **Halang siasatan** (99): Musnahkan bukti (40%, 20% nilai rasuah) dan Orang dalam SPRM (30%, 40% nilai rasuah), sekali setiap 6 bulan sebelum didakwa. Gagal: terus ditahan reman, Risiko +25, Reputasi -5, penjara +5 tahun. Setiap percubaan berjaya menambah 2 tahun jika disabitkan kemudian.
+- **Sandaran** (84): peringatan salin kod setiap 7 hari sebenar selepas sandaran atau "Nanti" terakhir.
+- **Keluarga dalam carta kepimpinan** (126), **Ustaz / Ustazah / Tuan Guru** (128), dan "PAU" kepada "PA" bagi parti yang ditubuhkan pemain (125).
+- ANDAIAN: semua angka, dan syarat Tuan Guru (lelaki 50 tahun ke atas, Reputasi 70), ialah angka permainan.
+
+## v16.29 — Lantikan politik, pilihan keluarga, gelaran Sarawak (maklum balas baris 96, 112, 118, 121)
+
+- **Jawatan lantikan politik** (118): Pegawai Khas ADUN, Pegawai Khas MB / KM, Pegawai Khas Menteri, Setiausaha Politik Menteri. Untuk ahli di bawah Naib Presiden yang belum menjadi wakil rakyat. 24 bulan, gaji RM 900 hingga RM 2,400. Tamat apabila kerajaan bertukar atau anda menang kerusi. Pengalaman 12 bulan: lobi portfolio +5%.
+- **Pembantu Peribadi** (112): AP +1 sebulan, gaji RM 1,500. Syarat sama dengan Pegawai Khas anak, dan hanya seorang daripada dua.
+- **Pilihan keluarga** (112): nama bapa, ibu dan adik-beradik (sekali setiap seorang), bilangan adik-beradik 0 hingga 6 (sekali), perancangan anak (semula jadi 35%, mahu anak 70%, tangguh 0%). Waris dinasti mengekalkan keluarga sebenar.
+- **Tolak gelaran** (112): butang dalam kad Gelaran. Gelaran sedia ada kekal.
+- **Cadangkan anak** (96): Presiden, sekali setahun: MB / KM (anak ADUN), Menteri, atau Pengerusi Badan Perhubungan Negeri. Reputasi -4 jika berjaya.
+- **Sarawak** (121): Menteri Kanan ditukar kepada Timbalan Premier; Dato Sri (PNBS) untuk Menteri 24 bulan; Datuk Amar untuk Timbalan Premier, Premier dan Timbalan PM dari Sarawak (tiga portfolio Timbalan Premier sebelum ini tidak dikira); lima portfolio Timbalan Menteri negeri.
+- ANDAIAN: semua angka ialah angka permainan. Timbalan Menteri negeri menerima elaun yang sama dengan Menteri negeri.
+
+## v16.28 — Rundingan kerajaan negeri (maklum balas baris 102, bahagian negeri)
+
+- **DUN tergantung**: Pengerusi Badan Perhubungan Negeri berunding 3 hari apabila gabungan sendiri kurang majoriti dan tiada blok lawan bermajoriti. Tawaran: kerusi EXCO (maks 2 setiap rakan) dan janji negeri; tiada jawatan Timbalan PM. Hanya semenanjung; Sabah dan Sarawak menggunakan anggaran PRN sendiri.
+- Berjaya: IP +10 (sebelum redaman), Reputasi +2, ADUN menjadi kerajaan, jawatan MB / KM pasti ditawarkan kepada Pengerusi yang juga ADUN. Rakan yang lebih besar memegang jawatan MB / KM; pemain masih boleh melobi EXCO.
+- Kerusi EXCO yang dijanjikan ditambah kepada kuota rakan dalam barisan EXCO. Janji negeri tidak ditunaikan dalam 24 bulan: Reputasi -3, hubungan gabungan -8.
+- Banner di tab Tindakan jika rundingan belum selesai. "Siapa memerintah" memaparkan rakan kerajaan negeri.
+
+## v16.27 — Istiadat angkat sumpah 3D, siapa memerintah (maklum balas baris 90, 116, 119, 122, 123)
+
+- **Istiadat angkat sumpah 3D** selepas PRU / PRN, sekali setiap pilihan raya: ketua kerajaan (PM, MB, KM, Premier), beramai-ramai (Timbalan PM, Menteri, EXCO), atau menyaksikan (wakil rakyat kerajaan). Dewan dan panji ikut negeri; singgahsana kosong (tiada watak Agong, Sultan atau Tuan Yang Terutama). Langkau, dan dimatikan bersama animasi istiadat gelaran. Enjin `tools/dewan3d/sumpah.mjs`.
+- **Siapa memerintah** (116, 122): kad di Tindakan › Kerajaan untuk semua pemain: PM, MB / KM / Premier, gabungan dan kerusi, kabinet dan EXCO (termasuk apabila anda pembangkang), pemimpin terdahulu. Kad Jemaah Menteri kini dipaparkan kepada semua ahli gabungan kerajaan. Nama menteri mengikut PRU, tidak bertukar apabila pemain dilantik.
+- **Kerusi ikut jawatan** (119): PM / MB / Ketua Pembangkang di barisan paling hadapan, kemudian Menteri / EXCO, pemimpin parti, penyokong (2D dan 3D).
+- **Carta kepimpinan terkini** (90) dalam tab Pemilihan.
+- **IP sebenar** (123): teks "+20 IP" kini menunjukkan IP selepas redaman (30 tempat). Kiraan tidak berubah.
+- ANDAIAN: pemimpin NPC diganti selepas dua penggal; sebelum PRU pertama, kerajaan persekutuan ialah Kerajaan Perpaduan.
+
+## v16.26 — Rundingan membentuk kerajaan (maklum balas baris 102, mockup v16-runding-kerajaan dipersetujui)
+
+- **Meja rundingan** (Presiden, gabungan kurang 112 kerusi): 5 hari, sehari satu rakan dan satu tawaran. Persetujuan bermula pada separuh Kesediaan; 70 = setuju. Menggantikan kotak tanda dan lambungan nasib.
+- Tawaran: Timbalan PM +25 (perwakilan -6, seorang rakan), Menteri +10 (perwakilan -2, maksimum 3), janji dasar +15, hujah +8 hingga +14 (separuh setiap kali diulang), desak (peluang ikut persetujuan semasa; gagal = rakan keluar). Lawan tradisi: tawaran 60% berkesan. Rakan yang didekati gabungan lawan turun 5 setiap hari.
+- **Perjanjian**: PM, Timbalan PM, bilangan Menteri dan janji dasar dipaparkan sebelum disahkan. PM pasti jika parti anda memegang sekurang-kurangnya separuh kerusi gabungan sendiri; parti kecil ikut peluang biasa. PM pemain yang memungkiri janji Timbalan PM: Hubungan Gabungan -15.
+- **Wakil runding**: Timbalan / Naib Presiden, 2 hari, sehingga dua rakan. Boleh menyelamatkan kerajaan yang hampir gagal atau menambah majoriti. Berjaya: IP +15, peluang lobi Kabinet +10%.
+- **Janji gabungan** (Tindakan › Kerajaan): 3 langkah, 1 AP dan RM 5,000 setiap satu. Tidak ditunaikan dalam 24 bulan: kestabilan gabungan -15, hubungan gabungan -8.
+- Restu Majlis Syura (PAS) kekal. Memilih pembangkang tanpa berunding tiada penalti.
+- ANDAIAN: semua angka ialah angka permainan. Parlimen sahaja; negeri menyusul.
+
+## v16.25 — Pembetulan pepijat (maklum balas baris 114, 115, 117, 120)
+
+- **Waktu Pertanyaan** (114): label YB pembangkang dahulu dipilih rawak antara PN dan PH. Kini gabungan pemain dan rakan dalam kerajaan dikecualikan (Dewan Rakyat dan DUN); soalan yang sudah tersimpan turut dibetulkan.
+- **Gerakan Parti Negeri** (115): kiraan sudah betul, tetapi lajur Kekuatan ialah jumlah dan mengelirukan. Jadual kini Asas, Gerakan, Jumlah, Status.
+- **Gelaran keturunan anak** (117): nama anak yang membawa gelaran bapa yang bukan kerabat disamakan dengan adik-beradik lain. Kad Keluarga menerangkan bahawa gelaran ikut bapa (ibu kerabat Perak / Kedah: Megat / Puteri).
+- **Hal Ehwal Agama** (120): Menteri, Timbalan Menteri dan EXCO Agama dipegang orang Islam, termasuk pilihan PM dan senarai yang sudah tersimpan.
+
+## v16.24 — Senator ke Kabinet dan tab Dewan Negara baharu (maklum balas baris 111, mockup v16-senator-menteri dipersetujui)
+
+- **Tab Dewan Negara**: sub-tab Sidang, Tugas, Kabinet dan Yang di-Pertua; RUU yang perlu diundi di atas; carta 70 kerusi (2D dan 3D) dengan kerusi pemain ditanda. Senator yang juga Menteri / ADUN mendapat butang tukar dewan, bukan lagi dua panel bertindan.
+- **Rombakan Kabinet setiap Julai**: parti dalam kerajaan persekutuan, 6 bulan berkhidmat, Hubungan Kerajaan 70+, Pengaruh Senat 55+. Peluang 8% + 0.5% setiap mata Hubungan melebihi 70 + 0.3% setiap mata Pengaruh melebihi 55 + 8% jawatan tinggi, had 30%. Tolak: Hubungan Kerajaan -5.
+- **Lobi portfolio Senator**: sekali setahun (dahulu sekali sepenggal); kesan prestasi Senat -10% hingga +10% (dahulu tetap -10%).
+- **Tawaran selepas PRU** (kalah atau tidak bertanding): laluan baharu Pengalaman lama (ahli 15 tahun+, Reputasi 55+, pernah wakil rakyat atau Ketua Bahagian): 25% + 1% setahun, had 40%. Jawatan tinggi kekal 50 / 80 / 100%. Pemain memilih satu daripada tiga portfolio; surat menerangkan sebab dipilih. Syarat dan peluang dipaparkan dalam Profil.
+- Timbalan Presiden ke atas ditawarkan Menteri; yang lain Timbalan Menteri. Ketua Sayap Pusat 50% (Ketua Wanita dahulu 80%).
+- Dibetulkan: tawaran dikira sekali sahaja bagi setiap PRU; portfolio agama tidak lagi ditawarkan kepada parti yang tidak layak; jawatan Menteri tamat bersama penggal Senator MIC Sabah.
+- ANDAIAN: semua peluang dan ambang ialah nilai permainan.
+
+## v16.23 — Tiga projek mega setahun (maklum balas baris 103, mockup v16-projek-mega dipersetujui)
+
+- **Projek Mega**: ketua kerajaan negeri (MB / Ketua Menteri / Premier) mendapat 3 kelulusan setahun dan boleh menjalankan 3 projek serentak. Kelulusan dibuka semula setiap Januari. EXCO kekal satu projek pada satu masa.
+- Setiap projek ada tender, kejutan dan audit sendiri. Dana dan kelulusan dipaparkan di atas; projek yang boleh dicadangkan disenaraikan dahulu dengan baki dana selepas diluluskan.
+- Kos, tempoh, dana tahunan dan AP tidak berubah. Simulasi 10 tahun: 1.4 kepada 2.5 projek setahun, baki dana RM 157 juta kepada RM 19 juta, indeks 72 kepada 83.
+- Simpanan lama: projek yang sedang berjalan diteruskan (`prestasi.proj` menjadi `prestasi.projek[]`) dan tidak mengurangkan kelulusan.
+- **Bank Nusa** (baris 113): notifikasi apabila tunai tidak cukup dan ansuran pinjaman diambil daripada akaun simpanan; faedah dan ansuran bulan lepas dipaparkan. Kiraan tidak berubah.
+
+## v16.22 — Apa yang baharu (maklum balas baris 104, mockup v16-apa-baharu dipersetujui)
+
+- **Apa yang baharu**: tetingkap sekali selepas kemas kini, dalam bahasa mudah (BM dan EN). Tiga perkara paling penting dibuka, yang lain dilipat; versi yang terlepas digabungkan. Butang Lihat membawa pemain ke tempatnya. Perkara daripada maklum balas ditanda "Permintaan pemain".
+- Menu › Apa yang baharu: senarai semua versi dari v16.00 dengan tapisan Baharu / Dibetulkan. Label merah sehingga dibaca.
+- Versi yang hanya mengandungi pembetulan tidak memunculkan tetingkap. Pemain baharu tidak melihatnya. Menunggu acara, tutorial dan tetingkap lain ditutup dahulu. Boleh dimatikan.
+- Catatan pemain disimpan dalam `js/kemaskini-data.js`; ujian unit gagal jika versi baharu tiada catatan.
+- ANDAIAN: pemain sedia ada tanpa rekod melihat perubahan sejak v16.17.
+
+## v16.21 — Gerakan negeri dan masa bersama anak lebih jelas (maklum balas baris 107 hingga 109)
+
+- **Pembetulan** (Tindakan › Parti › Gerakan Parti Negeri): lajur Kekuatan hanya memaparkan nilai asas, jadi Buka Cawangan Baharu nampak tidak memberi kesan. Kini Kekuatan termasuk Gerakan, dan bonus kekal serta sementara dipaparkan berasingan. Bonus sebenar tidak berubah.
+- Kenaikan pada butang program ialah angka sebenar (negeri lemah ×1.5, had +15), dan notifikasi menunjukkan "(Kekuatan +n)".
+- **Masa bersama anak** (Profil › Keluarga): setiap fokus kini menerangkan fungsinya, had umur dan bilangan anak yang terkesan sekarang.
+- Baris 107 (PhD tidak tamat): punca sama dengan v16.18, tiada perubahan kod baharu.
+
+## v16.20 — Had notifikasi pada telefon
+
+- **Telefon**: paling banyak 2 notifikasi serentak (dahulu sehingga 7), supaya kad tindakan tidak tertutup. Notifikasi terbaharu sentiasa dipaparkan; ralat dibuang paling akhir.
+- Mesej yang dibuang awal disimpan dalam loceng (6 terakhir, sehingga halaman dimuat semula) dan dikira dalam angka merah. Perubahan IP, Dana dan AP kekal dalam Log Aktiviti seperti biasa. Komputer tidak berubah.
+
+## v16.19 — Kerja lebih masa dan paparan telefon ringkas (maklum balas 23/12, mockup v16-ap-telefon dipersetujui)
+
+- **Kerja lebih masa** (Tindakan › Utama, semua peranti): +1 AP setiap kali, sehingga 3 kali sebulan. Harga Stress +5, +8, +12 (ikut pengali kesukaran: Mudah ×0.75, Hardcore ×1.4). Kesan ditunjukkan sebelum disahkan. Ditutup jika Stress akan melepasi 80, AP sudah penuh atau pemain dipenjara. AP bulanan asas dan had simpanan tidak berubah. Tidak boleh di-undo.
+- **Telefon (≤600px)**: profil menjadi jalur ringkas yang melekat di atas (AP, IP, Dana, Reputasi, Stress); ketik untuk kawasan, umur, kesihatan dan takwim. Butang bulan seterusnya sentiasa di atas navigasi bawah. Tab atas yang berulang disorok.
+- **Telefon**: notifikasi dan muzik pindah ke bar atas; bahasa, bantuan (?), Reset, lagu dan kelantangan muzik dalam ☰ Menu.
+- **Telefon**: kad tindakan ringkas. Ketik kad untuk penerangan; butang AP melakukan tindakan. Tindakan yang disyorkan di tempat pertama.
+- **Telefon**: bar atas kini benar-benar melekat semasa skrol (`overflow-x: hidden` pada body mematikan `position: sticky`).
+- Tutorial dan Latihan menyorot butang yang betul pada telefon. Komputer dan tablet: susun atur tidak berubah.
+- ANDAIAN: angka 5 / 8 / 12, had 3 kali dan had Stress 80.
+
+## v16.18 — Pembetulan tempoh pengajian
+
+- **Pembetulan** (Profil › Pendidikan): bar pengajian memaparkan tempoh asas (cth. "38 / 36 bulan", 106%) walaupun tempoh sebenar lebih panjang kerana jarak jauh (×1.5), peristiwa pengajian atau viva. Kini tempoh sebenar dipaparkan (cth. "38 / 54 bulan", 70%). Kiraan tamat pengajian tidak berubah.
+
+## v16.17 — Parti PEJUANG (maklum balas baris 88 dan 92, mockup v16-parti-baharu dipersetujui)
+
+- **PEJUANG** (Parti Pejuang Tanah Air) dalam menu PN, mod ringan. Sayap Pejuang Muda, Pejuanita dan Pejuanita Muda. Cawangan bulan 6, Bahagian bulan 8, Perhimpunan Agung November; pemilihan setiap 3 tahun dari 2027.
+- **Kuota PN** (Tindakan › Parti): bermula dengan Jerlun dan 1 kerusi belum dipersetujui; tambah satu bagi setiap 20 Kekuatan. **Minta kerusi daripada PN** (2 AP) membuka mini game Rundingan Kerusi untuk kerusi pemain; permulaan rundingan naik ikut Kekuatan.
+- **Persidangan Tahunan Negeri** (2 AP: Kekuatan +2, sekali setahun), **Bantu kempen calon PN** (1 AP: Hubungan PN +4; hubungan melebihi 50 susut 1 sebulan).
+- **PRU**: kerusi PEJUANG dikira berasingan daripada kerusi PN lain. Jika PN menang: lobi Menteri dan Timbalan dibuka, Perdana Menteri daripada parti utama PN.
+- **Pembetulan** (Amanah, BERSATU, PEJUANG): label musim Cawangan memaparkan "Bulan 8" walaupun musimnya bulan 6; kini "Bulan 6 (Jun)".
+- **Pembetulan EN**: Struktur Organisasi: penerangan sayap dan bilangan ahli mengikut kumpulan kini diterjemah.
+- ANDAIAN: kawasan operasi Semenanjung, 20,000 ahli, Jerlun sebagai kerusi tetap, tahun pemilihan, nama Majlis Pimpinan Tertinggi dan semua angka. Logo parti daripada pengguna.
+
+## v16.16 — Parti MUDA (maklum balas baris 88 dan 92, mockup v16-parti-baharu dipersetujui)
+
+- **MUDA** (Ikatan Demokratik Malaysia) dalam menu Lain-lain. Tiada cawangan atau sayap: ahli terus dalam Bahagian, dan semua ahli hadir Mesyuarat Bahagian.
+- **Pemilihan pusat dua peringkat** (2029, setiap 3 tahun): 125 perwakilan memilih 25 ahli JKEP pada bulan 7, kemudian JKEP memilih Presiden (bulan 7 hingga 9, Tindakan › Parti). Perlu 13 undi; paling banyak dua janji kepada Kumpulan Wilayah (6), Selatan (5) atau Utara (4).
+- Pemain juga boleh memilih untuk bertanding Timbalan Presiden atau Naib Presiden dalam JKEP (tambahan kepada mockup).
+- **Janji** mesti ditunaikan dalam 3 bulan (1 AP setiap satu). Jika tidak: Kekuatan -2, akar umbi -5, dan kumpulan itu menentang pada undian JKEP seterusnya.
+- **Tindakan khas**: Sekolah Politik (2 AP: Kekuatan +1, Sokongan Belia +2), Bahagi kerusi Blok Progresif (2 AP: undi +3, sekali setiap PRU), Isi kekosongan AJK Bahagian (2 AP, IP 140; tambahan kepada mockup supaya ahli baharu boleh menjadi calon sebelum 2029).
+- PRU solo: Kekuatan bermula 6, bandar sehingga +4, luar bandar sehingga -4, Sokongan Belia sehingga +4.
+- Struktur Organisasi: teks "(anda)" kini diterjemah dalam EN.
+- ANDAIAN: kawasan operasi Semenanjung, 25,000 ahli, takwim bulan 5 dan 7, tiga kumpulan JKEP dan semua angka. Logo parti daripada pengguna.
+
+## v16.15 — Parti BERSAMA; pembetulan Perdana Menteri (maklum balas baris 88 dan 92, mockup v16-parti-baharu dipersetujui)
+
+- **Pembetulan**: parti kecil dalam kerajaan (bawah 34% kerusi kerajaan) tidak lagi mendapat NPC Perdana Menteri daripada partinya sendiri. PM datang daripada parti rakan dan bilangan menteri parti pemain ikut bilangan kerusi.
+- **BERSAMA** (Parti Bersama Malaysia) dalam menu Lain-lain. Tiada cawangan, bahagian, sayap, perwakilan atau Badan Perhubungan.
+- **Aplikasi Kancil** (Tindakan › Parti): tiga tugasan sebulan memberi Mata Kancil (+20, +30, +55). Pangkat: Sukarelawan 100, Pasukan Tugas 300 (pilih Data, Dasar atau Kempen: +10 mata bagi tugasan pasukan), Bakal Calon 600.
+- **Penilaian calon**: Mata Kancil 40, Integriti 20, pengenalan di kawasan 20, temu duga dasar 20, bawah 50 tahun +5. Lulus 65: pencalonan pasti. 80 ke atas: undi +2.
+- **Undi digital semua ahli** pada bulan 7 setiap 3 tahun dari 2029: Majlis Pimpinan (1,000 mata), Naib Presiden, Timbalan Presiden, Presiden.
+- PRU solo: bandar sehingga +5, luar bandar sehingga -5, Undi Belia +4, tiada pakatan kerusi. Kekuatan bermula 12.
+- ANDAIAN: kawasan operasi Semenanjung, agihan 29,200 ahli, tangga mata, tarikh pemilihan dan semua angka. Logo BERSAMA dan PSM daripada pengguna (lencana huruf PSM diganti).
+
+## v16.14 — Parti sendiri: tubuh gabungan sendiri (Peringkat 2b, mockup v16-gabungan dipersetujui)
+
+- **Tindakan › Parti › Hala tuju PRU › Tubuh gabungan sendiri** (Kekuatan 65, IP 300, RM 40,000, 4 AP): pilih nama, singkatan, warna dan 2 atau 3 parti rakan rekaan (NELAYAN, PROGRES, PEKERJA, ASB). ROS mengambil 3 bulan; pemain menjadi Pengerusi.
+- **Perpaduan gabungan** (mula 60, turun 1 sebulan). Parti rakan menuntut sesuatu dari semasa ke semasa: terima (+8, ada kos), tawar (55%: +3, gagal -5) atau tolak (-8). Tidak dijawab dalam 2 bulan: -12. Di bawah 30: satu rakan boleh keluar; tiada rakan lagi: gabungan dibubarkan.
+- Majlis Tertinggi gabungan (+6), jemput rakan baharu (3 AP, RM 10,000), bubarkan gabungan (Reputasi -3, Kekuatan -3).
+- **PRU**: kerusi PH, BN dan PN dikira sebagai tiga blok. Jika Parlimen tergantung, pemain memilih membentuk kerajaan bersama PH + BN atau PN + BN, atau kekal pembangkang (Reputasi +3, Kekuatan +4). Jawatan PM hanya jika gabungan pemain blok terbesar dalam kerajaan; TPM jika 20% kerusi kerajaan ke atas.
+- Hanya Presiden parti boleh mengurus gabungan (termasuk v16.13). Jika pemain kalah jawatan Presiden, NPC mengurusnya dan meter tidak bergerak.
+- Kad kerusi, Dewan dan 222 Ahli Parlimen memakai nama gabungan pemain. Tiga tajuk berita baharu.
+- ANDAIAN: simulasi PRU: Kekuatan 68 dengan 30 Bahagian ~23 kerusi; Kekuatan 100 dengan 80 Bahagian ~56; 140 Bahagian ~84. Logo gabungan satu simbol tetap. Sarawak belum dibuka.
+
+## v16.13 — Parti sendiri: sertai gabungan (Peringkat 2a, mockup v16-gabungan dipersetujui)
+
+- **Tindakan › Parti › Hala tuju PRU › Sertai gabungan** (Kekuatan 40, 4 AP, RM 15,000): pilih BN, PH atau PN. Peluang = 40% + Kekuatan + pakatan lalu + dasar + pertembungan pengundi + Reputasi. Terima kuota yang ditawarkan (+8%) atau minta 2 kerusi lagi (-10%). Keputusan selepas 3 bulan; ditolak: Kekuatan -3, tunggu 6 bulan.
+- **Ahli gabungan**: kerusi pemain sentiasa dalam kuota, undi +8, lobi Menteri apabila gabungan menang. Hubungan turun 1 sebulan; di bawah 25 parti diberi amaran, kemudian boleh disingkirkan.
+- Tindakan: Majlis Tertinggi gabungan (hubungan +6), **tuntut kerusi tambahan** (mini game Rundingan Kerusi, sekali setiap PRU), keluar gabungan (Reputasi -5, Kekuatan -5, larangan 24 bulan). Menentang kerajaan gabungan di Dewan: hubungan -8.
+- Kad kerusi, Dewan, 222 Ahli Parlimen, PRK dan rundingan kerajaan mengikut gabungan. Jumlah 222 kerusi tidak berubah apabila parti masuk atau keluar.
+- Parti yang memegang kurang 20% kerusi kerajaan tidak boleh menuntut jawatan PM atau TPM. Jika Parlimen tergantung, ketua gabungan berunding secara automatik.
+- Tiga tajuk berita baharu: sertai, ditolak dan keluar gabungan.
+- Pembetulan: parti sendiri tanpa gabungan tidak lagi ditawarkan rundingan kerajaan seolah-olah mengetuai BN.
+- ANDAIAN: undi +8 (mockup +10) selepas simulasi; pecahan PH / BN ketika masuk PN ialah 58 / 42. Gabungan sendiri (Kekuatan 65) dan Sarawak belum dibuka.
+
+## v16.12 — Kotak Reputasi (mockup v16-reputasi dipersetujui)
+
+- Kad atas kini ada empat kotak: IP, Dana, AP dan **Reputasi** (2 × 2 di telefon). Tekan untuk butiran: kesan sekarang, cara menaikkan dan lima perubahan terakhir daripada log.
+- Kesan ikut status: Ahli Politik Bebas melihat populariti PRU; Presiden parti sendiri tidak melihat peluang pencalonan (sentiasa diterima).
+- Nama diseragamkan kepada "Reputasi" (dahulu "Reputasi Parti" dan "Reputasi peribadi" untuk nilai yang sama).
+- Paparan sahaja: tiada formula berubah. ANDAIAN: tahap 0-29 Buruk, 30-44 Lemah, 45-59 Biasa, 60-79 Baik, 80-100 Cemerlang.
+
+## v16.11 — Tubuh parti sendiri, Peringkat 1 (mockup v16-parti-sendiri dipersetujui)
+
+- **Profil › Kerjaya › Tubuh Parti Sendiri**: syarat (Reputasi 50, IP 500, Dana RM 50,000), reka nama, singkatan, logo, warna dan dasar, kemudian pilih 4 penaja. Yuran RM 20,000; penaja 40 IP seorang; baki IP dibahagi dua.
+- Sebaik memohon, pemain keluar parti dan menjadi Ahli Politik Bebas. Kerusi dikosongkan (Perkara 49A) dan PRK diadakan.
+- **ROS mengambil 6 bulan**: satu pertanyaan (pinda atau kekalkan fasal), kemudian keputusan. Ditolak: rayu sekali, atau mohon semula selepas 3 bulan. Nama dan logo tidak hilang.
+- **Lancar parti**: pemain menjadi Presiden, penaja menjadi Timbalan dan Naib Presiden. Nama, warna dan logo parti dipakai di seluruh permainan.
+- **Kekuatan parti 0-100** (Tindakan › Parti): rekrut ahli, ceramah perdana, buka Bahagian. Had = 25 + 1.5 × bilangan Bahagian. Susut 1 sebulan tanpa usaha. Kekuatan menentukan undi dan kerusi parti dalam PRU.
+- **Pakatan kerusi** dengan BN, PH atau PN dibuka 6 bulan sebelum PRU (Kekuatan 20): 1-5 kerusi tanpa pertembungan.
+- Pemilihan parti setiap 3 atau 5 tahun, had penggal ikut perlembagaan yang dipilih. Pewaris mewarisi parti.
+- Belum dibuka: sertai gabungan (Kekuatan 40), tubuh gabungan sendiri (Kekuatan 65), dan Sarawak.
+- ANDAIAN: semua syarat, tempoh dan peluang ROS ialah angka permainan, bukan prosedur sebenar. Satu parti bagi setiap watak; nama tidak boleh ditukar selepas diluluskan. Pencalonan pengasas dalam PRU sentiasa diterima.
+
+## v16.10 — Berita dalam game (maklum balas baris 93, mockup v16-berita dipersetujui)
+
+- Kad **Berita** dalam Tindakan › Utama: setiap bulan ada akhbar tentang bulan yang baru tamat. Tajuk datang daripada kejadian sebenar (pilihan raya, PRK, jawatan, kabinet, undi tidak percaya, krisis tular, SPRM, gelaran, projek mega, RUU, isu kawasan). Bulan yang sunyi: isu kawasan rekaan.
+- Tiga akhbar rekaan dengan sudut berbeza: **Suara Nusa** (neutral), **Warta Perdana** (menyokong kerajaan), **Lensa Rakyat** (mengkritik kerajaan). Jika pemain pembangkang, Warta mengkritik pemain dan Lensa menyebelahinya.
+- **Keratan akhbar anda**: maksimum 24 muka depan penting. **Simpan gambar**: PNG 1080 px dengan tanda "berita rekaan daripada permainan".
+- Paparan sahaja: tiada kesan pada IP, undi, AP atau Imej Awam. Tiada pop-up. Keratan kekal selepas lompat parti.
+- ANDAIAN: nama akhbar, petikan dan penduduk rekaan.
+
+## v16.09 — Kerusi menteri dan 222 Ahli Parlimen (maklum balas baris 95, mockup v16-kerusi-menteri dipersetujui)
+
+- Kad **Jemaah Menteri** kini ada tiga paparan: **Senarai** (setiap menteri dan timbalan dengan kerusi, negeri, undi dan majoriti), **Peta kerusi** dan **222 kerusi** (carian, tapisan negeri / parti / kabinet).
+- Semua pemain, termasuk pembangkang: butang **Lihat 222 Ahli Parlimen** dalam kad Kerusi Parlimen selepas PRU pertama.
+- Jumlah setiap blok sentiasa sama dengan carta Dewan. Kerusi, undi dan majoriti pemain ialah rekod sebenar; PRK semasa penggal menukar kerusi yang terlibat. PRK di kawasan lain kini memilih kerusi yang memang dipegang blok itu.
+- Teknokrat, dan pegawai parti apabila parti kehabisan kerusi, ialah Senator. Menteri Sabah/Sarawak memegang kerusi di sana.
+- Pembetulan: nama menteri bagi pemain bukan PM dahulu bertukar setiap Januari; kini kekal sepanjang penggal.
+- ANDAIAN: pemenang kawasan lain, nama, undi dan majoriti ialah rekaan. Paparan sahaja, tiada kesan permainan. Selepas lompat parti, anggaran kerusi lain disusun semula ikut parti baharu.
+
+## v16.08 — Prestasi Negeri & Projek Mega (maklum balas baris 87, mockup v16-prestasi-negeri dipersetujui)
+
+- Kad **Prestasi Negeri** (tab Tindakan › Kerajaan) untuk EXCO, Menteri Besar / Ketua Menteri / Premier, dan ADUN kerajaan (lihat sahaja): Indeks 0-100 daripada lima petunjuk (KDNK, pengangguran, infrastruktur, perkhidmatan rakyat, alam sekitar), carta 12 bulan dan kedudukan 13 negeri.
+- **Projek Mega** (16 projek): cadang (3 AP) → tender → bina → siap. EXCO melihat projek portfolionya sahaja dan peluang lulus ikut KPI (35% + 0.6 × KPI); ketua kerajaan negeri terus lulus dan melihat semua. Tender terbuka: lewat 2 bulan, KPI +3. Rundingan terus: mula segera, kos +15%, 35% kemungkinan laporan audit (KPI -8, Risiko SPRM +20). Tiga jenis kejutan pembinaan; tidak dijawab = pegawai negeri memutuskan.
+- Siap: petunjuk naik, IP +20 (selepas redaman), Akar umbi +5. Projek yang sama boleh diulang selepas 5 tahun.
+- **Kesan indeks:** ≥ 65: KPI +2 sebulan, undi DUN +4, lobi EXCO +10% · 50-64: +1 / +1 / 0 · 40-49: tiada · < 40: -2 / -4 / -10%. Undi hanya untuk kerusi DUN apabila parti pemain dalam kerajaan negeri.
+- Dana pembangunan (RM juta, had 200) diisi setiap Januari ikut kedudukan: 80 / 65 / 50. Tindakan khas EXCO bulanan juga menaikkan satu petunjuk sedikit.
+- ANDAIAN: semua angka negeri dijana rawak bagi setiap watak dan dilabel rekaan; ia bukan penilaian negeri sebenar. Simulasi 5 tahun: tanpa projek indeks turun ke ~50, dengan projek ~62.
+- Label navigasi "DUN" tidak lagi melimpah dalam EN.
+
+## v16.07 — Ikon tab gaya komik (mockup v16-ikon-tab dipersetujui)
+
+- Sembilan tab utama (Peta, Tindakan, Profil, Pemilihan, Mesyuarat, Dewan, Istana, Kedutaan, Pilihan Raya) memakai ikon SVG sendiri (`js/ikon.js`) dan bukan emoji, jadi rupanya sama pada semua peranti. Versi mod gelap bergaris cerah.
+- Tab yang dipilih: kotak kuning dan teks gelap (dahulu teks kuning di atas putih sukar dibaca); sama di navigasi bawah dan tab atas.
+- Banner Yang di-Pertua Negeri, Duta dan Yang di-Pertua Dewan Negara kini kuning; Senator merah. Gradien ungu dan biru dibuang.
+- Emoji di tempat lain tidak berubah.
+
+## v16.06 — Istiadat kurniaan gelaran 3D (maklum balas baris 98, prototaip v16-gelaran-3d dipersetujui)
+
+- Apabila gelaran dikurniakan (Datuk, Dato', gelaran negeri, Tan Sri, Tun, termasuk Tun ketika dilantik Yang di-Pertua Negeri), istiadat 3D ~6 saat dimainkan: berjalan ke pentas, bintang tersemat, hadirin bertepuk tangan, nama lama bertukar kepada nama bergelar. Boleh dilangkau.
+- Bintang dan konfeti ikut aras gelaran. Pakaian dan tudung / songkok ikut watak dan parti. Pingat biasa kekal dengan notis sedia ada.
+- Paparan sahaja: peraturan dan kesan gelaran tidak berubah. Togol "Animasi istiadat: hidup / mati" dalam kad Gelaran. Gagal dimuat, tiada WebGL atau dimatikan: notis biasa.
+- ANDAIAN: bintang, selempang dan dewan ialah rekaan, bukan darjah sebenar; tiada watak Sultan atau Agong. Enjin 3D v=5.
+
+## v16.05 — Gelaran lebih jelas (maklum balas baris 85, 89, 94, 97)
+
+- **Baris 85** (Dato' Johor tidak dikurnia walaupun 48/48 bulan): apabila tempoh sudah cukup, kad Gelaran kini menyatakan syarat yang belum lulus (Integriti, Reputasi, gelaran tahap Datuk, tahap sebelumnya, disiplin) atau bulan istiadat seterusnya dan peluang. Peraturan tidak berubah. Kerabat diraja: tempoh sebenar (24 / 30 bulan) dipapar.
+- **Baris 94**: jubin "Gelaran & pingat" di Profil › Ringkasan membuka kad Gelaran terus.
+- **Baris 97**: Gelaran Utama boleh dipilih "Persekutuan sahaja" (Datuk / Tan Sri tanpa gelaran negeri).
+- **Baris 89** (Tan Sri + Dato' Seri): bukan pepijat; penerangan ditambah dalam kad.
+
+## v16.04 — Ceramah Perdana 3D (prototaip v16-ceramah-3d dipersetujui, tanpa hujan)
+
+- Kempen PRU: Ceramah Perdana kini dibuka di pentas 3D. Hadirin tiba, anda membuat tiga pilihan ucapan (isu utama, sampukan, penutup), hadirin bertindak balas, kemudian keputusan sebenar dipaparkan.
+- Sambutan 0-100 hanya menentukan kedudukan dalam julat sedia ada (5-12 asas). Kos RM3,000, Jentera -20%, Stress +5, pengganda kawasan, ulangan dan keletihan tidak berubah.
+- Isu dan kesesuaiannya ikut data janji manifesto (enam isu, tiga dipilih setiap malam, sekurang-kurangnya satu paling sesuai). Empat jenis sampukan dengan jawapan terbaik yang berbeza.
+- Latar ikut profil kawasan (kampung, rumah kedai, flat); bilangan hadirin ikut sokongan; warna, pakaian penceramah dan nama kerusi ikut simpanan. Bebas: warna neutral.
+- Langkau = rawak seperti biasa. Tutup sebelum naik ke pentas = tiada kos; selepas naik, ceramah dikira ikut sambutan semasa. Nasib ditetapkan ikut hari kempen, jadi memuat semula halaman tidak mengubahnya.
+- Togol "Ceramah 3D: hidup / mati" di bawah tindakan kempen. Peranti perlahan: ketajaman turun, kemudian hadirin dikurangkan, akhirnya 3D dimatikan. Gagal dimuat: ceramah biasa.
+- Skop: kempen PRU sahaja; Ceramah Kilat PRK dan ceramah khas parti tidak berubah. Kejutan "Hujan lebat malam ceramah" sedia ada kekal sebagai kad biasa.
+- Papan nama dan papan tulis Pejabat 3D kini memakai fon permainan. Enjin 3D v=4.
+
+## v16.03 — Pejabat Anda 3D (prototaip v16-pejabat-3d dipersetujui)
+
+- Profil › Ringkasan: kad "Pejabat Anda" membuka bilik 3D (pilihan). Lima tahap ikut jawatan tertinggi semasa: bilik gerakan Cawangan → Bahagian → wakil rakyat → Menteri → Perdana Menteri.
+- Isi bilik ikut simpanan: Stress (kertas dan kopi atas meja), bilangan pencapaian (piala), pasangan dan anak (gambar), warna parti (bendera, baju), sokongan parti (papan). Dipecat / Bebas: tiada bendera parti.
+- Ketik barang untuk maklumat dan butang pintasan ke bahagian berkaitan. Kerusi plastik dari bilik gerakan pertama dibawa ke setiap pejabat.
+- Apabila jawatan mengubah tahap pejabat: kad bertanda "Berpindah"; lawatan seterusnya memainkan babak pindah yang boleh dilangkau. Hilang jawatan = pejabat mengecil semula.
+- Tiada kesan pada angka permainan. Tiada WebGL, gagal dimuat atau terlalu perlahan: ditutup dengan notis. Enjin 3D kini v=3.
+- ANDAIAN: Menteri Besar, EXCO dan Timbalan Menteri memakai pejabat Menteri; Senator dan jawatan parti peringkat pusat (pangkat 8 ke atas) memakai pejabat wakil rakyat; bendera parti ialah warna sahaja, tanpa logo.
+
+## v16.02 — Malam Pengiraan Undi 3D (prototaip v16-malam-undi-3d dipersetujui)
+
+- Selepas hari mengundi PRU: tawaran "Tonton (3D)" atau "Terus ke keputusan". Peta 222 kawasan Parlimen diumumkan satu demi satu, bar kerusi setiap blok ke garis 112, laju 1× / 3×, langkau bila-bila masa.
+- Kerusi pemain (Parlimen, atau DUN dalam Parlimen induknya): kiraan langsung ikut data saluran, undi akhir dan majoriti sebenar permainan; kiraan semula dipapar jika berlaku.
+- Jumlah kerusi setiap blok sama dengan carta Dewan / kad Kerusi Parlimen. Pemenang kawasan lain ialah ANGGARAN yang dipadankan dengan jumlah itu (dilabel dalam paparan).
+- "Terus ke keputusan" diingat: PRU akan datang terus ke keputusan biasa; butang "📺 Tonton malam undi (3D)" kekal dalam modal keputusan dan menghidupkan semula tawaran.
+- Notis MENANG / KALAH disorok sehingga malam undi selesai. Tiada WebGL, gagal dimuat atau bawah 12 fps: keputusan biasa. Tidak ditawarkan bagi PRN Sabah / Sarawak.
+- Enjin 3D kini v=2 (Dewan + peta undi dalam satu fail).
+
+## v16.01 — Avatar PKR: baju korporat rasmi (mockup v16.01-avatar-pkr dipersetujui)
+
+- Enam avatar PKR: lelaki berkemeja putih, kolar biru muda berlapik merah, poket berjalur biru; wanita berblaus putih berjalur merah, tudung putih (Veteran: biru cair). Lelaki 41–59 kini bercermin mata.
+- Latar wanita: merah → biru. Tompok kulit di atas rambut Wanita tanpa tudung ditutup. Lencana parti sedia ada dikekalkan.
+
+## v16.00 — Dewan 3D (prototaip v16-dewan-3d dipersetujui)
+
+- Tab Dewan: togol "2D | 3D" (Dewan Rakyat, DUN dan sejarah PRU). 2D kekal sebagai lalai; pilihan diingat pada peranti. Data blok, kiraan kerajaan dan kerusi anda (termasuk wakil Bebas) sama dengan carta 2D.
+- Tiga sudut pandangan (seluruh dewan, kerusi anda, Speaker); ketik kerusi untuk parti dan bloknya. Leret menegak masih menatal halaman.
+- Undian RUU / Bajet dalam mod 3D: belah bahagi dimainkan ikut keputusan yang sudah dikira (peraturan tidak berubah), boleh dilangkau; notis keputusan disorok sehingga selesai.
+- Enjin `js/dewan-3d-enjin.js` (three.js, MIT) dimuat hanya apabila 3D dipilih dan dibawa ke cache versi seterusnya (`KEKAL` dalam sw.js) untuk kegunaan luar talian.
+- Ketajaman turun sendiri jika bawah 45 fps dan dipulihkan apabila paparan berhenti. Gagal dimuat, tiada WebGL atau bawah 15 fps: kembali ke 2D dengan notis.
+- ANDAIAN: kedudukan kerusi dalam blok ialah ilustrasi; siapa yang mengundi silang tidak disimpan oleh permainan, hanya jumlahnya tepat.
+
+## v15.24 — Turutan lencana Profil ikut pangkat (mockup v15.24-lencana dipersetujui)
+
+- Jawatan parti disusun ikut pangkat, tertinggi di atas; Pengerusi Badan Perhubungan (pangkat 8) / Ketua Sayap Negeri (pangkat 6) kini termasuk dalam susunan ini (dahulu ditambah di hujung). Cth. Ketua Angkatan Muda Negeri Perak → Ketua Angkatan Muda Cabang → Ketua Angkatan Muda Ranting.
+- Kemudian wakil rakyat & kerajaan (ADUN, Ahli Parlimen, Menteri, Senator, Speaker), kemudian Badan dan Veteran.
+
+## v15.23 — Lencana Ketua Negeri terpotong (tangkapan skrin pemain)
+
+- Lencana Profil "Ketua Angkatan Muda Negeri Perak" dipapar sebagai dua lajur ("Pera k"): label dan nama negeri kini satu blok teks dalam lencana (`.bo-teks`).
+
+## v15.22 — Mini game Rundingan Kerusi (mockup v15.22-runding dipersetujui)
+
+- Modul baharu `js/runding.js` + `js/runding-ui.js`: apabila kerusi anda di luar kuota parti dalam gabungan (cth. PKR dalam PH, kerusi untuk DAP), berunding dengan wakil parti rakan: 2 AP, 3 pusingan, satu kad setiap pusingan.
+- Kad: 📊 Hujah data (+12 hingga +20, ikut Reputasi & sentimen), 🔁 Tukar kerusi (+30; satu kerusi parti diserah kepada rakan pada PRU), 💰 Sokong jentera (+15, RM 8,000), 🏛️ Kongsi DUN (+20), 😤 Desak (+25, kesabaran −1, hubungan −5; 2× desak = putus).
+- Persetujuan bermula ikut kekuatan tuntutan rakan (komposisi pengundi); sasaran 70. Berjaya: kerusi menjadi kuota parti anda (PRK itu / PRU semasa), IP +5. Gagal: IP −2. Putus: IP −2, hubungan gabungan −10.
+- Tempat: modal PRK, modal pencalonan PRU (Parlimen / DUN), dan butang "Runding Kerusi <gabungan> Negeri" (Pengerusi / Ketua Sayap Negeri) jika kerusi anda di luar kuota.
+- Modal PRK: "Kerusi dipertahankan oleh parti anda" → "oleh gabungan anda (PH); calon daripada DAP" bagi kerusi rakan.
+- Syarat lain pencalonan (IP, jawatan) kekal.
+
+## v15.21 — Ketua Negeri: lencana Profil & kad (tangkapan skrin pemain: Ketua Angkatan Muda PKR Negeri Perak)
+
+- Profil: lencana baharu bagi Pengerusi Badan Perhubungan / Ketua Sayap Negeri (cth. "Ketua Angkatan Muda Negeri Perak"); dahulu tiada.
+- "Runding Kerusi BN Negeri" → ikut gabungan parti (PKR/DAP/AMANAH: PH, PAS/BERSATU: PN, …).
+- Pengerusi: "Kedudukan anda #1 / 24 Ketua … Cabang" → "Skor prestasi anda" + amaran digugurkan jika skor < 45 (kedekatan menyumbang 45%).
+
+## v15.20 — Keluarga waris & riwayat selepas dipecat (rakaman pemain: Teruskan Dinasti)
+
+- Teruskan Dinasti: ayah / ibu waris kini pemain generasi lalu dan pasangannya (dahulu nama datuk rawak, cth. "bin Tengku Mohd Azhari" walhal bapa "bin Tengku Abdullah"); tahun wafat = tahun kerjaya tamat.
+- Adik-beradik waris = anak lain pemain lalu (nama, umur, jantina, kerjaya kekal); dahulu umur dijana semula (cth. Izzati 65 → 75).
+- "wafat null" dibaiki (tahun wafat diisi / "telah wafat"); "Allahyarham / mendiang" → Allahyarham, Allahyarhamah atau mendiang ikut keluarga.
+- Simpanan waris lama: nama ayah/ibu dibaiki daripada rekod Pokok Dinasti.
+- Senarai calon waris: jawatan sayap ikut had umur (bukan "Ketua Puteri Cabang" pada umur 72); "jawatan dikekalkan" bagi jawatan Dewan Induk.
+- Riwayat: sertai parti lain selepas dipecat → "Menyertai parti baharu", bukan "Lompat parti" (simpanan lama juga).
+
+## v15.19 — Dewan Rakyat & acara rawak bagi pemain Bebas
+
+- Carta Dewan: titik kerusi pemain dipindah dari blok bekas parti ke "Bebas/lain"; kiraan Kerajaan / Pembangkang ikut sikap (mesra kerajaan / pembangkang).
+- Baris atas Dewan: "Bukan kerajaan PH" → "Bebas · pembangkang" / "Bebas · mesra kerajaan".
+- Kad pembangkang: "Ahli Parlimen Bebas (pembangkang)", "Kerusi pembangkang N", tidak layak Ketua Pembangkang, bonus kerusi parti tidak terpakai; mesra kerajaan: kad pembangkang disembunyikan.
+- Acara rawak: pemain dipecat hanya menerima acara tanpa unsur parti (wakil rakyat, luar negara, kewangan, SPRM, kebakaran rumah, ponteng Dewan, dokumen kerajaan, demonstrasi). Acara cawangan / sayap / AJK / Tataetika parti disekat.
+
+## v15.18 — Unsur parti dibuang bagi pemain Bebas (rakaman pemain: dipecat PKR)
+
+- Bar atas: logo PKR + "PKR" → logo Nusa Politik + "Bebas" semasa pemain dipecat (dipulihkan apabila menyertai parti).
+- PRK kempen kilat / keputusan: "Anda (PKR)" (UMNO dijenamakan semula) → "Anda (Bebas)" bagi calon Bebas; juga bar PRU dua penjuru.
+- Kad Kerusi Parlimen / DUN: "Pakatan Harapan (★ parti anda)" → "(bekas parti anda)".
+- Sentimen Pengundi: tiada "Sokongan AJK" dan "Populariti parti" bagi Bebas (diganti Reputasi peribadi); kad Sokongan & Reputasi: "Reputasi Parti" → "Reputasi peribadi".
+- Kad hitam "Anda telah dipecat" (rayuan / sertai parti lain / bertanding Bebas) kekal.
+
+## v15.17 — 🧍 Wakil Bebas: mesra kerajaan atau pembangkang (mockup v15.17)
+
+- Wakil rakyat yang menang PRU / PRK sebagai Bebas memilih kedudukan dalam modal "🧍 Kedudukan anda di Dewan" (bulan selepas menang, dan semula setiap penggal baharu):
+  - 🤝 Mesra kerajaan: status kerajaan (peruntukan kawasan penuh, isu / komuniti kerajaan), Imej Awam −3, peluang 12% setiap Januari dilantik Pengerusi GLC rekaan (elaun RM 4,000 + IP 3 sebulan). "Bangkang keras" dalam perbahasan Dewan Rakyat = amaran; kali kedua sokongan ditarik (kembali pembangkang).
+  - ⚖️ Pembangkang bebas: Imej Awam +2, bebas mengundi, peruntukan ×0.4.
+- Kad "🧍 Wakil Rakyat Bebas" (Profil › Jawatan): tukar kedudukan sekali setahun (2 AP, Imej Awam −2 tambahan). Lencana "Ahli Parlimen (Bebas, mesra kerajaan / pembangkang)".
+- Pembetulan status kerajaan automatik (`baikiStatusKerajaan`) tidak lagi menyentuh wakil Bebas. Menyertai parti kekal mengosongkan kerusi (Perkara 49A(1)(b)).
+- ⚠️ Penyimpangan daripada mockup: lantikan Timbalan Menteri tidak dilaksana (hanya Pengerusi GLC); kiraan kerusi blok kerajaan Dewan tidak berubah; tiada undian individu usul tidak percaya bagi MP biasa, jadi "wajib sokong" dikuatkuasakan melalui perbahasan.
+
+## v15.16 — PRK: calon Bebas bagi pemain dipecat (laporan pemain)
+
+- PRK Damansara (penyandang meninggal dunia): "Mohon dicalonkan" dilumpuhkan dengan sebab "bertanding sebagai calon Bebas", tetapi tiada butang Bebas, jadi pilihan hanya "Tidak bertanding". Kini pemain yang dipecat mendapat pilihan "🧍 Bertanding sebagai calon Bebas" (tanpa kelulusan parti, tanpa jentera / tokoh parti, populariti parti 30), termasuk PRK yang sudah diisytiharkan dalam simpanan. Menang = wakil Bebas (menyertai parti kemudian mengosongkan kerusi).
+
+## v15.15 — Lompat parti (rakaman pemain: dipecat WARISAN → PKR)
+
+- Modal lompat parti menyatakan serentak "kerusi dikosongkan" (Perkara 49A) dan "kerusi kekal" (dipecat). Bagi Ahli Parlimen yang menang sebagai calon Bebas, menyertai parti mengosongkan kerusi: amaran kini menyebut "Anda menang kerusi itu sebagai calon Bebas: menyertai parti = kerusi dikosongkan", dan nota dipecat hanya menyebut "tiada penalti Reputasi".
+- Keluarga yang berjawatan sayap dalam parti lama terus memegang jawatan itu dalam parti baharu (cth. "Ketua Puteri Cabang PKR" sejurus lompat). Kini keluarga berpindah bersama sebagai ahli biasa: jawatan sayap lama tamat (bekas jawatan dikira untuk serah kerusi), sayap dinilai semula ikut parti baharu; baris "Keluarga dalam parti" dalam modal dan berita dalam kad Keluarga.
+- Borang pendaftaran lompat parti: "Menjadi ahli … sejak" dikunci kepada "Ahli baharu (<tahun permainan>)" (dahulu "Ahli baharu (2026)" walaupun tahun 2104).
+
+## v15.14 — 🔄 Transisi sayap anak & pasangan
+
+- Sebelum ini hanya pemain melalui transisi; anak / pasangan kekal dalam sayap asal selamanya (cth. Ketua Pemuda Bahagian berumur 60), dan ahli Induk tiada jawatan.
+- Kini setiap Januari, anak / pasangan yang melepasi had umur atas sayap (ikut `sayap.js` & parti: Pemuda 40, Puteri 35, Putera MIC 29, Wanita 59, AMK 35 ...) beralih: Puteri → Wanita (jawatan turun satu tahap), Pemuda → Dewan Induk (Ketua Sayap Bahagian → AJK Bahagian, AJK Sayap Bahagian → Ketua Cawangan, AJK / Naib Cawangan → AJK Cawangan), Putera → Pemuda; mesej "🔄 … beralih dari … ke …".
+- Dewan Induk kini ada kenaikan jawatan anak / pasangan (AJK Cawangan → Ketua Cawangan → AJK Bahagian) pada tahun pemilihan, dan dipaparkan dalam Struktur.
+- Bekas jawatan sayap disimpan ("bekas Ketua Pemuda Bahagian") dan dikira untuk serah kerusi tahap 🟢. Amaran "🔄 beralih ke … dalam N tahun" 2 tahun sebelum had.
+- Ahli dalam simpanan lama yang terlalu muda bagi sayapnya (cth. Wanita 31 tahun) tidak dipindahkan.
+
+## v15.13 — Serah kerusi: anak benar-benar menggantikan anda (rakaman pemain)
+
+- Rakaman: pemain Ahli Parlimen + ADUN Bandar Utama, anak sulung juga "ADUN Bandar Utama", dan anak kedua dicalonkan untuk DUN yang sama. Punca: anak yang dicadangkan bertanding "secara berasingan" walaupun anda juga bertanding dan menang DUN itu; selarasan bulanan kemudian menamatkan penggal anak.
+- Kini jika anda menang DUN yang diserahkan, anak menggantikan anda sebagai calon parti dan mewarisi kemenangan; status ADUN anda dilepaskan (status Ahli Parlimen kekal). Simpanan lama yang kedua-duanya memegang DUN sama (anak menang pada PRU yang sama) dibetulkan pada bulan seterusnya: anak kekal ADUN.
+- DUN yang sudah dipegang seorang anak tidak boleh diserahkan kepada anak lain; pencalonan sedia ada bagi DUN itu dibatalkan dengan mesej.
+
+## v15.12 — 🔁 Serah kerusi kepada anak tanpa jawatan parti (mockup v15.12)
+
+- Syarat "AJK Sayap Bahagian ke atas" dibuang: semua anak 21+ boleh dicadangkan (anda Ahli Parlimen / ADUN). Risiko ikut asas parti anak:
+  - AJK Sayap Bahagian ke atas: Reputasi −2, 25% Akar Umbi −3, peluang dipilih seperti sebelum ini.
+  - Ahli sayap / AJK Cawangan: Reputasi −3, 45% Akar Umbi −4, peluang dipilih −10%.
+  - Ahli biasa / bukan ahli: Reputasi −4, 65% Akar Umbi −5, peluang dipilih −20%, 30% liputan "anak emas" (Imej Awam −2); didaftarkan sebagai ahli biasa.
+- Butang serah kerusi memaparkan amaran tahap risiko.
+
+## v15.11 — 🧓 Ibu bapa & adik-beradik (mockup v15.11)
+
+- Ibu bapa bernama: nama ayah diambil daripada nama pemain ("bin Tengku Abdullah" → Tengku Abdullah bin Tengku …; a/l, anak, keturunan dikekalkan), ibu dijana; kerjaya ibu bapa. Nama adik-beradik diselaraskan supaya berkongsi bapa dengan pemain (dan awalan keturunan), tanpa nama berulang.
+- Tindakan: 🏡 Ziarah ibu bapa (sebulan sekali), 🤲 Minta restu sebelum PRU (musim kempen), 🎉 Rumah terbuka perayaan ikut kaum (setahun sekali, semua hubungan +10).
+- Adik-beradik: label Abang / Kakak / Adik, umur, bar hubungan; ☕ Jumpa; tindakan ikut kerjaya (penjawat: maklumat dalaman; politik: kempen bersama / sokong pencalonan, bonus pemilihan cawangan / bahagian +1 bila AJK Bahagian & hubungan ≥ 50; guru: tuisyen kampung; kontraktor: isytihar jarak).
+- Hubungan −2 sebulan jika tidak berjumpa 6 bulan; ahli politik dengan hubungan < 25 boleh menjadi pengkritik. Peristiwa: ibu / ayah uzur (tanggung rawatan: peluang meninggal tahun itu ÷2), pinjaman RM 5,000, penjawat awam disiasat; pertikaian harta pusaka bila ibu bapa meninggal (hubungan < 40).
+- ⚠️ Angka kesan, kekerapan dan ambang hubungan ialah penyeimbang simulasi.
+
+## v15.10 — Calon Menteri Besar (laporan pemain)
+
+- "Dato' Hariz bin Badrul · Ketua Wanita Negeri": nama NPC dijana (20% perempuan) sebelum jawatan dipilih. Kini jawatan dipilih dahulu: Ketua Wanita / Puteri Negeri perempuan, Ketua Pemuda Negeri lelaki dan generasi muda.
+- Lencana jawatan dua baris (cth. "Timbalan Pengerusi Negeri") tidak lagi berbentuk kapsul herot (bucu 10px).
+
+## v15.09 — Bar Keputusan Pengundian (laporan pemain)
+
+- Peratus dalam bar pecahan undi terpotong: `display:grid` meletakkan peratus pada baris kedua dalam bar setinggi 26px. Kini label + peratus sebaris (flex), label terlalu panjang dipendekkan, segmen < 20% papar peratus sahaja, dan petunjuk warna penuh di bawah bar.
+- Calon Bebas bekas PKR di Port Dickson berdepan "Calon PKR" dan "PKR": label lawan diambil daripada kolam lawan berpusat UMNO (MIXED: PKR, PAS) kerana `bertandingBebas` tidak menetapkan lawan. Kini lawan Bebas ikut modul parti asal (cth. PKR → PAS / Bersatu), dan label lawan keputusan tidak boleh sama dengan parti sendiri, parti asal calon Bebas atau rakan blok parti sendiri.
+
+## v15.08 — Nama pasangan keturunan (laporan pemain)
+
+- Pasangan "Sharifah Najwa binti Jamal" dijana generator lama tanpa gelaran bapa. Simpanan sedia ada kini dibetulkan semasa dimuat: Sharifah / Syed → "binti Syed …", Puteri → "binti Megat …" (hanya jika bapa Megat), Dayang → "binti Abang …", Tengku / Raja / Wan / Nik … sama. Pasangan dan menantu; nama yang ditukar sendiri oleh pemain tidak diubah.
+- Generator semasa (v15.05 + calon kerabat v14.93) sudah konsisten: 360 bulan calon pasangan diuji, tiada "Sharifah" tanpa "binti Syed".
+
+## v15.07 — Pembaikan daripada rakaman skrin pemain (Keluarga)
+
+- Pemain bernama "Tengku Roslan Redzuan bin Tengku Abdullah" (tanpa status kerabat): anak bernama "Nur Farhana binti Tengku Roslan Redzuan" tanpa "Tengku". Kini awalan keturunan bapa diwarisi (Tengku, Tunku, Raja, Engku, Wan, Nik, Ku, Pengiran; Syed → Sharifah, Megat → Puteri, Abang → Dayang), termasuk anak sedia ada dalam simpanan.
+- Pepijat kerabat.js: jantina pemain ("Lelaki" / "Perempuan") dibanding terus dengan 'L', jadi anak lelaki kerabat keturunan tidak pernah mendapat gelaran bapa dan pemain perempuan Perlis mendapat "Syed" (bukan "Sharifah").
+- Skrin sentuh: butang lumpuh hanya menyimpan sebab dalam atribut `title` (tooltip hover) yang tidak kelihatan pada telefon, jadi mengetik "Laksana" (Ajak pasangan berkempen) atau butang Masa bersama anak tiada sebarang maklum balas. Kini ketikan memaparkan toast "🔒 <sebab>" (semua kad yang guna corak ini).
+- Enjin nama v15.05: buang "Sharifah …" / "Dayang …" daripada kolam nama biasa (mesti "binti Syed …").
+- Ujian: unit v15.07 + `tools/ujian-sentuh.js`.
+
+## v15.06 — ⚖️ Lembaga Disiplin sebagai badan bebas (mockup v15.06)
+
+- Laporan pemain: ADUN Menteri Besar Kelantan boleh serentak menjadi Pengerusi Lembaga Disiplin. Dalam UMNO sebenar jawatan ini dipegang veteran / bekas menteri bersara / tokoh undang-undang (Tengku Ahmad Rithauddeen, Mohamed Apandi Ali, Zulhasnan Rafique, Hafarizam Harun), bukan pemegang jawatan politik aktif.
+- Syarat tawaran Pengerusi Lembaga Disiplin: tiada jawatan kerajaan (MB / KM / EXCO / Menteri / Timbalan Menteri / PM), bukan Naib Presiden ke atas atau Ketua Sayap Pusat, umur ≥ 55, Integriti Parti ≥ 60. Jawatankuasa Perlembagaan: tiada jawatan kerajaan / bukan Naib Presiden ke atas. Ahli Veteran UMNO, ijazah Undang-undang atau bekas Menteri: peluang tawaran ×2.
+- Konflik kepentingan (semakan bulanan): jawatan dilepaskan automatik jika pemain memegang jawatan kerajaan atau jawatan tertinggi parti (termasuk simpanan lama).
+- Peristiwa tekanan kes disiplin (bulan 3, 40%): Tangguh ikut arahan / Teruskan pendengaran / Letak jawatan sebagai bantahan; tamat sendiri selepas 3 bulan.
+- Pemain Presiden: calon Lembaga Disiplin "Tan Sri Dr." rekaan dengan latar (bekas hakim, bekas Peguam Negara ...); bebas (Integriti +2 setiap PAU) atau setia (kekuatan Presiden +1, Risiko Etika parti +3 setiap PAU).
+- ⚠️ Ambang umur, Integriti, peluang dan angka kesan ialah penyeimbang simulasi.
+
+## v15.05 — 🧑‍🤝‍🧑 Generator nama NPC (mockup v15.05)
+
+- Nama Melayu ikut **generasi**: tahun lahir NPC (umur ikut kumpulan: Pemuda / Puteri muda, NPC bergelar / Pusat / Veteran senior) memilih kolam klasik (≤ 1965), pertengahan (1966–1985) atau moden (≥ 1986). Bapa sentiasa generasi lebih tua. Tahun permainan bergerak: menjelang 2060 NPC senior bernama generasi moden.
+- Kolam ~350 nama Melayu; bentuk 1–3 perkataan; ejaan pelbagai (Mohd / Mohamad / Md, Abdul / Abd, Yusof / Yusoff ...); "Abdul" sentiasa berpasangan, tiada lagi "bin Mohd" bersendirian.
+- Sentuhan klasik: "bin Haji …", keturunan (Wan, Nik, Megat, Syed / Sharifah, Raja, Ku, Pengiran), Che, Dr. / Ir. (senior), Ustaz / Ustazah (Majlis Ulama, PAS). Gaya negeri pemain: Kelantan-Terengganu, Kedah-Perlis, Johor, Sabah.
+- Cina: tiada suku kata berulang, nama Inggeris lebih kerap bagi generasi muda, kolam nama keluarga lebih besar. India: kolam ×3 (bapa klasik), ~8% Sikh. Dayak / KDM: kolam lebih besar, bapa bukan nama sendiri.
+- Senarai larangan gabungan menyerupai ahli politik sebenar; `opts.elak` mengelak pendua dalam satu senarai (Struktur, calon Blok, calon PRU, Majlis Negeri).
+- UMNO kini turut guna enjin ini (negeri.js, rival.js, election.js, incumbent.js); pencabar incumbent tidak lagi "Puan Hajjah … bin …". Keluarga: nama polos, anak / cucu generasi moden.
+- `MyPolitikData.panggilan`: nama panggilan mesra (Pak Man, Kak Som, Ah Seng) dalam mesej "rangkul" pencabar.
+- ⚠️ Nama NPC yang dijana semula (Struktur, saingan) bertukar sekali selepas kemas kini; nama yang disimpan kekal.
+
+## v15.04 — 🏛️ Badan UMNO (mockup v15.04)
+
+- `js/badan.js` + `js/badan-ui.js`: kad **🏛️ Badan UMNO** (Tindakan › Parti, UMNO sahaja). Semua jawatan dilantik, tiada pemilihan.
+- 🎓 **UMNOSiswa**: sedang belajar di IPT dalam negara, umur ≤ 30. Program kampus / kenyataan isu; Pengerusi Kampus (dilantik Pemuda Negeri, bonus pemilihan Pemuda Cawangan +3) → Presiden UMNOSiswa Malaysia (bulan 8, pemerhati PAU).
+- ✈️ **Kelab UMNO Luar Negara**: sedang belajar di luar negara. Himpun pelajar, Executive Apprentice (bulan 6–8, peluang lantikan kerajaan), Pengerusi Kelab (bahas PAU). Alumni layak Ketua Sekretariat KULN.
+- 🕌 **Majlis Ulama UMNO**: bidang Pengajian Islam / al-Azhar. Halaqah → Panel Muzakarah → Anggota Tertinggi; nasihat (Restu Presiden). Panel ke atas: kempen PRU +1.
+- 📜 **Lantikan Presiden** (Ketua Bahagian ke atas): 1–3 tawaran selepas PAU (bulan 10; rombakan pada tahun pemilihan), Terima / Tolak (Restu −3), AP +1 sebulan + kesan jawatan; dilucutkan jika Restu < 20. Restu Presiden dikongsi dengan Veteran UMNO.
+- Jika pemain Presiden: lantik barisan NPC rekaan (cekap: kesan jabatan; setia: kekuatan pertandingan Presiden +1 setiap satu, maks 3).
+- Integrasi: pru.js (bonus kempen), election.js (bonusUndi), kabinet.js (Executive Apprentice), gelaran.js (Majlis Raja-Raja), Struktur induk, lencana header.
+- ⚠️ Penyimpangan daripada mockup: kesan hubungan PAS pada nasihat Majlis Ulama dan tinjauan ramalan kerusi (Jabatan Pilihanraya) tidak dilaksana; Jawatankuasa Perlembagaan = Reputasi +2 di PAU; Lembaga Disiplin = Integriti +5 sekali + Modal Sosial bulanan.
+- Ujian: unit v15.04 + `tools/ujian-badan.js` (BM & EN).
+
+## v15.03 — 🎖️ Veteran UMNO (mockup v15.03)
+
+- Kelab, bukan sayap (keputusan MT Disember 2004; Perlembagaan UMNO 2023 tidak menyebut veteran): tiada undi PAU / jawatan Pusat parti.
+- Kad "🎖️ Veteran UMNO" (Tindakan › Parti): syarat (umur ≥ 55; pernah Ketua Cawangan+ atau ahli ≥ 25 tahun; tidak digantung / dipecat), Sertai (1 AP), tangga 7 jawatan, Pengaruh veteran, Restu Presiden.
+- Aktiviti: 🕌 Khidmat kebajikan (2 AP, maks 2 sebulan), 🧓 Nasihat ahli muda (1 AP, maks 2 sebulan), 🗳️ Turun jentera kempen (musim PRU / PRN, 2 AP + RM 500, maks 3 semusim), 📰 Kenyataan media (sokong / tekan Presiden, sekali sebulan; tekan = risiko disiplin).
+- Pemilihan dengan enjin yang sama (`MyPolitikElection.undi`, `labelPeluang`, kitaran tahun pemilihan UMNO): Bahagian bulan 6 (Pengerusi, Timbalan, Setiausaha, 8 AJK), Konvensyen Veteran bulan 9 (Pengerusi Veteran UMNO Malaysia). Daftar calon, kempen, rundingan, tarik balik, anggaran peluang. Pengerusi Veteran Negeri dilantik selepas Konvensyen.
+- Ex-officio: Pengerusi Bahagian → AJK UMNO Bahagian; Negeri → Badan Perhubungan; Malaysia → Ahli MKT Dilantik. Pengerusi: AP +1 sebulan (Malaysia: IP +3 sebulan). Had: tidak boleh serentak Ketua Bahagian ke atas.
+- Lencana: pin pingat pada avatar (Pengerusi bertepi tebal), lencana "Veteran UMNO" dan lencana jawatan veteran (marun) pada header, 4 pencapaian (Veteran Berjasa, Tangan Kanan Veteran, Pengerusi Veteran, Suara Veteran di MKT).
+- Struktur › Induk: Veteran UMNO (NPC rekaan). Bonus kempen PRU: ahli +1, Pengerusi +2.
+- ⚠️ Syarat keahlian, bulan pemilihan dan angka kesan ialah andaian permainan (maklumat rasmi tidak dijumpai).
+
+## v15.02 — 💰 Penyata dana lebih jelas (maklum balas baris 83)
+
+- Penyata pendapatan (Harta › Pendapatan): kotak "Dana anda bertambah / berkurang" dengan jumlah bersih di atas, dan baris "Dana: RM sekarang → RM selepas bulan ini".
+- Label "Jumlah masuk (kasar)" dan "Jumlah keluar (kos & potongan)".
+- Tetingkap "Teruskan ke bulan": "Dana: RM sekarang → RM selepas" dengan pecahan masuk − keluar (ganti baris "Pendapatan bersih (anggaran)").
+- Toast selepas bulan dimajukan menyebut perubahan dana sebenar, cth. "Dana +RM 1,000 (RM 48,200 → RM 49,200)".
+- Pembetulan: faedah akaun simpanan (masuk ke akaun simpanan, bukan dana) tidak lagi dikira dalam jumlah bersih; jangkaan bersih kini sama dengan perubahan dana sebenar.
+
+## v15.01 — 🧹 Baki audit index
+
+- EN: kad "Cara bermain" dibina semula setiap kali parti ditukar, jadi penjenamaan EN betul (PSM: "PSM National Congress", "Area"; DAP: "DAP National Congress"). Status data DAP: "222 JPKP", bukan "divisions".
+- 4 gaya sebaris logo hero (PH, PN, PAS, PKR) ke kelas `.logo-latar-ph`, `.logo-latar-pn`, `.logo-isi`.
+- 5 logo PNG dimampat (palet 256 warna, rupa sama): `logo.png` 52 → 11 KB, `logo-pbs` 48 → 7, `logo-upko` 29 → 5, `logo-mic` 25 → 6, `logo-gerakan` 24 → 6 (−143 KB).
+- CLS diukur semula selepas fon woff2 dipramuat (v14.99): 0.000 pada 320 / 360px (dahulu 0.142 / 0.078), 0.014 pada 1280px.
+
+## v15.00 — 📐 Susun atur hero & skrin daftar (mockup v15.00)
+
+- A · Hero telefon (≤600px): kertas pilihan (Permainan baharu / Sambung) terus selepas tajuk, dalam skrin pertama 360×740; butang gabungan grid 2 lajur tanpa subtajuk.
+- B · Hero desktop: butang gabungan grid 2 lajur sama lebar (3 baris).
+- C · Skrin daftar telefon: ilustrasi hero disorok, "Cara bermain" dilipat (`<details>`), avatar 3 lajur dengan keterangan avatar dipilih di bawah grid, sayap terkunci jadi cip 🔒. Halaman 360px: 6,312 → ~4,800px.
+- D · Bar pratonton watak melekat di bawah skrin (≤899px): avatar, nama, parti, jawatan, IP / RM / AP; kad "Permulaan anda" disorok.
+- E · Medan borang dijajar ke atas: Jantina sebaris dengan Keturunan.
+
+## v14.99 — 🛠️ Pembaikan audit hero & skrin daftar watak
+
+- Hero: subtajuk PN kini "PAS · BERSATU", Lain-lain kini termasuk PSM.
+- Hero: logo dalam panel gabungan yang tersorok dimuat malas (`loading="lazy"`); logo GPS dikecilkan (1280px → 256px, 48 → 13 KB), PDP & PBRS dimampat semula.
+- Fon Anton & Plus Jakarta Sans dalam format `.woff2` (−13 KB) dan dipramuat (`<link rel="preload">`) untuk mengurangkan anjakan susun atur (CLS).
+- Gaya sebaris latar `menara-dato-onn` yang sentiasa diatasi tema dibuang daripada `#menu`.
+- Kekunci Escape menutup panel parti gabungan dan memulangkan fokus kepada butangnya.
+- Skrin daftar: butang "← Menu" tidak lagi terpotong pada telefon ≤ 430px (nama jenama disorok).
+- Skrin daftar: kontras langkah stepper dalam mod Gelap dibetulkan (v14.97 hanya untuk mod Cerah); kelebihan sayap mod Cerah lebih gelap.
+- Kad "Cara bermain" dan panel "Takwim setahun" kini ikut takwim parti dipilih (`MyPolitikCalendar.takwimParti`, dimuat malas). Takwim UMNO: Cawangan B4–5, Bahagian B6, PAU B9.
+- Stepper: langkah Watak siap selepas jantina dipilih; langkah semasa `aria-current="step"` dan status "Selesai" untuk pembaca skrin.
+- Mesej "data contoh" lebih ringkas; sebab teknikal ke konsol.
+- 5 lagi gaya sebaris borang ke kelas (`.label-blok`, `.jarak-kanan`, `.field--penuh`, `.nota-cawangan`).
+
+## v14.98 — ⚡ index.html lebih ringan & kemas (audit bahagian 2)
+
+- Prestasi: 14 fail data kawasan parti (`js/*-data.js`, `js/ph-sarawak.js`, ~420 KB) tidak lagi dimuat semasa halaman dibuka; ia dimuat apabila parti dipilih (`muatSkripParti` dalam `js/app.js`). Muatan awal turun daripada ~1.97 MB / 84 permintaan kepada ~1.54 MB / 70 permintaan. Fail kekal dalam cache service worker (main luar talian).
+- 34 gaya sebaris ditukar kepada kelas CSS (`.logo-putih`, `.logo-muat`, `.nota-kecil`, `.nota-redup`, `.teks-kecil`, `.blok-2`).
+- `<meta name="theme-color">`, tag Open Graph / Twitter untuk pratonton pautan, mesej `<noscript>` (BM / EN).
+- GoatCounter dimuat melalui `https://` (bukan `//`).
+- Komen CSS sebaris dibetulkan (tema masih fail luar; sunting `css/style.css`, bukan blok sebaris).
+- `og:image`, `og:url` dan `<link rel="canonical">` guna URL penuh laman: https://dasuki29.github.io/Nusa-Politik/ .
+
+## v14.97 — 🔍 Audit index.html (pembetulan)
+
+Hasil audit halaman pendaftaran `index.html` (pepijat, aksesibiliti).
+- Telefon: butang BM | EN di menu tidak lagi terpotong di kiri (tema poster: `top` / `right` asal `position: fixed` diset semula).
+- `.btn[hidden]` kini benar-benar tersorok (butang "← Menu" sebelum ini dipapar dan melimpah ke kanan pada 320–360px).
+- CSS sebaris `index.html` dijana semula daripada `css/style.css` (ketinggalan ~350 baris sejak v14.89, termasuk `overflow-x: clip`). 24 baris gaya yang dahulu hanya wujud dalam CSS sebaris (grid sayap, nota parti, sepanduk Lompat) dipindah ke `css/style.css` supaya tidak hilang semasa jana semula.
+- EN: `index.html` kini memuat `translations-baharu.js` dan `translations-ui.js` apabila EN digunakan (Keturunan, Kerabat Diraja, PSM, kerjaya); terjemahan baharu untuk nota avatar / sayap, pilihan bahagian & cawangan, notis Google Sheets dan nota data DM.
+- Aksesibiliti (axe-core: 0 pelanggaran): kontras butang bahasa, takwim mini dan langkah borang siap; nama aksesibel butang bahasa sepadan dengan teks; tajuk "Cara bermain" h3 → h2.
+- Penunjuk langkah borang: `setInterval` 800 ms dibuang (dikemas kini melalui acara input / change / klik).
+- `tools/ujian-indeks.js`: semakan baharu (360px, butang tersorok, CSS sebaris, EN tanpa BM bocor).
+
+## v14.96 — ✊ PSM (Parti Sosialis Malaysia)
+
+Maklum balas pemain (baris 82): "tambah PSM". Mockup dipersetujui.
+- PSM boleh dimain dalam kumpulan **Lain-lain** (mod ringan, Semenanjung): cip menu, pilihan pendaftaran, Lompat Parti, logo lencana teks (`assets/images/logo-psm.svg`).
+- Struktur (⚠️ andaian): Cawangan (kawasan DUN) → Kawasan (Parlimen, 165) → Pusat; Pengerusi Cawangan / Kawasan; Jawatankuasa Pusat; Kongres Nasional bulan 7; pemilihan setiap 2 tahun dari 2027; sayap Pemuda Sosialis dan Wanita Sosialis (tiada Puteri). Keahlian ~3,000 dibahagi ikut pemilih dan peratus pengundi India.
+- Kad ✊ PSM: Parti Kecil (enjin seperti BERJASA): Kekuatan Parti (mula 6, undi 1–12%), ✊ Kempen isu rakyat (gaji minimum / perumahan & peneroka bandar / pekerja ladang / alam sekitar), 🩺 Khidmat rakyat percuma (kerusi India ≥ 15%: Kekuatan +1), 🤝 Pakatan PH / PN (Kongres Nasional meluluskan 80% — Demokratik Sentralisme) atau ✊ Kuasa Ketiga (ofset +2), PRU solo (kerusi India ≥ 15%: ofset +3), ⚖️ Penentu kerajaan (Timbalan Menteri Sumber Manusia).
+- Agenda mesyuarat dan slogan PSM, kubu peta, avatar.
+- Fail baharu: `js/psm.js`, `js/psm-ui.js`, `js/psm-data.js`, `data/psm-semenanjung.csv`, `tools/build-psm.js`, `tools/ujian-psm.js`, `assets/images/logo-psm.svg`.
+- ⚠️ Struktur, takwim, keahlian dan semua angka mekanik ialah andaian permainan; watak NPC fiksyen.
+
+## v14.95 — 📱 Media Sosial & 🎖️ gelaran Datuk lebih susah
+
+Maklum balas pemain (baris 78): "Tambah kemudahan seperti media sosial" dan "Susahkan untuk mendapat gelaran exp. dato". Mockup dipersetujui.
+- Modul baharu `js/sosial.js` + `js/sosial-ui.js`: kad 📱 Media Sosial (tab Tindakan › Media). Pengikut (mula 500–2,000 ikut reputasi), 2 hantaran sebulan (1 AP): Kerja kawasan / Video santai (tular 15%) / Ulasan isu (kontroversi 10%) / Serang lawan (kontroversi 30%). Pengurus media sosial RM 3,000 sebulan. Tahap Mikro / Pengaruh / Bintang: Sokongan Belia, bonus kempen PRU, IP bulanan. Kontroversi: Padam & mohon maaf / Pertahankan (40% laporan polis, Seksyen 233 AKM 1998). Tiada hantaran: −2% sebulan.
+- Gelaran: syarat Datuk 48 bulan (dulu 36), Integriti negeri ≥ 65 (dulu 60), Reputasi ≥ 55. Datuk ke atas tidak lagi automatik: hanya pada bulan istiadat tahunan (Persekutuan bulan 6; negeri ikut jadual), peluang 35% + 10% setiap satu (Reputasi ≥ 70, Integriti ≥ 75, EXCO / Menteri, Hubungan Istana ≥ 60), maks 85%. Kad Gelaran menunjukkan "Dalam senarai calon". Gelaran sedia ada kekal; Tun dan pingat tidak berubah.
+- ⚠️ Bulan istiadat setiap negeri anggaran permainan; gelaran negeri lain (kehormat) ikut bulan istiadat Persekutuan.
+
+## v14.94 — 🔄 Putaran pemimpin sayap
+
+Maklum balas pemain (baris 73): "ketua pemuda dan muslimat tu orang sama je dari mula main". Mockup dipersetujui. (Bahagian pertama laporan, nama anak dalam Struktur, sudah dibaiki dalam v14.86.)
+- Modul baharu `js/putaran.js`: setiap tahun pemilihan parti, selepas tetingkap pemilihan sayap peringkat itu tamat, slot NPC sayap (Cawangan, Kawasan / Bahagian, Pusat) berputar.
+- Ketua kekal: penggal 1 65% · penggal 2 50% · penggal 3+ 35%; Pemuda / Puteri / Putera wajib berundur selepas 3 penggal (had umur). Pengganti: Naib 60% · AJK 25% · muka baharu 15%; kekosongan berantai diisi. Naib kekal 70%.
+- Dikecualikan: slot pemain, slot anak, slot yang pemain tandingi tahun itu.
+- Struktur: tag "🆕 tahun" bagi penyandang baharu, "· sejak tahun" bagi yang lain. Notifikasi 🔄 bagi pertukaran Ketua.
+- ⚠️ Peluang dan had penggal ialah anggaran permainan. Ketua Induk tidak berputar.
+
+## v14.93 — 👑 Kerabat Diraja
+
+Maklum balas pemain (baris 69): gelaran kerabat diraja. Mockup dipersetujui (Megat / Puteri bagi Perak & Kedah sahaja).
+- Modul baharu `js/kerabat.js` + `js/kerabat-ui.js`.
+- Cipta watak: medan "Keturunan" (Rakyat biasa / 👑 Kerabat Diraja jauh) — watak Melayu di 9 negeri beraja. Gelaran: Tengku (Kelantan, Terengganu, Pahang, Selangor), Tunku (Kedah, Johor, Negeri Sembilan), Raja (Perak), Syed / Sharifah (Perlis).
+- Awalan nama: gelaran kurniaan → Dr. → keturunan (cth. "Datuk Tengku Ahmad Faris").
+- Mula: Reputasi +5, harta warisan RM 50,000, Akar Umbi −5. Hubungan Istana 60 (≥ 30: gelaran negeri asal selepas 24 bulan khidmat, skor calon MB/KM +5). Skandal (didakwa SPRM / dipecat) −20. 🕌 Majlis Istana (1 AP, RM 2,000, +5, 3 bulan sekali). Sabitan: gelaran kurniaan ditarik, keturunan kekal.
+- Keluarga: calon pasangan kerabat (Reputasi ≥ 60, 15%); berkahwin → Reputasi +2, Hubungan Istana 40, gelaran negeri pasangan 30 bulan. Gelaran anak: bapa kerabat → gelaran negeri bapa ("bin Tengku ..."); ibu sahaja kerabat Perak / Kedah → Megat / Puteri.
+- Keturunan kekal ketika lompat parti.
+- ⚠️ Angka anggaran permainan; kerabat dekat (anak Sultan) tidak dimodelkan.
+
+## v14.92 — 🏦 Dana Rizab Kerajaan
+
+Maklum balas pemain (baris 66): "Watak kalau ada jawatan kerajaan boleh ambil duit rizab negeri atau negara.. kalau bersalah boleh dipenjarakan". Mockup dipersetujui.
+- Modul baharu `js/rizab.js` + `js/rizab-ui.js`: kad "🏦 Dana Rizab Kerajaan" di tab Tindakan › 💼 Kerajaan (pemegang jawatan kerajaan sahaja).
+- Had ikut jawatan: EXCO RM 300,000 · Timbalan Menteri RM 500,000 · MB/KM RM 2 juta · Menteri RM 3 juta · TPM RM 5 juta · PM RM 20 juta. Persekutuan: Rizab MOF berkurang.
+- Cara (sekali setiap 6 bulan): 💼 Pindah terus (Risiko SPRM +30) · 🏗️ Kontrak kroni (60%, Risiko +15, Tadbir Urus −3) · 🎗️ "Yayasan" (dana kempen PRU: sokongan +1 setiap RM 100,000, maks +5; Risiko +20, Akar Umbi +3). 🔙 Pulangkan (bukti + 10%, Risiko −20) sebelum didakwa.
+- Setiap pengambilan menjadi bukti (sumber "Dana rizab") dalam kes SPRM sedia ada. Pendedahan: Laporan Ketua Audit Negara (Oktober, 10% + 5% setiap RM 1 juta), pemberi maklumat (3% sebulan).
+- Sabit: Pecah Amanah Jenayah oleh penjawat awam (Seksyen 409 Kanun Keseksaan) — penjara 2 + 1 tahun setiap RM 1 juta (maks 20), denda, wang rizab dilucut hak.
+- ⚠️ Had, risiko dan peluang ialah anggaran permainan. Sebatan tidak dimodelkan.
+
+## v14.91 — 🤝 DHPP diperluas
+
+Maklum balas pemain (baris 75, "DHPP diperluas"). Dua mockup dipersetujui (kad DHPP + Pemilihan DHPP di tab Pemilihan).
+- Modul baharu `js/dhpp.js` + `js/dhpp-ui.js`.
+- Keahlian DHPP nasional (mula ~63,000, sasaran 150,000; lebihan atas 60,000 susut 1% sebulan). Bonus undi calon PAS di kerusi bukan Bumiputera ≥ 30%: +0.5% setiap 10,000 ahli melebihi 60,000 (maks +3%).
+- Program (Ahli Bersekutu): 🏮 Rumah Terbuka Perayaan (bulan 1, 2, 10–12), 🗣️ Dialog Antara Agama (Ketua Kawasan+, Populariti PAS +0.5), 📣 Jelajah DHPP Negeri (Ketua Negeri+, 3 bulan sekali, Restu +1).
+- Pemilihan DHPP dipindah ke tab Pemilihan: garis masa, 2 calon NPC, kempen (Lawatan perwakilan ×3, Manifesto), keputusan ikut bahagian sokongan. Jawatan baharu Timbalan Ketua DHPP Pusat (IP 500, bonus +6 IP sebulan). Kad PAS kini memaut "🗳️ Ke tab Pemilihan".
+- Ahli PAS (Islam): kad Pemilihan DHPP dilipat; perwakilan Muktamar boleh menyokong calon Ketua DHPP Pusat (+3%).
+- Struktur DHPP (NPC fiksyen) dalam tab Struktur.
+- Muktamar (bulan 9): Ketua DHPP Negeri ke atas berucap — Jambatan perpaduan / Sokong dasar Presiden / Tuntut kerusi DHPP.
+- Kuota calon PRU DHPP 3 Parlimen / 12 DUN (maks 6 / 24); Ahli Bersekutu perlu Ketua DHPP Kawasan ke atas untuk dicalonkan.
+- Peristiwa: pemimpin PAS (NPC) guna istilah "kafir" — Tegur / Majlis Syura / Diam.
+- ⚠️ Semua angka ialah anggaran permainan.
+
+## v14.90 — 🤝 DHPP lebih mudah ditemui
+
+Maklum balas pemain (baris 75, EN): "May add in DHPP for PAS". DHPP sudah wujud sejak v13.32 (Ahli Bersekutu bukan Islam, Dewan Himpunan Pendukung, jawatan Ketua Kawasan / Negeri / Pusat), tetapi dinamakan "Supporters' Wing" dalam EN tanpa singkatan, dan tidak kelihatan kepada Ahli PAS biasa.
+- Nama kini "Dewan Himpunan Pendukung PAS (DHPP)" / "PAS Supporters' Wing (DHPP)".
+- Kad PAS (Ahli PAS biasa): nota DHPP — untuk Ahli Bersekutu (bukan Islam), dipilih semasa mencipta watak (Fasal 10, 60).
+- Cipta watak: pilihan "Ahli Bersekutu (bukan Islam) · DHPP" dan nota menyebut DHPP.
+
+## v14.89 — ✏️ Nama keluarga sendiri & 🗳️ Kerusi Parti / Rundingan Kerusi
+
+Maklum balas pemain (baris 80, 72). Mockup dipersetujui.
+- **Nama pasangan & anak** (tab Profil › Keluarga, butang ✏️ Nama): tukar nama calon pasangan sebelum berkahwin; nama pasangan sekali selepas berkahwin; nama pertama anak sehingga umur 12 tahun — "bin/binti", "a/l a/p" atau nama keluarga Cina ditambah automatik ikut kaum keluarga. 🎲 Rawak tersedia; 2–40 aksara, huruf sahaja. Notifikasi kelahiran menyebut ✏️ Nama.
+- **Kad Kerusi Parti** (tab Pemilihan): pembahagian kerusi Parlimen gabungan BN / PH / PN dijana secara tetap daripada `data/demografi.json` (komposisi kaum): BN — MIC 10, MCA 44, PPP 1, UMNO selebihnya; PH — DAP 47, AMANAH 40, PKR selebihnya; PN — Gerakan 24, PAS 70, BERSATU selebihnya (Sarawak tidak termasuk). Senarai ikut negeri dengan DUN di bawah setiap Parlimen; kerusi anda ⭐.
+- **Rundingan Kerusi Gabungan**: Presiden / Timbalan Presiden, 12 hingga 1 bulan sebelum PRU, sekali setiap PRU, 3 AP. 💪 Tegas (+8% kerusi parti, hubungan gabungan −10), ⚖️ Seimbang, 🤲 Beralah (−8%, +10). Kesan dalam `janaNasional`: kerusi parti × (1 ± 0.08), beza bertukar dengan rakan (jumlah gabungan sama) — mempengaruhi status majoriti dan peluang PM.
+- ⚠️ Andaian: kuota dan peraturan pembahagian ialah anggaran permainan, bukan pembahagian sebenar; DUN ikut Parlimen induk; pencalonan pemain tidak terjejas oleh pembahagian.
+
+## v14.88 — 📈 Populariti Parti & kerajaan parti tunggal
+
+Maklum balas pemain (baris 70 (2)(3), 68). Mockup dipersetujui.
+- **Kerajaan parti tunggal** (parti pemain sendiri memegang ≥ 112 kerusi): usul undi tidak percaya hanya dicetus oleh Tadbir Urus < 30% atau majoriti hilang (bukan "kestabilan gabungan"); Ahli Parlimen goyah 5–12% (whip parti), bukan 15–65%. Kad Dewan: "🛡️ Kerajaan parti tunggal".
+- **Meter Populariti Parti** (`js/populariti.js`, tab Profil › Parti): 30–70%, hanyut 5% sebulan ke arah asas 45 + (Reputasi − 50) × 0.15; Tadbir Urus kerajaan (jika parti memerintah) (Tadbir Urus − 50) × 0.02 sebulan; skandal SPRM (risiko > 60) −0.5. Tindakan: 🚶 Turun Padang (semua, 2 AP + RM 3,000, +0.5, sebulan sekali), 📣 Kempen Imej Parti (Ketua Bahagian ke atas, 3 AP + RM 20,000, +1.5), 📺 Ceramah Perdana Nasional (Naib Presiden ke atas, 4 AP + 30 IP, +3, 3 bulan sekali).
+- **PRU**: populariti parti = meter + (Reputasi − 50) × 0.15 ± 4 (dahulu 45 + (Reputasi − 50) × 0.3 ± 6). Pemain yang tidak berkempen: purata sama; `tools/sim-imbangan.js` 300 larian — perbezaan kadar menang dalam hingar sampel.
+- **Negeri kubu lawan** (baris 68): kad Populariti memaparkan 3 negeri paling lemah dan pautan ke Gerakan Parti Negeri (tab Peta).
+- ⚠️ Andaian: semua kesan dan kos ialah anggaran permainan.
+
+## v14.87 — 🎖️ Gelaran kekal walaupun dipecat parti
+
+Maklum balas pemain (baris 70): "gelaran darjah kebesaran kalau keluar parti atau dipecat, gelaran tu still ada". Mockup dipersetujui.
+- Darjah kebesaran dikurnia Istana, bukan parti: **digantung atau dipecat parti** tidak lagi menyembunyikan atau menarik balik gelaran (awalan nama, gelaran pasangan dan kad Gelaran kekal). Kurniaan baharu masih ditangguh semasa dipecat / digantung / dipenjara.
+- **Sabitan mahkamah** (keputusan bersalah, js/sprm.js): Istana menarik balik semua gelaran (sekali bagi setiap sabitan); senarai dalam kad Gelaran. ⚠️ Rayuan berjaya tidak mengembalikan gelaran. Sabitan sebelum v14.87 tidak dikenakan semula.
+- **Simpanan lama**: gelaran yang ditarik balik kerana dipecat (v14.83–v14.86) dipulihkan automatik sekali, dengan notifikasi; gelaran yang sudah diperoleh semula tidak digandakan. Simpanan sebelum v14.83 (`ditarik: true`) hanya menyembunyikan gelaran, jadi kini dipapar semula.
+
+## v14.86 — 🐞 Pembetulan maklum balas pemain (baris 65–81)
+
+- **Baris 67** (PKR, ADUN Chennah ditanda pembangkang): pemain berpangkalan Sarawak yang menang DUN **negeri lain** diproses dengan logik PRN Sarawak (GPS kerajaan negeri). Kini anggaran PRN Sarawak / Sabah hanya bagi kerusi DUN di negeri itu; status kerajaan ikut DUN negeri kerusi. Simpanan lama dibaiki automatik (lobi DUN dibuka semula). Kad DUN: label lawan ikut parti pemain (pemain PH: "BN", bukan "PH 0").
+- **Baris 74** (anak ADUN Air Putih): PRK "penyandang meninggal / letak jawatan" tidak lagi berlaku di kerusi DUN anak (bertukar kepada kerusi Parlimen jika ada). Jika pemain memegang kerusi yang sama dengan anak, penggal anak tamat (simpanan lama dibaiki bulan berikutnya).
+- **Baris 81 & 76** (Profil lambat, lag selepas lama bermain): satu render memanggil `loadPlayer()` ~150 kali, setiap kali JSON.parse seluruh simpanan (kos meningkat dengan saiz simpanan). Kini hasil dikongsi sepanjang satu render (`S.snapshot`), dan nama Presiden negeri tidak lagi membina seluruh Struktur.
+- **Baris 71** (tunai tidak sepadan): pendapatan dalam pratonton ialah anggaran sebelum perbelanjaan / peristiwa bulanan. Notifikasi bulanan baharu "💵 Tunai: awal → akhir (pendapatan · perbelanjaan berlog · lain-lain)".
+- **Baris 65** (mod gelap): teks kotak ringkasan Keluarga, tag dan peristiwa kini kelihatan.
+- **Baris 77** (Pengerusi Negeri AMANAH tiada dalam Struktur): Pengerusi Negeri yang dipilih Konvensyen Negeri kini Pengerusi dalam Struktur dan dikira untuk syarat MB; kembali kepada NPC apabila penggal tamat.
+- **Baris 73** (anak Ketua Muslimat tiada dalam Struktur): jawatan sayap anak menggantikan nama NPC dalam Struktur ("(anak anda)").
+- **Baris 79** (butang Bersara hilang): butang 🏁 di header tersorok kerana header boleh ditatal di telefon; kini juga dalam Menu 🏠.
+
+## v14.85 — 🏛️ Presiden parti boleh memilih Menteri Besar
+
+Soalan pemain: "adakah presiden sesebuah parti boleh menjadi MB/KM?" Ya (cth. Presiden PAS ialah MB Terengganu 1999–2004). Mockup dipersetujui.
+- Tetingkap rundingan nasional (Presiden) kini ada pilihan **🏛️ Tuntut Menteri Besar / Ketua Menteri [negeri]** jika Presiden juga ADUN di negeri yang dimenangi parti (`PRU.mbPresiden`). Pilihan ini membuka lobi DUN dan terus ke tetingkap MB (Presiden pasti dicalonkan; persetujuan rakan gabungan dan perkenan Istana kekal). Anda kekal Ahli Parlimen penyokong kerajaan tanpa jawatan kabinet.
+- **Majoriti sendiri**: sebelum ini Presiden yang Ahli Parlimen terus dilantik PM. Jika juga ADUN di negeri yang dimenangi, kini dipilih: **Angkat sumpah PM** atau **Kekal di negeri** (Timbalan Presiden NPC menjadi PM). Presiden tanpa kerusi ADUN: tiada perubahan.
+- Pembangkang di Parlimen tetapi menang di negeri: mesej kini "Parti anda membentuk kerajaan negeri X: tuntut Menteri Besar".
+- Parti serantau dan PBB (Sarawak) tidak berubah.
+
 ## v14.84 — 👑 Laluan Perdana Menteri & Menteri Besar
 
 Maklum balas pemain (kes sebenar: PM ke-9 dilantik pada 2021 sebagai Naib Presiden parti di tengah penggal selepas akuan sokongan 114 Ahli Dewan Rakyat; MB Negeri Sembilan Ogos 2026 ialah ADUN veteran dan Ketua Penerangan parti negeri, bukan Pengerusi Perhubungan). Mockup dipersetujui. Semua watak NPC fiksyen.

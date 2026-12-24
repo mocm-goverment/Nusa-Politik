@@ -55,6 +55,8 @@
     { id: 'raja_prk', ikon: '🔄', nama: 'Raja PRK', huraian: 'Menang satu Pilihan Raya Kecil.' },
     { id: 'nakhoda_parti', ikon: '👔', nama: 'Nakhoda Parti', huraian: 'Menang jawatan Presiden parti.' },
     { id: 'tokoh_negara', ikon: '🌏', nama: 'Tokoh Seluruh Negara', huraian: 'Gelaran daripada 3 negeri lain.' },
+    { id: 'bebas_tiga', ikon: '🏠', nama: 'Tiga Penggal Bebas', huraian: 'Memegang kerusi sebagai wakil Bebas selama 3 penggal.' },
+    { id: 'bebas_penentu', ikon: '⚖️', nama: 'Penentu Kerajaan', huraian: 'Menyokong kerajaan sebagai wakil Bebas ketika Dewan tergantung.' },   // v16.41
     { id: 'tun', ikon: '🎖️', nama: 'Tun', huraian: 'Dikurniakan gelaran Tun.' },
     { id: 'suara_rakyat', ikon: '📢', nama: 'Suara Rakyat', huraian: 'Selesaikan 20 keluhan / isu tempatan.' },
     { id: 'penggubal', ikon: '📜', nama: 'Penggubal Undang-undang', huraian: 'Bentang 5 RUU yang lulus di Dewan.' },
@@ -85,7 +87,12 @@
     { id: 'bebas_hutang', ikon: '🏦', nama: 'Bebas Hutang', huraian: 'Lunaskan pinjaman bank.' },
     { id: 'keluarga_politik', ikon: '💍', nama: 'Keluarga Politik', huraian: 'Berkahwin dan mempunyai anak.' },
     { id: 'pewaris_muda', ikon: '🧒', nama: 'Pewaris Muda', huraian: 'Anak memegang jawatan sayap.' },
-    { id: 'dinasti_3', ikon: '🌳', nama: 'Dinasti 3 Generasi', huraian: 'Teruskan dinasti hingga generasi ketiga.' }
+    { id: 'dinasti_3', ikon: '🌳', nama: 'Dinasti 3 Generasi', huraian: 'Teruskan dinasti hingga generasi ketiga.' },
+    // v15.03: Veteran UMNO
+    { id: 'veteran_berjasa', ikon: '🎖️', nama: 'Veteran Berjasa', huraian: 'Sertai Veteran UMNO.' },
+    { id: 'tangan_kanan_veteran', ikon: '🎖️', nama: 'Tangan Kanan Veteran', huraian: '10 aktiviti khidmat kebajikan veteran.' },
+    { id: 'pengerusi_veteran', ikon: '🎖️', nama: 'Pengerusi Veteran', huraian: 'Menang Pengerusi Veteran Bahagian.' },
+    { id: 'suara_veteran_mkt', ikon: '🎖️', nama: 'Suara Veteran di MKT', huraian: 'Menang Pengerusi Veteran UMNO Malaysia (Ahli MKT Dilantik).' }
   ];
   /* v14.48: kategori dan tahap (1 Gangsa, 2 Perak, 3 Emas) */
   var KATEGORI = [{ id: 'parti', ikon: '🗳️', nama: 'Parti' }, { id: 'pilihan', ikon: '📮', nama: 'Pilihan Raya' }, { id: 'kerajaan', ikon: '🏛️', nama: 'Kerajaan' },
@@ -93,11 +100,12 @@
   var TAHAP = { 1: 'Pingat Gangsa', 2: 'Pingat Perak', 3: 'Pingat Emas' };   // 'Pingat' supaya tidak keliru dengan negeri Perak (terjemahan)
   var META = {
     akar_umbi_teguh: 'parti2', ikon_sayap: 'parti2', nakhoda_parti: 'parti3', katak_politik: 'parti1', naik_tangga: 'parti2', raja_perwakilan: 'parti2', ahli_setia: 'parti1',
-    wira_pru: 'pilihan2', hatrik_pru: 'pilihan2', raja_prk: 'pilihan1', suara_rakyat: 'pilihan1', pejuang_borneo: 'pilihan1', bebas_menang: 'pilihan3', penyandang_abadi: 'pilihan3', dua_kerusi: 'pilihan2',
+    wira_pru: 'pilihan2', hatrik_pru: 'pilihan2', raja_prk: 'pilihan1', suara_rakyat: 'pilihan1', pejuang_borneo: 'pilihan1', bebas_menang: 'pilihan3', penyandang_abadi: 'pilihan3', dua_kerusi: 'pilihan2', bebas_tiga: 'pilihan3', bebas_penentu: 'pilihan2',
     negarawan_utama: 'kerajaan2', ketua_negeri: 'kerajaan2', perdana_menteri: 'kerajaan3', pm_akuan: 'kerajaan3', orang_nombor_dua: 'kerajaan2', pemangku_pm: 'kerajaan2', bajet_lulus: 'kerajaan3', tadbir_cemerlang: 'kerajaan2', barisan_exco: 'kerajaan1',
     penggubal: 'parlimen2', tuan_speaker: 'parlimen3', senator: 'parlimen1', ketua_pembangkang: 'parlimen2', duta_besar: 'parlimen2', tuan_yang_terutama: 'parlimen3',
     bapa_reformasi: 'integriti3', jutawan_politik: 'integriti2', tangan_bersih: 'integriti2', bebas_mahkamah: 'integriti2', raja_bursa: 'integriti2', bebas_hutang: 'integriti1',
-    tokoh_negara: 'hayat2', tun: 'hayat3', doktor_falsafah: 'hayat2', keluarga_politik: 'hayat1', pewaris_muda: 'hayat2', dinasti_3: 'hayat3'
+    tokoh_negara: 'hayat2', tun: 'hayat3', doktor_falsafah: 'hayat2', keluarga_politik: 'hayat1', pewaris_muda: 'hayat2', dinasti_3: 'hayat3',
+    veteran_berjasa: 'parti1', tangan_kanan_veteran: 'parti1', pengerusi_veteran: 'parti2', suara_veteran_mkt: 'parti3'
   };
   SENARAI.forEach(function (d) { var m = META[d.id] || 'parti1'; d.kategori = m.slice(0, -1); d.tahap = Number(m.slice(-1)); });
   var KELUHAN_SASAR = 20, RUU_SASAR = 5, NEGERI_SASAR = 3, JUTA = 1000000;
@@ -213,6 +221,7 @@
     if (prk.some(function (r) { return r && r.hasil === 'menang'; }) || [p.pru && p.pru.status, p.pru && p.pru.statusKedua].some(function (x) { return x && x.prk; })) { buka('raja_prk'); }
     if ((p.jawatanList || []).some(function (j) { return j && j.kod === 'presiden'; })) { buka('nakhoda_parti'); }
     var gl = p.gelaran || {};
+    if (p.khidmat && p.khidmat.bilPenggal >= 3) { buka('bebas_tiga'); } if (p.khidmat && p.khidmat.jumPenentu) { buka('bebas_penentu'); }   // v16.41
     if (Array.isArray(gl.luar) && gl.luar.length >= NEGERI_SASAR) { buka('tokoh_negara'); }
     if (gl.tun) { buka('tun'); }
     if (/^(kawasan_selesai|kawasan_dana|isu_dana)$/.test(tindakan) && l0 && l0.tindakan === tindakan) { jej.keluhan += 1; }
@@ -241,7 +250,7 @@
     return Object.keys(n).reduce(function (m, k) { return Math.max(m, n[k]); }, 0);
   }
   function nilaiSaham(p) { var K = root.MyPolitikKewangan; try { return K && K.keadaan ? Number(K.keadaan(p).nilaiSaham) || 0 : 0; } catch (e) { return 0; } }
-  var SASAR = { menang: 5, whip: 10, rasuah: 3, penggal: 5, saham: 500000 };
+  var SASAR = { menang: 5, whip: 10, rasuah: 3, penggal: 5, saham: 500000, kebajikan: 10 };
   /** v14.48: 24 pencapaian baharu. */
   function baharu(p, jej, tindakan, l0, buka) {
     var k = p.kabinet || {}, gov = !!k.hasGovernmentRole, lg = l0 && l0.tindakan === tindakan ? (l0.nama || '') : '';
@@ -276,6 +285,11 @@
     if (kl.pasangan && Array.isArray(kl.anak) && kl.anak.length) { buka('keluarga_politik'); }
     if (Array.isArray(kl.anak) && kl.anak.some(function (a) { return a && a.aras > 0; })) { buka('pewaris_muda'); }
     if (p.dinasti && Array.isArray(p.dinasti.generasi) && p.dinasti.generasi.length >= 2) { buka('dinasti_3'); }
+    var vt = p.veteran || null;                                                                                    // v15.03: Veteran UMNO
+    if (vt && vt.ahli) { buka('veteran_berjasa'); }
+    if (vt && (Number(vt.kebajikan) || 0) >= SASAR.kebajikan) { buka('tangan_kanan_veteran'); }
+    if (vt && vt.pernah && vt.pernah.pengerusi) { buka('pengerusi_veteran'); }
+    if (vt && vt.pernah && vt.pernah.malaysia) { buka('suara_veteran_mkt'); }
   }
 
   /** v13.30: menang kerusi dalam 3 PRU berturut-turut (rekod p.pru.sejarah dikumpul ikut tarikh PRU). */
@@ -317,6 +331,7 @@
     if (id === 'penyandang_abadi') { return Math.min(penggalKerusi(p), SASAR.penggal) + ' / ' + SASAR.penggal + ' penggal'; }
     if (id === 'raja_bursa') { return 'RM ' + Math.round(Math.min(nilaiSaham(p), SASAR.saham)).toLocaleString('en') + ' / RM 500,000'; }
     if (id === 'naik_tangga') { var pg = j.peringkat || {}; return ['cawangan', 'bahagian', 'pusat'].filter(function (x) { return pg[x]; }).length + ' / 3 peringkat'; }
+    if (id === 'tangan_kanan_veteran') { return Math.min(Number(p.veteran && p.veteran.kebajikan) || 0, SASAR.kebajikan) + ' / ' + SASAR.kebajikan; }   // v15.03
     if (id === 'akar_umbi_teguh') { return j.kalah ? 'Kalah pemilihan jawatan: ' + j.kalah + ' (syarat gagal untuk watak ini)' : ''; }
     return '';
   }

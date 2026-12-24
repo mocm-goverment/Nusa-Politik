@@ -40,7 +40,8 @@
     NAMA: { PH: 'Pakatan Harapan', PN: 'Perikatan Nasional', BN: 'Barisan Nasional', GPS: 'Gabungan Parti Sarawak', GRS: 'Gabungan Rakyat Sabah', BEBAS: 'Calon bebas' }
   };
   /** Gabungan pemain: 'BN' (UMNO dan komponen), 'PN' (PAS), 'PH' (PKR, v13.34) atau null (parti Sarawak: tiada rundingan). */
-  function gabPemain(p) { if (!p || SW(p.parti)) { return null; } return p.parti === 'PAS' || p.parti === 'BERSATU' ? 'PN' : p.parti === 'PKR' || p.parti === 'DAP' || p.parti === 'AMANAH' ? 'PH' : 'BN'; }
+  function kodG(p) { var G = root.MyPolitikGabunganSendiri || null; if (!G && typeof require === 'function') { try { G = require('./gabungan-sendiri.js'); } catch (e) { G = null; } } return G ? G.wakilKod(p) : p && p.parti; }   // v16.13: parti sendiri dalam gabungan
+  function gabPemain(p) { if (!p || SW(p.parti) || kodG(p) === 'PSENDIRI' || p.parti === 'BERSAMA' || p.parti === 'MUDA') { return null; } return kodG(p) === 'PAS' || p.parti === 'BERSATU' ? 'PN' : kodG(p) === 'PKR' || p.parti === 'DAP' || p.parti === 'AMANAH' ? 'PH' : 'BN'; }
   function antara(r, a, b) { return a + Math.floor(r() * (b - a + 1)); }
 
   /** Senarai calon rakan bagi keputusan kerusi { parti, rakan, bebas, pembangkang, tahun, bulan }. */
@@ -51,7 +52,7 @@
     var lain = Math.max(0, pp.PN - gps - grs); if (pp.PN < gps + grs) { gps = Math.min(gps, pp.PN); grs = Math.max(0, pp.PN - gps); }
     var kedua = g === 'PN' ? 'BN' : 'PN', K = CONFIG.KESEDIAAN[g], gabung = ka.parti + ka.rakan;
     var adj = ((Number(hub) || 50) - 50) * CONFIG.ADJ.hubungan + ((Number(p.reputasi) || 50) - 50) * CONFIG.ADJ.reputasi + (gabung - CONFIG.ADJ.saizAsas) * CONFIG.ADJ.saiz;
-    var restu = g === 'PN' && PASm() && PASm().restu ? PASm().restu(p) : null;
+    var restu = g === 'PN' && p.parti !== 'PSENDIRI' && PASm() && PASm().restu ? PASm().restu(p) : null;
     var senarai = g === 'PH' ? [{ kod: 'BN', slot: 'PH', n: pp.PH }, { kod: 'PN', slot: 'PN', n: pp.PN }, { kod: 'BEBAS', slot: 'BEBAS', n: ka.bebas || 0 }]   // v13.34: PH: slot 'PH' = BN; GPS dan GRS sudah dalam rakan
       : [{ kod: 'PH', slot: 'PH', n: pp.PH }, { kod: kedua, slot: 'PN', n: lain }, { kod: 'GPS', slot: 'PN', n: gps }, { kod: 'GRS', slot: 'PN', n: grs }, { kod: 'BEBAS', slot: 'BEBAS', n: ka.bebas || 0 }];
     return senarai
@@ -65,7 +66,7 @@
   /** Calon rakan bagi pemain Presiden (keputusan nasional menunggu). */
   function calon(p) {
     var PR = modul('MyPolitikPRU', 'pru.js'), n = PR && PR.nasionalTertunggak ? PR.nasionalTertunggak(p) : null, A = PAP();
-    if (!n || n.status !== 'PEMBANGKANG' || !A || !gabPemain(p)) { return []; }
+    if (!n || n.tanpaRunding || n.mejaGagal || n.status !== 'PEMBANGKANG' || !A || !gabPemain(p)) { return []; }
     var ka = A.anggarKerusi(p, { tahun: n.tahun, bulan: n.bulan }, {});
     return calonDari(p, ka, n.hubungan);
   }
@@ -81,14 +82,16 @@
     return { berjaya: j >= CONFIG.MAJORITI && setuju.length > 0, setuju: setuju, tolak: tolak, jumlah: j, akarUmbi: au, ubah: u, ambilBebas: bb, tambah: j - gabung };
   }
   /** Pilihan automatik NPC (pemain bukan Presiden): rakan paling bersedia sehingga >= 112. Pulang hasil nilai() atau null. */
-  function npc(p, ka) {
+  function npc(p, ka) { var x = npcPenuh(p, ka); return x && x.hasil.berjaya ? x.hasil : null; }
+  /** v16.26: hasil NPC termasuk apabila gagal (js/meja.js: wakil runding). */
+  function npcPenuh(p, ka) {
     if (!gabPemain(p) || !ka || ka.kerajaan) { return null; }
     var senarai = calonDari(p, ka, p.pru && p.pru.hubunganGabungan).filter(function (x) { return x.kesediaan > 0; }).sort(function (a, b) { return b.kesediaan - a.kesediaan || b.n - a.n; });
     var pilih = [], j = ka.parti + ka.rakan;
     senarai.forEach(function (x) { if (j < CONFIG.MAJORITI) { pilih.push(x); j += x.n; } });
     if (j < CONFIG.MAJORITI) { return null; }
     var r = S().rngBerbenih(hash((p.id || '') + '|npc-gabungan|' + ka.tahun + '|' + ka.bulan)), h = nilai(p, ka, pilih, r);
-    return h.berjaya ? h : null;
+    return { hasil: h };
   }
-  return { CONFIG: CONFIG, gabPemain: gabPemain, calonDari: calonDari, calon: calon, peluangSemua: peluangSemua, nilai: nilai, npc: npc };
+  return { CONFIG: CONFIG, gabPemain: gabPemain, calonDari: calonDari, calon: calon, peluangSemua: peluangSemua, nilai: nilai, npc: npc, npcPenuh: npcPenuh };
 });

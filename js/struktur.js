@@ -82,6 +82,8 @@
   var PERLU_AMANAH_K = { kod: ['ajk_bahagian', 'naib_ketua_bahagian', 'timbalan_ketua_bahagian', 'ketua_bahagian'], sebab: 'Pimpinan Kawasan dipilih oleh 15 AJK dan 3 ketua sayap daripada kalangan AJK: menangi AJK Kawasan dahulu' };
   var TUTUP_SAYAP_AMANAH = 'Ketua AWAN, Pemuda Amanah dan WARDA Cawangan dilantik oleh Ketua Cawangan; tiada Naib atau AJK sayap Cawangan dipilih';
 
+  var TIADA_MU = 'MUDA tiada cawangan atau sayap.', JKEP_MU = 'Dipilih oleh 25 ahli JKEP selepas Perhimpunan Agung (Tindakan › Parti).';   // v16.16
+  var TIADA_BS = 'BERSAMA tiada cawangan, bahagian atau sayap: pangkat naik melalui Mata Kancil.';   // v16.15
   var STRUKTUR = {
     MCA: {
       sumber: 'Perlembagaan MCA (pindaan 2019)',
@@ -208,6 +210,31 @@
       sumber: 'Wikipedia (ANDAIAN)',
       jawatan: { ajk_cawangan: { kerusi: 9 }, ajk_bahagian: { kerusi: 15 }, naib_ketua_bahagian: { tutup: 'Bahagian parti ini memilih Ketua, Timbalan Ketua dan AJK sahaja (andaian permainan).' }, ahli_mkt: { kerusi: 15 } }
     },
+    PSENDIRI: {   // v16.11: parti pemain (js/parti-sendiri.js); had penggal ikut perlembagaan parti pilihan pemain
+      sumber: 'Perlembagaan parti anda',
+      jawatan: { ajk_cawangan: { kerusi: 7 }, ajk_bahagian: { kerusi: 9 }, naib_presiden: { kerusi: 3 }, ahli_mkt: { kerusi: 15 } }
+    },
+    PEJUANG: {   // v16.17 (ANDAIAN): komponen kecil PN
+      sumber: 'Laporan berita 2026 (ANDAIAN)', kitaran: { mula: 2027, tahun: 3 },
+      jawatan: { ajk_cawangan: { kerusi: 7 }, ajk_bahagian: { kerusi: 9 }, naib_ketua_bahagian: { kerusi: 1 }, naib_presiden: { kerusi: 3 }, ahli_mkt: { kerusi: 20 } }
+    },
+    MUDA: {   // v16.16: ahli terus dalam Bahagian; 125 perwakilan memilih 25 JKEP; JKEP memilih Presiden (js/muda.js)
+      sumber: 'Laporan berita 2026 (ANDAIAN)', kitaran: { mula: 2029, tahun: 3 }, hadirSemuaBahagian: true, sayapTiada: true, wakilBahagian: function () { return 5; },
+      tanpaWakilCawangan: 'MUDA tiada cawangan: semua ahli hadir Mesyuarat Bahagian.',
+      jawatan: { 'sayap_*': { tutup: TIADA_MU }, ajk_cawangan: { tutup: TIADA_MU }, naib_ketua_cawangan: { tutup: TIADA_MU }, ketua_cawangan: { tutup: TIADA_MU },
+        ajk_bahagian: { kerusi: 9, pangkatMin: 0, pemilih: 30 }, naib_ketua_bahagian: { tutup: 'Bahagian MUDA memilih Ketua, Timbalan Ketua dan AJK sahaja (andaian permainan).' }, timbalan_ketua_bahagian: { pemilih: 30 }, ketua_bahagian: { pemilih: 30 },
+        ahli_mkt: { kerusi: 25, pangkatMin: 4 }, naib_presiden: { tutup: JKEP_MU }, timbalan_presiden: { tutup: JKEP_MU }, presiden: { tutup: JKEP_MU } }
+    },
+    BERSAMA: {   // v16.15: tiada cawangan, bahagian atau sayap; semua ahli mengundi secara digital (js/bersama.js)
+      sumber: 'Laporan berita 2026 (ANDAIAN)', kitaran: { mula: 2029, tahun: 3 }, tanpaStruktur: true, sayapTiada: true,
+      tanpaWakilCawangan: 'BERSAMA tiada perwakilan: semua ahli hadir dan mengundi secara digital.',
+      jawatan: { 'sayap_*': { tutup: TIADA_BS }, 'ajk_*': { tutup: TIADA_BS }, ketua_cawangan: { tutup: TIADA_BS }, naib_ketua_cawangan: { tutup: TIADA_BS }, ketua_bahagian: { tutup: TIADA_BS }, timbalan_ketua_bahagian: { tutup: TIADA_BS }, naib_ketua_bahagian: { tutup: TIADA_BS },
+        ahli_mkt: { kerusi: 15, pangkatMin: 0 }, naib_presiden: { kerusi: 3 } }
+    },
+    PSM: {   // v14.96 (ANDAIAN): parti kader kecil
+      sumber: 'Maklumat awam (ANDAIAN)', kitaran: { mula: 2027, tahun: 2 },
+      jawatan: { ajk_cawangan: { kerusi: 5 }, ajk_bahagian: { kerusi: 9 }, naib_ketua_bahagian: { tutup: 'Kawasan PSM memilih Pengerusi, Timbalan Pengerusi dan AJK sahaja (andaian permainan).' }, ahli_mkt: { kerusi: 15 } }
+    },
     WARISAN: { sumber: 'Wikipedia (ANDAIAN)', jawatan: { ahli_mkt: { kerusi: 20 } } },
     GAGASAN: { sumber: 'Wikipedia (ANDAIAN)', jawatan: { ahli_mkt: { kerusi: 18 } } },
     PBS: {
@@ -254,7 +281,7 @@
 
   /* v14.3: audit menyeluruh Fasa 2: tiada G10 / G2 UMNO bagi parti lain. Sayap Bahagian memilih 5 Perwakilan ke perhimpunan sayap sendiri (ANDAIAN 5).
      PKR: semua anggota Cabang hadir Mesyuarat Agung Tahunan Cabang (Fasal 33.2), jadi tiada wakil sayap; wakil Kongres AMK / Wanita kekal (wakilDewanPA). */
-  ['BERJASA', 'BERSATU', 'WARISAN', 'GAGASAN', 'PBS', 'UPKO', 'LDP', 'PHRS', 'PCS', 'PBB', 'PRS', 'SUPP', 'PDP'].forEach(function (k) { if (STRUKTUR[k]) { STRUKTUR[k].tanpaG10 = true; STRUKTUR[k].g2Kerusi = 5; } });
+  ['BERJASA', 'PSM', 'BERSAMA', 'MUDA', 'PEJUANG', 'PSENDIRI', 'BERSATU', 'WARISAN', 'GAGASAN', 'PBS', 'UPKO', 'LDP', 'PHRS', 'PCS', 'PBB', 'PRS', 'SUPP', 'PDP'].forEach(function (k) { if (STRUKTUR[k]) { STRUKTUR[k].tanpaG10 = true; STRUKTUR[k].g2Kerusi = 5; } });
   if (STRUKTUR.PKR) { STRUKTUR.PKR.tanpaG10 = true; }
   function untuk(p) { var k = p && p.parti; return k && STRUKTUR[k] ? STRUKTUR[k] : null; }
   /** Entri jadual bagi jawatan d (atau kod) untuk parti pemain; padanan tepat, kemudian corak 'awalan_*'. */
@@ -281,7 +308,9 @@
   /** Bilangan wakil Bahagian ke Perhimpunan Agung ikut perlembagaan parti, atau null. */
   function wakilBahagian(p, ahli) { var s = untuk(p); return s && s.wakilBahagian ? s.wakilBahagian(ahli, p) : null; }
   /** v13.61: tetapan mesyuarat parti: gabungMesyuarat, wakilSayapDilantik, g10, tanpaG2, wakilDewanPA (atau null). v13.93: tanpaG10, sayapKongres (DAP). */
-  function mesyuarat(p, k) { var s = untuk(p); return s && s[k] != null ? s[k] : null; }
+  function mesyuarat(p, k) {
+    if (k === 'hadPenggalPresiden' && p && p.parti === 'PSENDIRI') { return p.partiSendiri && p.partiSendiri.pl && p.partiSendiri.pl.h === 0 ? 3 : null; }
+    var s = untuk(p); return s && s[k] != null ? s[k] : null; }
   /** Had jumlah perwakilan Perhimpunan Agung (MIC Perkara 74.1: 2,000), atau null. */
   function hadPA(p) { var s = untuk(p); return s && s.hadPA ? s.hadPA : null; }
   /** Syarat perwakilan ke Perhimpunan Agung: { kod, sebab } atau null. */

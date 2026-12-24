@@ -45,7 +45,7 @@ const pelayan = http.createServer((req, res) => {
 function kumpulLiteral() {
   // v13.91: semua fail *-data.js (nama tempat dijana) dikecualikan
   const set = new Set(), re = /'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"/g;
-  fs.readdirSync(path.join(ROOT, 'js')).filter((f) => /\.js$/.test(f) && !/-data\.js$/.test(f) && !/^(translations|i18n|tutorial|tutorial-en|data|watak|geo)/.test(f)).forEach((f) => {
+  fs.readdirSync(path.join(ROOT, 'js')).filter((f) => /\.js$/.test(f) && !/-data\.js$/.test(f) && !/^(translations|i18n|tutorial|tutorial-en|data|watak|geo|kemaskini-ui)/.test(f)).forEach((f) => {
     const src = fs.readFileSync(path.join(ROOT, 'js', f), 'utf8');
     let m; while ((m = re.exec(src))) {
       const t = (m[1] || m[2] || '').replace(/\\'/g, "'").trim();

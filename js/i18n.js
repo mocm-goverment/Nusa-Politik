@@ -49,6 +49,8 @@
     Object.keys(BMWORDS).forEach(function (w) { if (ENWORDS[w] || KEKAL[w]) { delete BMWORDS[w]; } });
     ISTILAH = T.ISTILAH.slice().sort(function (a, b) { return b[0].length - a[0].length; }); PETA = {};
     RE_ISTILAH = new RegExp('(^|[^A-Za-zÀ-ÿ])(' + ISTILAH.map(function (r) { PETA[r[0]] = r[1]; return r[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')(?![A-Za-zÀ-ÿ])', 'g');
+    var AW = /^[^A-Za-zÀ-ÿ0-9(+\-−“"'‘#%.,:;]{1,8}\s+(?=[A-Za-zÀ-ÿ])/;                         // v16.35: "🏛️ Siapa memerintah" juga menterjemah "Siapa memerintah" (js/susun.js memisahkan ikon)
+    Object.keys(T.INDEKS).forEach(function (k) { if (!AW.test(k)) { return; } var e = T.EN[T.INDEKS[k]], b = k.replace(AW, ''); if (e && AW.test(e) && T.INDEKS[b] === undefined) { T.INDEKS[b] = T.INDEKS[k] + '~'; T.EN[T.INDEKS[k] + '~'] = e.replace(AW, ''); } });
     cache.clear(); sediaKamus = true;
   }
   var ISTILAH = [], PETA = {}, RE_ISTILAH = /$^/;

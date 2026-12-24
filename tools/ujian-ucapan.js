@@ -28,7 +28,7 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   await pg.evaluate(() => { try { MyPolitikTutorial.skip(); } catch (e) { /* abaikan */ } });
   for (let i = 0; i < 4; i++) { const b = await pg.$('#modal.is-open button'); if (!b) { break; } await b.click(); await pg.waitForTimeout(300); }
   await pg.evaluate(() => { MyPolitikMeeting.mulaMesyuarat('pau'); NusaUI.render(); });
-  await pg.click('[data-tab="mesyuarat"]').catch(() => {}); await pg.waitForTimeout(500);
+  await pg.click('[data-tab="mesyuarat"]:visible').catch(() => {}); await pg.waitForTimeout(500);
   semak(await pg.$$eval('.opsi-ucapan', (l) => l.length) === 6, '6 tema Ucapan Dasar untuk Presiden');
   if (process.env.SKRIN) { const k = await pg.$('.ucapan-presiden'); if (k) { await k.screenshot({ path: process.env.SKRIN }).catch(() => {}); } }
   await pg.evaluate(() => MyPolitikI18n.setLanguage('EN')); await pg.waitForTimeout(600);

@@ -79,6 +79,13 @@
     }
   });
 
+  /* v14.99: Escape menutup panel parti gabungan yang terbuka dan memulangkan fokus kepada butang gabungannya */
+  menu.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Escape') { return; }
+    var bk = menu.querySelector('[data-menu="gabungan"][aria-expanded="true"]'); if (!bk) { return; }
+    ev.preventDefault(); bk.click(); bk.focus();
+  });
+
   if (btnKembali) { btnKembali.addEventListener('click', tunjukMenu); }
 
   /* v12.0: tali bendera kempen (segi tiga merah, putih, hitam, kuning) di atas menu */

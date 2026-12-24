@@ -167,12 +167,13 @@
     var x = getKW(p), kunci = p.tahun + '-' + p.bulan; if (x.akhir === kunci) { return { peristiwa: ev }; }
     var r = o.rng || Sv.rngBerbenih(String(p.id || p.nama) + '|kw|' + kunci), B = CONFIG.BANK, P = CONFIG.PENDAPATAN, kesan = { myr: 0 }, patch = {}, ini = idx(p), log = [];
     /* bank */
-    if (x.bank.simpanan > 0) { var f = wang(x.bank.simpanan * B.simpanan / 12); x.bank.simpanan = wang(x.bank.simpanan + f); }
+    x.bank.gerak = { faedah: 0, ansuran: 0 };                                // v16.23 (baris 113): pergerakan simpanan bulan lepas, dipaparkan dalam Bank Nusa
+    if (x.bank.simpanan > 0) { var f = wang(x.bank.simpanan * B.simpanan / 12); x.bank.simpanan = wang(x.bank.simpanan + f); x.bank.gerak.faedah = f; }
     if (x.bank.tetap && ini >= x.bank.tetap.matang) { var tt = Math.round(x.bank.tetap.jumlah * (1 + B.tetap)); x.bank.simpanan = wang(x.bank.simpanan + tt); ev.push({ jenis: 'kewangan', mesej: 'Simpanan tetap matang: ' + rm(tt) + ' dikreditkan ke akaun simpanan.' }); x.bank.tetap = null; }
     var pj = x.bank.pinjaman;
     if (pj) {
       var a = Math.min(pj.ansuran, pj.baki), dariTunai = Math.min(a, Math.max(0, tunai(p))), dariBank = Math.min(a - dariTunai, x.bank.simpanan);
-      if (dariTunai + dariBank >= a) { kesan.myr -= dariTunai; x.bank.simpanan = wang(x.bank.simpanan - dariBank); pj.baki -= a; pj.tunggak = 0; log.push('ansuran ' + rm(a)); if (pj.baki <= 0) { x.bank.pinjaman = null; ev.push({ jenis: 'kewangan', mesej: 'Pinjaman peribadi selesai dibayar.' }); } }
+      if (dariTunai + dariBank >= a) { kesan.myr -= dariTunai; x.bank.simpanan = wang(x.bank.simpanan - dariBank); if (dariBank > 0) { x.bank.gerak.ansuran = dariBank; ev.push({ jenis: 'kewangan', mesej: '🏦 Tunai tidak cukup: ' + rm(dariBank) + ' ansuran pinjaman diambil daripada akaun simpanan.' }); } pj.baki -= a; pj.tunggak = 0; log.push('ansuran ' + rm(a)); if (pj.baki <= 0) { x.bank.pinjaman = null; ev.push({ jenis: 'kewangan', mesej: 'Pinjaman peribadi selesai dibayar.' }); } }
       else {
         pj.tunggak += 1; ev.push({ jenis: 'kewangan', mesej: 'Ansuran pinjaman ' + rm(a) + ' tertunggak (' + pj.tunggak + ' bulan).' });
         if (pj.tunggak >= B.tunggak) {

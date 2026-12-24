@@ -57,7 +57,11 @@
   function partiSW(p) { var K = KB(); return !!(K && K.SW && K.SW(p.parti)); }
   function negeriKM(p) { return ['melaka', 'pulau pinang', 'sabah', 'sarawak'].indexOf(String(p.negeri || '').toLowerCase()) >= 0; }
   function skorIntegriti(p) { var I = IG(); try { return I && I.getIntegriti ? I.getIntegriti(p).skor : 70; } catch (e) { return 70; } }
-  function namaNPC(r, p) { var D = DT(); try { return D && D.janaNama ? D.janaNama(r, r() < 0.2 ? 'P' : 'L', 'dato') : 'Datuk Ahmad'; } catch (e) { return 'Datuk Ahmad'; } }
+  /** v15.10: jantina & generasi ikut jawatan (Ketua Wanita / Puteri Negeri = perempuan; Ketua Pemuda / Puteri = muda). */
+  function namaNPC(r, p, tag) {
+    var D = DT(), t = String(tag || ''), j = /Wanita|Puteri/.test(t) ? 'P' : /Pemuda/.test(t) ? 'L' : (r() < 0.2 ? 'P' : 'L'), sy = /Pemuda/.test(t) ? 'pemuda' : /Puteri/.test(t) ? 'puteri' : null;
+    try { return D && D.janaNama ? D.janaNama(r, j, 'dato', sy ? { sayap: sy } : null) : 'Datuk Ahmad'; } catch (e) { return 'Datuk Ahmad'; }
+  }
   function kunciPRU(p) { var P = PR(), pr = P && P.getPRU ? P.getPRU(p) : {}; return String(pr.tahunPRU || p.tahun) + '-' + String(pr.bulanPRU || 0); }
   function statusKerusi(p, jenis) { var P = PR(); if (!P || !P.getPRU) { return null; } var pr = P.getPRU(p); return [pr.status, pr.statusKedua].filter(function (x) { return x && x.jenis === jenis; })[0] || null; }
   function kabSejarah(p, re) { var K = KB(), k = K ? K.getKabinet(p) : null; return !!(k && ((k.hasGovernmentRole && re.test(String(k.portfolioName || '') + ' ' + k.roleLevel)) || (k.sejarah || []).some(function (x) { return re.test(String(x.nama || '')); }))); }
@@ -79,10 +83,11 @@
     var jn = jawatanNegeri(p); if (jn.length) { tambah(jn[0], C.negeri); }
     if (pegang(p, 'ketua_bahagian')) { tambah('Ketua Bahagian', C.bahagian); }
     var pg = Math.max(1, penggalADUN(p)); tambah(pg + ' penggal ADUN', Math.min(C.penggalMaks, pg * C.penggal));
-    if (kabSejarah(p, /EXCO|Menteri Negeri|Menteri Kanan|EXCO_NEGERI/)) { tambah('Bekas EXCO', C.exco); }
+    if (kabSejarah(p, /EXCO|Menteri Negeri|Menteri Kanan|Timbalan Premier|EXCO_NEGERI/)) { tambah('Bekas EXCO', C.exco); }
     var dekat = b ? Number(b.dekat) || 15 : 15, lr = clamp(Math.round((dekat - 30) * 0.15 + ((Number(p.reputasi) || 50) - 50) * 0.15 + (skorIntegriti(p) - 60) * 0.1), -C.laras, C.laras);
     tambah('Kedekatan Presiden · Reputasi · Integriti', lr);
     if (l.lobiMB === kunciPRU(p)) { tambah('Lobi Presiden', C.lobi.skor); }
+    var KR = modul('MyPolitikKerabat', 'kerabat.js'); if (KR && KR.bonusMB) { tambah('Kerabat Diraja (perkenan Istana)', KR.bonusMB(p)); }   // v14.93
     return { skor: Math.max(5, Math.round(s)), butir: butir, jawatan: jn.concat(pegang(p, 'ketua_bahagian') ? ['Ketua Bahagian'] : []), penggal: pg };
   }
   /** Senarai calon MB (pemain + NPC berbenih). Pulang { calon, peluang (0-1), pasti, istana:{risiko}, lobi:{boleh,sebab} }. */
@@ -94,7 +99,7 @@
       calon.push({ nama: b.pengerusi.nama, pemain: false, skor: adun ? rint(r, 66, 80) : null, tag: ['Pengerusi Perhubungan'], bukanADUN: !adun, penggal: adun ? rint(r, 2, 5) : 0 });
     }
     [['Timbalan Pengerusi Negeri', 'Ketua Bahagian'], ['Ketua Wanita Negeri', 'Ketua Pemuda Negeri', 'Setiausaha Negeri']].forEach(function (pil) {
-      calon.push({ nama: namaNPC(r, p), pemain: false, skor: rint(r, 36, 56), tag: [pil[Math.floor(r() * pil.length)]], penggal: rint(r, 1, 4) });
+      var tg = pil[Math.floor(r() * pil.length)]; calon.push({ nama: namaNPC(r, p, tg), pemain: false, skor: rint(r, 36, 56), tag: [tg], penggal: rint(r, 1, 4) });   // v15.10: jawatan dipilih dahulu (dahulu 'Ketua Wanita Negeri' boleh bernama lelaki)
     });
     var layak = calon.filter(function (c) { return c.skor; }), jum = layak.reduce(function (a, c) { return a + c.skor * c.skor; }, 0);
     var pasti = pres || peng || serantau(p) || partiSW(p), peluang = pasti ? 1 : (jum ? (saya.skor * saya.skor) / jum : 1);
@@ -229,7 +234,7 @@
     if (l.kompromi && !l.kompromi.selesai) { return l.kompromi; }
     var C = CONFIG.KOMPROMI, kunci = kunciPRU(p), K = KB(), k = K ? K.getKabinet(p) : null, P = PR(), mp = statusKerusi(p, 'MP');
     if (l.kompromiKunci === kunci) { return null; }
-    if (adalahPresiden(p) || pangkatUtama(p) < C.pangkat || !mp || !mp.kerajaan || !k || k.hasGovernmentRole || !k.lobi || partiSW(p) || serantau(p) || ['MCA', 'MIC', 'PPP', 'GERAKAN'].indexOf(p.parti) >= 0) { return null; }
+    if (adalahPresiden(p) || pangkatUtama(p) < C.pangkat || !mp || !mp.kerajaan || !k || k.hasGovernmentRole || !k.lobi || partiSW(p) || serantau(p) || ['MCA', 'MIC', 'PPP', 'GERAKAN', 'PSENDIRI'].indexOf(p.parti) >= 0) { return null; }
     var r = (o && o.rng) || benih(p, 'kompromi|' + kunci);
     l.kompromiKunci = kunci;
     if (r() >= C.peluang) { simpan(l, {}); return null; }

@@ -76,12 +76,12 @@
   function bungkus(p, ringkas, kuasa) {
     try {
       var k = PP.keadaan(p); if (!k.aktif) { return ringkas + kuasa; }
-      var bil = { istana: (k.istana.titah ? 1 : 0) + (k.istana.lantik ? 1 : 0), negeri: k.negeri.tuntutan ? 1 : 0, bajet: k.bajet.buka && !k.bajet.lulus && !k.bajet.mof ? 1 : 0 };
-      var LBL = { ringkasan: '📊 Ringkasan', istana: '👑 Istana', negeri: '🗺️ Negeri', menteri: '👥 Menteri', bajet: '💰 Bajet', kuasa: '⚡ Kuasa' };
+      var bil = { istana: (k.istana.titah ? 1 : 0) + (k.istana.lantik ? 1 : 0), negeri: k.negeri.tuntutan ? 1 : 0, bajet: k.bajet.buka && !k.bajet.lulus && !k.bajet.mof ? 1 : 0, krisis: W.NusaKrisisNegaraUI ? W.NusaKrisisNegaraUI.bil(p) : 0 };
+      var LBL = { ringkasan: '📊 Ringkasan', istana: '👑 Istana', negeri: '🗺️ Negeri', menteri: '👥 Menteri', bajet: '💰 Bajet', krisis: '🚨 Krisis', kuasa: '⚡ Kuasa' };
       var h = '<div class="tn-seg" role="tablist" aria-label="Pejabat PM">' + Object.keys(LBL).map(function (id) {
         return '<button type="button" role="tab" class="tn-seg__b' + (id === tab ? ' is-on' : '') + '" aria-selected="' + (id === tab) + '" data-ppm="tab" data-id="' + id + '">' + LBL[id] + (bil[id] ? '<i>' + bil[id] + '</i>' : '') + '</button>';
       }).join('') + '</div><div class="ppm-isi">';
-      h += tab === 'istana' ? istana(k) : tab === 'negeri' ? negeri(k) : tab === 'menteri' ? menteri(k) : tab === 'bajet' ? bajet(k) : tab === 'kuasa' ? kuasa : ringkas;
+      h += tab === 'istana' ? istana(k) : tab === 'negeri' ? negeri(k) : tab === 'menteri' ? menteri(k) : tab === 'bajet' ? bajet(k) : tab === 'krisis' && W.NusaKrisisNegaraUI ? W.NusaKrisisNegaraUI.pejabat(p) : tab === 'kuasa' ? kuasa : ringkas;
       return h + '</div>';
     } catch (e) { return ringkas + kuasa; }
   }

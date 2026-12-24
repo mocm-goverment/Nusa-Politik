@@ -153,9 +153,9 @@
      v14.52: Kesihatan Simpanan. Rekod sandaran luar (eksport) bagi SETIAP WATAK dalam 'nusa_sandaran_watak':
      { kunciWatak: { ts, idx, tunda, mula } }; idx = tahun*12+bulan permainan semasa sandaran.
      Status: merah = tiada sandaran langsung / pelayar dalam-aplikasi; oren = >= 14 hari, atau PRU / 5 tahun permainan
-     sejak sandaran; hijau selain itu. perluPeringatan = PRU berlaku (atau 5 tahun berlalu) selepas sandaran / "Nanti" terakhir.
+     sejak sandaran; hijau selain itu. perluPeringatan = PRU berlaku (atau 5 tahun berlalu) selepas sandaran / "Nanti" terakhir; v16.30: atau 7 hari sebenar selepas sandaran / "Nanti" terakhir (sebab 'minggu').
      ------------------------------------------------------------------ */
-  var REKOD = 'nusa_sandaran_watak', TS_LAMA = 'nusa_sandaran_ts', HARI_OREN = 14, BULAN_PENGGAL = 60;
+  var REKOD = 'nusa_sandaran_watak', TS_LAMA = 'nusa_sandaran_ts', HARI_OREN = 14, BULAN_PENGGAL = 60, HARI_INGAT = 7, HARI_MULA = 3;   // v16.30: peringatan setiap 7 hari sebenar, selepas 3 bulan permainan
   function PC() {
     if (root.MyPolitikPencapaian) { return root.MyPolitikPencapaian; }
     try { if (typeof require === 'function') { return require('./pencapaian.js'); } } catch (e) { /* tiada */ }
@@ -175,10 +175,10 @@
   function tandaSandaran(p, sekarang) {
     var t = sekarang || Date.now();
     try { tulis(TS_LAMA, String(t)); } catch (e) { /* abaikan */ }
-    return ubahRekod(p, function (w) { w.ts = t; w.idx = idxMain(p); });
+    return ubahRekod(p, function (w) { w.ts = t; w.idx = idxMain(p); w.ingat = t; });
   }
   /** "Nanti": senyapkan peringatan sehingga PRU / penggal seterusnya. */
-  function tundaPeringatan(p) { return ubahRekod(p, function (w) { w.tunda = idxMain(p); }); }
+  function tundaPeringatan(p) { return ubahRekod(p, function (w) { w.tunda = idxMain(p); w.ingat = Date.now(); }); }
   function pruAkhir(p) {
     var sj = p && p.pru && p.pru.sejarah, e = sj && sj.length ? sj[sj.length - 1] : null;
     return e && e.tahun ? (parseInt(e.tahun, 10) * 12 + (parseInt(e.bulan, 10) || 1)) : 0;
@@ -195,16 +195,18 @@
     var ts = w.ts || null;
     if (!ts && !Object.keys(r).length) { ts = Number(baca(TS_LAMA)) || null; }                       // sandaran sebelum v14.52 (tiada rekod watak)
     if (!w.ts && !w.tunda && !w.mula && k) { w = ubahRekod(p, function (x) { x.mula = idx; }); }       // titik mula peringatan watak ini
+    if (!w.ingat && k) { w = ubahRekod(p, function (x) { x.ingat = x.ts || now; }); }                       // v16.30 (maklum balas baris 84): titik mula peringatan mingguan
     var ref = Math.max(w.idx || 0, w.tunda || 0, w.mula || 0), pa = pruAkhir(p);
     var hari = ts ? Math.max(0, Math.floor((now - ts) / 86400000)) : null;
     var lepasPRU = w.idx ? (pa > w.idx || idx - w.idx >= BULAN_PENGGAL) : false;
     var status = (o.dalamApp || !ts) ? 'merah' : (hari >= HARI_OREN || lepasPRU) ? 'oren' : 'hijau';
+    var pruBaru = !!k && (pa > ref || idx - ref >= BULAN_PENGGAL), minggu = !!k && idx - 24313 >= HARI_MULA && now - (w.ingat || now) >= HARI_INGAT * 86400000;
     var pc = PC(), pingat = 0;
     try { var st = pc && pc.muat ? pc.muat(p) : null; pingat = st && st.dibuka ? Object.keys(st.dibuka).length : 0; } catch (e) { pingat = 0; }
     return {
       status: status, ts: ts, hari: hari, tahun: w.idx ? Math.floor((w.idx - 1) / 12) : null, bulan: w.idx ? ((w.idx - 1) % 12) + 1 : null,
       bak: !!baca(KANON.player_bak), saiz: o.ringan ? null : saizStoran(), slot: senarai().filter(function (x) { return x.ringkas; }).length, pingat: pingat,
-      perluPeringatan: !!k && (pa > ref || idx - ref >= BULAN_PENGGAL)
+      perluPeringatan: pruBaru || minggu, sebab: pruBaru ? 'pru' : minggu ? 'minggu' : ''
     };
   }
 

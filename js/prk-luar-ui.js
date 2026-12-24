@@ -33,7 +33,7 @@
         h += '<div class="prkl-act"><div><b>💰 Sumbang dana kempen</b><small>' + esc(rm(d.langkah) + ' = undi +' + d.undi + '% · ' + d.kali + ' / ' + d.maks + ' kali') + '</small>' + (!d.boleh && d.sebab ? '<small class="jm-amaran">' + esc(d.sebab) + '</small>' : '') + '</div>' +
           '<button type="button" class="btn btn--sm" data-prkl="dana"' + (d.boleh ? '' : ' disabled') + '>' + esc(rm(d.langkah)) + '</button></div>';
         h += '<div class="jm-meter__t" style="margin-top:6px"><span>Sumbangan anda</span><b>' + a.sumbangan + ' mata</b></div>' +
-          '<small class="note">Menang: Reputasi Parti +1 hingga +4 (ikut sumbangan), IP +60, Sokongan AJK +2' + (a.calon === 'RAKAN' ? ', Hubungan Gabungan +3' : '') + '. Kalah: Reputasi -1. Tiada sumbangan: tiada kesan.</small>';
+          '<small class="note">Menang: Reputasi +1 hingga +4 (ikut sumbangan), IP +60, Sokongan AJK +2' + (a.calon === 'RAKAN' ? ', Hubungan Gabungan +3' : '') + '. Kalah: Reputasi -1. Tiada sumbangan: tiada kesan.</small>';
       }
       if (k.sejarah.length) {
         h += '<details class="prkl-sejarah"' + (a ? '' : ' open') + '><summary>Keputusan PRK terkini</summary><ul>' + k.sejarah.map(function (x) {

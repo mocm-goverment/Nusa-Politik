@@ -53,6 +53,8 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   await pg.evaluate(() => MyPolitikI18n.setLanguage('EN')); await pg.waitForTimeout(800);
   let b = await bocorK('.pru-kempen .v78'); semak(b.length === 0, 'EN: BM bocor (panel kempen):\n    ' + b.slice(0, 20).join('\n    '));
   semak(!!(await pg.$('.pru-kempen [data-act="tokoh"][disabled]')) && !!(await pg.$('.pru-kempen [data-act="debat"][disabled]')), 'tokoh & debat ditutup pada hari 0');
+  await pg.waitForTimeout(1500); for (let i = 0; i < 3 && await pg.$('#modal.is-open'); i++) { await pg.keyboard.press('Escape'); await pg.waitForTimeout(300); }   // peringatan sandaran penggal baharu
+  await pg.addStyleTag({ content: '.toast-stack{display:none!important}' });
   await pg.click('.pru-kempen [data-act="penamaan:sederhana"]'); await pg.waitForTimeout(500);
   semak(await pg.evaluate(() => MyPolitikPRU.getPRU(MyPolitikSave.loadPlayer()).aktif.penamaan === 'sederhana'), 'penamaan dipilih');
   // terus ke hari ke-14
@@ -62,6 +64,7 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   await pg.click('.pru-kempen [data-pru="selesai"]'); await pg.waitForTimeout(600);
   b = await bocorK('#modal'); semak(b.length === 0, 'EN: BM bocor (modal hari mengundi):\n    ' + b.slice(0, 20).join('\n    '));
   await pg.click('#modal [data-pilih="paca"]'); await pg.waitForTimeout(900);
+  if (await pg.evaluate(() => NusaUndi3D.layak(MyPolitikSave.loadPlayer()))) { b = await bocorK('#modal'); semak(b.length === 0, 'EN: BM bocor (tawaran malam undi): ' + b.join(' | ')); await pg.click('#modal-kaki button >> nth=1'); await pg.waitForTimeout(700); }   // v16.02: tawaran 3D -> terus ke keputusan
   semak(!!(await pg.$('#modal .v78-tick')), 'kiraan langsung dalam keputusan');
   b = await bocorK('#modal'); semak(b.length === 0, 'EN: BM bocor (keputusan):\n    ' + b.slice(0, 20).join('\n    '));
   await pg.evaluate(() => MyPolitikI18n.setLanguage('MS')); await pg.waitForTimeout(500);

@@ -109,7 +109,7 @@
     { kod: 'akar_umbi', ikon: '\uD83C\uDF31', nama: 'Pemimpin Akar Umbi', huraian: 'Sokongan akar umbi kekal kukuh.', semak: function (c) { return c.akarUmbi >= 70; } },
     { kod: 'berintegriti', ikon: '\uD83E\uDD1D', nama: 'Pemimpin Berintegriti', huraian: 'Kerjaya bersih tanpa rekod disiplin.', semak: function (c) { return c.salah === 0 && c.modal >= 60 && c.status === 'baik'; } },
     { kod: 'kontroversial', ikon: '\uD83D\uDD25', nama: 'Politikus Kontroversial', huraian: 'Kerjaya diwarnai tindakan disiplin dan kontroversi.', semak: function (c) { return c.salah >= 2 || c.status === 'dipecat' || c.status === 'dilarang' || c.status === 'digantung'; } },
-    { kod: 'penyatu', ikon: '\uD83D\uDD4A\uFE0F', nama: 'Penyatu Parti', huraian: 'Reputasi parti yang tinggi.', semak: function (c) { return c.reputasi >= 80; } },
+    { kod: 'penyatu', ikon: '\uD83D\uDD4A\uFE0F', nama: 'Penyatu Parti', huraian: 'Reputasi yang tinggi.', semak: function (c) { return c.reputasi >= 80; } },
     { kod: 'gigih', ikon: '\uD83D\uDCAA', nama: 'Pejuang Gigih', huraian: 'Berkhidmat 15 tahun atau lebih.', semak: function (c) { return c.tahunBerkhidmat >= 15; } }
   ];
   var GELARAN_LALAI = { kod: 'ahli_setia', ikon: '\uD83D\uDEA9', nama: 'Ahli Setia', huraian: 'Berkhidmat dengan setia kepada parti.' };
@@ -159,7 +159,7 @@
     var umur = umurSemasa(p), top = p.jawatanTertinggi || jawatanTertinggiSemasa(p) || { jawatan: 'Ahli Biasa', pangkat: 0 };
     var semasa = jawatanTertinggiSemasa(p), pr = rekodPilihanRaya(p);
     if (semasa && semasa.pangkat > (top.pangkat || 0)) { top = semasa; }
-    if (RW && RW.puncakParti && (RW.puncakParti.s || 0) > (top.pangkat || 0)) { top = { jawatan: RW.puncakParti.n.replace(/ (UMNO|MCA|MIC|PAS|PKR|DAP|AMANAH|BERSATU|GERAKAN|PBB|PRS|SUPP|PDP|PSB|PBRS|PPP|BERJASA)$/, ''), pangkat: RW.puncakParti.s };   // v14.41: jawatan yang dipegang < 1 tahun tidak tercicir
+    if (RW && RW.puncakParti && (RW.puncakParti.s || 0) > (top.pangkat || 0)) { top = { jawatan: RW.puncakParti.n.replace(/ (UMNO|MCA|MIC|PAS|PKR|DAP|AMANAH|BERSATU|GERAKAN|PBB|PRS|SUPP|PDP|PSB|PBRS|PPP|BERJASA|PSM|PSENDIRI|BERSAMA|MUDA|PEJUANG)$/, ''), pangkat: RW.puncakParti.s };   // v14.41: jawatan yang dipegang < 1 tahun tidak tercicir
     }
     var w = null, et = null, ET = Et(), WK = W();
     try { w = WK && WK.tentukan ? WK.tentukan(p) : null; } catch (e) { w = null; }

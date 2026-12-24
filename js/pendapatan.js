@@ -77,6 +77,7 @@
     cuba(function () { var DT = modul('MyPolitikDuta', 'duta.js'); if (DT && DT.aktif(p)) { var pos = DT.cari(DT.getD(p).aktif.pos); tambah('gaji', 'Elaun ' + (pos && DT.gelaran ? DT.gelaran(pos) : 'Duta'), DT.CONFIG.ELAUN); } });
     cuba(function () { var TY = modul('MyPolitikTYT', 'tyt.js'); if (TY && p.tyt && p.tyt.aktif) { tambah('gaji', 'Elaun Yang di-Pertua Negeri', TY.CONFIG.ELAUN); } });
     cuba(function () { var KM = modul('MyPolitikKomuniti', 'komuniti.js'); if (KM) { tambah('gaji', 'Elaun jawatan komuniti', KM.jangkaanBulanan(p)); } });
+    cuba(function () { var PGw = modul('MyPolitikPegawai', 'pegawai.js'), lt = PGw ? PGw.get(p) : null; if (lt && lt.semasa && !PGw.halang(p)) { tambah('gaji', 'Gaji jawatan lantikan', PGw.def(lt.semasa.kod).gaji); } if (lt && lt.pa) { tambah('kos', 'Gaji Pembantu Peribadi', -PGw.CONFIG.PA.gaji); } });   // v16.29
     cuba(function () { var GL = modul('MyPolitikGLC', 'glc.js'); if (GL) { tambah('gaji', 'Gaji jawatan GLC', GL.jangkaanBulanan(p)); } });
     /* 3. kerjaya & sampingan (kewangan.js) */
     var KW = modul('MyPolitikKewangan', 'kewangan.js'), kw = KW && KW.getKW ? cuba(function () { return KW.getKW(p); }) : null, P = KW ? KW.CONFIG.PENDAPATAN : null;
@@ -87,7 +88,7 @@
       if (pd.buku && pd.buku.baki > 0) { tambah('kerjaya', 'Royalti buku', P.buku.royalti, 'baki ' + pd.buku.baki + ' bulan'); }
       /* 4. pelaburan & bank */
       var B = KW.CONFIG.BANK;
-      if (kw.bank.simpanan > 0) { tambah('labur', 'Faedah akaun simpanan', kw.bank.simpanan * B.simpanan / 12, 'ke akaun simpanan'); }
+      if (kw.bank.simpanan > 0) { tambah('labur', 'Faedah akaun simpanan', kw.bank.simpanan * B.simpanan / 12, 'ke akaun simpanan', { info: true }); }   // v15.02 (baris 83): masuk ke akaun simpanan, bukan dana; tidak dikira dalam bersih
       var dv = 0, ada = false;
       KW.CONFIG.KAUNTER.forEach(function (k) { var u = kw.saham.pegang[k.id] || 0; if (u) { ada = true; dv += u * kw.saham.harga[k.id] * k.dividen; } });
       if (ada) { tambah('labur', 'Dividen saham', dv, 'Disember', { tunjuk: true, info: parseInt(p.bulan, 10) !== 11 }); }   // dibayar hanya apabila masuk Disember; bulan lain = maklumat

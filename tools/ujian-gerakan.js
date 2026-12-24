@@ -15,7 +15,7 @@ const srv = http.createServer((q, r) => { const u = decodeURIComponent(q.url.spl
     await pg.goto(base + '/dashboard.html'); await pg.waitForSelector('#kandungan:not([hidden])');
     await pg.evaluate(() => { try { MyPolitikTutorial.skip(); } catch (e) {} }); await pg.addStyleTag({ content: '.tut-kad,.tut-blok,.tut-sorot,.tut-fab,#mpa-bar,.toast-stack{display:none!important}' });
     for (let i = 0; i < 4; i++) { const b = await pg.$('#modal.is-open button'); if (!b) { break; } await b.click(); await pg.waitForTimeout(300); }
-    await pg.evaluate(() => NusaUI.gotoTab('tindakan')); await pg.waitForTimeout(500);
+    await pg.evaluate(() => { NusaUI.gotoTab('tindakan'); NusaUI.subTindakan('parti'); }); await pg.waitForTimeout(500);
     await pg.evaluate(() => { const d = document.querySelector('.gk-kad'); const det = d && d.closest('details'); if (det) { det.open = true; } });
     const k = await pg.$('.gk-kad'); if (!k) { gagal.push(n + ': kad Gerakan tiada'); continue; }
     await pg.evaluate(() => { const r = document.querySelectorAll('[data-gk-negeri]'); r[2].click(); }); await pg.waitForTimeout(400);

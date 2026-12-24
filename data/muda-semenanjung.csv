@@ -1,0 +1,458 @@
+ID,Nama Negeri,Nama Parlimen,Nama DUN,Nama Lokaliti,Jumlah Ahli,Lelaki,Perempuan,Bawah 40,Atas 40
+001/001/001,Perlis,"Padang Besar","Titi Tinggi","Titi Tinggi",9,5,4,5,4
+001/002/001,Perlis,"Padang Besar","Beseri","Beseri",8,4,4,5,3
+001/003/001,Perlis,"Padang Besar","Chuping","Chuping",12,7,5,7,5
+001/004/001,Perlis,"Padang Besar","Mata Ayer","Mata Ayer",10,6,4,6,4
+001/005/001,Perlis,"Padang Besar","Santan","Santan",12,7,5,7,5
+002/006/001,Perlis,"Kangar","Bintong","Bintong",21,12,9,13,8
+002/007/001,Perlis,"Kangar","Sena","Sena",21,12,9,13,8
+002/008/001,Perlis,"Kangar","Indera Kayangan","Indera Kayangan",21,12,9,13,8
+002/009/001,Perlis,"Kangar","Kuala Perlis","Kuala Perlis",19,10,9,11,8
+002/010/001,Perlis,"Kangar","Kayang","Kayang",14,8,6,8,6
+003/011/001,Perlis,"Arau","Pauh","Pauh",44,24,20,26,18
+003/012/001,Perlis,"Arau","Tambun Tulang","Tambun Tulang",15,8,7,9,6
+003/013/001,Perlis,"Arau","Guar Sanji","Guar Sanji",8,4,4,5,3
+003/014/001,Perlis,"Arau","Simpang Empat","Simpang Empat",11,6,5,7,4
+003/015/001,Perlis,"Arau","Sanglang","Sanglang",7,4,3,4,3
+004/001/001,Kedah,"Langkawi","Ayer Hangat","Ayer Hangat",22,12,10,13,9
+004/002/001,Kedah,"Langkawi","Kuah","Kuah",33,18,15,20,13
+005/003/001,Kedah,"Jerlun","Kota Siputeh","Kota Siputeh",20,11,9,12,8
+005/004/001,Kedah,"Jerlun","Ayer Hitam","Ayer Hitam",21,12,9,13,8
+006/005/001,Kedah,"Kubang Pasu","Bukit Kayu Hitam","Bukit Kayu Hitam",41,23,18,25,16
+006/006/001,Kedah,"Kubang Pasu","Jitra","Jitra",80,44,36,48,32
+007/007/001,Kedah,"Padang Terap","Kuala Nerang","Kuala Nerang",9,5,4,5,4
+007/008/001,Kedah,"Padang Terap","Pedu","Pedu",8,4,4,5,3
+008/009/001,Kedah,"Pokok Sena","Bukit Lada","Bukit Lada",29,16,13,17,12
+008/010/001,Kedah,"Pokok Sena","Bukit Pinang","Bukit Pinang",34,19,15,20,14
+008/011/001,Kedah,"Pokok Sena","Derga","Derga",57,31,26,34,23
+009/012/001,Kedah,"Alor Setar","Suka Menanti","Suka Menanti",65,36,29,39,26
+009/013/001,Kedah,"Alor Setar","Kota Darul Aman","Kota Darul Aman",18,10,8,11,7
+009/014/001,Kedah,"Alor Setar","Alor Mengkudu","Alor Mengkudu",43,24,19,26,17
+010/015/001,Kedah,"Kuala Kedah","Anak Bukit","Anak Bukit",36,20,16,22,14
+010/016/001,Kedah,"Kuala Kedah","Kubang Rotan","Kubang Rotan",62,34,28,37,25
+010/017/001,Kedah,"Kuala Kedah","Pengkalan Kundor","Pengkalan Kundor",59,32,27,35,24
+011/018/001,Kedah,"Pendang","Tokai","Tokai",29,16,13,17,12
+011/019/001,Kedah,"Pendang","Sungai Tiang","Sungai Tiang",22,12,10,13,9
+012/020/001,Kedah,"Jerai","Sungai Limau","Sungai Limau",22,12,10,13,9
+012/021/001,Kedah,"Jerai","Guar Chempedak","Guar Chempedak",27,15,12,16,11
+012/022/001,Kedah,"Jerai","Gurun","Gurun",32,18,14,19,13
+013/023/001,Kedah,"Sik","Belantek","Belantek",39,21,18,23,16
+013/024/001,Kedah,"Sik","Jeneri","Jeneri",16,9,7,10,6
+014/025/001,Kedah,"Merbok","Bukit Selambau","Bukit Selambau",115,63,52,69,46
+014/026/001,Kedah,"Merbok","Tanjong Dawai","Tanjong Dawai",52,29,23,31,21
+015/027/001,Kedah,"Sungai Petani","Pantai Merdeka","Pantai Merdeka",49,27,22,29,20
+015/028/001,Kedah,"Sungai Petani","Bakar Arang","Bakar Arang",105,58,47,63,42
+015/029/001,Kedah,"Sungai Petani","Sidam","Sidam",117,64,53,70,47
+016/030/001,Kedah,"Baling","Bayu","Bayu",11,6,5,7,4
+016/031/001,Kedah,"Baling","Kupang","Kupang",18,10,8,11,7
+016/032/001,Kedah,"Baling","Kuala Ketil","Kuala Ketil",29,16,13,17,12
+017/033/001,Kedah,"Padang Serai","Merbau Pulas","Merbau Pulas",70,39,31,42,28
+017/034/001,Kedah,"Padang Serai","Lunas","Lunas",173,95,78,104,69
+018/035/001,Kedah,"Kulim-Bandar Baharu","Kulim","Kulim",39,21,18,23,16
+018/036/001,Kedah,"Kulim-Bandar Baharu","Bandar Baharu","Bandar Baharu",23,13,10,14,9
+019/001/001,Kelantan,"Tumpat","Pengkalan Kubor","Pengkalan Kubor",34,19,15,20,14
+019/002/001,Kelantan,"Tumpat","Kelaboran","Kelaboran",34,19,15,20,14
+019/003/001,Kelantan,"Tumpat","Pasir Pekan","Pasir Pekan",49,27,22,29,20
+019/004/001,Kelantan,"Tumpat","Wakaf Bharu","Wakaf Bharu",40,22,18,24,16
+020/005/001,Kelantan,"Pengkalan Chepa","Kijang","Kijang",35,19,16,21,14
+020/006/001,Kelantan,"Pengkalan Chepa","Chempaka","Chempaka",55,30,25,33,22
+020/007/001,Kelantan,"Pengkalan Chepa","Panchor","Panchor",84,46,38,50,34
+021/008/001,Kelantan,"Kota Bharu","Tanjong Mas","Tanjong Mas",83,46,37,50,33
+021/009/001,Kelantan,"Kota Bharu","Kota Lama","Kota Lama",23,13,10,14,9
+021/010/001,Kelantan,"Kota Bharu","Bunut Payong","Bunut Payong",56,31,25,34,22
+022/011/001,Kelantan,"Pasir Mas","Tendong","Tendong",37,20,17,22,15
+022/012/001,Kelantan,"Pasir Mas","Pengkalan Pasir","Pengkalan Pasir",36,20,16,22,14
+022/013/001,Kelantan,"Pasir Mas","Meranti","Meranti",23,13,10,14,9
+023/014/001,Kelantan,"Rantau Panjang","Chetok","Chetok",22,12,10,13,9
+023/015/001,Kelantan,"Rantau Panjang","Gual Periok","Gual Periok",23,13,10,14,9
+023/016/001,Kelantan,"Rantau Panjang","Apam Putra","Apam Putra",24,13,11,14,10
+024/017/001,Kelantan,"Kubang Kerian","Salor","Salor",38,21,17,23,15
+024/018/001,Kelantan,"Kubang Kerian","Pasir Tumboh","Pasir Tumboh",62,34,28,37,25
+024/019/001,Kelantan,"Kubang Kerian","Demit","Demit",57,31,26,34,23
+025/020/001,Kelantan,"Bachok","Tawang","Tawang",48,26,22,29,19
+025/021/001,Kelantan,"Bachok","Pantai Irama","Pantai Irama",45,25,20,27,18
+025/022/001,Kelantan,"Bachok","Jelawat","Jelawat",32,18,14,19,13
+026/023/001,Kelantan,"Ketereh","Melor","Melor",28,15,13,17,11
+026/024/001,Kelantan,"Ketereh","Kadok","Kadok",21,12,9,13,8
+026/025/001,Kelantan,"Ketereh","Kok Lanas","Kok Lanas",47,26,21,28,19
+027/026/001,Kelantan,"Tanah Merah","Bukit Panau","Bukit Panau",54,30,24,32,22
+027/027/001,Kelantan,"Tanah Merah","Gual Ipoh","Gual Ipoh",8,4,4,5,3
+027/028/001,Kelantan,"Tanah Merah","Kemahang","Kemahang",13,7,6,8,5
+028/029/001,Kelantan,"Pasir Puteh","Selising","Selising",23,13,10,14,9
+028/030/001,Kelantan,"Pasir Puteh","Limbongan","Limbongan",30,17,13,18,12
+028/031/001,Kelantan,"Pasir Puteh","Semerak","Semerak",18,10,8,11,7
+028/032/001,Kelantan,"Pasir Puteh","Gaal","Gaal",13,7,6,8,5
+029/033/001,Kelantan,"Machang","Pulai Chondong","Pulai Chondong",17,9,8,10,7
+029/034/001,Kelantan,"Machang","Temangan","Temangan",15,8,7,9,6
+029/035/001,Kelantan,"Machang","Kemuning","Kemuning",24,13,11,14,10
+030/036/001,Kelantan,"Jeli","Bukit Bunga","Bukit Bunga",9,5,4,5,4
+030/037/001,Kelantan,"Jeli","Air Lanas","Air Lanas",13,7,6,8,5
+030/038/001,Kelantan,"Jeli","Kuala Balah","Kuala Balah",5,3,2,3,2
+031/039/001,Kelantan,"Kuala Krai","Mengkebang","Mengkebang",7,4,3,4,3
+031/040/001,Kelantan,"Kuala Krai","Guchil","Guchil",13,7,6,8,5
+031/041/001,Kelantan,"Kuala Krai","Manek Urai","Manek Urai",6,3,3,4,2
+031/042/001,Kelantan,"Kuala Krai","Dabong","Dabong",20,11,9,12,8
+032/043/001,Kelantan,"Gua Musang","Nenggiri","Nenggiri",30,17,13,18,12
+032/044/001,Kelantan,"Gua Musang","Paloh","Paloh",34,19,15,20,14
+032/045/001,Kelantan,"Gua Musang","Galas","Galas",52,29,23,31,21
+033/001/001,Terengganu,"Besut","Kuala Besut","Kuala Besut",22,12,10,13,9
+033/002/001,Terengganu,"Besut","Kota Putera","Kota Putera",30,17,13,18,12
+033/003/001,Terengganu,"Besut","Jertih","Jertih",20,11,9,12,8
+033/004/001,Terengganu,"Besut","Hulu Besut","Hulu Besut",6,3,3,4,2
+034/005/001,Terengganu,"Setiu","Jabi","Jabi",11,6,5,7,4
+034/006/001,Terengganu,"Setiu","Permaisuri","Permaisuri",9,5,4,5,4
+034/007/001,Terengganu,"Setiu","Langkap","Langkap",5,3,2,3,2
+034/008/001,Terengganu,"Setiu","Batu Rakit","Batu Rakit",23,13,10,14,9
+035/009/001,Terengganu,"Kuala Nerus","Tepuh","Tepuh",29,16,13,17,12
+035/010/001,Terengganu,"Kuala Nerus","Buluh Gading","Buluh Gading",23,13,10,14,9
+035/011/001,Terengganu,"Kuala Nerus","Seberang Takir","Seberang Takir",49,27,22,29,20
+035/012/001,Terengganu,"Kuala Nerus","Bukit Tunggal","Bukit Tunggal",25,14,11,15,10
+036/013/001,Terengganu,"Kuala Terengganu","Wakaf Mempelam","Wakaf Mempelam",45,25,20,27,18
+036/014/001,Terengganu,"Kuala Terengganu","Bandar","Bandar",22,12,10,13,9
+036/015/001,Terengganu,"Kuala Terengganu","Ladang","Ladang",36,20,16,22,14
+036/016/001,Terengganu,"Kuala Terengganu","Batu Buruk","Batu Buruk",56,31,25,34,22
+037/017/001,Terengganu,"Marang","Alur Limbat","Alur Limbat",38,21,17,23,15
+037/018/001,Terengganu,"Marang","Bukit Payung","Bukit Payung",34,19,15,20,14
+037/019/001,Terengganu,"Marang","Ru Rendang","Ru Rendang",25,14,11,15,10
+037/020/001,Terengganu,"Marang","Pengkalan Berangan","Pengkalan Berangan",13,7,6,8,5
+038/021/001,Terengganu,"Hulu Terengganu","Telemung","Telemung",27,15,12,16,11
+038/022/001,Terengganu,"Hulu Terengganu","Manir","Manir",17,9,8,10,7
+038/023/001,Terengganu,"Hulu Terengganu","Kuala Berang","Kuala Berang",14,8,6,8,6
+038/024/001,Terengganu,"Hulu Terengganu","Ajil","Ajil",6,3,3,4,2
+039/025/001,Terengganu,"Dungun","Bukit Besi","Bukit Besi",26,14,12,16,10
+039/026/001,Terengganu,"Dungun","Rantau Abang","Rantau Abang",20,11,9,12,8
+039/027/001,Terengganu,"Dungun","Sura","Sura",41,23,18,25,16
+039/028/001,Terengganu,"Dungun","Paka","Paka",27,15,12,16,11
+040/029/001,Terengganu,"Kemaman","Kemasik","Kemasik",15,8,7,9,6
+040/030/001,Terengganu,"Kemaman","Kijal","Kijal",16,9,7,10,6
+040/031/001,Terengganu,"Kemaman","Cukai","Cukai",42,23,19,25,17
+040/032/001,Terengganu,"Kemaman","Air Putih","Air Putih",85,47,38,51,34
+041/001/001,Pulau Pinang,"Kepala Batas","Penaga","Penaga",25,14,11,15,10
+041/002/001,Pulau Pinang,"Kepala Batas","Bertam","Bertam",25,14,11,15,10
+041/003/001,Pulau Pinang,"Kepala Batas","Pinang Tunggal","Pinang Tunggal",58,32,26,35,23
+042/004/001,Pulau Pinang,"Tasek Gelugor","Permatang Berangan","Permatang Berangan",35,19,16,21,14
+042/005/001,Pulau Pinang,"Tasek Gelugor","Sungai Dua","Sungai Dua",38,21,17,23,15
+042/006/001,Pulau Pinang,"Tasek Gelugor","Telok Ayer Tawar","Telok Ayer Tawar",35,19,16,21,14
+043/007/001,Pulau Pinang,"Bagan","Sungai Puyu","Sungai Puyu",68,37,31,41,27
+043/008/001,Pulau Pinang,"Bagan","Bagan Jermal","Bagan Jermal",46,25,21,28,18
+043/009/001,Pulau Pinang,"Bagan","Bagan Dalam","Bagan Dalam",37,20,17,22,15
+044/010/001,Pulau Pinang,"Permatang Pauh","Seberang Jaya","Seberang Jaya",121,67,54,73,48
+044/011/001,Pulau Pinang,"Permatang Pauh","Permatang Pasir","Permatang Pasir",37,20,17,22,15
+044/012/001,Pulau Pinang,"Permatang Pauh","Penanti","Penanti",29,16,13,17,12
+045/013/001,Pulau Pinang,"Bukit Mertajam","Berapit","Berapit",38,21,17,23,15
+045/014/001,Pulau Pinang,"Bukit Mertajam","Machang Bubuk","Machang Bubuk",110,61,49,66,44
+045/015/001,Pulau Pinang,"Bukit Mertajam","Padang Lalang","Padang Lalang",56,31,25,34,22
+046/016/001,Pulau Pinang,"Batu Kawan","Perai","Perai",31,17,14,19,12
+046/017/001,Pulau Pinang,"Batu Kawan","Bukit Tengah","Bukit Tengah",68,37,31,41,27
+046/018/001,Pulau Pinang,"Batu Kawan","Bukit Tambun","Bukit Tambun",57,31,26,34,23
+047/019/001,Pulau Pinang,"Nibong Tebal","Jawi","Jawi",36,20,16,22,14
+047/020/001,Pulau Pinang,"Nibong Tebal","Sungai Bakap","Sungai Bakap",53,29,24,32,21
+047/021/001,Pulau Pinang,"Nibong Tebal","Sungai Acheh","Sungai Acheh",28,15,13,17,11
+048/022/001,Pulau Pinang,"Bukit Bendera","Tanjong Bunga","Tanjong Bunga",60,33,27,36,24
+048/023/001,Pulau Pinang,"Bukit Bendera","Air Putih","Air Putih",13,7,6,8,5
+048/024/001,Pulau Pinang,"Bukit Bendera","Kebun Bunga","Kebun Bunga",39,21,18,23,16
+048/025/001,Pulau Pinang,"Bukit Bendera","Pulau Tikus","Pulau Tikus",41,23,18,25,16
+049/026/001,Pulau Pinang,"Tanjong","Padang Kota","Padang Kota",7,4,3,4,3
+049/027/001,Pulau Pinang,"Tanjong","Pengkalan Kota","Pengkalan Kota",26,14,12,16,10
+049/028/001,Pulau Pinang,"Tanjong","Komtar","Komtar",9,5,4,5,4
+050/029/001,Pulau Pinang,"Jelutong","Datok Keramat","Datok Keramat",32,18,14,19,13
+050/030/001,Pulau Pinang,"Jelutong","Sungai Pinang","Sungai Pinang",73,40,33,44,29
+050/031/001,Pulau Pinang,"Jelutong","Batu Lancang","Batu Lancang",52,29,23,31,21
+051/032/001,Pulau Pinang,"Bukit Gelugor","Seri Delima","Seri Delima",53,29,24,32,21
+051/033/001,Pulau Pinang,"Bukit Gelugor","Air Itam","Air Itam",37,20,17,22,15
+051/034/001,Pulau Pinang,"Bukit Gelugor","Paya Terubong","Paya Terubong",181,100,81,109,72
+052/035/001,Pulau Pinang,"Bayan Baru","Batu Uban","Batu Uban",117,64,53,70,47
+052/036/001,Pulau Pinang,"Bayan Baru","Pantai Jerejak","Pantai Jerejak",57,31,26,34,23
+052/037/001,Pulau Pinang,"Bayan Baru","Batu Maung","Batu Maung",83,46,37,50,33
+053/038/001,Pulau Pinang,"Balik Pulau","Bayan Lepas","Bayan Lepas",106,58,48,64,42
+053/039/001,Pulau Pinang,"Balik Pulau","Pulau Betong","Pulau Betong",24,13,11,14,10
+053/040/001,Pulau Pinang,"Balik Pulau","Telok Bahang","Telok Bahang",14,8,6,8,6
+054/001/001,Perak,"Gerik","Pengkalan Hulu","Pengkalan Hulu",5,3,2,3,2
+054/002/001,Perak,"Gerik","Temengor","Temengor",40,22,18,24,16
+055/003/001,Perak,"Lenggong","Kenering","Kenering",28,15,13,17,11
+055/004/001,Perak,"Lenggong","Kota Tampan","Kota Tampan",5,3,2,3,2
+056/005/001,Perak,"Larut","Selama","Selama",6,3,3,4,2
+056/006/001,Perak,"Larut","Kubu Gajah","Kubu Gajah",5,3,2,3,2
+056/007/001,Perak,"Larut","Batu Kurau","Batu Kurau",11,6,5,7,4
+057/008/001,Perak,"Parit Buntar","Titi Serong","Titi Serong",37,20,17,22,15
+057/009/001,Perak,"Parit Buntar","Kuala Kurau","Kuala Kurau",24,13,11,14,10
+058/010/001,Perak,"Bagan Serai","Alor Pongsu","Alor Pongsu",16,9,7,10,6
+058/011/001,Perak,"Bagan Serai","Gunong Semanggol","Gunong Semanggol",12,7,5,7,5
+058/012/001,Perak,"Bagan Serai","Selinsing","Selinsing",12,7,5,7,5
+059/013/001,Perak,"Bukit Gantang","Kuala Sepetang","Kuala Sepetang",25,14,11,15,10
+059/014/001,Perak,"Bukit Gantang","Changkat Jering","Changkat Jering",38,21,17,23,15
+059/015/001,Perak,"Bukit Gantang","Trong","Trong",5,3,2,3,2
+060/016/001,Perak,"Taiping","Kamunting","Kamunting",39,21,18,23,16
+060/017/001,Perak,"Taiping","Pokok Assam","Pokok Assam",33,18,15,20,13
+060/018/001,Perak,"Taiping","Aulong","Aulong",65,36,29,39,26
+061/019/001,Perak,"Padang Rengas","Chenderoh","Chenderoh",5,3,2,3,2
+061/020/001,Perak,"Padang Rengas","Lubok Merbau","Lubok Merbau",9,5,4,5,4
+062/021/001,Perak,"Sungai Siput","Lintang","Lintang",49,27,22,29,20
+062/022/001,Perak,"Sungai Siput","Jalong","Jalong",18,10,8,11,7
+063/023/001,Perak,"Tambun","Manjoi","Manjoi",146,80,66,88,58
+063/024/001,Perak,"Tambun","Hulu Kinta","Hulu Kinta",71,39,32,43,28
+064/025/001,Perak,"Ipoh Timor","Canning","Canning",66,36,30,40,26
+064/026/001,Perak,"Ipoh Timor","Tebing Tinggi","Tebing Tinggi",65,36,29,39,26
+064/027/001,Perak,"Ipoh Timor","Pasir Pinji","Pasir Pinji",42,23,19,25,17
+065/028/001,Perak,"Ipoh Barat","Bercham","Bercham",95,52,43,57,38
+065/029/001,Perak,"Ipoh Barat","Kepayang","Kepayang",27,15,12,16,11
+065/030/001,Perak,"Ipoh Barat","Buntong","Buntong",55,30,25,33,22
+066/031/001,Perak,"Batu Gajah","Jelapang","Jelapang",40,22,18,24,16
+066/032/001,Perak,"Batu Gajah","Menglembu","Menglembu",55,30,25,33,22
+066/033/001,Perak,"Batu Gajah","Tronoh","Tronoh",33,18,15,20,13
+067/034/001,Perak,"Kuala Kangsar","Bukit Chandan","Bukit Chandan",10,6,4,6,4
+067/035/001,Perak,"Kuala Kangsar","Manong","Manong",9,5,4,5,4
+068/036/001,Perak,"Beruas","Pengkalan Baharu","Pengkalan Baharu",6,3,3,4,2
+068/037/001,Perak,"Beruas","Pantai Remis","Pantai Remis",24,13,11,14,10
+068/038/001,Perak,"Beruas","Astaka","Astaka",44,24,20,26,18
+069/039/001,Perak,"Parit","Belanja","Belanja",5,3,2,3,2
+069/040/001,Perak,"Parit","Bota","Bota",28,15,13,17,11
+070/041/001,Perak,"Kampar","Malim Nawar","Malim Nawar",18,10,8,11,7
+070/042/001,Perak,"Kampar","Keranji","Keranji",38,21,17,23,15
+070/043/001,Perak,"Kampar","Tualang Sekah","Tualang Sekah",15,8,7,9,6
+071/044/001,Perak,"Gopeng","Sungai Rapat","Sungai Rapat",79,43,36,47,32
+071/045/001,Perak,"Gopeng","Simpang Pulai","Simpang Pulai",93,51,42,56,37
+071/046/001,Perak,"Gopeng","Teja","Teja",15,8,7,9,6
+072/047/001,Perak,"Tapah","Chenderiang","Chenderiang",9,5,4,5,4
+072/048/001,Perak,"Tapah","Ayer Kuning","Ayer Kuning",22,12,10,13,9
+073/049/001,Perak,"Pasir Salak","Sungai Manik","Sungai Manik",20,11,9,12,8
+073/050/001,Perak,"Pasir Salak","Kampong Gajah","Kampong Gajah",10,6,4,6,4
+074/051/001,Perak,"Lumut","Pasir Panjang","Pasir Panjang",68,37,31,41,27
+074/052/001,Perak,"Lumut","Pangkor","Pangkor",17,9,8,10,7
+075/053/001,Perak,"Bagan Datuk","Rungkup","Rungkup",6,3,3,4,2
+075/054/001,Perak,"Bagan Datuk","Hutan Melintang","Hutan Melintang",25,14,11,15,10
+076/055/001,Perak,"Teluk Intan","Pasir Bedamar","Pasir Bedamar",39,21,18,23,16
+076/056/001,Perak,"Teluk Intan","Changkat Jong","Changkat Jong",22,12,10,13,9
+077/057/001,Perak,"Tanjong Malim","Sungkai","Sungkai",11,6,5,7,4
+077/058/001,Perak,"Tanjong Malim","Slim","Slim",7,4,3,4,3
+077/059/001,Perak,"Tanjong Malim","Behrang","Behrang",99,54,45,59,40
+078/001/001,Pahang,"Cameron Highlands","Tanah Rata","Tanah Rata",9,5,4,5,4
+078/002/001,Pahang,"Cameron Highlands","Jelai","Jelai",34,19,15,20,14
+079/003/001,Pahang,"Lipis","Padang Tengku","Padang Tengku",33,18,15,20,13
+079/004/001,Pahang,"Lipis","Cheka","Cheka",6,3,3,4,2
+079/005/001,Pahang,"Lipis","Benta","Benta",5,3,2,3,2
+080/006/001,Pahang,"Raub","Batu Talam","Batu Talam",27,15,12,16,11
+080/007/001,Pahang,"Raub","Tras","Tras",20,11,9,12,8
+080/008/001,Pahang,"Raub","Dong","Dong",6,3,3,4,2
+081/009/001,Pahang,"Jerantut","Tahan","Tahan",32,18,14,19,13
+081/010/001,Pahang,"Jerantut","Damak","Damak",15,8,7,9,6
+081/011/001,Pahang,"Jerantut","Pulau Tawar","Pulau Tawar",7,4,3,4,3
+082/012/001,Pahang,"Indera Mahkota","Beserah","Beserah",77,42,35,46,31
+082/013/001,Pahang,"Indera Mahkota","Semambu","Semambu",138,76,62,83,55
+083/014/001,Pahang,"Kuantan","Teruntum","Teruntum",38,21,17,23,15
+083/015/001,Pahang,"Kuantan","Tanjung Lumpur","Tanjung Lumpur",70,39,31,42,28
+083/016/001,Pahang,"Kuantan","Inderapura","Inderapura",18,10,8,11,7
+084/017/001,Pahang,"Paya Besar","Sungai Lembing","Sungai Lembing",24,13,11,14,10
+084/018/001,Pahang,"Paya Besar","Lepar","Lepar",63,35,28,38,25
+084/019/001,Pahang,"Paya Besar","Panching","Panching",39,21,18,23,16
+085/020/001,Pahang,"Pekan","Pulau Manis","Pulau Manis",11,6,5,7,4
+085/021/001,Pahang,"Pekan","Peramu Jaya","Peramu Jaya",37,20,17,22,15
+085/022/001,Pahang,"Pekan","Bebar","Bebar",33,18,15,20,13
+085/023/001,Pahang,"Pekan","Chini","Chini",6,3,3,4,2
+086/024/001,Pahang,"Maran","Luit","Luit",5,3,2,3,2
+086/025/001,Pahang,"Maran","Kuala Sentul","Kuala Sentul",5,3,2,3,2
+086/026/001,Pahang,"Maran","Chenor","Chenor",5,3,2,3,2
+087/027/001,Pahang,"Kuala Krau","Jenderak","Jenderak",5,3,2,3,2
+087/028/001,Pahang,"Kuala Krau","Kerdau","Kerdau",5,3,2,3,2
+087/029/001,Pahang,"Kuala Krau","Jengka","Jengka",20,11,9,12,8
+088/030/001,Pahang,"Temerloh","Mentakab","Mentakab",48,26,22,29,19
+088/031/001,Pahang,"Temerloh","Lanchang","Lanchang",9,5,4,5,4
+088/032/001,Pahang,"Temerloh","Kuala Semantan","Kuala Semantan",30,17,13,18,12
+089/033/001,Pahang,"Bentong","Bilut","Bilut",11,6,5,7,4
+089/034/001,Pahang,"Bentong","Ketari","Ketari",19,10,9,11,8
+089/035/001,Pahang,"Bentong","Sabai","Sabai",5,3,2,3,2
+089/036/001,Pahang,"Bentong","Pelangai","Pelangai",5,3,2,3,2
+090/037/001,Pahang,"Bera","Guai","Guai",6,3,3,4,2
+090/038/001,Pahang,"Bera","Triang","Triang",19,10,9,11,8
+090/039/001,Pahang,"Bera","Kemayan","Kemayan",37,20,17,22,15
+091/040/001,Pahang,"Rompin","Bukit Ibam","Bukit Ibam",37,20,17,22,15
+091/041/001,Pahang,"Rompin","Muadzam Shah","Muadzam Shah",44,24,20,26,18
+091/042/001,Pahang,"Rompin","Tioman","Tioman",42,23,19,25,17
+092/001/001,Selangor,"Sabak Bernam","Sungai Air Tawar","Sungai Air Tawar",8,4,4,5,3
+092/002/001,Selangor,"Sabak Bernam","Sabak","Sabak",17,9,8,10,7
+093/003/001,Selangor,"Sungai Besar","Sungai Panjang","Sungai Panjang",15,8,7,9,6
+093/004/001,Selangor,"Sungai Besar","Sekinchan","Sekinchan",7,4,3,4,3
+094/005/001,Selangor,"Hulu Selangor","Hulu Bernam","Hulu Bernam",10,6,4,6,4
+094/006/001,Selangor,"Hulu Selangor","Kuala Kubu Baharu","Kuala Kubu Baharu",16,9,7,10,6
+094/007/001,Selangor,"Hulu Selangor","Batang Kali","Batang Kali",107,59,48,64,43
+095/008/001,Selangor,"Tanjong Karang","Sungai Burong","Sungai Burong",13,7,6,8,5
+095/009/001,Selangor,"Tanjong Karang","Permatang","Permatang",10,6,4,6,4
+096/010/001,Selangor,"Kuala Selangor","Bukit Melawati","Bukit Melawati",32,18,14,19,13
+096/011/001,Selangor,"Kuala Selangor","Ijok","Ijok",28,15,13,17,11
+096/012/001,Selangor,"Kuala Selangor","Jeram","Jeram",68,37,31,41,27
+097/013/001,Selangor,"Selayang","Kuang","Kuang",97,53,44,58,39
+097/014/001,Selangor,"Selayang","Rawang","Rawang",148,81,67,89,59
+097/015/001,Selangor,"Selayang","Taman Templer","Taman Templer",119,65,54,71,48
+098/016/001,Selangor,"Gombak","Sungai Tua","Sungai Tua",68,37,31,41,27
+098/017/001,Selangor,"Gombak","Gombak Setia","Gombak Setia",165,91,74,99,66
+098/018/001,Selangor,"Gombak","Hulu Kelang","Hulu Kelang",103,57,46,62,41
+099/019/001,Selangor,"Ampang","Bukit Antarabangsa","Bukit Antarabangsa",149,82,67,89,60
+099/020/001,Selangor,"Ampang","Lembah Jaya","Lembah Jaya",94,52,42,56,38
+100/021/001,Selangor,"Pandan","Pandan Indah","Pandan Indah",136,75,61,82,54
+100/022/001,Selangor,"Pandan","Teratai","Teratai",163,90,73,98,65
+101/023/001,Selangor,"Hulu Langat","Dusun Tua","Dusun Tua",90,50,40,54,36
+101/024/001,Selangor,"Hulu Langat","Semenyih","Semenyih",205,113,92,123,82
+102/025/001,Selangor,"Bangi","Kajang","Kajang",300,165,135,180,120
+102/026/001,Selangor,"Bangi","Sungai Ramal","Sungai Ramal",347,191,156,208,139
+102/027/001,Selangor,"Bangi","Balakong","Balakong",228,125,103,137,91
+103/028/001,Selangor,"Puchong","Seri Kembangan","Seri Kembangan",158,87,71,95,63
+103/029/001,Selangor,"Puchong","Seri Serdang","Seri Serdang",305,168,137,183,122
+104/030/001,Selangor,"Subang","Kinrara","Kinrara",358,197,161,215,143
+104/031/001,Selangor,"Subang","Subang Jaya","Subang Jaya",275,151,124,165,110
+105/032/001,Selangor,"Petaling Jaya","Seri Setia","Seri Setia",257,141,116,154,103
+105/033/001,Selangor,"Petaling Jaya","Taman Medan","Taman Medan",117,64,53,70,47
+105/034/001,Selangor,"Petaling Jaya","Bukit Gasing","Bukit Gasing",96,53,43,58,38
+106/035/001,Selangor,"Damansara","Kampung Tunku","Kampung Tunku",75,41,34,45,30
+106/036/001,Selangor,"Damansara","Bandar Utama","Bandar Utama",160,88,72,96,64
+106/037/001,Selangor,"Damansara","Bukit Lanjan","Bukit Lanjan",370,204,166,222,148
+107/038/001,Selangor,"Sungai Buloh","Paya Jaras","Paya Jaras",204,112,92,122,82
+107/039/001,Selangor,"Sungai Buloh","Kota Damansara","Kota Damansara",223,123,100,134,89
+108/040/001,Selangor,"Shah Alam","Kota Anggerik","Kota Anggerik",377,207,170,226,151
+108/041/001,Selangor,"Shah Alam","Batu Tiga","Batu Tiga",185,102,83,111,74
+109/042/001,Selangor,"Kapar","Meru","Meru",120,66,54,72,48
+109/043/001,Selangor,"Kapar","Sementa","Sementa",112,62,50,67,45
+109/044/001,Selangor,"Kapar","Selat Klang","Selat Klang",65,36,29,39,26
+110/045/001,Selangor,"Klang","Bandar Baru Klang","Bandar Baru Klang",152,84,68,91,61
+110/046/001,Selangor,"Klang","Pelabuhan Klang","Pelabuhan Klang",91,50,41,55,36
+110/047/001,Selangor,"Klang","Pandamaran","Pandamaran",116,64,52,70,46
+111/048/001,Selangor,"Kota Raja","Sentosa","Sentosa",241,133,108,145,96
+111/049/001,Selangor,"Kota Raja","Sungai Kandis","Sungai Kandis",179,98,81,107,72
+111/050/001,Selangor,"Kota Raja","Kota Kemuning","Kota Kemuning",232,128,104,139,93
+112/051/001,Selangor,"Kuala Langat","Sijangkang","Sijangkang",104,57,47,62,42
+112/052/001,Selangor,"Kuala Langat","Banting","Banting",54,30,24,32,22
+112/053/001,Selangor,"Kuala Langat","Morib","Morib",43,24,19,26,17
+113/054/001,Selangor,"Sepang","Tanjong Sepat","Tanjong Sepat",14,8,6,8,6
+113/055/001,Selangor,"Sepang","Dengkil","Dengkil",274,151,123,164,110
+113/056/001,Selangor,"Sepang","Sungai Pelek","Sungai Pelek",46,25,21,28,18
+114/000/001,WP Kuala Lumpur,"Kepong","","Kepong",136,75,61,82,54
+115/000/001,WP Kuala Lumpur,"Batu","","Batu",265,146,119,159,106
+116/000/001,WP Kuala Lumpur,"Wangsa Maju","","Wangsa Maju",268,147,121,161,107
+117/000/001,WP Kuala Lumpur,"Segambut","","Segambut",317,174,143,190,127
+118/000/001,WP Kuala Lumpur,"Setiawangsa","","Setiawangsa",188,103,85,113,75
+119/000/001,WP Kuala Lumpur,"Titiwangsa","","Titiwangsa",144,79,65,86,58
+120/000/001,WP Kuala Lumpur,"Bukit Bintang","","Bukit Bintang",138,76,62,83,55
+121/000/001,WP Kuala Lumpur,"Lembah Pantai","","Lembah Pantai",189,104,85,113,76
+122/000/001,WP Kuala Lumpur,"Seputeh","","Seputeh",451,248,203,271,180
+123/000/001,WP Kuala Lumpur,"Cheras","","Cheras",183,101,82,110,73
+124/000/001,WP Kuala Lumpur,"Bandar Tun Razak","","Bandar Tun Razak",262,144,118,157,105
+125/000/001,WP Putrajaya,"Putrajaya","","Putrajaya",110,61,49,66,44
+126/001/001,Negeri Sembilan,"Jelebu","Chennah","Chennah",5,3,2,3,2
+126/002/001,Negeri Sembilan,"Jelebu","Pertang","Pertang",5,3,2,3,2
+126/003/001,Negeri Sembilan,"Jelebu","Sungai Lui","Sungai Lui",5,3,2,3,2
+126/004/001,Negeri Sembilan,"Jelebu","Klawang","Klawang",5,3,2,3,2
+127/005/001,Negeri Sembilan,"Jempol","Serting","Serting",10,6,4,6,4
+127/006/001,Negeri Sembilan,"Jempol","Palong","Palong",6,3,3,4,2
+127/007/001,Negeri Sembilan,"Jempol","Jeram Padang","Jeram Padang",6,3,3,4,2
+127/008/001,Negeri Sembilan,"Jempol","Bahau","Bahau",27,15,12,16,11
+128/009/001,Negeri Sembilan,"Seremban","Lenggeng","Lenggeng",18,10,8,11,7
+128/010/001,Negeri Sembilan,"Seremban","Nilai","Nilai",100,55,45,60,40
+128/011/001,Negeri Sembilan,"Seremban","Lobak","Lobak",28,15,13,17,11
+128/012/001,Negeri Sembilan,"Seremban","Temiang","Temiang",22,12,10,13,9
+128/013/001,Negeri Sembilan,"Seremban","Sikamat","Sikamat",57,31,26,34,23
+128/014/001,Negeri Sembilan,"Seremban","Ampangan","Ampangan",32,18,14,19,13
+129/015/001,Negeri Sembilan,"Kuala Pilah","Juasseh","Juasseh",7,4,3,4,3
+129/016/001,Negeri Sembilan,"Kuala Pilah","Seri Menanti","Seri Menanti",5,3,2,3,2
+129/017/001,Negeri Sembilan,"Kuala Pilah","Senaling","Senaling",5,3,2,3,2
+129/018/001,Negeri Sembilan,"Kuala Pilah","Pilah","Pilah",17,9,8,10,7
+129/019/001,Negeri Sembilan,"Kuala Pilah","Johol","Johol",5,3,2,3,2
+130/020/001,Negeri Sembilan,"Rasah","Labu","Labu",42,23,19,25,17
+130/021/001,Negeri Sembilan,"Rasah","Bukit Kepayang","Bukit Kepayang",96,53,43,58,38
+130/022/001,Negeri Sembilan,"Rasah","Rahang","Rahang",18,10,8,11,7
+130/023/001,Negeri Sembilan,"Rasah","Mambau","Mambau",59,32,27,35,24
+130/024/001,Negeri Sembilan,"Rasah","Seremban Jaya","Seremban Jaya",66,36,30,40,26
+131/025/001,Negeri Sembilan,"Rembau","Paroi","Paroi",104,57,47,62,42
+131/026/001,Negeri Sembilan,"Rembau","Chembong","Chembong",19,10,9,11,8
+131/027/001,Negeri Sembilan,"Rembau","Rantau","Rantau",39,21,18,23,16
+131/028/001,Negeri Sembilan,"Rembau","Kota","Kota",5,3,2,3,2
+132/029/001,Negeri Sembilan,"Port Dickson","Chuah","Chuah",7,4,3,4,3
+132/030/001,Negeri Sembilan,"Port Dickson","Lukut","Lukut",28,15,13,17,11
+132/031/001,Negeri Sembilan,"Port Dickson","Bagan Pinang","Bagan Pinang",22,12,10,13,9
+132/032/001,Negeri Sembilan,"Port Dickson","Linggi","Linggi",8,4,4,5,3
+132/033/001,Negeri Sembilan,"Port Dickson","Sri Tanjung","Sri Tanjung",16,9,7,10,6
+133/034/001,Negeri Sembilan,"Tampin","Gemas","Gemas",10,6,4,6,4
+133/035/001,Negeri Sembilan,"Tampin","Gemencheh","Gemencheh",6,3,3,4,2
+133/036/001,Negeri Sembilan,"Tampin","Repah","Repah",17,9,8,10,7
+134/001/001,Melaka,"Masjid Tanah","Kuala Linggi","Kuala Linggi",14,8,6,8,6
+134/002/001,Melaka,"Masjid Tanah","Tanjung Bidara","Tanjung Bidara",20,11,9,12,8
+134/003/001,Melaka,"Masjid Tanah","Ayer Limau","Ayer Limau",11,6,5,7,4
+134/004/001,Melaka,"Masjid Tanah","Lendu","Lendu",13,7,6,8,5
+134/005/001,Melaka,"Masjid Tanah","Taboh Naning","Taboh Naning",9,5,4,5,4
+135/006/001,Melaka,"Alor Gajah","Rembia","Rembia",42,23,19,25,17
+135/007/001,Melaka,"Alor Gajah","Gadek","Gadek",21,12,9,13,8
+135/008/001,Melaka,"Alor Gajah","Machap Jaya","Machap Jaya",12,7,5,7,5
+135/009/001,Melaka,"Alor Gajah","Durian Tunggal","Durian Tunggal",47,26,21,28,19
+135/010/001,Melaka,"Alor Gajah","Asahan","Asahan",6,3,3,4,2
+136/011/001,Melaka,"Tangga Batu","Sungai Udang","Sungai Udang",43,24,19,26,17
+136/012/001,Melaka,"Tangga Batu","Pantai Kundor","Pantai Kundor",28,15,13,17,11
+136/013/001,Melaka,"Tangga Batu","Paya Rumput","Paya Rumput",95,52,43,57,38
+136/014/001,Melaka,"Tangga Batu","Kelebang","Kelebang",43,24,19,26,17
+137/015/001,Melaka,"Hang Tuah Jaya","Pengkalan Batu","Pengkalan Batu",39,21,18,23,16
+137/016/001,Melaka,"Hang Tuah Jaya","Ayer Keroh","Ayer Keroh",72,40,32,43,29
+137/017/001,Melaka,"Hang Tuah Jaya","Bukit Katil","Bukit Katil",46,25,21,28,18
+137/018/001,Melaka,"Hang Tuah Jaya","Ayer Molek","Ayer Molek",20,11,9,12,8
+138/019/001,Melaka,"Kota Melaka","Kesidang","Kesidang",104,57,47,62,42
+138/020/001,Melaka,"Kota Melaka","Kota Laksamana","Kota Laksamana",49,27,22,29,20
+138/021/001,Melaka,"Kota Melaka","Duyong","Duyong",46,25,21,28,18
+138/022/001,Melaka,"Kota Melaka","Bandar Hilir","Bandar Hilir",26,14,12,16,10
+138/023/001,Melaka,"Kota Melaka","Telok Mas","Telok Mas",48,26,22,29,19
+139/024/001,Melaka,"Jasin","Bemban","Bemban",25,14,11,15,10
+139/025/001,Melaka,"Jasin","Rim","Rim",10,6,4,6,4
+139/026/001,Melaka,"Jasin","Serkam","Serkam",22,12,10,13,9
+139/027/001,Melaka,"Jasin","Merlimau","Merlimau",18,10,8,11,7
+139/028/001,Melaka,"Jasin","Sungai Rambai","Sungai Rambai",15,8,7,9,6
+140/001/001,Johor,"Segamat","Buloh Kasap","Buloh Kasap",8,4,4,5,3
+140/002/001,Johor,"Segamat","Jementah","Jementah",22,12,10,13,9
+141/003/001,Johor,"Sekijang","Pemanis","Pemanis",17,9,8,10,7
+141/004/001,Johor,"Sekijang","Kemelah","Kemelah",22,12,10,13,9
+142/005/001,Johor,"Labis","Tenang","Tenang",6,3,3,4,2
+142/006/001,Johor,"Labis","Bekok","Bekok",28,15,13,17,11
+143/007/001,Johor,"Pagoh","Bukit Kepong","Bukit Kepong",46,25,21,28,18
+143/008/001,Johor,"Pagoh","Bukit Pasir","Bukit Pasir",37,20,17,22,15
+144/009/001,Johor,"Ledang","Gambir","Gambir",21,12,9,13,8
+144/010/001,Johor,"Ledang","Tangkak","Tangkak",34,19,15,20,14
+144/011/001,Johor,"Ledang","Serom","Serom",34,19,15,20,14
+145/012/001,Johor,"Bakri","Bentayan","Bentayan",45,25,20,27,18
+145/013/001,Johor,"Bakri","Simpang Jeram","Simpang Jeram",72,40,32,43,29
+145/014/001,Johor,"Bakri","Bukit Naning","Bukit Naning",16,9,7,10,6
+146/015/001,Johor,"Muar","Maharani","Maharani",54,30,24,32,22
+146/016/001,Johor,"Muar","Sungai Balang","Sungai Balang",21,12,9,13,8
+147/017/001,Johor,"Parit Sulong","Semerah","Semerah",31,17,14,19,12
+147/018/001,Johor,"Parit Sulong","Sri Medan","Sri Medan",16,9,7,10,6
+148/019/001,Johor,"Ayer Hitam","Yong Peng","Yong Peng",13,7,6,8,5
+148/020/001,Johor,"Ayer Hitam","Semarang","Semarang",15,8,7,9,6
+149/021/001,Johor,"Sri Gading","Parit Yaani","Parit Yaani",63,35,28,38,25
+149/022/001,Johor,"Sri Gading","Parit Raja","Parit Raja",84,46,38,50,34
+150/023/001,Johor,"Batu Pahat","Penggaram","Penggaram",117,64,53,70,47
+150/024/001,Johor,"Batu Pahat","Senggarang","Senggarang",28,15,13,17,11
+150/025/001,Johor,"Batu Pahat","Rengit","Rengit",13,7,6,8,5
+151/026/001,Johor,"Simpang Renggam","Machap","Machap",19,10,9,11,8
+151/027/001,Johor,"Simpang Renggam","Layang-Layang","Layang-Layang",9,5,4,5,4
+152/028/001,Johor,"Kluang","Mengkibol","Mengkibol",81,45,36,49,32
+152/029/001,Johor,"Kluang","Mahkota","Mahkota",83,46,37,50,33
+153/030/001,Johor,"Sembrong","Paloh","Paloh",8,4,4,5,3
+153/031/001,Johor,"Sembrong","Kahang","Kahang",8,4,4,5,3
+154/032/001,Johor,"Mersing","Endau","Endau",42,23,19,25,17
+154/033/001,Johor,"Mersing","Tenggaroh","Tenggaroh",58,32,26,35,23
+155/034/001,Johor,"Tenggara","Panti","Panti",15,8,7,9,6
+155/035/001,Johor,"Tenggara","Pasir Raja","Pasir Raja",17,9,8,10,7
+156/036/001,Johor,"Kota Tinggi","Sedili","Sedili",35,19,16,21,14
+156/037/001,Johor,"Kota Tinggi","Johor Lama","Johor Lama",10,6,4,6,4
+157/038/001,Johor,"Pengerang","Penawar","Penawar",14,8,6,8,6
+157/039/001,Johor,"Pengerang","Tanjung Surat","Tanjung Surat",9,5,4,5,4
+158/040/001,Johor,"Tebrau","Tiram","Tiram",160,88,72,96,64
+158/041/001,Johor,"Tebrau","Puteri Wangsa","Puteri Wangsa",294,162,132,176,118
+159/042/001,Johor,"Pasir Gudang","Johor Jaya","Johor Jaya",175,96,79,105,70
+159/043/001,Johor,"Pasir Gudang","Permas","Permas",241,133,108,145,96
+160/044/001,Johor,"Johor Bahru","Larkin","Larkin",129,71,58,77,52
+160/045/001,Johor,"Johor Bahru","Stulang","Stulang",105,58,47,63,42
+161/046/001,Johor,"Pulai","Perling","Perling",239,131,108,143,96
+161/047/001,Johor,"Pulai","Kempas","Kempas",122,67,55,73,49
+162/048/001,Johor,"Iskandar Puteri","Skudai","Skudai",168,92,76,101,67
+162/049/001,Johor,"Iskandar Puteri","Kota Iskandar","Kota Iskandar",292,161,131,175,117
+163/050/001,Johor,"Kulai","Bukit Permai","Bukit Permai",47,26,21,28,19
+163/051/001,Johor,"Kulai","Bukit Batu","Bukit Batu",49,27,22,29,20
+163/052/001,Johor,"Kulai","Senai","Senai",110,61,49,66,44
+164/053/001,Johor,"Pontian","Benut","Benut",12,7,5,7,5
+164/054/001,Johor,"Pontian","Pulai Sebatang","Pulai Sebatang",33,18,15,20,13
+165/055/001,Johor,"Tanjung Piai","Pekan Nanas","Pekan Nanas",30,17,13,18,12
+165/056/001,Johor,"Tanjung Piai","Kukup","Kukup",19,10,9,11,8

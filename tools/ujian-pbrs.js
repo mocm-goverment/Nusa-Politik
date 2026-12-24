@@ -48,16 +48,16 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   semak(await pg.evaluate(() => { const p = MyPolitikSave.loadPlayer(); return p.parti === 'PBRS' && /Sabah/i.test(p.negeri) && MyPolitikPRU.getPRU(p).jenisPBB === 'PRN'; }), 'profil PBRS, Sabah, PRN Sabah');
   semak(!/\bUMNO\b/.test(await pg.evaluate(() => document.body.innerText)), 'tiada perkataan UMNO dalam dashboard PBRS');
   await pg.evaluate(() => { MyPolitikSave.applyEffects({}, { kiraTindakan: false, patch: { jawatan: 'Ketua Bahagian', jawatanList: [{ kod: 'ketua_bahagian', jawatan: 'Ketua Bahagian', peringkat: 'bahagian', kumpulan: 'utama', pangkat: 7, tahun: 2026 }], ap: 20, myr: 50000, ip: 500 } }); NusaUI.render(); });
-  await pg.click('[data-tab="profil"]'); await pg.waitForTimeout(500);
+  await pg.click('[data-tab="profil"]:visible'); await pg.waitForTimeout(500);
   const pf = await pg.textContent('#panel-profil');
   semak(/PBRS: Dua Gabungan/.test(pf) && /Kesetiaan BN/.test(pf) && /Muhibah GRS/.test(pf) && /Sook, Bingkor|Bingkor, Sook/.test(pf), 'kad PBRS');
   await pg.click('[data-pbrs="muhibah"]'); await pg.waitForTimeout(400);
   semak(await pg.evaluate(() => MyPolitikPBRS.meter(MyPolitikSave.loadPlayer()).muhibahGRS === 51), 'Majlis Muhibah GRS');
-  await pg.click('[data-tab="pemilihan"]').catch(() => {}); await pg.waitForTimeout(400);
+  await pg.click('[data-tab="pemilihan"]:visible').catch(() => {}); await pg.waitForTimeout(400);
   semak(/PRN Sabah: November 2030/.test(await pg.evaluate(() => document.body.innerText)), 'banner PRN Sabah November 2030');
-  if (process.env.SKRIN) { await pg.click('[data-tab="profil"]'); await pg.waitForTimeout(300); await (await pg.$('.pbrs-kad')).screenshot({ path: process.env.SKRIN }).catch(() => {}); }
+  if (process.env.SKRIN) { await pg.click('[data-tab="profil"]:visible'); await pg.waitForTimeout(300); await (await pg.$('.pbrs-kad')).screenshot({ path: process.env.SKRIN }).catch(() => {}); }
   await pg.evaluate(() => MyPolitikI18n.setLanguage('EN')); await pg.waitForTimeout(700);
-  await pg.click('[data-tab="profil"]').catch(() => {}); await pg.waitForTimeout(500);
+  await pg.click('[data-tab="profil"]:visible').catch(() => {}); await pg.waitForTimeout(500);
   const bocor = await pg.evaluate((src) => { const re = new RegExp(src, 'i'), out = []; const k = document.querySelector('.pbrs-kad'); if (!k) { return ['(tiada kad)']; } const w = document.createTreeWalker(k, 4); let n; while ((n = w.nextNode())) { const t = n.nodeValue.trim(); if (t && re.test(t)) { out.push(t.slice(0, 90)); } } return out; }, BM.source);
   semak(bocor.length === 0, 'EN: tiada BM bocor dalam kad PBRS:\n    ' + bocor.slice(0, 15).join('\n    '));
   semak(ralat.length === 0, 'ralat JavaScript: ' + ralat.slice(0, 3).join(' | '));

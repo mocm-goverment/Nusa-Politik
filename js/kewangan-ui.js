@@ -21,7 +21,8 @@
     var B = KW.CONFIG.BANK, b = k.bank, h = '<section class="card"><h2 class="card__title" style="margin:0 0 4px">🏦 Bank Nusa</h2><p class="note">Bank rekaan. Wang di bank dikira dalam kekayaan bersih (cukai dan pengisytiharan harta).</p>' +
       kv('Tunai', rm(k.tunai)) + kv('Akaun simpanan (' + pc(B.simpanan ) + '% setahun)', rm(b.simpanan)) +
       kv('Simpanan tetap (' + pc(B.tetap ) + '% setahun)', b.tetap ? rm(b.tetap.jumlah) : '—') + kv('Pinjaman (' + pc(B.pinjaman ) + '% setahun)', b.pinjaman ? '−' + rm(b.pinjaman.baki) : '—', b.pinjaman ? 'kw-dn' : '');
-    h += '<h3 class="mof-h">💵 Akaun simpanan</h3><p class="note">Faedah dikreditkan setiap bulan.</p>' + borang('Jumlah simpanan', btn('simpan', null, 'Simpan') + btn('keluar', null, 'Keluar', true, 'ht-btn--jual'));
+    h += '<h3 class="mof-h">💵 Akaun simpanan</h3><p class="note">Faedah dikreditkan setiap bulan.' + (b.pinjaman ? ' <span>Jika tunai tidak cukup, ansuran pinjaman diambil dari sini.</span>' : '') + '</p>' +
+      (b.gerak && (b.gerak.faedah || b.gerak.ansuran) ? kv('Faedah bulan lepas', '+' + rm(b.gerak.faedah)) + (b.gerak.ansuran ? kv('Ansuran pinjaman bulan lepas', '−' + rm(b.gerak.ansuran), 'kw-dn') : '') : '') + borang('Jumlah simpanan', btn('simpan', null, 'Simpan') + btn('keluar', null, 'Keluar', true, 'ht-btn--jual'));
     h += '<h3 class="mof-h">🔒 Simpanan tetap</h3>' + (b.tetap ? '<p class="note"><span>Matang dalam</span> <b>' + Math.max(0, b.tetap.matang - (k.idx || 0)) + '</b> <span>bulan</span></p>' + btn('keluar-tetap', null, 'Keluar awal (tiada faedah)', true, 'ht-btn--jual')
       : '<p class="note">' + bh(B.tetapBulan + ' bulan · minimum ' + rm(B.minTetap) + ' · keluar awal = tiada faedah') + '</p>' + borang('Jumlah simpanan tetap', btn('tetap', null, 'Buka')));
     h += '<h3 class="mof-h">📄 Pinjaman peribadi</h3><p class="note">' + bh('Had ' + rm(k.had) + ' · ' + B.tempoh + ' ansuran bulanan automatik · gagal bayar ' + B.tunggak + ' bulan: Reputasi ' + B.reputasi + ', aset dilelong') + '</p>';
@@ -52,16 +53,25 @@
   }
   /** v14.42: Penyata Pendapatan (js/pendapatan.js) — dipakai juga oleh tetingkap Teruskan bulan (app.js). */
   function rmT(n) { return (n < 0 ? '−' : n > 0 ? '+' : '') + rm(Math.abs(n)); }
+  /** v15.02: kotak dana bersih (hijau / merah) + baki dana sekarang → selepas bulan ini. o.modal: versi tetingkap Teruskan (baki di tajuk, pecahan masuk − keluar). */
+  function kotakDana(p, pn, o) {
+    o = o || {}; var b = pn.bersih, kini = Math.round(Number(p && p.myr) || 0), lepas = kini + b, rugi = b < 0;
+    var tajuk = o.modal ? '<span>Dana: </span>' + rm(kini) + ' → ' + rm(lepas) : (rugi ? 'Dana anda berkurang' : 'Dana anda bertambah'),
+      kecil = o.modal ? '<span>masuk</span> ' + rm(pn.masuk) + ' − <span>keluar</span> ' + rm(pn.keluar) : 'bersih selepas kos &amp; potongan';
+    return '<div class="pn-kotak' + (rugi ? ' is-rugi' : '') + '"><span><b>' + tajuk + '</b><small>' + kecil + '</small></span><strong>' + rmT(b) + '</strong></div>' +
+      (o.modal ? '' : '<p class="pn-dana">💰 <span>Dana:</span> <b>' + rm(kini) + ' → ' + rm(lepas) + '</b> <span>selepas bulan ini</span></p>');
+  }
   function penyata(p, o) {
     var PD = W.MyPolitikPendapatan; if (!PD) { return ''; }
     o = o || {}; var pn = PD.penyata(p), h = '';
+    if (!o.tanpaKotak) { h += kotakDana(p, pn); }   // v15.02 (baris 83): bersih & baki dana didahulukan supaya "Jumlah masuk" (kasar) tidak disangka kenaikan dana
     pn.kumpulan.forEach(function (k) {
       if (!k.item.length) { return; }
       h += '<p class="pn-grp">' + k.ikon + ' <span>' + esc(k.nama) + '</span></p>' + k.item.map(function (i) {
         return '<div class="pn-ln' + (i.info ? ' is-info' : '') + '"><span><span>' + esc(i.nama) + '</span>' + (i.nota ? ' <small>' + bh(esc(i.nota)) + '</small>' : '') + '</span><b class="' + (i.info ? '' : i.jumlah > 0 ? 'kw-up' : i.jumlah < 0 ? 'kw-dn' : '') + '">' + (i.info ? rm(Math.abs(i.jumlah)) : i.jumlah ? rmT(i.jumlah) : 'RM 0') + '</b></div>';
       }).join('');
     });
-    h += '<div class="kv pn-jum"><span>Jumlah masuk</span><b class="kw-up">' + rmT(pn.masuk) + '</b></div><div class="kv pn-jum"><span>Jumlah keluar</span><b class="kw-dn">' + rmT(-pn.keluar) + '</b></div>' +
+    h += '<div class="kv pn-jum"><span>Jumlah masuk (kasar)</span><b class="kw-up">' + rmT(pn.masuk) + '</b></div><div class="kv pn-jum"><span>Jumlah keluar (kos &amp; potongan)</span><b class="kw-dn">' + rmT(-pn.keluar) + '</b></div>' +
       '<div class="kv pn-jum pn-bersih"><span>Bersih sebulan</span><b class="' + (pn.bersih >= 0 ? 'kw-up' : 'kw-dn') + '">' + rmT(pn.bersih) + '</b></div>';
     if (o.sejarah) {
       var sj = PD.sejarah(p), maks = sj.reduce(function (m, x) { return Math.max(m, Math.abs(x.bersih)); }, 1);
@@ -87,6 +97,10 @@
     if (k.sumber.length) { h += '<table class="ht-jadual">' + k.sumber.map(function (s) { return '<tr><td>' + s.ikon + ' <span>' + esc(s.nama) + '</span></td><td class="r">' + s.nilai + '</td></tr>'; }).join('') + '</table>'; }
     h += '<p class="note">' + bh(R.surat + '+ surat permintaan maklumat · ' + R.audit + '+ Audit SPRM · ' + R.ambang + '+ atau ada bukti: siasatan') + '</p>' +
       (k.bukti ? kv('Bukti rasuah', k.bukti + ' · ' + rm(k.nilaiRasuah), 'kw-dn') : '');
+    if (k.pilihHalang && k.pilihHalang.length) {   // v16.30 (maklum balas baris 99)
+      h += '<div class="ht-tunggu"><b>🗑️ <span>Halang siasatan</span></b><p style="margin:4px 0 0"><span>Jika gagal, anda terus ditahan.</span> <span>Jangkaan penjara ' + k.hukumJika + ' tahun menjadi ' + k.hukumGagal + ' tahun.</span></p></div>' +
+        k.pilihHalang.map(function (z) { return baris(z.id === 'musnah' ? '🔥 Musnahkan bukti' : '🕴️ Orang dalam SPRM', rm(z.kos) + ' · ' + z.ap + ' AP · peluang ' + z.peluang + '%' + (z.sebab ? ' · ' + z.sebab : ''), btn('halang', z.id, 'Cuba', !z.sebab, 'ht-btn--jual')); }).join('');
+    }
     if (k.surat) { h += '<div class="ht-tunggu"><b>✉️ <span>Surat permintaan maklumat SPRM</span></b><p style="margin:4px 0 0"><span>Jawab bulan ini.</span></p></div>' +
       baris('🤝 Beri kerjasama', C.SURAT.ap + ' AP · Risiko SPRM ' + C.SURAT.kerjasama, btn('surat', 'kerjasama', 'Pilih', (Number(p.ap) || 0) >= C.SURAT.ap)) + baris('⏳ Lewatkan', 'Risiko SPRM +' + C.SURAT.lewat, btn('surat', 'lewat', 'Pilih', true, 'ht-btn--jual')); }
     if (k.audit) { h += '<div class="ht-tunggu"><b>🟠 <span>Audit SPRM sedang berjalan</span></b><p style="margin:4px 0 0">' + bh('Cukai dielak + denda ' + rm(k.audit.cukai) + ' · yuran audit ' + rm(k.audit.yuran)) + '</p></div>' +
@@ -135,18 +149,19 @@
       return h + (tab === 'bank' ? bank(k) : tab === 'saham' ? saham(k) : tab === 'pendapatan' ? pendapatan(k) : tab === 'sprm' ? sprm(p) : aset) + '</div>';
     } catch (e) { return aset; }
   }
-  W.document.addEventListener('click', function (ev) {
+  W.document.addEventListener('click', async function (ev) {
     var b = ev.target && ev.target.closest ? ev.target.closest('[data-kw]') : null; if (!b || b.disabled) { return; }
     var a = b.getAttribute('data-kw'), id = b.getAttribute('data-id'), r = null, f = b.closest('.kw-borang'), n = f ? Number(f.querySelector('.kw-n').value) : 0;
     if (a === 'tab') { tab = id; }
     else if (a === 'simpan') { r = KW.simpanWang(n); } else if (a === 'keluar') { r = KW.keluarWang(n); } else if (a === 'tetap') { r = KW.bukaTetap(n); } else if (a === 'keluar-tetap') { r = KW.keluarTetap(); }
     else if (a === 'pinjam') { r = KW.pinjam(n); } else if (a === 'lunas') { r = KW.bayarPinjaman(); }
     else if (a === 'beli') { r = KW.beliSaham(id, 1); } else if (a === 'jual') { r = KW.jualSaham(id, 'semua'); }
+    else if (a === 'halang') { var Uh = W.NusaUI || {}, kh = W.MyPolitikSPRM.keadaan(W.MyPolitikSave.loadPlayer()); if (Uh.modal && !(await Uh.modal({ tajuk: '⚠️ Teruskan?', isi: '<p><span>Jika gagal, anda ditahan dan boleh dipenjara ' + kh.hukumGagal + ' tahun.</span></p>', butang: [{ label: 'Batal', nilai: false }, { label: 'Teruskan', nilai: true, kelas: 'btn--gold' }] }))) { return; } r = W.MyPolitikSPRM.halang(id); }
     else if (a === 'tawaran') { r = W.MyPolitikSPRM.jawabTawaran(id); } else if (a === 'surat') { r = W.MyPolitikSPRM.jawabSurat(id); } else if (a === 'audit') { r = W.MyPolitikSPRM.jawabAudit(id); } else if (a === 'rayuan') { r = W.MyPolitikSPRM.rayuan(); } else if (a === 'ampun') { r = W.MyPolitikSPRM.pengampunan(); } else if (a === 'memoir') { r = W.MyPolitikSPRM.memoir(); }
     else if (a === 'bela') { var bl = W.document.querySelector('input[name=kw-bela]:checked'), pg = W.document.querySelector('input[name=kw-peguam]:checked'); r = W.MyPolitikSPRM.pilihBela(bl ? bl.value : 'bicara', pg ? pg.value : 'tiada'); }
     else if (a === 'ceramah') { r = KW.ceramah(); } else if (a === 'buku') { r = KW.tulisBuku(); } else if (a === 'togol') { r = KW.togol(id); }
     if (r && UI().toast) { UI().toast(r.ok ? r.mesej : r.ralat, r.ok ? 'ok' : 'ralat'); }
     if (UI().render) { UI().render(); }
   });
-  W.NusaKewangan_UI = { bungkus: bungkus, penyata: penyata, tab: function (t) { if (t) { tab = t; } return tab; } };
+  W.NusaKewangan_UI = { bungkus: bungkus, penyata: penyata, kotakDana: function (p, o) { return W.MyPolitikPendapatan ? kotakDana(p, W.MyPolitikPendapatan.penyata(p), o) : ''; }, tab: function (t) { if (t) { tab = t; } return tab; } };
 })(typeof window !== 'undefined' ? window : globalThis);

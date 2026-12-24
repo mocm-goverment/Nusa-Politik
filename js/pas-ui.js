@@ -40,14 +40,16 @@
       h += '<h3 class="pas-h">Dewan PAS</h3>';
       ['ulamak', 'sabiqun', 'pendukung'].forEach(function (kod) {
         var D0 = C.DEWAN[kod], d = M.dewanPemain(p, kod), l = M.layakDewan(p, kod);
+        if (kod === 'pendukung' && !M.bersekutu(p)) { h += '<p class="note">🤝 <b>' + esc(D0.nama) + '</b>: <span>untuk Ahli Bersekutu (bukan Islam); pilih "Ahli Bersekutu" semasa mencipta watak PAS (Fasal 10, 60).</span></p>'; return; }   // v14.90 (baris 75): DHPP kelihatan kepada semua pemain PAS
         if (kod === 'pendukung' ? !M.bersekutu(p) : M.bersekutu(p)) { return; }                          // Ahli Bersekutu: Dewan Himpunan Pendukung sahaja
         var ikon = kod === 'ulamak' ? '📖' : kod === 'sabiqun' ? '🧓' : '🤝';
         h += '<div class="pas-dewan"><b>' + ikon + ' ' + esc(D0.nama) + '</b> ';
         if (!d.ahli) { h += l.boleh ? '<button type="button" class="btn btn--sm btn--ghost" data-pas="sertai" data-dewan-pas="' + kod + '">Sertai</button>' : '<small class="note">' + esc(l.sebab) + '</small>'; }
         else {
           var sb = M.statusBertandingDewan(p, kod), ke = sb.ke;
-          h += '<small class="note">' + (d.jawatan ? '✅ ' + esc(D0.ketua) + ' ' + esc(M.label(d.jawatan)) + ' · IP +' + D0.bonus[d.jawatan] + ' sebulan' : 'Ahli') + (d.calon ? ' · calon ' + esc(M.label(d.calon)) : '') + '</small>';
-          if (sb.boleh) { h += ' <button type="button" class="btn btn--sm btn--ghost" data-pas="bertanding" data-dewan-pas="' + kod + '">🗳️ Bertanding ' + esc(D0.ketua) + ' ' + esc(M.label(ke)) + ' (peluang ' + Math.round(M.peluangDewan(p, kod, ke) * 100) + '%)</button>'; }
+          h += '<small class="note">' + (d.jawatan ? '✅ ' + esc(D0.ketua) + ' ' + esc(M.label(d.jawatan)) + ' · IP +' + NusaIP(D0.bonus[d.jawatan]) + ' sebulan' : 'Ahli') + (d.calon ? ' · calon ' + esc(M.label(d.calon)) : '') + '</small>';
+          if (sb.tabPemilihan) { h += ' <button type="button" class="btn btn--sm btn--ghost" data-dhpp-tab="pemilihan">🗳️ Ke tab Pemilihan</button>'; }   // v14.91: Pemilihan DHPP di js/dhpp-ui.js
+          else if (sb.boleh) { h += ' <button type="button" class="btn btn--sm btn--ghost" data-pas="bertanding" data-dewan-pas="' + kod + '">🗳️ Bertanding ' + esc(D0.ketua) + ' ' + esc(M.label(ke)) + ' (peluang ' + Math.round(M.peluangDewan(p, kod, ke) * 100) + '%)</button>'; }
           else if (!d.calon) { h += ' <small class="note">' + esc(sb.sebab) + '</small>'; }
         }
         h += '</div>';
@@ -55,7 +57,7 @@
       var bd = M.statusBidang(p);
       if (bd.boleh) { h += '<div class="pas-dewan"><button type="button" class="btn btn--sm btn--ghost" data-pas="bidang">📖 Daftar sebagai lulusan Pengajian Islam (sekali sahaja)</button></div>'; }
       var sy = p.pas && p.pas.syura;
-      if (!M.bersekutu(p)) h += sy ? kv('Ahli Majlis Syura Ulamak', '✅ Sehingga ' + esc(M.tb(sy.sehingga)) + ' · IP +' + R0.syuraIP + ' sebulan') : '<p class="note">Ketua Dewan Ulamak Pusat dengan Restu ' + R0.syura + ' ke atas berpeluang dilantik Ahli Majlis Syura Ulamak selepas Muktamar tahun pemilihan (Fasal 8).</p>';
+      if (!M.bersekutu(p)) h += sy ? kv('Ahli Majlis Syura Ulamak', '✅ Sehingga ' + esc(M.tb(sy.sehingga)) + ' · IP +' + NusaIP(R0.syuraIP) + ' sebulan') : '<p class="note">Ketua Dewan Ulamak Pusat dengan Restu ' + R0.syura + ' ke atas berpeluang dilantik Ahli Majlis Syura Ulamak selepas Muktamar tahun pemilihan (Fasal 8).</p>';
       h += '<p class="note">⚖️ Perlembagaan PAS, Fasal 15A: wakil rakyat PAS yang menyokong pihak lain atau menjadi wakil rakyat bebas hilang keahlian serta-merta.</p>';
       // Kawasan & kuota
       h += '<h3 class="pas-h">Kawasan &amp; kuota PN</h3>';

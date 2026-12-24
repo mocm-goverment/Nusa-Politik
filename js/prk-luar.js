@@ -67,10 +67,12 @@
     return 1;
   }
   /** Nama kerusi PRK: Parlimen bernama (data Bahagian, kecuali Sarawak dan kerusi pemain); DUN bernombor. */
-  function namaKerusi(p, dun, r) {
+  function namaKerusi(p, dun, r, dari) {
     if (dun) { var n = 1 + Math.floor(r() * 45), ng = p.kerusiNasional && p.kerusiNasional.dun && p.kerusiNasional.dun.negeri; return { nama: 'N.' + (n < 10 ? '0' : '') + n, negeri: ng || p.negeri || '' }; }
     var U = root.MyPolitikUMNOData, b = U && U.bahagian ? U.bahagian : null, sendiri = String(p.bahagian || '').toLowerCase();
     var kod = b ? Object.keys(b).filter(function (k) { return String(b[k].n || '').toLowerCase() !== sendiri; }) : [];
+    var Wk = modul('MyPolitikWakil', 'wakil.js'), mb = null; try { mb = Wk && dari ? Wk.milikBlok(p, dari) : null; } catch (e) { mb = null; }   // v16.09: kerusi yang memang dipegang blok itu dalam senarai Ahli Parlimen
+    if (mb) { var km = kod.filter(function (k) { return mb.indexOf(k) >= 0; }); if (km.length) { kod = km; } }
     if (!kod.length) { var m = 1 + Math.floor(r() * 222); return { nama: 'P.' + (m < 10 ? '00' : m < 100 ? '0' : '') + m, negeri: '' }; }
     var k = kod[Math.floor(r() * kod.length)], Dd = D();
     return { nama: k + ' ' + b[k].n, negeri: Dd && Dd.negeriDariKod ? Dd.negeriDariKod(k.replace(/^P\./, '')) : '' };
@@ -84,7 +86,7 @@
     var lawan = pertahan ? (r() < 0.5 ? 'PH' : 'PN') : dari;
     var Pk = PRK(), sent = Pk && Pk.sentimenNasional ? Pk.sentimenNasional(p) : 0;
     var asas = (pertahan ? CONFIG.ASAS.pertahan : CONFIG.ASAS.rampas) + ((Number(p.reputasi) || 50) - 50) * 0.15 + sent * 0.3 + (r() * 2 - 1) * CONFIG.ASAS.rawak;
-    var nk = namaKerusi(p, dun, r);
+    var nk = namaKerusi(p, dun, r, dari);
     var a = { id: idx(p) + '-' + nk.nama, idx: idx(p), tahun: p.tahun, bulan: p.bulan, dun: dun, kerusi: nk.nama, negeri: nk.negeri, dari: dari, calon: calon, lawan: lawan,
       pertahan: pertahan, asas: r1(clamp(asas, CONFIG.ASAS.min, CONFIG.ASAS.maks)), bantuan: 0, sumbangan: 0, tindakan: {}, dana: 0 };
     var pl = getPL(p); pl.aktif = a;

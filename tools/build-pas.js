@@ -46,7 +46,23 @@ pl.slice().sort((a, b) => a.kod.localeCompare(b.kod)).forEach((x) => {
     });
   });
 });
+/* v16.32 (maklum balas pemain di Threads): Kawasan Sabah (25), Labuan dan 8 Kawasan Sarawak. Ditambah selepas Semenanjung supaya kedudukan (r) dan ID sedia ada tidak berubah.
+   Fakta: PAS menang DUN Karambunai (N.16) dalam PRN Sabah 29/11/2025. PAS Sarawak ada kira-kira 8,000 ahli dan lapan cawangan aktif (Bernama, 24/10/2026).
+   ANDAIAN: pilihan 8 Kawasan Sarawak (Melayu-Melanau dan pantai utara), nisbah ahli Borneo (Sabah 0.25, Sarawak 0.4 daripada kadar Semenanjung). */
+const SARAWAK_PAS = ['P.193', 'P.194', 'P.197', 'P.200', 'P.201', 'P.217', 'P.218', 'P.219'];
+const borneo = Object.values(demo.parlimen).filter((x) => ['12', '15'].indexOf(String(x.negeri)) >= 0 || SARAWAK_PAS.indexOf(x.kod) >= 0).sort((a, b) => a.kod.localeCompare(b.kod));
+let rd2 = duns.length;
+borneo.forEach((x, i) => {
+  const ng = String(x.negeri), no = parseInt(x.kod.replace('P.', ''), 10), neg = ng === '12' ? 'Sabah' : ng === '15' ? 'WP Labuan' : 'Sarawak', nisbah = ng === '13' ? 0.4 : 0.25;
+  const k = kawasan.parlimen[x.kod] = { n: x.nama, m: x.bumi, r: pl.length + i + 1, ng, a: 0 }, j = dmNegeri(ng), dmd = j.demografi || {}, kumpulan = {};
+  Object.values(demo.dun).filter((d) => d.parlimen === x.kod).sort((a, b) => a.kod.localeCompare(b.kod)).forEach((d) => { kawasan.dun[d.kod] = { n: d.nama, m: d.bumi, r: ++rd2, p: x.kod }; });
+  j.fitur.filter((f) => f.parlimen === x.kod).forEach((f) => { const kd = f.dun || '_'; (kumpulan[kd] = kumpulan[kd] || []).push(f); });
+  Object.keys(kumpulan).sort().forEach((kd) => { const noD = kd === '_' ? 0 : parseInt(kd.split('_N.')[1], 10); kumpulan[kd].sort((a, b) => a.id.localeCompare(b.id)).forEach((f, n) => {
+    const ahli = Math.max(MIN, Math.min(MAKS, Math.round(((dmd[f.id] && dmd[f.id].pemilih) || 2000) * x.bumi / 100 * KADAR * nisbah))), lk = Math.round(ahli * 0.5), b40 = Math.round(ahli * 0.35); k.a += ahli; bil++;
+    baris.push([String(no).padStart(3, '0') + '/' + String(noD).padStart(3, '0') + '/' + String(n + 1).padStart(3, '0'), neg, q(x.nama), q(kd === '_' ? '' : (namaDun[kd] || '')), q(f.nama), ahli, lk, ahli - lk, b40, ahli - b40].join(','));
+  }); });
+});
 fs.writeFileSync(path.join(R, 'data', 'pas-semenanjung.csv'), baris.join('\n') + '\n');
-fs.writeFileSync(path.join(R, 'js', 'pas-data.js'), '/* Dijana oleh tools/build-pas.js. Jangan sunting dengan tangan. Kawasan operasi PAS (andaian permainan): semua kawasan Parlimen Semenanjung; m = peratus Bumiputera, r = kedudukan kuota PN, a = anggaran ahli Kawasan. */\n' +
+fs.writeFileSync(path.join(R, 'js', 'pas-data.js'), '/* Dijana oleh tools/build-pas.js. Jangan sunting dengan tangan. Kawasan operasi PAS (andaian permainan): semua kawasan Parlimen Semenanjung, Sabah dan Labuan, serta 8 di Sarawak (v16.32); m = peratus Bumiputera, r = kedudukan kuota PN, a = anggaran ahli Kawasan. */\n' +
   '(function (r) { var d = ' + JSON.stringify(kawasan) + '; if (typeof module === \'object\' && module.exports) { module.exports = d; } r.MyPolitikPASData = d; })(typeof globalThis !== \'undefined\' ? globalThis : this);\n');
-console.log('Parlimen', pl.length, '· DUN', duns.length, '· Cawangan (DM)', bil);
+console.log('Parlimen', pl.length + borneo.length, '· DUN', duns.length, '· Cawangan (DM)', bil);

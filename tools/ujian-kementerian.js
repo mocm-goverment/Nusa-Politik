@@ -43,7 +43,7 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
     await pg.evaluate(([kunci, nama]) => { MyPolitikI18n.setLanguage('BM'); const p = MyPolitikSave.loadPlayer(), k = MyPolitikKabinet.getKabinet(p); const sp = typeof nama === 'object' ? nama : { nama: nama, role: 'MENTERI_PENUH' }; Object.assign(k, { hasGovernmentRole: true, roleLevel: sp.role, portfolioName: sp.nama, portfolioId: '', lobi: null, acara: null });
       const mod = MyPolitikKementerian.senarai().find((x) => x.def.kunci === kunci), st = mod.get({}); st.dana = 200; st.isu = { id: Object.keys(mod.def.isu)[0], bulan: 0 };
       const patch = { kabinet: k, tahun: 2027, bulan: 4, ap: 10 }; if (sp.negeri) { patch.negeri = sp.negeri; } if (sp.parti) { patch.parti = sp.parti; } patch[kunci] = st; MyPolitikSave.applyEffects({}, { kiraTindakan: false, patch: patch }); NusaUI.render(); }, [kunci, SENARAI[kunci]]);
-    await pg.click('[data-tab="tindakan"]').catch(() => {}); await pg.waitForTimeout(400);
+    await pg.click('[data-tab="tindakan"]:visible').catch(() => {}); await pg.waitForTimeout(400);
     semak(await pg.$('[data-pru="exco-tab"][data-id="' + kunci + '"]') !== null, kunci + ': tab');
     await pg.click('[data-pru="exco-tab"][data-id="' + kunci + '"]'); await pg.waitForTimeout(400);
     const SK = async (f) => { if (f) { await (await pg.$('.kdn-m')).evaluate((e) => { e.closest('section').id = 'skr-km'; }); await (await pg.$('#skr-km')).screenshot({ path: f.replace('.png', '-' + kunci + '.png') }).catch(() => {}); } };
@@ -55,7 +55,7 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
     await pg.click('[data-kem="isu"]'); await pg.waitForTimeout(300);
     await pg.evaluate((kunci) => { const p = MyPolitikSave.loadPlayer(), mod = MyPolitikKementerian.senarai().find((x) => x.def.kunci === kunci), ks = Object.keys(mod.def.isu); p[kunci].isu = { id: ks[ks.length - 1], bulan: 0 }; p[kunci].isuBulan = 0; p[kunci].tindakanBulan = 0; p[kunci].projek = [{ id: (mod.def.tindakan.find((t) => t.siap) || mod.def.tindakan[0]).id, siapIdx: 2027 * 12 + 9 }];
       const pt = {}; pt[kunci] = p[kunci]; MyPolitikSave.applyEffects({}, { kiraTindakan: false, patch: pt }); MyPolitikI18n.setLanguage('EN'); }, kunci);
-    await pg.waitForTimeout(700); await pg.click('[data-tab="tindakan"]').catch(() => {}); await pg.waitForTimeout(400);
+    await pg.waitForTimeout(700); await pg.click('[data-tab="tindakan"]:visible').catch(() => {}); await pg.waitForTimeout(400);
     const b1 = await pg.evaluate(([src]) => { const re = new RegExp(src + "|\\b(sebulan|juta|bilion|kepuasan|siap|isu|dasar|tindakan|kualiti|berjaya|gagal|kos|dana|sasaran|seimbang|rendah)\\b", "i"), out = []; const s = document.querySelector(".kdn-m").closest('section'); const w = document.createTreeWalker(s, 4); let x; while ((x = w.nextNode())) { const t = x.textContent.trim(); if (t && re.test(t)) { out.push(t); } } return out; }, [BM.source]);
     semak(b1.length === 0, kunci + ' EN: BM bocor:\n    ' + b1.slice(0, 12).join('\n    '));
     await SK(process.env.SKRIN2);

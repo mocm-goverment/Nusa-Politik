@@ -71,7 +71,8 @@
     return h && h.ok ? { ok: true } : { ok: false, ralat: (h && h.ralat) || 'Gagal.' };
   }
   /** Blok lawan daripada nama parti lawan PRK (PAS / Bersatu = PN; DAP / PKR / Amanah = PH). */
-  function blokLawan(nama, r, p) { var M = p && (p.parti === 'PAS' || p.parti === 'BERSATU') ? CONFIG.LAWAN_PAS : p && (p.parti === 'PKR' || p.parti === 'DAP' || p.parti === 'AMANAH') ? CONFIG.LAWAN_PKR : CONFIG.LAWAN; return M[nama] || ((r || rngLalai)() < 0.5 ? 'PH' : 'PN'); }
+  function kodG(p) { var G = root.MyPolitikGabunganSendiri || null; if (!G && typeof require === 'function') { try { G = require('./gabungan-sendiri.js'); } catch (e) { G = null; } } return G ? G.wakilKod(p) : p && p.parti; }   // v16.13: parti sendiri dalam gabungan
+  function blokLawan(nama, r, p) { var M = p && (kodG(p) === 'PAS' || p.parti === 'BERSATU') ? CONFIG.LAWAN_PAS : p && (kodG(p) === 'PKR' || p.parti === 'DAP' || p.parti === 'AMANAH') ? CONFIG.LAWAN_PKR : CONFIG.LAWAN; return M[nama] || ((r || rngLalai)() < 0.5 ? 'PH' : 'PN'); }
   /** Dipanggil oleh prk.js selepas keputusan PRK pemain. */
   function selepasPRKPemain(a, menang) {
     if (!a) { return null; }
@@ -156,8 +157,8 @@
     if (kod === 'PARTI') { return (p && p.parti) || 'BN'; }
     if (kod === 'RAKAN') { return 'Rakan gabungan'; }
     if (kod === 'LAIN') { return 'Calon bebas'; }
-    if (kod === 'PN' && p && (p.parti === 'PAS' || p.parti === 'BERSATU')) { return 'BN'; }
-    if (kod === 'PH' && p && (p.parti === 'PKR' || p.parti === 'DAP' || p.parti === 'AMANAH')) { return 'BN'; }
+    if (kod === 'PN' && p && (kodG(p) === 'PAS' || p.parti === 'BERSATU')) { return 'BN'; }
+    if (kod === 'PH' && p && (kodG(p) === 'PKR' || p.parti === 'DAP' || p.parti === 'AMANAH')) { return 'BN'; }
     return kod;
   }
   /** Perubahan terkini (dalam `bulan` bulan): senarai log. */

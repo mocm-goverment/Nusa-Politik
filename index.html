@@ -9,9 +9,22 @@
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="description" content="Daftar sebagai ahli cawangan parti pilihan anda dan mulakan perjalanan politik anda.">
+  <meta name="theme-color" content="#FFE45C">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nusa Politik: simulasi politik Malaysia">
+  <meta property="og:description" content="Dari ahli biasa ke kerusi Presiden. Menangi pemilihan cawangan, berkempen untuk PRU, bina gabungan dan jaga integriti anda, satu bulan pada satu masa.">
+  <meta property="og:url" content="https://dasuki29.github.io/Nusa-Politik/">
+  <meta property="og:image" content="https://dasuki29.github.io/Nusa-Politik/assets/images/icon-512.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <link rel="canonical" href="https://dasuki29.github.io/Nusa-Politik/">
+  <link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:locale" content="ms_MY">
+  <meta name="twitter:card" content="summary">
   <script src="js/fetch-lokal.js"></script>
   <script src="js/tema.js"></script>
-  <!-- CSS disuntik supaya halaman tetap bergaya walaupun folder css/ tiada. Sumber: css/style.css + css/responsive.css. Jana semula: node tools/inline-css.js -->
+  <!-- CSS asas (css/style.css + css/responsive.css) disuntik di sini; tema (css/tema.css, css/tema-index.css, css/rival.css) masih fail luar. Jangan sunting blok ini: sunting css/style.css dan jana semula dengan node tools/inline-css.js (v14.97). -->
   <!-- INLINE-CSS:START -->
 <style id="inline-css">
 /* ==========================================================================
@@ -186,7 +199,6 @@ a:hover { color: var(--gold-light); }
   background: linear-gradient(90deg, var(--red), var(--gold), var(--red));
 }
 
-.field[hidden], #f-blok[hidden], #h-parti[hidden], #h-ahli[hidden] { display: none !important; }   /* v13.14: dipulihkan */
 .brand {
   display: flex;
   align-items: center;
@@ -873,28 +885,6 @@ option { background: var(--bg-elev-2); color: var(--text); }
 .av__saran { display: none; margin-top: 4px; font-size: .68rem; font-weight: 700; color: var(--gold); }
 .av.is-saran .av__saran { display: block; }
 .avatar-hint { margin: var(--space-3) 0 0; font-size: .8rem; color: var(--text-dim); }
-/* ---- Pilihan sayap (v5.9; v13.14: dipulihkan selepas terpadam dalam v13.0) ---- */
-.sayap-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-3); }
-@media (min-width: 640px) { .sayap-grid { grid-template-columns: repeat(4, 1fr); } }
-.sy { position: relative; display: block; margin: 0; }
-.sy input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; z-index: 1; }
-.sy input:disabled { cursor: not-allowed; }
-.sy__box { display: grid; align-content: start; gap: 4px; height: 100%; padding: 12px 10px; border: 1px solid var(--border); border-radius: 14px; background: var(--bg-elev-2);
-  transition: border-color var(--transition), background var(--transition), transform var(--transition), opacity var(--transition); }
-.sy__ikon { font-size: 1.6rem; line-height: 1; }
-.sy__nama { font-weight: 700; color: var(--white); }
-.sy__desc { font-size: .72rem; color: var(--text-muted); line-height: 1.25; }
-.sy__buff { margin: 4px 0 0; padding: 0; list-style: none; display: grid; gap: 2px; font-size: .72rem; color: var(--gold); font-weight: 600; }
-.sy__buff li::before { content: "\2022  "; }
-.sy__syarat { margin-top: 4px; font-size: .68rem; color: var(--text-dim); }
-.sy__syarat:empty { display: none; }
-.sy input:checked + .sy__box { border-color: var(--gold); background: rgba(242,183,5,.12); transform: translateY(-2px); }
-.sy input:focus-visible + .sy__box { outline: 3px solid var(--gold); outline-offset: 2px; }
-.sy input:disabled + .sy__box { opacity: .45; }
-.sy__saran { display: none; margin-top: 4px; font-size: .68rem; font-weight: 700; color: var(--gold); }
-.sy.is-saran .sy__saran { display: block; }
-.poster__chip--rakan { cursor: default; opacity: .8; border-style: dashed !important; pointer-events: none; }   /* v13.15: Friends of BN (NPC) */
-.gab__rakan-t { margin-top: 10px !important; }
 .preview-avatar { display: flex; align-items: center; gap: var(--space-3); margin: 0 0 var(--space-3); }
 .preview-avatar svg { width: 64px; height: 64px; flex: none; }
 .preview-avatar b { color: var(--white); display: block; }
@@ -940,7 +930,7 @@ option { background: var(--bg-elev-2); color: var(--text); }
 .howto__ico { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px;
   background: color-mix(in srgb, var(--c, var(--gold)) 18%, transparent); color: var(--c, var(--gold)); }
 .howto__ico svg { width: 24px; height: 24px; }
-.howto h3 { margin: 0 0 2px; font-size: .95rem; color: var(--white); }
+.howto h3, .howto .howto__h { margin: 0 0 2px; font-size: .95rem; color: var(--white); }   /* v14.97: h2 (urutan tajuk) */
 .howto p { margin: 0; font-size: .82rem; color: var(--text-muted); line-height: 1.4; }
 @media (min-width: 760px) { .howto { grid-template-columns: repeat(3, 1fr); } }
 
@@ -953,6 +943,7 @@ option { background: var(--bg-elev-2); color: var(--text); }
   border: 2px solid var(--border); background: var(--bg-elev-2); color: var(--text-muted); transition: all var(--transition); }
 .stepper__t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .stepper li.is-done { color: var(--gold); }
+.stepper li[aria-current="step"] { color: var(--text); }   /* v14.99: langkah semasa */
 .stepper li.is-done .stepper__n { background: var(--gold); border-color: var(--gold); color: #2B2100; }
 .stepper li.is-done + li::before { background: var(--gold); }
 @media (max-width: 479.98px) { .stepper__t { display: none; } }
@@ -966,8 +957,8 @@ option { background: var(--bg-elev-2); color: var(--text); }
 
 /* ---- Panel sisi: takwim ringkas ---- */
 .mini-takwim { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; margin: 0 0 var(--space-3); }
-.mini-takwim i { display: block; height: 26px; border-radius: 5px; background: var(--c); opacity: .9;
-  font: 700 .62rem/26px var(--font-body); font-style: normal; text-align: center; color: rgba(0,0,0,.65); }
+.mini-takwim i { display: block; height: 26px; border-radius: 5px; background: var(--c);
+  font: 700 .62rem/26px var(--font-body); font-style: normal; text-align: center; color: #111; }   /* v14.97: kontras (dulu rgba(0,0,0,.65), opacity .9) */
 .mini-legend { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: .78rem; color: var(--text-muted); }
 .mini-legend li { display: flex; align-items: center; gap: 8px; }
 .mini-legend b { flex: none; width: 10px; height: 10px; border-radius: 3px; background: var(--c); }
@@ -1018,7 +1009,7 @@ option { background: var(--bg-elev-2); color: var(--text); }
 
 /* ==========================================================================
    v4.4 — Menu utama bergaya kertas undi (index.html #menu)
-   Latar (inline pada #menu): foto menara-dato-onn.jpg jika ada, di atas ilustrasi menara-dato-onn.svg.
+   Latar #menu ditetapkan oleh tema (css/tema-index.css); v14.99: gaya sebaris menara-dato-onn dibuang.
    ========================================================================== */
 body.menu-aktif { overflow: hidden; }
 .menu {
@@ -1029,7 +1020,7 @@ body.menu-aktif { overflow: hidden; }
 }
 @media (min-aspect-ratio: 1/1) { .menu { background-position: center, center 30%, center 78%; } }
 .menu[hidden] { display: none; }
-.lompat-banner { border: 2px solid #B3122B; border-radius: 12px; padding: 10px 14px; margin-bottom: 14px; background: rgba(179, 18, 43, .08); }   /* v13.51 */
+.btn[hidden] { display: none !important; }   /* v14.97: .btn (inline-flex) tidak lagi mengatasi atribut hidden (cth. #btn-menu) */
 .menu__dalam { max-width: 480px; margin: 0 auto; padding: 28px 16px 96px; min-height: 100%; display: flex; flex-direction: column; justify-content: center; }
 
 /* kertas undi */
@@ -1087,7 +1078,7 @@ body.menu-aktif { overflow: hidden; }
 
 /* v7.61: butang bahasa BM | EN */
 .lang-switch { white-space: nowrap; letter-spacing: .02em; }
-.lang-switch [data-lang] { opacity: .55; }
+.lang-switch [data-lang] { opacity: .78; }   /* v14.97: kontras WCAG AA (dulu .55) */
 .lang-switch [data-lang].is-on { opacity: 1; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
 .lang-switch__sep { opacity: .4; }
 .menu__bahasa { position: fixed; top: 12px; right: 64px; z-index: 60; }
@@ -1105,20 +1096,596 @@ body.menu-aktif { overflow: hidden; }
 .jm-tag { display: inline-block; border: 1.5px solid var(--border); border-radius: 999px; padding: 0 7px; font-size: .72rem; font-weight: 700; margin: 0 3px 0 0; white-space: nowrap; color: #111; }
 .jm-tag--anda { background: #FFD6DD; } .jm-tag--rakan { background: #D6E6FF; } .jm-tag--borneo { background: #D8F2E0; } .jm-tag--pencabar { background: #FFE0B3; }
 .jm-meter { margin: 0 0 10px; }
+/* v13.46: pilih TPM, portfolio (select), semakan struktur parti */
+.jm-grid > div, .jm-slot { min-width: 0; } .jm-port span { flex: 1 1 auto; min-width: 0; } .jm-port select { flex: 0 1 62%; width: 62%; }
+.jm-port { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 2px; border-top: 1.5px dashed var(--border); font-size: .88rem; }
+.jm-port select { max-width: 62%; min-width: 0; font: inherit; font-size: .8rem; padding: 4px 6px; border: 2px solid var(--border); border-radius: 8px; background: var(--bg-elev-1); color: var(--text); }
+.jm-lain summary { font-weight: 800; cursor: pointer; padding: 4px 0 6px; }
+.jm-semak { list-style: none; margin: 4px 0 8px; padding: 0; font-size: .82rem; }
+.jm-semak li { display: flex; justify-content: space-between; gap: 8px; padding: 2px 0; }
+.jm-ok { color: var(--success); } .jm-amaran { color: var(--danger); }
+.jm-jp { display: block; color: var(--text-muted); font-size: .72rem; }
 .jm-meter__t { display: flex; justify-content: space-between; font-size: .88rem; font-weight: 700; }
 .jm-meter__b { height: 12px; border: 2px solid var(--border); border-radius: 4px; overflow: hidden; margin-top: 3px; background: var(--bg-elev-2); }
 .jm-meter__b i { display: block; height: 100%; }
 .jm-meter small { color: var(--text-muted); font-size: .78rem; }
-.jm-senarai { margin-top: 10px; }
-.jm-senarai summary { cursor: pointer; font-weight: 700; }
-.jm-jadual { overflow-x: auto; }
-.jm-jadual table { width: 100%; border-collapse: collapse; font-size: .85rem; min-width: 560px; }
-.jm-jadual th, .jm-jadual td { text-align: left; padding: 7px 6px; border-bottom: 1px solid var(--border-soft); vertical-align: top; }
-.jm-jadual tr.is-anda td { background: var(--bg-elev-3); font-weight: 700; }
 
 /* ---------- v12.2: Isu Semasa (js/isu-ui.js) ---------- */
 .isu-kad { border-left: 8px solid var(--red); }
 .isu-label { margin: 0 0 4px; font-size: .78rem; font-weight: 800; color: var(--text-muted); }
+
+/* v13.7: butang maklum balas disembunyikan sehingga pautan borang ditetapkan (js/maklumbalas.js) */
+[data-maklumbalas][hidden] { display: none !important; }
+
+/* v13.10: lencana jawatan yang panjang (cth. portfolio Menteri) dibalut ke baris seterusnya supaya halaman tidak melebar ke kanan di telefon */
+.badge-office { white-space: normal; max-width: 100%; text-align: left; line-height: 1.25; overflow-wrap: anywhere; }
+.badge-office::before { flex: none; }
+.dash-profile__info, #p-jawatan-lain { min-width: 0; max-width: 100%; }
+#p-jawatan-lain { display: inline-flex; flex-wrap: wrap; gap: 8px; }
+#p-jawatan-lain[hidden] { display: none; }
+html, body { overflow-x: clip; }
+
+/* v13.47: PRK luar kawasan */
+.prkl-aktif { border: 2px solid var(--border); border-radius: var(--radius); padding: 8px 10px; margin: 6px 0; background: var(--bg-elev-2); }
+.prkl-aktif small, .prkl-act small, .prkl-sejarah small { display: block; color: var(--text-muted); font-size: .78rem; }
+.prkl-bar { height: 14px; border: 2px solid var(--border); border-radius: 6px; overflow: hidden; background: #6B7387; margin: 3px 0; }
+.prkl-bar i { display: block; height: 100%; background: var(--danger, #E8344F); }
+.prkl-act { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-top: 1.5px dashed var(--border); padding: 7px 0; font-size: .88rem; }
+.prkl-sejarah { margin-top: 8px; } .prkl-sejarah summary { font-weight: 700; cursor: pointer; } .prkl-sejarah ul { list-style: none; padding: 0; margin: 6px 0 0; font-size: .85rem; } .prkl-sejarah li { padding: 4px 0; border-top: 1.5px dashed var(--border); }
+
+/* v13.50: Ketua Pembangkang */
+.pbg-ban { background: #1D3A6E; color: #fff; border-radius: var(--radius); padding: 8px 10px; margin-bottom: 8px; }
+.pbg-ban small { display: block; color: #DBE4FF; font-size: .78rem; }
+.pbg-3 { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+
+/* v13.51: Lompat Parti */
+.lp-opt { display: flex; gap: 8px; align-items: center; border: 2px solid var(--border); border-radius: var(--radius); padding: 7px 10px; margin: 6px 0; cursor: pointer; }
+.lp-opt small { display: block; color: var(--text-muted); font-size: .78rem; } .lp-opt--x { opacity: .5; cursor: default; }
+.lp-amaran { background: rgba(179, 18, 43, .12); border: 2px solid var(--danger); border-radius: var(--radius); padding: 8px 10px; font-size: .85rem; margin: 6px 0; }
+.lp-k { display: flex; justify-content: space-between; gap: 8px; font-size: .85rem; padding: 4px 0; border-top: 1.5px dashed var(--border); } .lp-k b { text-align: right; }
+.lp-g { font-size: .72rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--text-muted); margin: 10px 0 4px; display: flex; align-items: center; gap: 6px; } .lp-g img { height: 14px; width: auto; } .lp-g__m { font-weight: 600; text-transform: none; letter-spacing: 0; }
+.lp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.lp-chip { position: relative; display: flex; align-items: center; gap: 6px; border: 2px solid var(--border); border-radius: var(--radius); padding: 6px 8px; font-weight: 700; font-size: .85rem; cursor: pointer; min-width: 0; }
+.lp-chip input { position: absolute; opacity: 0; width: 1px; height: 1px; } .lp-chip:focus-within { outline: 2px solid var(--accent, #2b6cb0); outline-offset: 1px; }
+.lp-chip img { width: 20px; height: 20px; object-fit: contain; border-radius: 4px; background: #fff; flex: none; } .lp-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lp-chip__m { margin-left: auto; font-style: normal; font-size: .8rem; } .lp-chip--on { border-color: var(--danger); background: rgba(179, 18, 43, .08); } .lp-chip--x { opacity: .5; cursor: default; }
+.lp-kunci { margin-top: 8px; font-size: .8rem; border: 1.5px dashed var(--border); border-radius: var(--radius); padding: 6px 10px; } .lp-kunci summary { cursor: pointer; font-weight: 700; }
+.lp-ring { font-size: .82rem; margin: 6px 0; }
+
+/* v13.52: Yang di-Pertua Negeri (Istana) */
+.tyt-ban { background: #FFE45C; color: #111; border: 3px solid #15151B; box-shadow: 4px 4px 0 #15151B; border-radius: 12px; padding: 10px 13px; margin: 0 4px 12px 0; }
+.tyt-ban b { display: flex; align-items: center; gap: 8px; } .tyt-ban b .ik { font-size: 1.6rem; flex: none; }
+.tyt-ban small { display: block; color: #111; font-size: .8rem; margin-top: 2px; }
+.tyt-bar i { background: #F5C518 !important; }
+.tyt-ev { border: 2px solid #5B1A6E; border-radius: var(--radius); padding: 8px 10px; margin: 8px 0; background: rgba(91, 26, 110, .08); }
+.tyt-ev small { display: block; color: var(--text-muted); font-size: .8rem; margin-top: 2px; }
+.tyt-sy { list-style: none; padding: 0; margin: 0 0 4px; font-size: .85rem; }
+/* v14.6: Pilihan Selepas Politik dan Kedutaan */
+.sl-pil { border: 2px solid var(--border); border-radius: var(--radius); padding: 8px 10px; margin: 8px 0; }
+.sl-pil.is-on { border-color: #F5C518; }
+.sl-pil small { display: block; color: var(--text-muted); font-size: .8rem; margin-top: 2px; }
+.gk-jad { width: 100%; border-collapse: collapse; font-size: .84rem; margin: 6px 0; }
+.gk-jad th { text-align: left; font-size: .7rem; text-transform: uppercase; color: var(--text-muted); padding: 4px; border-bottom: 2px solid var(--border); }
+.gk-jad td { padding: 5px 4px; border-bottom: 1px dashed var(--border); }
+.gk-jad tr { cursor: pointer; } .gk-jad tr.is-on td { background: rgba(245, 197, 24, .18); font-weight: 700; } .gk-jad tr.is-kunci { opacity: .6; }
+.gk-plus { color: #1f7a4d; font-weight: 800; }
+.gk-st { font-size: .68rem; font-weight: 800; border-radius: 6px; padding: 1px 6px; }
+.gk-lemah { background: #b23b3b; color: #fff; } .gk-swing { background: #F5C518; color: #111; } .gk-kubu { background: #1f7a4d; color: #fff; }
+.gk-pilih { border-top: 2px solid var(--border); margin-top: 8px; padding-top: 8px; } .gk-pilih h3 { margin: 0 0 4px; font-size: .95rem; }
+.gk-bar { position: relative; } .gk-bar i { background: #3A6FB7 !important; } .gk-bar u { position: absolute; top: 0; bottom: 0; background: #F5C518; text-decoration: none; }
+.sk-pt { border: 2px solid var(--border); border-radius: var(--radius); padding: 6px 10px; margin: 8px 0; }
+.sk-pt.is-on { border-color: #F5C518; }
+.sk-pt h3 { display: flex; justify-content: space-between; align-items: baseline; font-size: .9rem; margin: 0 0 4px; }
+.sk-pt h3 small { font-size: .72rem; color: var(--text-muted); font-weight: 600; }
+.sk-cl { display: flex; align-items: center; gap: 8px; padding: 5px 0; border-top: 1px dashed var(--border); }
+.sk-cl:first-of-type { border-top: 0; }
+.sk-n { flex: 1; min-width: 0; font-size: .85rem; } .sk-n small { display: block; color: var(--text-muted); font-size: .74rem; }
+.sk-bar { width: 70px; flex: none; } .sk-bar i { background: #F5C518 !important; }
+.sk-tag { font-size: .66rem; font-weight: 800; border-radius: 6px; padding: 1px 6px; background: #F5C518; color: #111; }
+.sl-ev { border-color: #0E4D64; background: rgba(14, 77, 100, .08); }
+
+/* v13.53: kad BERJASA (Parti Kecil) */
+.bj-ban { display: flex; gap: 10px; align-items: center; background: #76094A; color: #fff; border: 2px solid var(--border); border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; }
+.bj-ban img { width: 40px; height: 40px; border-radius: 8px; background: #fff; object-fit: contain; flex: none; }
+.bj-ban b { display: block; }
+.bj-ban small { color: #F3D1E3; font-size: .78rem; }
+.bj-bar i { background: #B0377A; }
+
+/* v13.54: kad GRS (Kerajaan Negeri Sabah) */
+.grs-ban { display: flex; gap: 10px; align-items: center; background: #1E5AA8; color: #fff; border: 2px solid var(--border); border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; }
+.grs-ban img { width: 44px; height: 44px; border-radius: 8px; background: #fff; object-fit: contain; flex: none; }
+.grs-ban b { display: block; }
+.grs-ban small { color: #D6E8FA; font-size: .78rem; }
+.grs-dun { display: flex; height: 14px; border: 2px solid var(--border); border-radius: 6px; overflow: hidden; }
+.grs-dun i { display: block; height: 100%; }
+.grs-bar i { background: #1E5AA8; }
+
+/* v13.55: kad Warisan */
+.war-ban { display: flex; gap: 10px; align-items: center; background: #16325C; color: #fff; border: 2px solid var(--border); border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; }
+.war-ban img { width: 44px; height: 44px; border-radius: 50%; background: #fff; object-fit: contain; flex: none; }
+.war-ban b { display: block; }
+.war-ban small { color: #BFE3F7; font-size: .78rem; }
+.war-bar i { background: #4FB3E8; }
+
+/* v14.9: tab Peta: kad sisi (Sokongan, Isu, Log) disembunyikan; kekal di tab lain */
+.dashboard-layout.is-peta .dashboard-layout__side { display: none; }
+
+/* v14.18: Keluarga dan Dinasti Politik */
+.kl-tree { position: relative; padding-left: 18px; }
+.kl-tree:before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px; background: var(--border); }
+.kl-gen { position: relative; border: 2px solid var(--border); border-radius: var(--radius); padding: 7px 10px; margin: 6px 0; font-size: .86rem; }
+.kl-gen:before { content: ""; position: absolute; left: -17px; top: 12px; width: 10px; height: 10px; border-radius: 50%; background: #F5C518; border: 2px solid var(--border); }
+.kl-gen.is-on { border-color: #F5C518; }
+/* v14.64: subtab Keluarga */
+.kl-ring { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 6px 0; }
+.kl-ring > div { border: 2px solid var(--border); border-radius: var(--radius); padding: 6px 8px; background: #FFF6CC; color: #111; font-size: .78rem; min-width: 0; } .kl-ring small { color: #555; }   /* v14.86: mod gelap (latar cerah, teks gelap) */
+.kl-ring b { display: block; font-size: 1.05rem; overflow-wrap: anywhere; } .kl-ring small { display: block; }
+.kl-hbar { height: 8px !important; max-width: none !important; } .kl-hbar.is-g i { background: #22a35a; } .kl-hbar.is-r i { background: #e0533d; }
+.kl-h { margin: 12px 0 2px; font-size: .95rem; }
+.kl-tag { display: inline-block; font-size: .7rem; font-weight: 700; border: 1.5px solid var(--border); border-radius: 999px; padding: 0 6px; margin: 1px 2px 0 0; background: #fff; color: #111; }
+.kl-ev { border: 2px solid var(--border); border-radius: var(--radius); background: #FFF6CC; color: #111; padding: 8px 10px; margin: 8px 0; }
+.kl-calon { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 6px; }
+.kl-calon > div { border: 2px solid var(--border); border-radius: var(--radius); padding: 7px; font-size: .8rem; min-width: 0; } .kl-calon > div small { display: block; } .kl-calon > div .btn { margin-top: 6px; }
+.kl-fokus .btn, .kl-gaya .btn { display: block; text-align: left; white-space: normal; height: auto; padding: 6px 8px; } .kl-fokus .btn small, .kl-gaya .btn small { display: block; font-weight: 400; font-size: .72rem; }
+.kl-fokus { align-items: stretch; } .kl-fokus .btn { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 3px; } .kl-fokus .btn small { font-size: .76rem; line-height: 1.35; }   /* v16.21 */
+@media (max-width: 600px) { .kl-fokus { grid-template-columns: 1fr; } }
+.kl-gaya { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.kl-u { color: #0a6b33; } .kl-r { color: #b3261e; }
+html[data-skema="gelap"] .kl-u { color: #5fd38d; } html[data-skema="gelap"] .kl-r { color: #ff8a7a; } html[data-skema="gelap"] .kl-ev .kl-u, html[data-skema="gelap"] .kl-ring .kl-u { color: #0a6b33; } html[data-skema="gelap"] .kl-ev .kl-r { color: #b3261e; }
+@media (max-width: 480px) { .kl-gaya { grid-template-columns: 1fr; } .kl-ring { grid-template-columns: 1fr 1fr; } }
+.kl-gen small { display: block; color: var(--text-muted); font-size: .78rem; margin-top: 2px; }
+.kl-legasi { margin-top: 14px; }
+
+/* v14.19: tab Tindakan (jalur ringkas, sub-tab, grid padat) */
+.tn-jalur { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; border: 2px solid var(--border); border-radius: var(--radius); padding: 8px 10px; margin-bottom: 8px; background: linear-gradient(180deg, var(--bg-elev-2), var(--bg-elev-1)); font-size: .85rem; }
+.tn-ap b { font-size: 1rem; }
+.tn-cip { border: 1.5px solid var(--border); border-radius: 999px; padding: 2px 10px; font-size: .76rem; font-weight: 700; background: #fff; color: #111; }
+.tn-cip.is-w { background: #FFE1E1; cursor: pointer; } .tn-cip.is-g { background: #FFF3C4; }
+.tn-seg { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 10px; scrollbar-width: thin; }
+.tn-seg__b { white-space: nowrap; border: 2px solid var(--border); border-radius: 10px; padding: 7px 12px; font: inherit; font-size: .85rem; font-weight: 700; background: #fff; color: #111; cursor: pointer; }
+.tn-seg__b.is-on { background: #E8344F; color: #fff; }
+.tn-seg__b i { font-style: normal; background: #111; color: #fff; border-radius: 999px; padding: 0 6px; font-size: .7rem; margin-left: 5px; }
+.tn-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+.tn-grid .choice { padding: 8px 10px; gap: 2px; position: relative; }
+.tn-grid .choice:hover { transform: none; }
+.tn-grid .choice__desc { font-size: .76rem; line-height: 1.3; }
+.tn-grid .choice__fx .badge { font-size: .68rem; padding: 1px 6px; }
+.tn-grid .choice.is-syor { border-color: #F5C518; box-shadow: 0 0 0 2px rgba(245, 197, 24, .35); }
+.tn-syor { position: absolute; top: 6px; right: 8px; font-size: .64rem; font-weight: 800; color: #B88A00; }
+.tn-grid .choice.is-syor .choice__title { padding-right: 70px; }
+.tn-mini { background: linear-gradient(180deg, var(--bg-elev-2), var(--bg-elev-1)); display: flex; justify-content: space-between; align-items: center; gap: 8px; border: 2px solid var(--border); border-radius: var(--radius); padding: 8px 10px; margin: 8px 0; font-size: .85rem; }
+.tn-mini small { display: block; color: var(--text-muted); font-size: .76rem; }
+@media (max-width: 640px) { .tn-grid { grid-template-columns: 1fr; } }
+
+/* v14.20: tab Profil (jubin ringkasan, maklumat dilipat) */
+.pf-jubin-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.pf-jubin { display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 1px; border: 2px solid var(--border); border-radius: var(--radius); padding: 9px 11px; background: #FFF9E3; color: #111; font: inherit; font-size: .8rem; cursor: pointer; min-width: 0; }
+.pf-jubin:hover { border-color: var(--gold); }
+.pf-jubin.is-w { background: #FFE9E9; }
+.pf-jubin__k { font-size: .66rem; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; color: #7A5C00; }
+.pf-jubin b { font-size: .95rem; overflow-wrap: anywhere; }
+.pf-jubin small { color: #555; font-size: .72rem; line-height: 1.3; }
+.pf-jubin__bar { display: block; width: 100%; height: 7px; border-radius: 5px; background: #6B7387; overflow: hidden; margin-top: 4px; }
+.pf-jubin__bar i { display: block; height: 100%; background: #F5C518; }
+.pf-jubin.is-w .pf-jubin__bar i { background: #E8344F; }
+.pf-gaya { display: block; width: 100%; text-align: left; margin-top: 8px; border: 2px solid var(--border); border-radius: var(--radius); padding: 9px 11px; background: linear-gradient(180deg, var(--bg-elev-2), var(--bg-elev-1)); color: var(--text); font: inherit; cursor: pointer; }
+.pf-gaya small { display: block; color: var(--text-muted); font-size: .76rem; margin-top: 2px; }
+details.pf-info { padding: 10px 14px; margin-bottom: var(--space-3, 12px); }
+details.pf-info > summary { font-weight: 700; cursor: pointer; }
+.pf-jawatan details.pf-info { padding: 6px 0 0; margin: 6px 0 0; border: 0; background: none; }
+@media (max-width: 640px) { .pf-jubin-grid { grid-template-columns: 1fr 1fr; } }
+
+/* v14.21: Senator Dewan Negara */
+.sn-ban { background: #C8102E; color: #fff; } .sn-ban small { color: #fff; }
+.sn-kerusi { height: 14px; border: 2px solid var(--border); border-radius: 6px; overflow: hidden; background: #9AA1AE; margin: 2px 0 8px; }
+.sn-kerusi i { display: block; height: 100%; background: #1D4E9E; }
+.sn-ruu { border: 2px solid var(--border); border-radius: var(--radius); padding: 8px 10px; margin: 8px 0; font-size: .85rem; }
+.sn-ruu small { display: block; color: var(--text-muted); font-size: .76rem; margin: 2px 0 6px; }
+.sn-opt { display: flex; flex-wrap: wrap; gap: 6px; }
+.sn-o { flex: 1; min-width: 150px; text-align: left; border: 2px solid var(--border); border-radius: 8px; padding: 6px 8px; font: inherit; font-size: .74rem; background: #FFF9E3; color: #111; cursor: pointer; }
+.sn-o b { display: block; font-size: .8rem; }
+.sn-o.is-r { background: #FFE1E1; }
+
+/* v14.22: Dewan Negara Fasa 2 */
+.sn-q { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-top: 1.5px dashed var(--border); padding: 6px 0; font-size: .85rem; }
+.sn-q small { display: block; color: var(--text-muted); font-size: .76rem; }
+.sn-st { display: flex; align-items: center; gap: 4px; }
+.sn-st span { min-width: 28px; text-align: center; font-weight: 800; border: 2px solid var(--border); border-radius: 6px; padding: 2px 6px; background: #fff; color: #111; }
+.sn-amaran { background: #FFE1E1; color: #111; border: 2px solid #E8344F; border-radius: var(--radius); padding: 8px 10px; font-size: .8rem; margin-top: 8px; }
+.jm-tag--teknokrat { background: #E3D7FF; }   /* v14.22 */
+
+/* v14.23: Yang di-Pertua Dewan Negara */
+.sn-kotak { border: 2px solid var(--border); border-radius: 11px; padding: 9px 12px; margin-top: 9px; background: var(--bg-elev-1); font-size: .86rem; } .sn-kotak--k { background: #FFF8D6; color: #111; } .sn-kotak.is-ok { border-color: #159A50; }
+.sn-kotak .note { margin: 2px 0; } .sn-kotak--k .note { color: #444; }
+.sn-kotak__t { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .95rem; }
+.sn-pc { font-weight: 800; font-size: 1.1rem; color: #0E7A3E; }
+.sn-sy { list-style: none; margin: 6px 0 0; padding: 0; } .sn-sy li { display: flex; align-items: center; gap: 8px; padding: 3px 0; font-size: .84rem; } .sn-sy span { flex: 1; } .sn-sy b { text-align: right; }
+.sn-sy i { flex: none; width: 19px; height: 19px; border-radius: 50%; background: #0E7A3E; color: #fff; display: grid; place-items: center; font: 800 .7rem/1 inherit; font-style: normal; } .sn-sy .is-no i { background: #C4161C; }
+.sn-garis { border-top: 1.5px dashed var(--border); padding-top: 6px; } .sn-ol { margin: 4px 0 0; padding-left: 20px; font-size: .84rem; } .sn-h3 { margin: 12px 0 2px; font-size: .98rem; }
+.sn-surat { background: #15151B; color: #fff; border-radius: 12px; border-bottom: 6px solid #E4002B; padding: 14px 16px; } .sn-surat small { color: #FFE45C; font-size: .74rem; font-weight: 700; } .sn-surat h2 { color: #fff; font-size: 1.3rem; margin: 3px 0 6px; } .card .sn-surat p { margin: 0; font-size: .9rem; color: #fff; }
+@media (max-width: 600px) { .sn-seg .tn-seg__b { padding: 7px 9px; font-size: .8rem; } }
+.sn-pf { display: flex; align-items: center; gap: 11px; width: 100%; text-align: left; font: inherit; border: 2px solid var(--border); border-radius: 11px; padding: 10px 12px; margin-top: 8px; background: #fff; color: #111; cursor: pointer; } .sn-pf.is-on { background: #FFF3B0; box-shadow: 3px 3px 0 #111; }
+.sn-pf > span:first-child { font-size: 1.3rem; } .sn-pf__n { flex: 1; line-height: 1.3; } .sn-pf b, .sn-pf small { display: block; } .sn-pf b { font-size: .9rem; } .sn-pf small { font-size: .78rem; color: #444; } .sn-pf em { font-style: normal; font-size: 1.1rem; }
+.sn-jawab { display: grid; gap: 8px; margin-top: 12px; } .sn-jawab .btn { width: 100%; white-space: normal; padding: 11px; }
+.sn-lipat { border-top: 1.5px dashed var(--border); margin-top: 8px; padding-top: 8px; } .sn-lipat summary { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 40px; cursor: pointer; } .sn-lipat summary::after { content: '▾'; } .sn-lipat[open] summary::after { content: '▴'; } .sn-lipat summary b { flex: 1; } .sn-lipat summary .note { margin: 0; }
+.sn-ban--ydp { background: #FFE45C; color: #111; } .sn-ban--ydp small { color: #111; }
+.sn-pilih .prkl-act { border-top-color: rgba(0,0,0,.2); }
+
+/* v14.27: kertas undi dalam mesyuarat */
+.ku-langkah { display: flex; gap: 4px; margin: 6px 0 8px; }
+.ku-langkah i { flex: 1; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--text) 16%, transparent); }
+.ku-langkah i.is-siap { background: var(--text); }
+.ku-langkah i.is-kini { background: var(--red); }
+.ku-calon { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; margin-top: 6px; padding: 8px 10px; border: 2px solid var(--border); border-radius: 10px; background: var(--bg-elev-1); color: var(--text); font: inherit; cursor: pointer; }
+.ku-calon:hover { border-color: var(--gold); }
+.ku-calon.is-on { border-color: var(--red); background: color-mix(in srgb, var(--gold) 18%, var(--bg-elev-1)); }
+.ku-calon.is-anda { border-style: dashed; }
+.ku-av { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--bg-elev-3); font-weight: 800; font-size: .75rem; }
+.ku-calon.is-anda .ku-av { background: var(--red); color: var(--white); }
+.ku-nm { flex: 1; font-weight: 700; font-size: .9rem; }
+.ku-nm small { display: block; font-weight: 400; color: var(--text-muted); font-size: .75rem; }
+.ku-tanda { width: 20px; height: 20px; border: 2px solid var(--text); border-radius: 50%; flex: none; }
+.ku-tanda.ku-kotak { border-radius: 5px; }
+.ku-calon.is-on .ku-tanda { background: var(--red); box-shadow: inset 0 0 0 3px var(--bg-elev-1); }
+.ku-nav { display: flex; gap: 8px; margin-top: 10px; }
+.ku-nav .btn { flex: 1; }
+.ku .kv { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px dashed var(--border); padding: 5px 0; font-size: .86rem; }
+
+/* v14.30: senarai lantikan negeri */
+.ng-senarai { margin-top: .6rem; border-top: 1px dashed var(--border); padding-top: .5rem; }
+.ng-senarai h4 { margin: 0 0 .2rem; font-size: .95rem; display: flex; align-items: center; gap: 6px; }
+.ng-senarai .chip-kira { display: inline-block; min-width: 22px; padding: 0 7px; border-radius: 999px; background: var(--gold); color: #2B2100; font-size: .72rem; font-weight: 800; text-align: center; }
+.ng-jadual { width: 100%; border-collapse: collapse; font-size: .84rem; }
+.ng-jadual th { text-align: left; font-weight: 700; padding: 5px 8px 5px 0; white-space: nowrap; width: 1%; }
+.ng-jadual td { padding: 4px 0; }
+.ng-jadual tr + tr th, .ng-jadual tr + tr td { border-top: 1px dashed var(--border); }
+.ng-jadual select { width: 100%; max-width: 100%; font: inherit; font-size: .8rem; padding: 4px 6px; border-radius: 8px; border: 1.5px solid var(--border); background: var(--bg-elev-1); color: var(--text); }
+
+/* v14.32: lencana dan banner status keahlian (dipecat / digantung / Ahli Politik Bebas) */
+html[data-tema][data-skema] .badge-office.badge-office--pecat { --badge-c1: #2A2D36; --badge-c2: #1B1D24; --badge-fg: #fff; border: 2px dashed #E5303F; box-shadow: none; animation: none; }
+html[data-tema][data-skema] .badge-office.badge-office--pecat::before { content: "⛔"; background: #C8102E; }
+html[data-tema][data-skema] .badge-office.badge-office--gantung { --badge-c1: #FFB020; --badge-c2: #F59E0B; --badge-fg: #2B1700; background: repeating-linear-gradient(135deg, #FFB020 0 8px, #F59E0B 8px 16px); border: 2px solid #2B1700; box-shadow: none; animation: none; }
+html[data-tema][data-skema] .badge-office.badge-office--gantung::before { content: "⏸"; background: rgba(0, 0, 0, .18); color: #2B1700; }
+html[data-tema][data-skema] .badge-office.badge-office--bebas { --badge-c1: #14907F; --badge-c2: #0F766E; --badge-fg: #fff; }
+html[data-tema][data-skema] .badge-office.badge-office--bebas::before { content: "🎗️"; background: rgba(255, 255, 255, .22); }
+html[data-tema][data-skema] .banner.banner--pecat { border: 2px solid #111; background: #2A2D36; color: #EDEDF2; }
+html[data-tema][data-skema] .banner.banner--pecat strong { color: #fff; }
+html[data-tema][data-skema] .banner--pecat .ban-btns, .pf-bukan-ahli .ban-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+html[data-tema][data-skema] .banner--pecat .ban-btns .btn:not(.btn--gold) { background: #fff; color: #111; }
+html[data-tema][data-skema] .banner--pecat .ban-btns .btn[disabled] { background: #C9CBD3; color: #555; }
+html[data-tema][data-skema] .pf-bukan-ahli { background: #2A2D36; color: #EDEDF2; }
+.pf-bukan-ahli .card__title { color: #fff; }
+html[data-skema="cerah"] .banner.banner--gantung, html[data-skema="cerah"][data-tema] .banner.banner--gantung { background: #FFE3E6; color: #5A0F18; border-color: #C8102E; }
+html[data-skema="cerah"] .banner.banner--gantung, html[data-skema="cerah"][data-tema] .banner.banner--gantung strong { color: #8F1420; }
+.pf-kunci { opacity: .55; filter: grayscale(.4); }
+
+/* v14.34: Barisan EXCO Negeri */
+.ex-jadual th { white-space: normal; width: 40%; font-size: .8rem; }
+@media (max-width: 560px) { .ex-jadual tr, .ex-jadual th, .ex-jadual td { display: block; width: 100%; } .ex-jadual th { padding-bottom: 2px; } .ex-jadual tr + tr th { border-top: 1px dashed var(--border); padding-top: 6px; } .ex-jadual tr + tr td { border-top: 0; } }
+.ex-meter { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+.ex-m { border: 2px solid var(--border); border-radius: 8px; padding: 5px 8px; font-size: .76rem; }
+.ex-m b { display: block; font-size: .9rem; }
+.ex-ok { color: #1E7F4F; }
+.ex-no { color: var(--red); }
+html[data-skema="gelap"] .ex-ok { color: #6EE7A8; }
+/* v14.35 Dewan Rakyat Fasa 1 */
+.dr-kad .sn-o:disabled { opacity: .5; cursor: not-allowed; }
+.dr-syarat { list-style: none; margin: 6px 0 8px; padding: 0; font-size: .8rem; display: grid; gap: 2px; }
+.dr-syarat li { font-weight: 700; }
+/* v14.36 Pejabat PM Fasa 2 */
+.ppm-mini { display: inline-block; width: 46px; height: 8px; border: 1.5px solid var(--border); border-radius: 4px; overflow: hidden; vertical-align: middle; }
+.ppm-mini i { display: block; height: 100%; background: #1E7F4F; }
+.ppm-mini i.y { background: #F2B705; } .ppm-mini i.r { background: var(--red); }
+.ppm-jadual td { font-size: .78rem; vertical-align: middle; }
+.ppm-ak { white-space: nowrap; text-align: right; } .ppm-ak .btn { padding: 2px 7px; min-height: 0; margin-left: 2px; }
+.ppm-isi .md-sel { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.sn-o.is-on { border-color: #E8344F; box-shadow: inset 0 0 0 2px #E8344F; }
+@media (max-width: 420px) { .ppm-jadual th:nth-child(2), .ppm-jadual td { font-size: .72rem; } }
+/* v14.37 Lobi semua portfolio, Pejabat TPM */
+.lb-tapis { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.lb-tapis .tn-seg__b { padding: 4px 9px; font-size: .76rem; }
+.acara__pil li[hidden] { display: none; }
+.tpm-sel { max-width: 100%; padding: 5px 6px; border: 2px solid var(--border); border-radius: 8px; font: inherit; font-size: .8rem; margin: 4px 0; }
+/* v14.39 Kewangan peribadi: bank, saham, pendapatan */
+.kw-seg { margin-bottom: 8px; }
+.kw-borang { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin: 6px 0 10px; }
+.kw-borang .kw-n { flex: 1 1 120px; min-width: 0; min-height: 40px; padding: 6px 10px; border: 2px solid var(--border); border-radius: 10px; font: inherit; background: var(--bg-elev-1, #fff); color: inherit; }
+.kw-up { color: #1E7F4F; font-weight: 800; } .kw-dn { color: var(--red, #C8102E); font-weight: 800; }
+html[data-skema="gelap"] .kw-up { color: #5BD48F; }
+.kw-saham td small { display: block; font-size: .7rem; color: var(--text-muted, #666); }
+.kw-saham .kw-ak { white-space: nowrap; } .kw-saham .ht-btn { min-height: 32px; padding: 3px 8px; font-size: .74rem; margin-left: 3px; }
+.kw-saham tr.kw-tip td { background: rgba(242, 183, 5, .15); }
+@media (max-width: 480px) { .kw-saham th:nth-child(3), .kw-saham td:nth-child(3) { display: none; } }
+.kw-pil { display: block; padding: 4px 0; font-size: .84rem; } .kw-pil small { color: var(--text-muted, #666); }
+/* v14.41 Rumusan Kerjaya: riwayat politik */
+.lg-cerita { font-size: .9rem; line-height: 1.5; background: var(--bg-elev-1, #FFFDF5); border: 2px dashed var(--border, #111); border-radius: 12px; padding: 10px 12px; margin: 10px 0; }
+.lg-puncak { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 10px 0; }
+.lg-puncak__k { border: 2px solid var(--border, #111); border-radius: 10px; padding: 6px 8px; background: rgba(242, 183, 5, .14); min-width: 0; }
+.lg-puncak__k small { display: block; font-size: .68rem; opacity: .75; } .lg-puncak__k b { display: block; font-size: .84rem; overflow-wrap: anywhere; }
+@media (max-width: 480px) { .lg-puncak { grid-template-columns: 1fr; } }
+.lg-tl { list-style: none; margin: 6px 0 0 40px; padding: 0; border-left: 3px solid var(--border, #111); }
+.lg-tl li { position: relative; padding: 3px 0 7px 12px; font-size: .84rem; }
+.lg-tl li::before { content: ""; position: absolute; left: -8px; top: 7px; width: 10px; height: 10px; border-radius: 50%; background: #F2B705; border: 2px solid var(--border, #111); }
+.lg-tl li.lg-tl--pilihan::before { background: #1E7F4F; } .lg-tl li.lg-tl--kerajaan::before, .lg-tl li.lg-tl--khas::before { background: #5B5BD6; } .lg-tl li.lg-tl--krisis::before { background: #C8102E; }
+.lg-tl__y { position: absolute; left: -48px; top: 3px; width: 34px; text-align: right; font-size: .74rem; }
+.lg-tl li small { opacity: .75; }
+.lg-penuh { margin: 6px 0; } .lg-penuh summary { cursor: pointer; font-weight: 700; font-size: .84rem; }
+.lg-parti { display: flex; min-height: 22px; border: 2px solid var(--border, #111); border-radius: 8px; overflow: hidden; font-size: .68rem; font-weight: 800; }
+.lg-parti span { display: flex; align-items: center; justify-content: center; color: #fff; padding: 2px 4px; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+/* v14.42 Penyata Pendapatan */
+.pn-grp { font-weight: 800; font-size: .74rem; margin: 10px 0 2px; text-transform: uppercase; letter-spacing: .03em; }
+.pn-ln { display: flex; justify-content: space-between; gap: 8px; font-size: .8rem; padding: 3px 0; border-bottom: 1px dashed rgba(0,0,0,.18); }
+.pn-ln small { display: block; font-size: .68rem; opacity: .75; }
+.pn-ln b { white-space: nowrap; }
+.pn-ln.is-info { opacity: .7; font-style: italic; }
+.pn-jum { font-size: .82rem; } .pn-bersih { border-top: 2px solid currentColor; font-size: .9rem; }
+.pn-chip { display: inline-block; white-space: nowrap; border: 1.5px solid currentColor; border-radius: 999px; padding: 0 7px; font-size: .66rem; font-weight: 800; background: var(--gold, #F2B705); color: #111; vertical-align: middle; }
+.pn-chart { display: flex; align-items: flex-end; gap: 4px; height: 90px; border-bottom: 2px solid currentColor; margin: 6px 0 2px; }
+.pn-bar { flex: 1; background: #1E7F4F; border: 1.5px solid #111; border-bottom: 0; border-radius: 3px 3px 0 0; min-width: 0; }
+.pn-bar.is-rugi { background: var(--red, #C8102E); }
+.pn-paksi { display: flex; gap: 4px; font-size: .6rem; opacity: .7; margin-bottom: 6px; } .pn-paksi span { flex: 1; text-align: center; }
+.pn-modal { margin-top: 6px; font-size: .8rem; } .pn-modal summary { cursor: pointer; font-weight: 800; }
+.pn-modal[open] { max-height: 46vh; overflow: auto; }
+.acara__skala { margin: 6px 0 0; font-size: .78rem; }
+/* v14.49 kad Stres: rehat & percutian */
+.m-cuti { display: flex; font-size: .72rem; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 4px; }
+.m-cuti .btn { padding: 2px 8px; font-size: .68rem; white-space: nowrap; min-height: 0; line-height: 1.3; }
+
+/* v14.60: julat anggaran peluang pemilihan */
+.pel-julat { display: grid; gap: 6px; }
+.pel-bar { position: relative; height: 10px; border-radius: 6px; background: rgba(127,127,127,.18); }
+.pel-bar i { position: absolute; top: 0; bottom: 0; background: var(--gold); border-radius: 6px; opacity: .8; }
+.pel-bar b { position: absolute; top: -3px; width: 3px; height: 16px; background: var(--red-light, #c8102e); transform: translateX(-1px); }
+
+/* v14.62: tab Dewan — kad undian ringkas, carta boleh dilipat */
+.dw-ubar { position: relative; display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: rgba(127,127,127,.18); margin-top: 6px; }
+.dw-ubar i { display: block; height: 100%; }
+.dw-ubar b { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--text, #111); }
+.dw-carta > .card { margin-top: 8px; }
+
+/* v14.68 / v14.69: langkah Pemilihan Pusat DAP & Amanah, pautan Profil, lencana "!" tab Pemilihan */
+.dap-langkah{display:flex;gap:4px;margin:6px 0 8px}
+.dap-langkah__b{flex:1;text-align:center;border:2px solid var(--garis,var(--border));border-radius:8px;font-size:.72rem;font-weight:700;padding:3px 2px;line-height:1.2}
+.dap-langkah__b small{display:block;font-weight:400;opacity:.8}
+.dap-langkah__b.is-siap{background:rgba(46,125,50,.16)}
+.dap-langkah__b.is-kini{background:var(--text,#111);color:var(--bg,#fff)}
+.dap-pautan{border:2px dashed var(--garis,var(--border));border-radius:10px;padding:8px 10px;margin:10px 0}
+.tab-seru{display:inline-grid;place-items:center;width:16px;height:16px;margin-left:4px;border-radius:50%;background:var(--danger,#c62828);color:#fff;font-size:.7rem;font-weight:800;vertical-align:middle}
+
+/* v14.70: baris Keluarga: nama & lencana tidak terhimpit oleh butang pada skrin sempit */
+.kl-baris { flex-wrap: wrap; }
+.kl-baris__kiri { flex: 1 1 260px; min-width: 0; }
+.kl-baris > .pbg-3 { flex: 0 1 auto; margin-left: auto !important; }
+
+/* v14.73: jadual keputusan kolej Bahagian UMNO */
+.tb-kolej { width: 100%; border-collapse: collapse; font-size: .8rem; margin: 4px 0 6px; }
+.tb-kolej th, .tb-kolej td { text-align: left; padding: 3px 4px; border-bottom: 1px dashed var(--garis, #bbb); }
+.tb-kolej th + th, .tb-kolej td + td { text-align: right; }
+.tb-kolej tr.is-anda td { font-weight: 700; background: rgba(245, 180, 0, .15); }
+.umno-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 6px 0; }
+.umno-strip > div { border: 2px solid var(--garis, #111); border-radius: 10px; padding: 5px 7px; background: rgba(245, 180, 0, .12); font-size: .74rem; }
+.umno-strip b { display: block; font-size: 1rem; }
+
+/* v14.89 input nama keluarga */
+.kl-nama { display: block; margin: 6px 0 10px; font-size: .85rem; } .kl-nama input { display: block; width: 100%; margin-top: 4px; padding: 8px 10px; border: 2px solid var(--border); border-radius: var(--radius); font: inherit; background: #fff; color: #111; }
+
+/* ---------- v14.97: gaya index.html yang dahulu hanya wujud dalam CSS sebaris (dipulihkan ke sumber supaya tools/inline-css.js tidak memadamnya) ---------- */
+.field[hidden], #f-blok[hidden], #h-parti[hidden], #h-ahli[hidden] { display: none !important; }   /* v13.14: dipulihkan */
+/* ---- Pilihan sayap (v5.9; v13.14: dipulihkan selepas terpadam dalam v13.0) ---- */
+.sayap-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-3); }
+@media (min-width: 640px) { .sayap-grid { grid-template-columns: repeat(4, 1fr); } }
+.sy { position: relative; display: block; margin: 0; }
+.sy input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; z-index: 1; }
+.sy input:disabled { cursor: not-allowed; }
+.sy__box { display: grid; align-content: start; gap: 4px; height: 100%; padding: 12px 10px; border: 1px solid var(--border); border-radius: 14px; background: var(--bg-elev-2);
+  transition: border-color var(--transition), background var(--transition), transform var(--transition), opacity var(--transition); }
+.sy__ikon { font-size: 1.6rem; line-height: 1; }
+.sy__nama { font-weight: 700; color: var(--white); }
+.sy__desc { font-size: .72rem; color: var(--text-muted); line-height: 1.25; }
+.sy__buff { margin: 4px 0 0; padding: 0; list-style: none; display: grid; gap: 2px; font-size: .72rem; color: var(--gold); font-weight: 600; }
+.sy__buff li::before { content: "\2022  "; }
+.sy__syarat { margin-top: 4px; font-size: .68rem; color: var(--text-dim); }
+.sy__syarat:empty { display: none; }
+.sy input:checked + .sy__box { border-color: var(--gold); background: rgba(242,183,5,.12); transform: translateY(-2px); }
+.sy input:focus-visible + .sy__box { outline: 3px solid var(--gold); outline-offset: 2px; }
+.sy input:disabled + .sy__box { opacity: .45; }
+.sy__saran { display: none; margin-top: 4px; font-size: .68rem; font-weight: 700; color: var(--gold); }
+.sy.is-saran .sy__saran { display: block; }
+.poster__chip--rakan { cursor: default; opacity: .8; border-style: dashed !important; pointer-events: none; }   /* v13.15: Friends of BN (NPC) */
+.gab__rakan-t { margin-top: 10px !important; }
+.lompat-banner { border: 2px solid #B3122B; border-radius: 12px; padding: 10px 14px; margin-bottom: 14px; background: rgba(179, 18, 43, .08); }   /* v13.51 */
+/* v14.98: kelas ganti gaya sebaris index.html */
+.logo-muat { object-fit: contain; }
+.logo-putih { object-fit: contain; background: #fff; }
+.nota-kecil { margin: 4px 0 0; font-size: .78rem; }
+.nota-redup { margin-top: 6px; color: var(--text-muted); }
+.teks-kecil { font-size: .78rem; }
+.blok-2 { display: block; margin: 2px 0; }
+.noscript { margin: 0; padding: 16px; background: #C8102E; color: #fff; font: 600 1rem/1.4 system-ui, sans-serif; text-align: center; }
+/* v14.99: gaya sebaris borang pendaftaran dipindah ke kelas */
+.label-blok { display: block; font-weight: 600; margin-bottom: 6px; }
+.jarak-kanan { margin-right: 16px; }
+.field--penuh { grid-column: 1 / -1; }
+.nota-cawangan { margin: 12px 0 0; font-size: .78rem; color: var(--text-muted); }
+
+/* ---------- v15.00: susun atur skrin daftar (mockup v15.00 C, D, E) ---------- */
+.form-grid--nama { align-items: start; }                                        /* E: Jantina sebaris dengan Keturunan */
+.howto-lipat > summary { list-style: none; }
+.howto-lipat > summary::-webkit-details-marker { display: none; }
+.howto-lipat__tajuk { cursor: pointer; display: flex; align-items: center; gap: 8px; padding: 12px 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--bg-elev-1); font-weight: 700; color: var(--white); }
+.howto-lipat__tajuk::before { content: "\25B8"; transition: transform .2s; }
+.howto-lipat[open] > .howto-lipat__tajuk { margin-bottom: var(--space-3); }
+.howto-lipat[open] > .howto-lipat__tajuk::before { transform: rotate(90deg); }
+.avatar-ket { display: none; margin: var(--space-2) 0 0; font-size: .8rem; color: var(--text-muted); }
+.pratonton-bar { display: none; }
+@media (min-width: 601px) { .howto-lipat > summary { display: none; } }
+@media (max-width: 600px) {
+  .hero--reg .hero__art { display: none; }                                      /* C: ilustrasi disorok pada telefon */
+  .hero--reg { padding-bottom: calc(var(--space-5) + 30px); }
+  .avatar-grid { grid-template-columns: repeat(3, 1fr); gap: var(--space-2); }
+  .av__box { padding: 8px 4px; }
+  .av__box svg { width: 56px; height: 56px; }
+  .av__desc { display: none; }
+  .avatar-ket { display: block; }
+  /* sayap terkunci jadi cip kecil satu baris */
+  .sayap-grid { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .sy { flex: 1 1 calc(50% - 8px); }
+  .sy:has(input:disabled) { flex: 0 0 auto; }
+  .sy:has(input:disabled) .sy__box { display: flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 999px; border-style: dashed; transform: none; }
+  .sy:has(input:disabled) .sy__box > :not(.sy__nama) { display: none; }
+  .sy:has(input:disabled) .sy__nama { font-size: .78rem; }
+  .sy:has(input:disabled) .sy__nama::before { content: "\1F512\00A0"; }
+}
+@media (max-width: 899.98px) {
+  .kad-permulaan { display: none; }                                             /* D: diganti bar pratonton */
+  body:not(.menu-aktif) .pratonton-bar { display: flex; position: fixed; z-index: 40; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); align-items: center; gap: 10px;
+    padding: 6px 12px 6px 6px; border: 2px solid var(--border); border-radius: 14px; background: var(--bg-elev-1); box-shadow: 0 6px 18px rgba(0,0,0,.35); font-size: .8rem; line-height: 1.3; }
+  body:not(.menu-aktif):has(.pratonton-bar) .app-footer { padding-bottom: 84px; }
+  .pratonton-bar__av svg { display: block; width: 36px; height: 36px; }
+  .pratonton-bar__teks { min-width: 0; display: flex; flex-direction: column; }
+  .pratonton-bar__baris { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pratonton-bar b { color: var(--white); }
+  .pratonton-bar small { color: var(--text-muted); }
+}
+/* v15.02 (baris 83): kotak dana bersih dalam penyata pendapatan */
+.pn-kotak { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 8px 0; padding: 10px 12px; border: 2px solid #1E7F4F; border-radius: 12px; background: rgba(46,204,113,.12); }
+.pn-kotak b { display: block; color: var(--white); font-size: .9rem; }
+.pn-kotak small { display: block; color: var(--text-muted); font-size: .74rem; }
+.pn-kotak strong { font-size: 1.25rem; color: #1E7F4F; white-space: nowrap; }
+.pn-kotak.is-rugi { border-color: #C8102E; background: rgba(232,52,79,.12); }
+.pn-kotak.is-rugi strong { color: #C8102E; }
+html[data-skema="gelap"] .pn-kotak strong { color: #4ADE80; } html[data-skema="gelap"] .pn-kotak.is-rugi strong { color: #FF6B81; }
+.pn-dana { margin: 0 0 8px; padding: 6px 10px; border: 2px dashed var(--border); border-radius: 10px; font-size: .82rem; }
+.pn-dana b { color: var(--white); }
+
+
+/* v15.22: mini game Rundingan Kerusi */
+.rd-npc { background: var(--surface-2, #f3f3f3); border-radius: 10px; padding: 8px 10px; font-size: .88rem; margin: 4px 0 8px; }
+.rd-bar { position: relative; height: 12px; border: 2px solid var(--ink, #222); border-radius: 8px; overflow: hidden; background: #eee; margin: 2px 0 6px; }
+.rd-bar i { display: block; height: 100%; background: #2e9e5b; transition: width .3s; }
+.rd-bar .rd-sas { position: absolute; top: -2px; bottom: -2px; border-left: 3px dashed #c00; }
+.rd-hati { color: #c00; letter-spacing: 2px; }
+.rd-nilai { float: right; font-weight: 600; font-size: .78rem; opacity: .75; }
+.badge-office .bo-teks { display: inline; white-space: normal; }   /* v15.23: teks lencana berbilang span */
+/* v16.09: kerusi menteri dan 222 Ahli Parlimen (js/wakil-ui.js) */
+.wk { margin-top: 10px; scroll-margin-top: 70px; }
+.wk-seg { flex-wrap: wrap; } .wk-seg .tn-seg__b { min-height: 44px; flex: 1 1 auto; }
+.wk-b { display: grid; grid-template-columns: 32px 1fr; gap: 9px; padding: 10px 4px; border-top: 1.5px dashed var(--border); } .wk-b:first-child { border-top: 0; } .wk-b > i { font-style: normal; font-size: 1.35rem; text-align: center; } .wk-b > div { min-width: 0; }
+.wk-b.is-anda { background: #FFF1A8; color: #111; border-radius: 10px; } .wk-b.is-anda .wk-p, .wk-b.is-anda small, .wk-b.is-anda .wk-ke { color: #333; }
+.wk-p { display: block; font-size: .8rem; font-weight: 700; color: var(--text-muted); } .wk-nm { margin-right: 4px; } .wk-sn { display: block; font-size: .84rem; margin-top: 2px; }
+.wk-ke { display: flex; gap: 6px; width: 100%; min-height: 44px; align-items: center; text-align: left; font: inherit; font-size: .86rem; line-height: 1.35; color: inherit; background: none; border: 0; padding: 2px 0; cursor: pointer; } .wk-ke b { text-decoration: underline; text-underline-offset: 3px; }
+.wk-t { margin-top: 5px; padding-left: 10px; border-left: 3px solid var(--border-soft); font-size: .9rem; }
+.wk svg { display: block; width: 100%; margin-top: 8px; } .wk svg.wk-sem { max-height: 460px; } .wk svg.wk-bor { max-height: 270px; } .wk path { stroke: #7d818b; stroke-width: .6; vector-effect: non-scaling-stroke; stroke-linejoin: round; cursor: pointer; } .wk path.is-mn { stroke: #111; stroke-width: 1.5; } .wk path.is-ini { stroke: #111; stroke-width: 3.5; } html[data-skema="gelap"] .wk path.is-ini { stroke: #FFE45C; }
+.wk-kt { background: #15151B; color: #fff; border-radius: 12px; padding: 11px 13px; min-height: 104px; } .wk .wk-kt, .wk .wk-kt * { color: #fff !important; opacity: 1; } .wk .wk-kt p { margin: 2px 0 0; }
+.wk-lg { display: flex; flex-wrap: wrap; gap: 5px 14px; font-size: .84rem; font-weight: 700; margin-top: 10px; } .wk-lg i, .wk-l i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; border: 1.5px solid #111; margin-right: 5px; }
+.wk-cr { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .wk-cr input { grid-column: 1 / -1; } .wk-cr input, .wk-cr select { font: inherit; min-height: 44px; min-width: 0; width: 100%; padding: 5px 11px; border: 2.5px solid var(--border); border-radius: 11px; background: var(--bg-elev-1); color: var(--text); }
+.wk .wk-l { list-style: none; margin: 4px 0 10px; padding: 0; } .wk-l li { border-top: 1.5px dashed var(--border); } .wk-l li.is-anda { background: #FFF1A8; color: #111; border-radius: 8px; } .wk-l button { display: grid; grid-template-columns: 1fr auto; gap: 10px; width: 100%; padding: 8px 4px; text-align: left; font: inherit; font-size: .88rem; line-height: 1.4; color: inherit; background: none; border: 0; cursor: pointer; } .wk-l button > span:last-child { text-align: right; }
+.wk button:focus-visible, .wk input:focus-visible, .wk select:focus-visible { outline: 3px solid #2a4fc0; outline-offset: 2px; }
+.wk .jm-tag--rakan { background: #FFE29A; } .wk .jm-tag--borneo { background: #D3DEFF; }   /* sama dengan warna peta */
+/* v16.10: akhbar bulanan (js/berita-ui.js) */
+.br-baru { display: inline-block; background: #C8102E; color: #fff; font-size: .72rem; border-radius: 999px; padding: 1px 9px; vertical-align: middle; }
+.br-tz { display: grid; grid-template-columns: 104px 1fr; gap: 12px; align-items: center; width: 100%; text-align: left; font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0 0 10px; cursor: pointer; } .br-kc { display: block; height: 88px; border: 2.5px solid #111; border-radius: 8px; overflow: hidden; } .br-l { display: block; width: 100%; height: 100%; }
+.br-tz b { display: block; font: 400 1.25rem/1.15 Anton, Impact, sans-serif; text-transform: uppercase; overflow-wrap: anywhere; } .br-tz small { display: block; margin-top: 4px; font-size: .82rem; color: var(--text-muted); }
+.br { scroll-margin-top: 12px; } .br-seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0 12px; } .br-seg button { font: inherit; font-size: .84rem; line-height: 1.25; min-height: 48px; padding: 5px 6px; border: 2.5px solid #111; border-radius: 11px; background: #fff; color: #111; cursor: pointer; } .br-seg button b, .br-seg button span { display: block; color: inherit; } .br-seg button[aria-pressed="true"] { background: #111; color: #FFE45C; }
+.br-pp, .br-pp * { color: #111 !important; } .br-pp { background: #FBF7EC; border: 3px solid #111; box-shadow: 5px 5px 0 #111; padding: 14px 14px 12px; margin: 0 5px 14px 0; max-width: 560px; } .br-pp p, .br-pp h3, .br-pp h4, .br-pp ul { margin: 0; }
+.br-mh { text-align: center; border-bottom: 4px double #111; padding-bottom: 7px; } .br-mh b { display: block; font: 400 2.5rem/1.1 Anton, Impact, sans-serif; text-transform: uppercase; } .br-mh div { display: flex; justify-content: space-between; font-size: .78rem; font-weight: 700; margin-top: 4px; }
+.br-pp--warta .br-mh b { color: #0B3B8C !important; } .br-pp--lensa .br-mh { background: #15151B; margin: -14px -14px 0; padding: 12px 14px 9px; border: 0; text-align: left; } .br-pp--lensa .br-mh * { color: #fff !important; } .br-pp--lensa .br-mh b { color: #FFE45C !important; font-size: 2.1rem; }
+.br-pp .br-hd { font: 400 2rem/1.14 Anton, Impact, sans-serif; text-transform: uppercase; letter-spacing: 0; margin: 12px 0 9px; text-wrap: balance; overflow-wrap: anywhere; } .br-ft { position: relative; border: 2.5px solid #111; height: 206px; overflow: hidden; } .br-av { position: absolute; left: 50%; bottom: -24px; width: 182px; transform: translateX(-50%); } .br-av svg { display: block; width: 100%; height: auto; }
+.br-pp .br-cap { font-size: .8rem; margin: 5px 0 9px; } .br-ld { font-size: .97rem; line-height: 1.5; } .br-ld b { text-transform: uppercase; } .br-pp .br-pt { border-left: 5px solid #C8102E; padding: 2px 0 2px 11px; margin: 11px 0; font-weight: 700; }
+.br-kl { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; border-top: 3px solid #111; margin-top: 13px; padding-top: 10px; } .br-kl > div { min-width: 0; } .br-kl > div + div { border-left: 1.5px solid #111; padding-left: 14px; } .br-kl span { font-size: .78rem; font-weight: 800; color: #A60D25 !important; } .br-pp h4 { font: 400 1.12rem/1.2 Anton, Impact, sans-serif; letter-spacing: 0; text-transform: none; margin: 2px 0 4px; overflow-wrap: anywhere; } .br-kl p { font-size: .87rem; }
+.br-rk { border-top: 1.5px solid #111; margin-top: 11px; padding-top: 9px; } .br-pp .br-rk ul { list-style: none; padding: 0; } .br-rk li { font-size: .87rem; margin: 0 0 6px; padding: 0; }
+.br-bt { display: flex; gap: 9px; } .br-bt .btn { flex: 1; min-height: 44px; } .br .br-kt { font-size: 1rem; margin: 18px 0 6px; }
+.br-sr button { display: grid; grid-template-columns: 74px 1fr; gap: 2px 11px; width: 100%; min-height: 48px; text-align: left; font: inherit; color: inherit; background: none; border: 0; border-top: 1.5px dashed var(--border); padding: 9px 2px; cursor: pointer; } .br-sr span { grid-row: span 2; font-size: .82rem; font-weight: 700; color: var(--text-muted); } .br-sr b { font: 400 1.04rem/1.2 Anton, Impact, sans-serif; text-transform: uppercase; overflow-wrap: anywhere; } .br-sr small { font-size: .82rem; color: var(--text-muted); } .br-sr button[aria-current] b { text-decoration: underline; text-underline-offset: 3px; }
+.br button:focus-visible, .br-tz:focus-visible { outline: 3px solid #2a4fc0; outline-offset: 2px; }
+/* v16.11: tubuh parti sendiri (js/parti-sendiri-ui.js) */
+.pse { scroll-margin-top: 12px; } .pse h3 { font-size: .95rem; font-weight: 800; margin: 16px 0 6px; } .pse-logo { display: block; width: 100%; height: auto; }
+.pse-lg { display: flex; gap: 6px; margin-bottom: 14px; } .pse-lg span { flex: 1; text-align: center; font-size: .82rem; font-weight: 700; border-top: 6px solid var(--border-soft); padding-top: 4px; color: var(--text-muted); } .pse-lg .is-s { border-color: var(--border); } .pse-lg .is-a { border-color: #C8102E; color: var(--text); }
+.pse .pse-sy, .pse .pse-tl { list-style: none; margin: 0; padding: 0; } .pse-sy li { display: grid; grid-template-columns: 24px 1fr auto; gap: 6px; padding: 7px 0; border-top: 1.5px dashed var(--border-soft); } .pse-sy li:first-child { border-top: 0; }
+.pse-am, .pse-am * { color: #111; } .pse-am { background: #FFF1A8; border: 2.5px solid #111; border-radius: 11px; padding: 10px 12px; margin: 12px 0; font-size: .92rem; } .pse-am p { margin: 4px 0 0; }
+.pse-id { display: grid; grid-template-columns: 118px 1fr; gap: 14px; align-items: center; } .pse-id b { display: block; font-size: 1.45rem; line-height: 1.12; overflow-wrap: anywhere; } .pse-id p { margin: 3px 0 0; } .pse-id--k { grid-template-columns: 68px 1fr; }
+.pse-t { display: block; font-weight: 700; font-size: .9rem; margin-top: 12px; } .pse-t input, .pse-bk select { display: block; width: 100%; min-height: 46px; margin-top: 4px; padding: 6px 12px; font: inherit; font-weight: 500; border: 2.5px solid var(--border); border-radius: 11px; background: var(--bg-elev-1); color: var(--text); } .pse-er { color: var(--danger); font-weight: 700; font-size: .86rem; min-height: 1.4em; margin: 5px 0 0; }
+.pse-g { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; } .pse-g button { height: 60px; display: grid; place-items: center; background: #fff; border: 2.5px solid #111; border-radius: 11px; cursor: pointer; } .pse-g svg { width: 38px; height: 38px; } .pse-w { display: flex; flex-wrap: wrap; gap: 9px; } .pse-w button { width: 44px; height: 44px; border: 2.5px solid #111; border-radius: 50%; cursor: pointer; } .pse-g [aria-pressed="true"], .pse-w [aria-pressed="true"] { box-shadow: 0 0 0 3px var(--bg-elev-1), 0 0 0 6px #C8102E; }
+.pse-o { display: grid; grid-template-columns: 1fr auto; gap: 0 10px; width: 100%; min-height: 48px; margin-top: 8px; padding: 9px 12px; text-align: left; font: inherit; color: #111; background: #fff; border: 2.5px solid #111; border-radius: 11px; cursor: pointer; } .pse-o b, .pse-o em, .pse-o small { color: #111; } .pse-o b { font-weight: 800; } .pse-o em { font-style: normal; font-weight: 700; font-size: .85rem; text-align: right; } .pse-o small { grid-column: 1 / -1; font-size: .85rem; } .pse-o[aria-pressed="true"] { background: #FFF1A8; box-shadow: inset 0 0 0 2px #111; } .pse-o:disabled { background: #E9E9EC; border-color: #8a8a94; cursor: not-allowed; }
+.pse-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .pse-2 .pse-o { margin: 0; grid-template-columns: 1fr; align-content: start; } .pse-am .pse-2 { margin-top: 9px; } .pse-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; } .pse-3 .btn { min-height: 44px; }
+.pse-bw { display: flex; gap: 9px; margin-top: 16px; } .pse-bw .btn { min-height: 46px; } .pse-bw .btn:last-child { flex: 1; } .pse-r { display: flex; justify-content: space-between; gap: 10px; margin: 12px 0 0; } .pse-m { height: 16px; border: 2.5px solid var(--border); border-radius: 8px; overflow: hidden; background: #fff; margin: 5px 0; } .pse-m i { display: block; height: 100%; }
+.pse-tl li { display: flex; gap: 9px; align-items: center; padding: 5px 0; } .pse-tl i { font-style: normal; flex: none; width: 27px; height: 27px; border: 2.5px solid #111; border-radius: 50%; display: grid; place-items: center; font-size: .8rem; font-weight: 800; background: #fff; color: #111; } .pse-tl .is-s i { background: #1E8E4E; color: #fff; } .pse-tl .is-a i { background: #FFE45C; } .pse-tl .is-a span { font-weight: 800; }
+.pse-hp { display: grid; grid-template-columns: 74px 1fr; gap: 12px; align-items: center; padding: 12px; border: 2.5px solid #111; border-radius: 12px; } .pse .pse-hp h2, .pse .pse-hp p { color: #fff !important; margin: 0; } .pse .pse-hp h2 { font-size: 1.4rem; line-height: 1.12; overflow-wrap: anywhere; } .pse-hp .pse-logo { background: #fff; border-radius: 12px; padding: 5px; }
+.pse-st { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin: 12px 0; } .pse-st div { border: 2px solid var(--border); border-radius: 10px; padding: 7px 4px; text-align: center; font-size: .82rem; } .pse-st b { display: block; font-size: 1.2rem; line-height: 1.2; }
+.pse-bk { border: 2.5px solid var(--border); border-radius: 11px; padding: 9px 12px; margin-top: 8px; } .pse-bk b, .pse-bk small { display: block; } .pse-bk small { font-size: .85rem; } .pse-bk label + div { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: end; margin-top: 4px; } .pse-bk select { min-width: 0; } .pse-bk .btn { min-height: 46px; } .pse-lc { text-align: center; } .pse-lc .pse-logo { width: 130px; margin: 0 auto; }
+.pse button:focus-visible, .pse input:focus-visible, .pse select:focus-visible { outline: 3px solid #2a4fc0; outline-offset: 2px; }
+
+/* v16.12 Reputasi */
+.res-bar .stat--rep { display: block; text-align: left; font: inherit; color: inherit; cursor: pointer; --rp: #6D3BC4; } html[data-tema] .res-bar .stat--rep { border-left-color: #6D3BC4 !important; } html[data-tema][data-skema="gelap"] .res-bar .stat--rep { border-left-color: #BFA2FF !important; } .rep-v { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; } html .res-bar .stat--rep .stat__value, html .rp .rp-v b { color: #6D3BC4; } .rep-v small { font-size: .74rem; font-weight: 700; white-space: nowrap; }
+html[data-skema="gelap"] .res-bar .stat--rep .stat__value, html[data-skema="gelap"] .rp .rp-v b { color: #BFA2FF !important; } .res-bar .stat--rep:focus-visible { outline: 3px solid #2a4fc0; outline-offset: 2px; }
+.rp-v { display: flex; justify-content: space-between; align-items: baseline; } .rp-v b { font-size: 2rem; line-height: 1.1; } .rp-b { height: 15px; border: 2.5px solid var(--border); border-radius: 9px; overflow: hidden; margin: 4px 0 6px; } .rp-b i { display: block; height: 100%; background: #6D3BC4; } .rp h3 { margin: 14px 0 2px; font-size: .95rem; }
+.rp-r { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 7px 0; border-bottom: 1px dashed var(--border); } .rp-r > b { white-space: nowrap; } .rp-r small { display: block; font-size: .78rem; } .rp .rp-n { color: #0E6B37; } .rp .rp-t { color: #B00020; } html[data-skema="gelap"] .rp .rp-n { color: #5fd38d; } html[data-skema="gelap"] .rp .rp-t { color: #ff8a7a; }
+
+/* v16.13 Gabungan parti sendiri */
+.gs-r { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px dashed var(--border); } .gs-r b { white-space: nowrap; text-align: right; } .gs-r:last-child { border-bottom: 0; } .gs .gs-n { color: #0E6B37; } .gs .gs-t { color: #B00020; } html[data-skema="gelap"] .gs .gs-n { color: #5fd38d; } html[data-skema="gelap"] .gs .gs-t { color: #ff8a7a; }
+.gs-c { display: flex; flex-wrap: wrap; gap: 6px; } .gs-c span { border: 2px solid var(--border); border-radius: 99px; padding: 3px 11px; font-size: .86rem; font-weight: 700; } .gs-c .gs-k { border-style: dashed; font-weight: 500; }
+
+/* v16.14 Gabungan sendiri */
+.pse-hp svg.pse-logo { background: none; } .gs-b { display: flex; height: 34px; border: 2.5px solid var(--border); border-radius: 9px; overflow: hidden; margin: 10px 0 7px; } .gs-b i { font-style: normal; color: #fff; font-weight: 800; font-size: .86rem; display: grid; place-items: center; border-left: 2px solid #111; min-width: 22px; } .gs-b i:first-child { border-left: 0; }
+.gs-l { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: .84rem; font-weight: 700; margin-bottom: 10px; } .gs-l u { display: inline-block; width: 12px; height: 12px; border: 1.5px solid #111; border-radius: 3px; margin-right: 5px; }
+/* v16.15: BERSAMA (aplikasi Kancil) */
+.bsm-kump { display: grid; gap: 14px; margin-bottom: 14px; }
+.card.bsm { overflow: hidden; }
+.card.bsm:not(.bsm-isi) { padding: 0; }
+.card.bsm > .bsm-isi, .card.bsm.bsm-isi { padding: 14px 16px; }
+.bsm-kep { display: flex; gap: 12px; align-items: center; padding: 14px 16px; background: #14296b; color: #fff; }
+.bsm-kep b { display: block; font-size: 1.15rem; color: #fff; }
+.bsm-kep small { display: block; color: #e6ebff; font-size: .82rem; }
+.bsm-log { flex: none; width: 52px; height: 52px; border-radius: 10px; border: 2px solid #ffd43b; object-fit: cover; }
+.bsm-kv { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px dashed rgba(127,127,127,.45); }
+.bsm-kv b { text-align: right; font-variant-numeric: tabular-nums; }
+.bsm-naik { color: #0f7a3d; } .bsm-turun { color: #c0152f; }
+.bsm-bar { height: 12px; border: 2px solid currentColor; border-radius: 99px; overflow: hidden; margin: 8px 0; background: #fff; }
+.bsm-bar i { display: block; height: 100%; background: #14296b; } .bsm-bar.is-nilai i { background: #a84300; }
+.bsm-tg { display: block; width: 100%; text-align: left; margin-top: 10px; padding: 10px 12px; min-height: 48px; border: 2px solid var(--ink, #111); border-radius: 10px; background: #fff; color: #111; font: inherit; cursor: pointer; }
+.bsm-tg__a { display: flex; justify-content: space-between; gap: 10px; font-weight: 700; } .bsm-tg__a > span { flex: none; font-size: .85rem; }
+.bsm-tg small { color: #444; } .bsm-tg small.bsm-ral { display: block; color: #a01025; }
+.bsm-tg:disabled { background: #ececec; cursor: not-allowed; } .bsm-tg:not(:disabled):hover { background: #fff3b8; }
+.bsm-tangga { list-style: none; margin: 8px 0; padding: 0; }
+.bsm-tangga li { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px dashed rgba(127,127,127,.45); } .bsm-tangga li:last-child { border-bottom: 0; }
+.bsm-tangga li > div { flex: 1; min-width: 0; } .bsm-tangga b, .bsm-tangga small { display: block; }
+.bsm-no { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; border: 2px solid #777; font-weight: 800; font-size: .85rem; }
+.bsm-tangga .is-ok .bsm-no { background: #0f7a3d; border-color: #111; color: #fff; } .bsm-tangga .is-kini .bsm-no { background: #ffd43b; border-color: #111; color: #111; }
+.bsm-ps { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; } .bsm-ps .is-pilih { background: #14296b; color: #ffd43b; }
+.bsm-ok { border: 2px solid #111; border-radius: 10px; background: #fff0a8; color: #111; padding: 10px 12px; margin: 8px 0; } .bsm-ok b, .bsm-ok small { display: block; }
+/* v16.16: MUDA */
+.mud .bsm-kep { background: #1b1b1b; } .mud .bsm-bar i { background: #1b1b1b; } .mud .bsm-ps .is-pilih { background: #1b1b1b; color: #ffcf00; }
+.mud-pk { border-left: 4px solid #1b1b1b; padding: 4px 0 4px 12px; margin: 10px 0; } .mud-pk b, .mud-pk small { display: block; } .mud-pk.is-ok { border-color: #0f7a3d; } .mud-pk.is-ok b { color: #0f7a3d; }
+.mud-pk.is-ok b span { display: inline; }
+.mud-undi { display: grid; grid-template-columns: repeat(13, 1fr); gap: 5px; margin: 12px 0 4px; max-width: 420px; } .mud-undi i { aspect-ratio: 1; border: 2px solid #1b1b1b; border-radius: 50%; background: #fff; } .mud-undi .is-isi { background: #1b1b1b; }
+.bsm-tg.is-janji { background: #fff0a8; border-width: 3px; } .mud-undi-btn { width: 100%; margin-top: 12px; min-height: 48px; }
+/* v16.17: PEJUANG */
+.pjg .bsm-kep { background: #005a78; } .pjg .bsm-bar i { background: #005a78; } .pjg .bsm-log { border-color: #fff; background: #fff; }
+.pjg-kuota { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; } .pjg-cip { border: 2px solid #111; border-radius: 99px; padding: 5px 12px; font-weight: 700; background: #fff; color: #111; } .pjg-cip.is-belum { border-style: dashed; font-weight: 500; }
+
+/* ---------- v16.26: meja rundingan membentuk kerajaan (js/meja-ui.js) ---------- */
+.mj { position: fixed; inset: 0; z-index: 9000; overflow-y: auto; background: var(--bg, #FFE45C); padding: 14px 14px calc(20px + env(safe-area-inset-bottom)); }
+.mj-isi { max-width: 560px; margin: 0 auto; outline: 0; } .mj-kd { background: #fff; color: #111; border: 3px solid #111; border-radius: 14px; box-shadow: 4px 4px 0 #111; padding: 13px 14px; margin-bottom: 12px; }
+.mj-kd h2 { font-size: 1.15rem; margin: 0 0 2px; color: #111; } .mj-kd h3 { font-size: 1.02rem; margin: 10px 0 2px; color: #111; } .mj-kd h3:first-child { margin-top: 0; } .mj-kd p { font-size: .86rem; color: #444; margin: 0; } .mj-kd .mj-nt { margin-top: 10px; font-size: .8rem; }
+.mj-bar { position: relative; display: flex; height: 34px; border: 2.5px solid #111; border-radius: 9px; margin: 28px 0 8px; } .mj-bar span { display: grid; place-items: center; color: #fff; font-weight: 800; font-size: .8rem; min-width: 0; overflow: hidden; white-space: nowrap; } .mj-bar .is-luar { box-shadow: inset 0 0 0 40px rgba(255,255,255,.18); }
+.mj-bar u { position: absolute; top: -22px; height: 22px; border-left: 3px dashed #111; text-decoration: none; font-size: .75rem; font-weight: 800; padding-left: 4px; line-height: 15px; }
+.mj-gg { display: flex; justify-content: space-between; gap: 8px; font-weight: 700; font-size: .88rem; margin-top: 10px; } .mj-hari { display: flex; gap: 5px; margin-top: 8px; } .mj-hari i { flex: 1; height: 10px; border: 2px solid #111; border-radius: 5px; background: #fff; } .mj-hari .x { background: #111; } .mj-hari .n { background: #F2B705; }
+.mj-rk { display: grid; grid-template-columns: 44px 1fr auto; gap: 10px; align-items: center; width: 100%; text-align: left; font: inherit; color: #111; background: #fff; border: 2px solid #111; border-radius: 11px; padding: 9px 11px; margin-top: 8px; } button.mj-rk { cursor: pointer; } button.mj-rk:hover, button.mj-rk:focus-visible { background: #FFF3B0; box-shadow: 3px 3px 0 #111; } .mj-rk.is-ok { background: #EEFAF2; border-color: #159A50; } .mj-rk.is-off { opacity: .6; }
+.mj-lg { width: 44px; height: 44px; border: 2px solid #111; border-radius: 10px; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: .78rem; } .mj-lg--b { width: 56px; height: 56px; flex: none; border-color: #FFE45C; } .mj-rk__n b { font-size: .92rem; display: block; } .mj-rk__n small { display: block; font-size: .78rem; color: #444; } .mj-n { font-size: 1.35rem; }
+.mj-mt { position: relative; height: 10px; border: 1.5px solid #111; border-radius: 6px; background: #E4E2DA; overflow: hidden; margin-top: 5px; } .mj-mt--b { height: 15px; } .mj-mt i { position: absolute; inset: 0 auto 0 0; background: #F2B705; } .mj-mt.is-g i { background: #159A50; } .mj-mt u { position: absolute; top: 0; bottom: 0; border-left: 2px solid #111; }
+.mj-wk { display: flex; gap: 12px; align-items: center; background: #15151B; color: #fff; border-radius: 12px; border-bottom: 6px solid #C8102E; padding: 12px 14px; } .mj-wk small { color: #FFE45C; font-size: .75rem; font-weight: 700; } .mj-wk b { display: block; font-size: 1.05rem; } .mj-wk p { color: #fff; margin-top: 3px; } .mj-mk { width: 56px; height: 56px; flex: none; border-radius: 50%; border: 3px solid #FFE45C; background: #C8102E; display: grid; place-items: center; font-size: 1.7rem; }
+.mj-tw { display: flex; gap: 10px; align-items: center; width: 100%; text-align: left; font: inherit; color: #111; background: #fff; border: 2px solid #111; border-radius: 11px; padding: 9px 11px; margin-top: 7px; cursor: pointer; } .mj-tw.is-on { background: #FFF3B0; box-shadow: 3px 3px 0 #111; } .mj-tw:disabled { opacity: .5; cursor: not-allowed; } .mj-tw > span:first-child { font-size: 1.25rem; } .mj-tw__n { flex: 1; line-height: 1.3; } .mj-tw b { display: block; font-size: .9rem; } .mj-tw small { font-size: .78rem; color: #444; } .mj-tw em { font-style: normal; font-weight: 800; color: #0E7A3E; font-size: .92rem; text-align: right; }
+.mj-kv { display: flex; justify-content: space-between; gap: 12px; font-size: .88rem; padding: 6px 0; border-bottom: 1.5px dashed #BBB; } .mj-kv b { text-align: right; } .mj-kv .is-r { color: #C4161C; } .mj-kd .mj-big { font-size: 1.9rem; font-weight: 800; color: #111; line-height: 1.2; } .mj-big small { font-size: .95rem; font-weight: 600; } .mj-kk { display: grid; gap: 9px; margin-top: 12px; } .mj-kk .btn { width: 100%; padding: 11px; white-space: normal; }
+
+/* ---------- v16.27: siapa memerintah, carta kepimpinan (js/pemerintah-ui.js) ---------- */
+.pg-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 9px; } .pg-t { display: flex; gap: 11px; border: 2px solid var(--border); border-radius: 11px; padding: 10px 12px; } .pg-t.is-anda { background: #FFF3B0; color: #111; } .pg-i { font-size: 1.7rem; } .pg-t b { display: block; font-size: 1rem; line-height: 1.3; } .pg-t small { font-size: .78rem; }
+.pg-g { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin: 4px 0 2px; } .pg-c { border: 2px solid var(--border); border-radius: 7px; padding: 0 7px; font-weight: 800; font-size: .76rem; } .pg-k { font-size: .8rem; font-weight: 700; }
+.pg-det { border-top: 1.5px dashed var(--border); margin-top: 9px; padding-top: 6px; } .pg-det summary { min-height: 38px; display: flex; align-items: center; font-weight: 700; cursor: pointer; } .pg-det summary::after { content: '▾'; margin-left: auto; } .pg-det[open] summary::after { content: '▴'; } .kp2-kad .pc-c { min-height: 40px; min-width: 40px; font: inherit; font-size: .9rem; font-weight: 700; } .kp2 { border-top: 2px dashed var(--border); padding: 8px 0; } .kp2 summary { font-weight: 800; cursor: pointer; min-height: 44px; display: flex; align-items: center; } .kp2-l { margin: 8px 0 4px; font-weight: 700; font-size: .9rem; } .kp2 .pc-cip, .kp2-kad .pc-cip { display: flex; flex-wrap: wrap; gap: 6px; }
+.pg-sh { font-size: .92rem; margin: 10px 0 2px; }
+.pg-j { list-style: none; margin: 4px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0 16px; } .pg-j li { padding: 6px 0; border-top: 1.5px dashed var(--border); } .pg-j small { display: block; color: var(--text-muted); font-size: .78rem; } .pg-j b { font-size: .9rem; } .pg-s { margin: 4px 0; padding-left: 20px; font-size: .86rem; } .pg-s li { padding: 3px 0; }
+.pg-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 9px; margin: 8px 0 10px; } .pg-l { border: 2px solid var(--border); border-radius: 11px; padding: 8px 11px; } .pg-l h3 { margin: 0 0 3px; font-size: .95rem; } .pg-l > div { padding: 4px 0; border-top: 1.5px dashed var(--border); } .pg-l small { display: block; font-size: .76rem; color: var(--text-muted); } .pg-l b { font-size: .88rem; } .pg-l .is-anda { background: #FFF3B0; color: #111; margin: 0 -11px; padding: 4px 11px; }
+
+/* v16.41: borang Mula sebagai calon Bebas: medan parti disembunyikan */
+.mula-bebas #f-blok, .mula-bebas #h-parti, .mula-bebas #h-ahli, .mula-bebas .field:has(> #s-ahli), .mula-bebas fieldset:has(#sayap-grid) { display: none !important; }
 
 /* ==========================================================================
    Nusa Politik — responsive.css
@@ -1243,6 +1810,7 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
     align-items: start;
   }
   .dashboard-layout__side { position: sticky; top: calc(var(--header-h) + var(--space-4)); }
+  .dashboard-layout.is-peta { grid-template-columns: minmax(0, 1fr); }   /* v14.9: tab Peta lebar penuh */
 
   .stat-grid--wide { grid-template-columns: repeat(4, 1fr); }
 
@@ -1254,6 +1822,7 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
   .container { padding: var(--space-6) var(--space-5); }
   .grid--4 { grid-template-columns: repeat(4, 1fr); }
   .dashboard-layout { grid-template-columns: minmax(0, 1fr) 380px; }
+  .dashboard-layout.is-peta { grid-template-columns: minmax(0, 1fr); }
   .hero h1 { font-size: 3rem; }
 }
 
@@ -1282,10 +1851,11 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
   <link rel="stylesheet" href="css/rival.css">
 </head>
 <body>
-  <!-- v4.4: Menu utama bergaya kertas undi. Latar: assets/images/menara-dato-onn.jpg (jika ada), kemudian ilustrasi .svg -->
-  <section id="menu" class="menu" aria-labelledby="menu-tajuk" style="background-image:linear-gradient(180deg,rgba(8,9,18,.42) 0%,rgba(8,9,18,.62) 55%,rgba(8,9,18,.9) 100%),url(assets/images/menara-dato-onn.jpg),url(assets/images/menara-dato-onn.svg)">
+  <noscript><p class="noscript">Nusa Politik memerlukan JavaScript. Sila hidupkan JavaScript dalam pelayar anda untuk bermain. / Nusa Politik needs JavaScript. Please enable it in your browser to play.</p></noscript>
+  <!-- v4.4: Menu utama bergaya kertas undi. v14.99: latar ditetapkan oleh css/tema-index.css (corak titik) -->
+  <section id="menu" class="menu" aria-labelledby="menu-tajuk">
     <button type="button" class="btn btn--ghost btn--sm menu__tema" data-tema-btn title="Tukar rupa paparan">🎨</button>
-    <button type="button" class="btn btn--ghost btn--sm menu__bahasa lang-switch" data-lang-switch aria-pressed="false" aria-label="Tukar bahasa / Switch language" title="Bahasa / Language"><span data-lang="BM" class="is-on">BM</span><span class="lang-switch__sep" aria-hidden="true"> | </span><span data-lang="EN">EN</span></button>
+    <button type="button" class="btn btn--ghost btn--sm menu__bahasa lang-switch" data-lang-switch aria-pressed="false" title="Bahasa / Language"><span data-lang="BM" class="is-on">BM</span><span class="lang-switch__sep" aria-hidden="true"> | </span><span data-lang="EN">EN</span><span class="sr-only" data-i18n-skip> Tukar bahasa / Switch language</span></button>
     <div class="menu__bunting" aria-hidden="true" data-bunting></div>
     <div class="menu__dalam">
       <div class="poster" data-jenama-skip>
@@ -1294,45 +1864,45 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
         <!-- v13.6: parti disusun ikut gabungan; tekan gabungan untuk memaparkan partinya -->
         <div class="gab" role="group" aria-label="Pilih gabungan untuk permainan baharu">
           <button type="button" class="gab__btn" data-menu="gabungan" data-gab="BN" aria-expanded="false" aria-controls="gab-bn"><img src="assets/images/logo-bn.png" alt="" width="36" height="36"><span class="gab__teks"><b>BN</b><small>Barisan Nasional · 5 parti</small></span><span class="gab__panah" aria-hidden="true">▾</span></button>
-          <button type="button" class="gab__btn" data-menu="gabungan" data-gab="PH" aria-expanded="false" aria-controls="gab-ph"><img src="assets/images/logo-ph.jpg" alt="" width="36" height="36" style="object-fit:contain;background:#E10600"><span class="gab__teks"><b>PH</b><small>Pakatan Harapan · PKR · DAP · Amanah</small></span><span class="gab__panah" aria-hidden="true">▾</span></button>
-          <button type="button" class="gab__btn" data-menu="gabungan" data-gab="PN" aria-expanded="false" aria-controls="gab-pn"><img src="assets/images/logo-pn.svg" alt="" width="36" height="36" style="object-fit:contain;background:#003152"><span class="gab__teks"><b>PN</b><small>Perikatan Nasional · PAS</small></span><span class="gab__panah" aria-hidden="true">▾</span></button>
+          <button type="button" class="gab__btn" data-menu="gabungan" data-gab="PH" aria-expanded="false" aria-controls="gab-ph"><img class="logo-latar-ph" src="assets/images/logo-ph.jpg" alt="" width="36" height="36"><span class="gab__teks"><b>PH</b><small>Pakatan Harapan · PKR · DAP · Amanah</small></span><span class="gab__panah" aria-hidden="true">▾</span></button>
+          <button type="button" class="gab__btn" data-menu="gabungan" data-gab="PN" aria-expanded="false" aria-controls="gab-pn"><img class="logo-latar-pn" src="assets/images/logo-pn.svg" alt="" width="36" height="36"><span class="gab__teks"><b>PN</b><small>Perikatan Nasional · PAS · BERSATU · PEJUANG</small></span><span class="gab__panah" aria-hidden="true">▾</span></button>
           <button type="button" class="gab__btn" data-menu="gabungan" data-gab="GPS" aria-expanded="false" aria-controls="gab-gps"><img src="assets/images/logo-gps.png" alt="" width="36" height="36"><span class="gab__teks"><b>GPS</b><small>Gabungan Parti Sarawak · 4 parti</small></span><span class="gab__panah" aria-hidden="true">▾</span></button>
-          <button type="button" class="gab__btn" data-menu="gabungan" data-gab="GRS" aria-expanded="false" aria-controls="gab-grs"><img src="assets/images/logo-grs.png" alt="" width="36" height="36" style="object-fit:contain;background:#fff"><span class="gab__teks"><b>GRS</b><small>Gabungan Rakyat Sabah · 6 parti</small></span><span class="gab__panah" aria-hidden="true">▾</span></button>
-          <button type="button" class="gab__btn" data-menu="gabungan" data-gab="LAIN" aria-expanded="false" aria-controls="gab-lain"><img src="assets/images/logo-berjasa.png" alt="" width="36" height="36" style="object-fit:contain;background:#fff"><span class="gab__teks"><b>Lain-lain</b><small>Parti tanpa gabungan · BERJASA · Warisan</small></span><span class="gab__panah" aria-hidden="true">▾</span></button>
+          <button type="button" class="gab__btn" data-menu="gabungan" data-gab="GRS" aria-expanded="false" aria-controls="gab-grs"><img class="logo-putih" src="assets/images/logo-grs.png" alt="" width="36" height="36"><span class="gab__teks"><b>GRS</b><small>Gabungan Rakyat Sabah · 6 parti</small></span><span class="gab__panah" aria-hidden="true">▾</span></button>
+          <button type="button" class="gab__btn" data-menu="gabungan" data-gab="LAIN" aria-expanded="false" aria-controls="gab-lain"><img class="logo-putih" src="assets/images/logo-berjasa.png" alt="" width="36" height="36"><span class="gab__teks"><b>Lain-lain</b><small>Parti tanpa gabungan · BERJASA · Warisan · BERSAMA · MUDA · PSM</small></span><span class="gab__panah" aria-hidden="true">▾</span></button>
         </div>
         <div class="gab__panel" id="gab-bn" data-gab-panel="BN" hidden>
           <h4>Parti dalam Barisan Nasional · Semenanjung &amp; Sabah</h4>
-          <div class="poster__parti" role="group" aria-label="Parti Barisan Nasional"><button type="button" class="poster__chip" data-menu="parti" data-parti="UMNO"><img src="assets/images/logo.png" alt="" width="22" height="22">UMNO</button><button type="button" class="poster__chip" data-menu="parti" data-parti="MCA"><img src="assets/images/logo-mca.jpg" alt="" width="22" height="22">MCA</button><button type="button" class="poster__chip" data-menu="parti" data-parti="MIC"><img src="assets/images/logo-mic.png" alt="" width="22" height="22">MIC</button><button type="button" class="poster__chip" data-menu="parti" data-parti="PPP"><img src="assets/images/logo-ppp.jpg" alt="" width="22" height="22">PPP</button><button type="button" class="poster__chip" data-menu="parti" data-parti="PBRS"><img src="assets/images/logo-pbrs.jpg" alt="" width="22" height="22">PBRS</button></div>
+          <div class="poster__parti" role="group" aria-label="Parti Barisan Nasional"><button type="button" class="poster__chip" data-menu="parti" data-parti="UMNO"><img loading="lazy" src="assets/images/logo.png" alt="" width="22" height="22">UMNO</button><button type="button" class="poster__chip" data-menu="parti" data-parti="MCA"><img loading="lazy" src="assets/images/logo-mca.jpg" alt="" width="22" height="22">MCA</button><button type="button" class="poster__chip" data-menu="parti" data-parti="MIC"><img loading="lazy" src="assets/images/logo-mic.png" alt="" width="22" height="22">MIC</button><button type="button" class="poster__chip" data-menu="parti" data-parti="PPP"><img loading="lazy" src="assets/images/logo-ppp.jpg" alt="" width="22" height="22">PPP</button><button type="button" class="poster__chip" data-menu="parti" data-parti="PBRS"><img loading="lazy" src="assets/images/logo-pbrs.jpg" alt="" width="22" height="22">PBRS</button></div>
           <p class="gab__kaki">UMNO, MCA dan MIC mod penuh; PPP dan PBRS mod ringan.</p>
           <p class="gab__kaki gab__rakan-t"><b>Friends of BN</b> (rakan, bukan komponen):</p>
-          <div class="poster__parti gab__rakan" role="list" aria-label="Friends of BN"><span class="poster__chip poster__chip--rakan" role="listitem"><img src="assets/images/logo-kimma.png" alt="" width="22" height="22">KIMMA</span><span class="poster__chip poster__chip--rakan" role="listitem"><img src="assets/images/logo-mmsp.png" alt="" width="22" height="22">Makkal Sakti</span><span class="poster__chip poster__chip--rakan" role="listitem"><img src="assets/images/logo-ipf.png" alt="" width="22" height="22">IPF</span><span class="poster__chip poster__chip--rakan" role="listitem"><img src="assets/images/logo-miup.png" alt="" width="22" height="22">MIUP</span></div>
+          <div class="poster__parti gab__rakan" role="list" aria-label="Friends of BN"><span class="poster__chip poster__chip--rakan" role="listitem"><img loading="lazy" src="assets/images/logo-kimma.png" alt="" width="22" height="22">KIMMA</span><span class="poster__chip poster__chip--rakan" role="listitem"><img loading="lazy" src="assets/images/logo-mmsp.png" alt="" width="22" height="22">Makkal Sakti</span><span class="poster__chip poster__chip--rakan" role="listitem"><img loading="lazy" src="assets/images/logo-ipf.png" alt="" width="22" height="22">IPF</span><span class="poster__chip poster__chip--rakan" role="listitem"><img loading="lazy" src="assets/images/logo-miup.png" alt="" width="22" height="22">MIUP</span></div>
         </div>
         <div class="gab__panel" id="gab-gps" data-gab-panel="GPS" hidden>
           <h4>Parti dalam GPS · Sarawak</h4>
-          <div class="poster__parti" role="group" aria-label="Parti GPS"><button type="button" class="poster__chip" data-menu="parti" data-parti="PBB"><img src="assets/images/logo-pbb.png" alt="" width="22" height="22">PBB</button><button type="button" class="poster__chip" data-menu="parti" data-parti="PRS"><img src="assets/images/logo-prs.jpg" alt="" width="22" height="22">PRS</button><button type="button" class="poster__chip" data-menu="parti" data-parti="SUPP"><img src="assets/images/logo-supp.svg" alt="" width="22" height="22">SUPP</button><button type="button" class="poster__chip" data-menu="parti" data-parti="PDP"><img src="assets/images/logo-pdp.jpg" alt="" width="22" height="22">PDP</button></div>
+          <div class="poster__parti" role="group" aria-label="Parti GPS"><button type="button" class="poster__chip" data-menu="parti" data-parti="PBB"><img loading="lazy" src="assets/images/logo-pbb.png" alt="" width="22" height="22">PBB</button><button type="button" class="poster__chip" data-menu="parti" data-parti="PRS"><img loading="lazy" src="assets/images/logo-prs.jpg" alt="" width="22" height="22">PRS</button><button type="button" class="poster__chip" data-menu="parti" data-parti="SUPP"><img loading="lazy" src="assets/images/logo-supp.svg" alt="" width="22" height="22">SUPP</button><button type="button" class="poster__chip" data-menu="parti" data-parti="PDP"><img loading="lazy" src="assets/images/logo-pdp.jpg" alt="" width="22" height="22">PDP</button></div>
           <p class="gab__kaki">PBB mod penuh; PRS, SUPP dan PDP mod ringan.</p>
         </div>
         <div class="gab__panel" id="gab-pn" data-gab-panel="PN" hidden>
           <h4>Parti dalam Perikatan Nasional · Semenanjung &amp; Sabah</h4>
-          <div class="poster__parti" role="group" aria-label="Parti PN"><button type="button" class="poster__chip" data-menu="parti" data-parti="PAS"><img src="assets/images/logo-pas.svg" alt="" width="22" height="22" style="object-fit:cover">PAS</button><button type="button" class="poster__chip" data-menu="parti" data-parti="BERSATU"><img src="assets/images/logo-bersatu.png" alt="" width="22" height="22" style="object-fit:contain">BERSATU</button></div>
-          <p class="gab__kaki">PAS dan BERSATU mod penuh (Perlembagaan PAS Pindaan 2025; Perlembagaan BERSATU).</p>
+          <div class="poster__parti" role="group" aria-label="Parti PN"><button type="button" class="poster__chip" data-menu="parti" data-parti="PAS"><img loading="lazy" class="logo-isi" src="assets/images/logo-pas.svg" alt="" width="22" height="22">PAS</button><button type="button" class="poster__chip" data-menu="parti" data-parti="BERSATU"><img loading="lazy" class="logo-muat" src="assets/images/logo-bersatu.png" alt="" width="22" height="22">BERSATU</button><button type="button" class="poster__chip" data-menu="parti" data-parti="PEJUANG"><img loading="lazy" class="logo-muat" src="assets/images/logo-pejuang.png" alt="" width="22" height="22">PEJUANG</button></div>
+          <p class="gab__kaki">PAS dan BERSATU mod penuh (Perlembagaan PAS Pindaan 2025; Perlembagaan BERSATU). PEJUANG mod ringan (Semenanjung).</p>
           <p class="gab__kaki gab__rakan-t"><b>Rakan PN</b> (NPC):</p>
-          <div class="poster__parti gab__rakan" role="list" aria-label="Rakan PN"><span class="poster__chip poster__chip--rakan" role="listitem"><img src="assets/images/logo-gerakan.png" alt="" width="22" height="22" style="object-fit:contain">Gerakan</span><span class="poster__chip poster__chip--rakan" role="listitem"><img src="assets/images/logo-mipp.jpg" alt="" width="22" height="22" style="object-fit:contain">MIPP</span><span class="poster__chip poster__chip--rakan" role="listitem"><img src="assets/images/logo-wawasan.jpg" alt="" width="22" height="22" style="object-fit:contain">Wawasan</span></div>
+          <div class="poster__parti gab__rakan" role="list" aria-label="Rakan PN"><span class="poster__chip poster__chip--rakan" role="listitem"><img loading="lazy" class="logo-muat" src="assets/images/logo-gerakan.png" alt="" width="22" height="22">Gerakan</span><span class="poster__chip poster__chip--rakan" role="listitem"><img loading="lazy" class="logo-muat" src="assets/images/logo-mipp.jpg" alt="" width="22" height="22">MIPP</span><span class="poster__chip poster__chip--rakan" role="listitem"><img loading="lazy" class="logo-muat" src="assets/images/logo-wawasan.jpg" alt="" width="22" height="22">Wawasan</span></div>
         </div>
         <div class="gab__panel" id="gab-ph" data-gab-panel="PH" hidden>
           <h4>Parti dalam Pakatan Harapan · seluruh Malaysia</h4>
-          <div class="poster__parti" role="group" aria-label="Parti PH"><button type="button" class="poster__chip" data-menu="parti" data-parti="PKR"><img src="assets/images/logo-pkr.png" alt="" width="22" height="22" style="object-fit:cover">PKR</button><button type="button" class="poster__chip" data-menu="parti" data-parti="DAP"><img src="assets/images/logo-dap.svg" alt="" width="22" height="22" style="object-fit:contain;background:#fff">DAP</button><button type="button" class="poster__chip" data-menu="parti" data-parti="AMANAH"><img src="assets/images/logo-amanah.png" alt="" width="22" height="22" style="object-fit:contain">Amanah</button></div>
+          <div class="poster__parti" role="group" aria-label="Parti PH"><button type="button" class="poster__chip" data-menu="parti" data-parti="PKR"><img loading="lazy" class="logo-isi" src="assets/images/logo-pkr.png" alt="" width="22" height="22">PKR</button><button type="button" class="poster__chip" data-menu="parti" data-parti="DAP"><img loading="lazy" class="logo-putih" src="assets/images/logo-dap.svg" alt="" width="22" height="22">DAP</button><button type="button" class="poster__chip" data-menu="parti" data-parti="AMANAH"><img loading="lazy" class="logo-muat" src="assets/images/logo-amanah.png" alt="" width="22" height="22">Amanah</button></div>
           <p class="gab__kaki">PKR, DAP dan Amanah mod penuh (Perlembagaan PKR, pindaan hingga 11 Mac 2025; Perlembagaan DAP, seperti pada 22.10.2019; Perlembagaan Amanah 2022).</p>
         </div>
         <div class="gab__panel" id="gab-grs" data-gab-panel="GRS" hidden>
           <h4>Parti dalam GRS · Sabah &amp; Labuan</h4>
-          <div class="poster__parti" role="group" aria-label="Parti GRS"><button type="button" class="poster__chip" data-menu="parti" data-parti="GAGASAN"><img src="assets/images/logo-gagasan.png" alt="" width="22" height="22" style="object-fit:contain;background:#fff">Gagasan Rakyat</button><button type="button" class="poster__chip" data-menu="parti" data-parti="PBS"><img src="assets/images/logo-pbs.png" alt="" width="22" height="22" style="object-fit:contain;background:#fff">PBS</button><button type="button" class="poster__chip" data-menu="parti" data-parti="UPKO"><img src="assets/images/logo-upko.png" alt="" width="22" height="22" style="object-fit:contain;background:#fff">UPKO</button><button type="button" class="poster__chip" data-menu="parti" data-parti="LDP"><img src="assets/images/logo-ldp.png" alt="" width="22" height="22" style="object-fit:contain;background:#fff">LDP</button><button type="button" class="poster__chip" data-menu="parti" data-parti="PHRS"><img src="assets/images/logo-phrs.png" alt="" width="22" height="22" style="object-fit:contain;background:#fff">PHRS</button><button type="button" class="poster__chip" data-menu="parti" data-parti="PCS"><img src="assets/images/logo-pcs.png" alt="" width="22" height="22" style="object-fit:contain;background:#fff">PCS</button></div>
+          <div class="poster__parti" role="group" aria-label="Parti GRS"><button type="button" class="poster__chip" data-menu="parti" data-parti="GAGASAN"><img loading="lazy" class="logo-putih" src="assets/images/logo-gagasan.png" alt="" width="22" height="22">Gagasan Rakyat</button><button type="button" class="poster__chip" data-menu="parti" data-parti="PBS"><img loading="lazy" class="logo-putih" src="assets/images/logo-pbs.png" alt="" width="22" height="22">PBS</button><button type="button" class="poster__chip" data-menu="parti" data-parti="UPKO"><img loading="lazy" class="logo-putih" src="assets/images/logo-upko.png" alt="" width="22" height="22">UPKO</button><button type="button" class="poster__chip" data-menu="parti" data-parti="LDP"><img loading="lazy" class="logo-putih" src="assets/images/logo-ldp.png" alt="" width="22" height="22">LDP</button><button type="button" class="poster__chip" data-menu="parti" data-parti="PHRS"><img loading="lazy" class="logo-putih" src="assets/images/logo-phrs.png" alt="" width="22" height="22">PHRS</button><button type="button" class="poster__chip" data-menu="parti" data-parti="PCS"><img loading="lazy" class="logo-putih" src="assets/images/logo-pcs.png" alt="" width="22" height="22">PCS</button></div>
           <p class="gab__kaki">Semua parti GRS mod ringan; LDP, PHRS dan PCS parti kecil (kerusi melalui rundingan kuota GRS).</p>
         </div>
         <div class="gab__panel" id="gab-lain" data-gab-panel="LAIN" hidden>
           <h4>Parti tanpa gabungan</h4>
-          <div class="poster__parti" role="group" aria-label="Parti tanpa gabungan"><button type="button" class="poster__chip" data-menu="parti" data-parti="BERJASA"><img src="assets/images/logo-berjasa.png" alt="" width="22" height="22" style="object-fit:contain;background:#fff">BERJASA</button><button type="button" class="poster__chip" data-menu="parti" data-parti="WARISAN"><img src="assets/images/logo-warisan.png" alt="" width="22" height="22" style="object-fit:contain;background:#fff">Warisan</button></div>
-          <p class="gab__kaki">BERJASA (Semenanjung) dan Warisan (Sabah, Labuan dan Semenanjung) mod ringan.</p>
+          <div class="poster__parti" role="group" aria-label="Parti tanpa gabungan"><button type="button" class="poster__chip" data-menu="parti" data-parti="BERJASA"><img loading="lazy" class="logo-putih" src="assets/images/logo-berjasa.png" alt="" width="22" height="22">BERJASA</button><button type="button" class="poster__chip" data-menu="parti" data-parti="WARISAN"><img loading="lazy" class="logo-putih" src="assets/images/logo-warisan.png" alt="" width="22" height="22">Warisan</button><button type="button" class="poster__chip" data-menu="parti" data-parti="BERSAMA"><img loading="lazy" class="logo-muat" src="assets/images/logo-bersama.png" alt="" width="22" height="22">BERSAMA</button><button type="button" class="poster__chip" data-menu="parti" data-parti="MUDA"><img loading="lazy" class="logo-muat" src="assets/images/logo-muda.png" alt="" width="22" height="22">MUDA</button><button type="button" class="poster__chip" data-menu="parti" data-parti="PSM"><img loading="lazy" class="logo-muat" src="assets/images/logo-psm.png" alt="" width="22" height="22">PSM</button></div>
+          <p class="gab__kaki">BERJASA, BERSAMA, MUDA dan PSM (Semenanjung) serta Warisan (Sabah, Labuan dan Semenanjung) mod ringan.</p>
         </div>
         <p class="poster__nota" data-gab-nota>Pilih gabungan untuk melihat partinya.</p>
       </div>
@@ -1376,7 +1946,7 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
       <span>Nusa Politik</span>
     </a>
     <div class="header-actions">
-      <button type="button" class="btn btn--ghost btn--sm lang-switch" data-lang-switch id="btn-lang" aria-pressed="false" aria-label="Tukar bahasa / Switch language" title="Bahasa / Language"><span data-lang="BM" class="is-on">BM</span><span class="lang-switch__sep" aria-hidden="true"> | </span><span data-lang="EN">EN</span></button>
+      <button type="button" class="btn btn--ghost btn--sm lang-switch" data-lang-switch id="btn-lang" aria-pressed="false" title="Bahasa / Language"><span data-lang="BM" class="is-on">BM</span><span class="lang-switch__sep" aria-hidden="true"> | </span><span data-lang="EN">EN</span><span class="sr-only" data-i18n-skip> Tukar bahasa / Switch language</span></button>
       <button type="button" class="btn btn--ghost btn--sm" id="btn-tema" title="Tukar rupa paparan">🎨</button>
       <button type="button" class="btn btn--ghost btn--sm" id="btn-menu" hidden>&larr; Menu</button>
     </div>
@@ -1453,20 +2023,23 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
         <div class="hero__band" aria-hidden="true"></div>
       </section>
 
+      <details class="howto-lipat" id="howto-lipat"><summary class="howto-lipat__tajuk">Cara bermain (3 langkah)</summary>
       <ol class="howto" aria-label="Cara bermain">
         <li style="--c:#2ECC71">
           <span class="howto__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M21 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>
-          <div><h3>1. Bina pengaruh</h3><p>Bulan 1&ndash;3: turun ke akar umbi, kumpul IP dan sokongan ahli.</p></div>
+          <div><h2 class="howto__h">1. Bina pengaruh</h2><p><span class="howto__bln" data-jenama-skip data-takwim="akar">Bulan 1&ndash;3:</span> turun ke akar umbi, kumpul IP dan sokongan ahli.</p></div>
         </li>
         <li style="--c:#4DA3FF">
           <span class="howto__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m8 12 3 3 5-6"/></svg></span>
-          <div><h3>2. Bertanding</h3><p>Bulan 4&ndash;6: pemilihan Cawangan dan Bahagian, termasuk Sayap.</p></div>
+          <div><h2 class="howto__h">2. Bertanding</h2><p><span class="howto__bln" data-jenama-skip data-takwim="musim">Bulan 4&ndash;6:</span> pemilihan Cawangan dan Bahagian, termasuk Sayap.</p></div>
         </li>
         <li style="--c:#F2B705">
           <span class="howto__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span>
-          <div><h3>3. Menuju PAU</h3><p>Tahun pemilihan: rebut kerusi Pusat hingga Presiden, kemudian Perhimpunan Agung bulan 9.</p></div>
+          <div><h2 class="howto__h">3. Menuju PAU</h2><p>Tahun pemilihan: rebut kerusi Pusat hingga Presiden, kemudian Perhimpunan Agung (PAU) <span data-jenama-skip data-takwim="pau">bulan 9</span>.</p></div>
         </li>
       </ol>
+      </details>
+      <script>try { if (window.matchMedia('(min-width: 601px)').matches) { document.getElementById('howto-lipat').open = true; } } catch (e) { document.getElementById('howto-lipat').open = true; }</script>   <!-- v15.00: dilipat pada telefon sahaja -->
 
       <section id="resume" class="card card--gold" hidden aria-live="polite">
         <div class="card__header">
@@ -1494,6 +2067,18 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
           <fieldset class="form-section">
             <legend><svg class="legend-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Maklumat anda</legend>
             <div class="form-grid form-grid--nama">
+              <div class="field field--wide" id="f-laluan" role="radiogroup" aria-labelledby="l-laluan">
+                <span id="l-laluan" class="label-blok">Bagaimana anda mahu bermula?</span>
+                <div class="pill-group">
+                  <label class="pill"><input type="radio" name="laluan" value="parti" checked><span>🏛️ Sertai parti</span></label>
+                  <label class="pill"><input type="radio" name="laluan" value="bebas"><span>🧍 Calon Bebas</span></label>
+                </div>
+                <p class="field__hint nota-kecil" id="h-laluan" hidden>Laluan sukar: tiada parti, elaun parti atau jentera. Bina nama di kawasan sendiri, kemudian bertanding dengan deposit sendiri.</p>
+              </div>
+              <div class="field field--wide" id="f-wilayah" hidden>
+                <label for="s-wilayah">Wilayah</label>
+                <select class="select" id="s-wilayah"><option value="UMNO">Semenanjung, Sabah dan Labuan</option><option value="PBB">Sarawak</option></select>
+              </div>
               <div class="field field--wide" id="f-parti" data-jenama-skip>
                 <label for="s-parti">Parti</label>
                 <select class="select" id="s-parti" name="parti" aria-describedby="h-parti">
@@ -1502,8 +2087,9 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
                   <option value="MIC">MIC (Semenanjung, BN, mod penuh)</option>
                   <option value="PPP">PPP (Semenanjung, BN, mod ringan)</option>
                   <option value="PBRS">PBRS (Sabah, BN, mod ringan)</option>
-                  <option value="PAS">PAS (Semenanjung, PN, mod penuh)</option>
+                  <option value="PAS">PAS (seluruh Malaysia, PN, mod penuh)</option>
                   <option value="BERSATU">BERSATU (seluruh Malaysia kecuali Sarawak, PN, mod penuh)</option>
+                  <option value="PEJUANG">PEJUANG (Semenanjung, PN, mod ringan)</option>
                   <option value="PKR">PKR (seluruh Malaysia, PH, mod penuh)</option>
                   <option value="DAP">DAP (seluruh Malaysia, PH, mod penuh)</option>
                   <option value="PBB">PBB (Sarawak, GPS, mod penuh)</option>
@@ -1519,21 +2105,24 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
                   <option value="AMANAH">Amanah (seluruh Malaysia kecuali Sarawak, PH, mod penuh)</option>
                   <option value="WARISAN">Warisan (Sabah, Labuan &amp; Semenanjung, tanpa gabungan, mod ringan)</option>
                   <option value="BERJASA">BERJASA (Semenanjung, tanpa gabungan, mod ringan)</option>
+                  <option value="BERSAMA">BERSAMA (Semenanjung, tanpa gabungan, mod ringan)</option>
+                  <option value="MUDA">MUDA (Semenanjung, tanpa gabungan, mod ringan)</option>
+                  <option value="PSM">PSM (Semenanjung, tanpa gabungan, mod ringan)</option>
                 </select>
-                <p class="field__hint" id="h-parti" style="margin:6px 0 0;font-size:.78rem;color:var(--text-muted)" hidden>Parti Sarawak: Bahagian = DUN, Cawangan = Daerah Mengundi. Bilangan ahli ialah anggaran permainan. Simulasi, bukan data rasmi parti.</p>
+                <p class="field__hint nota-kecil nota-redup" id="h-parti" hidden>Parti Sarawak: Bahagian = DUN, Cawangan = Daerah Mengundi. Bilangan ahli ialah anggaran permainan. Simulasi, bukan data rasmi parti.</p>
               </div>
               <div class="field field--wide" id="f-blok" role="radiogroup" aria-labelledby="l-blok" hidden>
-                <span id="l-blok" style="display:block;font-weight:600;margin-bottom:6px">Sayap dalaman PBB</span>
-                <label style="margin-right:16px"><input type="radio" name="blokPBB" value="bumiputera"> <span>Bumiputera</span> <span class="note" style="font-size:.78rem">(Melayu/Melanau)</span></label>
-                <label><input type="radio" name="blokPBB" value="pesaka"> <span>Pesaka</span> <span class="note" style="font-size:.78rem">(Dayak)</span></label>
-                <p class="field__hint" style="margin:6px 0 0;font-size:.78rem;color:var(--text-muted)">Jawatan Pusat dibahagi antara dua blok. Dicadangkan mengikut kawasan yang anda pilih; anda boleh menukarnya.</p>
+                <span id="l-blok" class="label-blok">Sayap dalaman PBB</span>
+                <label class="jarak-kanan"><input type="radio" name="blokPBB" value="bumiputera"> <span>Bumiputera</span> <span class="note teks-kecil">(Melayu/Melanau)</span></label>
+                <label><input type="radio" name="blokPBB" value="pesaka"> <span>Pesaka</span> <span class="note teks-kecil">(Dayak)</span></label>
+                <p class="field__hint nota-kecil nota-redup">Jawatan Pusat dibahagi antara dua blok. Dicadangkan mengikut kawasan yang anda pilih; anda boleh menukarnya.</p>
               </div>
               <div class="field field--wide" id="f-komPBS" role="radiogroup" aria-labelledby="l-komPBS" hidden>
-                <span id="l-komPBS" style="display:block;font-weight:600;margin-bottom:6px">Komuniti dalam PBS</span>
-                <label style="display:block;margin:2px 0"><input type="radio" name="komunitiPBS" value="bbi"> <span>Bumiputera Bukan Islam</span> <span class="note" style="font-size:.78rem">(Kadazandusun, Murut, Rungus)</span></label>
-                <label style="display:block;margin:2px 0"><input type="radio" name="komunitiPBS" value="bi"> <span>Bumiputera Islam</span> <span class="note" style="font-size:.78rem">(Bajau, Brunei, Suluk, dll.)</span></label>
-                <label style="display:block;margin:2px 0"><input type="radio" name="komunitiPBS" value="cina"> <span>Cina</span></label>
-                <p class="field__hint" style="margin:6px 0 0;font-size:.78rem;color:var(--text-muted)">Timbalan Presiden, Naib Presiden dan Majlis Tertinggi PBS dibahagi ikut komuniti. Dicadangkan mengikut kawasan yang anda pilih; anda boleh menukarnya.</p>
+                <span id="l-komPBS" class="label-blok">Komuniti dalam PBS</span>
+                <label class="blok-2"><input type="radio" name="komunitiPBS" value="bbi"> <span>Bumiputera Bukan Islam</span> <span class="note teks-kecil">(Kadazandusun, Murut, Rungus)</span></label>
+                <label class="blok-2"><input type="radio" name="komunitiPBS" value="bi"> <span>Bumiputera Islam</span> <span class="note teks-kecil">(Bajau, Brunei, Suluk, dll.)</span></label>
+                <label class="blok-2"><input type="radio" name="komunitiPBS" value="cina"> <span>Cina</span></label>
+                <p class="field__hint nota-kecil nota-redup">Timbalan Presiden, Naib Presiden dan Majlis Tertinggi PBS dibahagi ikut komuniti. Dicadangkan mengikut kawasan yang anda pilih; anda boleh menukarnya.</p>
               </div>
               <div class="field field--wide">
                 <label for="f-nama">Nama penuh</label>
@@ -1549,9 +2138,17 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
                 <p class="field__error" id="e-jantina" role="alert"></p>
               </div>
               <div class="field">
+                <label for="s-keturunan">Keturunan</label>
+                <select class="select" id="s-keturunan" name="keturunan" aria-describedby="h-keturunan">
+                  <option value="rakyat" selected>Rakyat biasa</option>
+                  <option value="kerabat">👑 Kerabat Diraja (jauh) · negeri cawangan anda</option>
+                </select>
+                <p class="note nota-kecil" id="h-keturunan">Kerabat Diraja: watak Melayu di 9 negeri beraja sahaja. Gelaran ikut negeri: Tengku (Kelantan, Terengganu, Pahang, Selangor), Tunku (Kedah, Johor, Negeri Sembilan), Raja (Perak), Syed / Sharifah (Perlis).</p>
+              </div>
+              <div class="field">
                 <label for="f-umur">Umur</label>
                 <input class="input" id="f-umur" name="umur" type="number" inputmode="numeric" min="18" max="60" placeholder="18 hingga 60" aria-describedby="e-umur h-umur" required>
-                <p class="note" id="h-umur" style="margin:4px 0 0;font-size:.78rem">Umur bertambah 1 tahun setiap tahun permainan. Risiko kesihatan meningkat selepas 45 tahun, dan kerjaya tamat pada usia 100 tahun.</p>
+                <p class="note nota-kecil" id="h-umur">Umur bertambah 1 tahun setiap tahun permainan. Risiko kesihatan meningkat selepas 45 tahun, dan kerjaya tamat pada usia 100 tahun.</p>
                 <p class="field__error" id="e-umur" role="alert"></p>
               </div>
               <div class="field">
@@ -1563,7 +2160,16 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
                   <option value="sarjana">Sarjana</option>
                   <option value="phd">PhD</option>
                 </select>
-                <p class="note" id="h-pendidikan" style="margin:4px 0 0;font-size:.78rem">PhD memberi awalan "Dr.". Boleh sambung belajar secara separuh masa dalam permainan.</p>
+                <p class="note nota-kecil" id="h-pendidikan">PhD memberi awalan "Dr.". Boleh sambung belajar secara separuh masa dalam permainan.</p>
+              </div>
+              <div class="field">
+                <label for="s-modal">Dana permulaan</label>
+                <select class="select" id="s-modal" name="modalMula" aria-describedby="h-modal">
+                  <option value="sederhana" selected>Sederhana · RM 1,000</option>
+                  <option value="selesa">Selesa · RM 10,000</option>
+                  <option value="berada">Berada · RM 50,000</option>
+                </select>
+                <p class="note nota-kecil" id="h-modal">Selesa: sokongan Akar Umbi -4. Berada: sokongan Akar Umbi -8.</p>
               </div>
               <div class="field" id="f-pas-bidang" hidden>
                 <label for="s-bidang">Bidang pengajian</label>
@@ -1571,15 +2177,15 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
                   <option value="umum" selected>Umum</option>
                   <option value="islam">Pengajian Islam</option>
                 </select>
-                <p class="note" style="margin:4px 0 0;font-size:.78rem">PAS: lulusan Pengajian Islam (Diploma ke atas) boleh menyertai Dewan Ulamak (Fasal 56).</p>
+                <p class="note nota-kecil">PAS: lulusan Pengajian Islam (Diploma ke atas) boleh menyertai Dewan Ulamak (Fasal 56).</p>
               </div>
               <div class="field" id="f-pas-jenis" hidden>
                 <label for="s-jenis-ahli">Jenis keahlian PAS</label>
                 <select class="select" id="s-jenis-ahli" name="keahlianJenis">
                   <option value="ahli" selected>Ahli PAS</option>
-                  <option value="bersekutu">Ahli Bersekutu (bukan Islam)</option>
+                  <option value="bersekutu">Ahli Bersekutu (bukan Islam) · DHPP</option>
                 </select>
-                <p class="note" style="margin:4px 0 0;font-size:.78rem">Ahli Bersekutu hanya boleh memegang jawatan dalam Dewan Himpunan Pendukung (Fasal 11(2), 16(2), 60).</p>
+                <p class="note nota-kecil">Ahli Bersekutu menyertai Dewan Himpunan Pendukung PAS (DHPP) dan hanya boleh memegang jawatan dalam DHPP (Fasal 10, 11(2), 16(2), 60).</p>
               </div>
               <div class="field" id="f-bersatu-jenis" hidden>
                 <label for="s-jenis-ahli-bersatu">Jenis keahlian BERSATU</label>
@@ -1587,9 +2193,9 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
                   <option value="ahli" selected>Ahli Biasa (Pribumi)</option>
                   <option value="bersekutu">Ahli Bersekutu (bukan Pribumi)</option>
                 </select>
-                <p class="note" style="margin:4px 0 0;font-size:.78rem">Hanya Ahli Biasa boleh mengundi dan bertanding jawatan parti (Perlembagaan BERSATU, Fasal 7.5).</p>
+                <p class="note nota-kecil">Hanya Ahli Biasa boleh mengundi dan bertanding jawatan parti (Perlembagaan BERSATU, Fasal 7.5).</p>
               </div>
-              <div class="field" style="grid-column:1/-1">
+              <div class="field field--penuh">
                 <label for="s-ahli" id="l-ahli">Menjadi ahli UMNO sejak</label>
                 <select class="select" id="s-ahli" name="tahunAhli" aria-describedby="h-ahli">
                   <option value="0" selected>Ahli baharu (2026)</option>
@@ -1599,7 +2205,7 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
                   <option value="5">5 tahun lalu</option>
                   <option value="10">10 tahun lalu atau lebih</option>
                 </select>
-                <p class="field__hint" id="h-ahli" data-jenama-skip style="margin:6px 0 0;font-size:.78rem;color:var(--text-muted)">Calon AJK Bahagian perlu ahli sekurang-kurangnya <b>3 tahun</b> (Fasal 15.5). Ahli baharu layak bertanding di Bahagian pada 2029. Tempoh dihadkan mengikut umur anda.</p>
+                <p class="field__hint nota-kecil nota-redup" id="h-ahli" data-jenama-skip>Calon AJK Bahagian perlu ahli sekurang-kurangnya <b>3 tahun</b> (Fasal 15.5). Ahli baharu layak bertanding di Bahagian pada 2029. Tempoh dihadkan mengikut umur anda.</p>
               </div>
             </div>
           </fieldset>
@@ -1607,6 +2213,7 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
           <fieldset class="form-section">
             <legend><svg class="legend-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l3 6 6 .9-4.5 4.4 1 6.2L12 16.5 6.5 19.5l1-6.2L3 8.9 9 8Z"/></svg>Watak anda</legend>
             <div class="avatar-grid" id="avatar-grid" role="radiogroup" aria-label="Pilih avatar watak"></div>
+            <p class="avatar-ket" id="avatar-ket"></p>   <!-- v15.00: keterangan avatar dipilih (telefon) -->
             <p class="avatar-hint" id="avatar-hint">Avatar dicadangkan mengikut jantina dan umur anda. Anda boleh menukarnya.</p>
             <p class="field__error" id="e-avatar" role="alert"></p>
           </fieldset>
@@ -1667,7 +2274,7 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
                 <p class="field__error" id="e-cawangan" role="alert"></p>
               </div>
             </div>
-              <p class="field__hint" id="h-cawangan" style="margin:12px 0 0;font-size:.78rem;color:var(--text-muted)"><b>Nota:</b> senarai &ldquo;cawangan&rdquo; ini diambil daripada data <b>Daerah Mengundi (DM) SPR</b>, bukan data cawangan rasmi mana-mana parti politik. Ia digunakan untuk simulasi sahaja.</p>
+              <p class="field__hint nota-cawangan" id="h-cawangan"><b>Nota:</b> senarai &ldquo;cawangan&rdquo; ini diambil daripada data <b>Daerah Mengundi (DM) SPR</b>, bukan data cawangan rasmi mana-mana parti politik. Ia digunakan untuk simulasi sahaja.</p>
 
             <div class="stats-panel info" id="info" hidden aria-live="polite">
               <h3 class="stats-panel__title">Cawangan dipilih</h3>
@@ -1691,7 +2298,7 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
         </form>
 
         <aside class="dashboard-layout__side stack" aria-label="Keadaan permulaan">
-          <section class="stats-panel">
+          <section class="stats-panel kad-permulaan">
             <h2 class="stats-panel__title">Permulaan anda</h2>
             <div class="preview-avatar" id="preview-avatar" aria-live="polite"></div>
             <p><span class="badge-office badge-office--ahli" id="m-jawatan">Ahli Biasa</span></p>
@@ -1704,18 +2311,14 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
           </section>
           <section class="stats-panel">
             <h2 class="stats-panel__title">Takwim setahun</h2>
-            <div class="mini-takwim" aria-hidden="true">
-              <i style="--c:#2ECC71">1</i><i style="--c:#2ECC71">2</i><i style="--c:#2ECC71">3</i>
-              <i style="--c:#4DA3FF">4</i><i style="--c:#4DA3FF">5</i><i style="--c:#4DA3FF">6</i>
-              <i style="--c:#F2B705">7</i><i style="--c:#E8344F">8</i>
-              <i style="--c:#A78BFA">9</i><i style="--c:#A78BFA">10</i><i style="--c:#A78BFA">11</i><i style="--c:#A78BFA">12</i>
-            </div>
-            <ul class="mini-legend">
-              <li style="--c:#2ECC71"><b></b><span>B1&ndash;3</span>Akar umbi &amp; bina pengaruh</li>
-              <li style="--c:#4DA3FF"><b></b><span>B4&ndash;6</span>Mesyuarat &amp; pemilihan Cawangan</li>
-              <li style="--c:#F2B705"><b></b><span>B7</span>Mesyuarat &amp; pemilihan Bahagian</li>
-              <li style="--c:#E8344F"><b></b><span>B8</span>Perhimpunan Agung (PAU) &amp; Pusat</li>
-              <li style="--c:#A78BFA"><b></b><span>B9&ndash;12</span>Pasca-PAU &amp; khidmat masyarakat</li>
+            <div class="mini-takwim" id="mini-takwim" aria-hidden="true"><i style="--c:#2ECC71">1</i><i style="--c:#2ECC71">2</i><i style="--c:#2ECC71">3</i><i style="--c:#4DA3FF">4</i><i style="--c:#4DA3FF">5</i><i style="--c:#F2B705">6</i><i style="--c:#9AA0AE">7</i><i style="--c:#9AA0AE">8</i><i style="--c:#E8344F">9</i><i style="--c:#A78BFA">10</i><i style="--c:#A78BFA">11</i><i style="--c:#A78BFA">12</i></div>
+            <ul class="mini-legend" id="mini-legend">
+              <li style="--c:#2ECC71"><b></b><span data-jenama-skip data-i18n-skip>B1&ndash;3</span>Akar umbi &amp; bina pengaruh</li>
+              <li style="--c:#4DA3FF"><b></b><span data-jenama-skip data-i18n-skip>B4&ndash;5</span>Mesyuarat &amp; pemilihan Cawangan</li>
+              <li style="--c:#F2B705"><b></b><span data-jenama-skip data-i18n-skip>B6</span>Mesyuarat &amp; pemilihan Bahagian</li>
+              <li style="--c:#9AA0AE"><b></b><span data-jenama-skip data-i18n-skip>B7&ndash;8</span>Antara musim</li>
+              <li style="--c:#E8344F"><b></b><span data-jenama-skip data-i18n-skip>B9</span>Perhimpunan Agung (PAU) &amp; Pusat</li>
+              <li style="--c:#A78BFA"><b></b><span data-jenama-skip data-i18n-skip>B10&ndash;12</span>Pasca-PAU &amp; khidmat masyarakat</li>
             </ul>
           </section>
           <section class="stats-panel">
@@ -1729,6 +2332,11 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
             </ul>
           </section>
         </aside>
+        <!-- v15.00: pratonton watak melekat di bawah skrin (telefon & tablet; ganti kad Permulaan anda) -->
+        <div class="pratonton-bar" id="pratonton-bar" aria-hidden="true">
+          <span class="pratonton-bar__av" id="pb-av"></span>
+          <span class="pratonton-bar__teks"><span class="pratonton-bar__baris"><b id="pb-nama">Nama anda</b> · <span id="pb-parti" data-jenama-skip data-i18n-skip>UMNO</span> · <span id="pb-jawatan">Ahli Biasa</span></span><small>IP <span id="pb-ip">10</span> · <span id="pb-myr">RM 1,000</span> · AP <span id="pb-ap">5</span></small></span>
+        </div>
       </div>
     </div>
   </main>
@@ -1755,27 +2363,16 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
   <script src="js/translations.js"></script>
   <script src="js/parti.js"></script>
   <script src="js/translations-parti.js"></script>
-  <script src="js/i18n.js"></script>
+  <script src="js/i18n.js" data-en="js/translations-baharu.js,js/translations-ui.js"></script>   <!-- v14.97: kamus EN tambahan (Keturunan, PSM, kerjaya ...) dimuat hanya apabila EN digunakan -->
   <script src="js/infra.js"></script>
   <script src="js/slot.js"></script>
   <script src="js/latihan.js"></script>
   <script>try { if (window.MyPolitikLatihan) { window.MyPolitikLatihan.pulihJikaPerlu(); } } catch (e) {}</script>
   <script src="js/avatar.js"></script>
-  <script src="js/mca-data.js"></script>
-  <script src="js/mic-data.js"></script>
-  <script src="js/ppp-data.js"></script>
-  <script src="js/berjasa-data.js"></script>
-  <script src="js/grs-data.js"></script>
   <script src="js/struktur.js"></script>
-  <script src="js/warisan-data.js"></script>
-  <script src="js/amanah-data.js"></script>
-  <script src="js/bersatu-data.js"></script>
-  <script src="js/pbrs-data.js"></script>
-  <script src="js/pas-data.js"></script>
-  <script src="js/pkr-data.js"></script>
-  <script src="js/ph-sarawak.js"></script>
-  <script src="js/dap-data.js"></script>
   <script src="js/lompat.js"></script>
+  <script src="js/pejabat-khidmat.js"></script>
+  <script src="js/kerabat.js"></script>
   <script src="js/app.js"></script>
   <script src="js/perlembagaan.js"></script>
   <script src="js/slotpanel.js"></script>
@@ -1790,16 +2387,22 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
       function mark() {
         var u = parseInt(v('f-umur'), 10);
         var ok1 = v('f-nama').trim().length > 1 && !!f.querySelector('input[name=jantina]:checked') && u >= 18 && u <= 60;
-        var ok2 = !!f.querySelector('#avatar-grid input:checked');
-        var ok3 = !!v('s-cawangan');
-        [ok1, ok2, ok3].forEach(function (ok, i) { st.children[i].classList.toggle('is-done', ok); });
+        var ok2 = !!f.querySelector('input[name=jantina]:checked') && !!f.querySelector('#avatar-grid input:checked');   // v14.99: avatar dicadangkan automatik; langkah Watak siap selepas jantina dipilih
+        var ok3 = !!v('s-cawangan'), semasa = [ok1, ok2, ok3].indexOf(false);
+        [ok1, ok2, ok3].forEach(function (ok, i) {
+          var li = st.children[i]; li.classList.toggle('is-done', ok);
+          if (i === semasa) { li.setAttribute('aria-current', 'step'); } else { li.removeAttribute('aria-current'); }
+          var sr = li.querySelector('.sr-only'); if (!sr) { sr = document.createElement('span'); sr.className = 'sr-only'; li.appendChild(sr); }
+          var tk = ok ? 'Selesai' : ''; if (sr.textContent !== tk) { sr.textContent = tk; }   // v14.99: status langkah untuk pembaca skrin
+        });
       }
       f.addEventListener('input', mark); f.addEventListener('change', mark);
-      setInterval(mark, 800); mark();
+      document.addEventListener('click', function () { setTimeout(mark, 0); });   // v14.97: pilihan avatar / cawangan melalui butang; ganti setInterval 800 ms
+      mark();
     })();
   </script>
   <!-- Statistik lawatan tanpa kuki (GoatCounter) -->
-  <script data-goatcounter="https://dasuki29.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script data-goatcounter="https://dasuki29.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   <script>
     /* Acara tanpa data peribadi. Selamat jika GoatCounter disekat atau belum dimuatkan. */
     (function () {

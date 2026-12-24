@@ -37,7 +37,7 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   const BOCOR = async (sel) => pg.evaluate(([src, s]) => { const re = new RegExp(src, 'i'), out = []; document.querySelectorAll(s).forEach((k) => { const w = document.createTreeWalker(k, 4); let n; while ((n = w.nextNode())) { const t = n.textContent.trim(); if (t && re.test(t)) { out.push(t); } } }); return out; }, [BM.source, sel]);
   await pg.evaluate(() => { const p = MyPolitikSave.loadPlayer(), k = MyPolitikKabinet.getKabinet(p); Object.assign(k, { hasGovernmentRole: true, roleLevel: 'MENTERI_PENUH', portfolioName: 'Menteri Kewangan', lobi: null, acara: null });
     MyPolitikSave.applyEffects({}, { kiraTindakan: false, patch: { kabinet: k, tahun: 2027, bulan: 9, ap: 10 } }); NusaUI.render(); });
-  await pg.click('[data-tab="tindakan"]').catch(() => {}); await pg.waitForTimeout(400);
+  await pg.click('[data-tab="tindakan"]:visible').catch(() => {}); await pg.waitForTimeout(400);
   semak(await pg.$('[data-pru="exco-tab"][data-id="mof"]') !== null, 'tab Pejabat MOF');
   await pg.click('[data-pru="exco-tab"][data-id="mof"]'); await pg.waitForTimeout(400);
   const t1 = await pg.textContent('#panel-tindakan').catch(() => pg.evaluate(() => document.body.innerText));
@@ -51,7 +51,7 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   semak(await pg.evaluate(() => MyPolitikSave.loadPlayer().mof.dasar.sst === '10'), 'SST 10%');
   semak(await pg.$$eval('[data-mof="dasar"]:not([disabled])', (l) => l.length) === 0, 'dasar dikunci selepas satu perubahan');
   await pg.evaluate(() => MyPolitikI18n.setLanguage('EN')); await pg.waitForTimeout(700);
-  await pg.click('[data-tab="tindakan"]').catch(() => {}); await pg.waitForTimeout(400);
+  await pg.click('[data-tab="tindakan"]:visible').catch(() => {}); await pg.waitForTimeout(400);
   const b1 = await BOCOR('.mof-stat, .mof-bj, .mof-tuil, .mof-h, .exco-tab'); semak(b1.length === 0, 'EN: BM bocor di Pejabat MOF:\n    ' + b1.slice(0, 10).join('\n    '));
   const b2 = await pg.evaluate(([src]) => { const re = new RegExp(src, 'i'), out = []; const s = document.querySelector('.mof-stat').closest('section'); s.querySelectorAll('p.note').forEach((n) => { const w = document.createTreeWalker(n, 4); let x; while ((x = w.nextNode())) { const t = x.textContent.trim(); if (t && re.test(t)) { out.push(t); } } }); return out; }, [BM.source]);
   semak(b2.length === 0, 'EN: BM bocor di nota MOF:\n    ' + b2.slice(0, 10).join('\n    '));

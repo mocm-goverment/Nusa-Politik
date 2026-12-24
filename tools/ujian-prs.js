@@ -40,8 +40,8 @@ const PARTI = ['SUPP', 'PDP', 'PSB'].indexOf(process.env.PARTI) >= 0 ? process.e
   for (let i = 0; i < 4; i++) { const b = await pg.$('#modal.is-open button'); if (!b) { break; } await b.click(); await pg.waitForTimeout(400); }
   await pg.evaluate(() => { try { MyPolitikTutorial.skip(); } catch (e) { /* abaikan */ } }); await pg.waitForTimeout(400);
   await pg.evaluate(() => { try { NusaUI.subProfil('parti', true); } catch (e) { /* v14.20: sub-tab Profil */ } });
-  for (const t of ['tindakan', 'profil', 'pemilihan', 'mesyuarat']) { await pg.click('[data-tab="' + t + '"]'); await pg.waitForTimeout(400); }
-  await pg.click('[data-tab="profil"]'); await pg.waitForTimeout(400);
+  for (const t of ['tindakan', 'profil', 'pemilihan', 'mesyuarat']) { await pg.click('[data-tab="' + t + '"]:visible'); await pg.waitForTimeout(400); }
+  await pg.click('[data-tab="profil"]:visible'); await pg.waitForTimeout(400);
   const pf = await pg.textContent('#panel-profil');
   semak(/Kerusi DUN Anda/.test(pf), 'kad Kerusi DUN Anda (PRS)');
   if (PARTI === 'PSB') { semak(/Naratif Pembangkang/.test(pf) && !/Pengaruh dalam GPS|Kuota kerusi/.test(pf), 'PSB: kad Naratif Pembangkang, tiada kuota GPS'); }
@@ -59,7 +59,7 @@ const PARTI = ['SUPP', 'PDP', 'PSB'].indexOf(process.env.PARTI) >= 0 ? process.e
   semak(!/Pengaruh|kuota|rundingan|Lobi Majlis|ialah parti rakan|Tiada Premier|di luar kuota|dalam kuota|Naratif/i.test(en + ' ' + tst), 'EN: tiada teks BM bocor pada kad PRS (' + ((en + ' ' + tst).match(/.{15}(Pengaruh|kuota|rundingan|Lobi Majlis|ialah parti rakan|Tiada Premier|di luar|dalam kuota).{15}/i) || [''])[0] + ')');
   semak(!/\bPBB\b/.test(en), 'EN: tiada perkataan PBB pada tab Profil PRS');
   await pg.evaluate(() => MyPolitikI18n.setLanguage('MS')).catch(() => {}); await pg.waitForTimeout(400);
-  await pg.click('[data-tab="peta"]'); await pg.waitForTimeout(4000);
+  await pg.click('[data-tab="peta"]:visible'); await pg.waitForTimeout(4000);
   semak((await pg.$$eval('#peta-host svg path', (p) => p.length)) === 82, 'peta DUN Sarawak (82 kawasan)');
   semak(!/UMNO/.test(await pg.evaluate(() => document.body.innerText)), 'tiada perkataan UMNO tertinggal dalam dashboard PRS');
   semak(ralat.length === 0, 'ralat JavaScript: ' + ralat.slice(0, 3).join(' | '));

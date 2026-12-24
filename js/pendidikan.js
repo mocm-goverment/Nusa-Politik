@@ -327,7 +327,7 @@
   }
   function ringkasan(p) {
     var d = getPendidikan(p), t = cari(d.tahap), b = d.belajar ? cari(d.belajar.ke) : null;
-    return { tahap: t.kod, nama: t.nama, ikon: t.ikon, dr: d.tahap === 'phd', belajar: b ? { kod: b.kod, nama: b.nama, bulan: d.belajar.bulan, jumlah: b.bulan } : null,
+    return { tahap: t.kod, nama: t.nama, ikon: t.ikon, dr: d.tahap === 'phd', belajar: b ? { kod: b.kod, nama: b.nama, bulan: d.belajar.bulan, jumlah: d.belajar.jumlah || b.bulan } : null,
       seterusnya: seterusnya(p), status: statusSambung(p), kehormat: d.kehormat, bonusLobi: Math.round(bonusLobi(p) * 100),
       ijazah: d.ijazah.map(function (x) { var t0 = cari(x.tahap), b0 = cariB(x.bidang), i0 = x.kilang ? { nama: 'universiti meragukan', ikon: '⚠️' } : cariI(x.inst); return { tahap: t0.nama, ikon: t0.ikon, bidang: b0.nama, bidangIkon: b0.ikon, inst: i0.nama, kilang: !!x.kilang, topik: x.topik }; }),
       bahasa: d.bahasa, kursus: d.kursus, kepimpinan: !!d.kepimpinan, akademik: d.akademik, peristiwa: d.peristiwa ? PERISTIWA.filter(function (x) { return x.id === d.peristiwa.id; })[0] : null,

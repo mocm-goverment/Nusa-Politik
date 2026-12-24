@@ -36,7 +36,7 @@
     h += '<section class="card"><h2 class="card__title" style="margin:0 0 4px">💰 Harta &amp; Aset Peribadi</h2><p class="note">Simulasi: tidak mewakili peraturan cukai atau SPRM sebenar.</p>' +
       kv('Tunai', rm(r.tunai)) + kv('Nilai aset', rm(r.nilaiAset)) + (r.kewangan ? kv('Bank dan saham (bersih pinjaman)', rm(r.kewangan)) : '') + kv('Kekayaan bersih', rm(r.bersih)) +
       kv('Kadar cukai (kurungan)', Math.round(r.kadar * 100) + '%') + kv('Cukai terkumpul', rm(r.cukaiTerkumpul + r.tertunggak)) +
-      kv('Kesan pasif sebulan', (r.pasif.ip ? '+' + r.pasif.ip + ' IP' : '') + (r.pasif.ip && r.pasif.stress ? ', ' : '') + (r.pasif.stress ? 'Stress -' + r.pasif.stress : '') + (!r.pasif.ip && !r.pasif.stress ? 'tiada' : '')) +
+      kv('Kesan pasif sebulan', (r.pasif.ip ? '+' + NusaIP(r.pasif.ip) + ' IP' : '') + (r.pasif.ip && r.pasif.stress ? ', ' : '') + (r.pasif.stress ? 'Stress -' + r.pasif.stress : '') + (!r.pasif.ip && !r.pasif.stress ? 'tiada' : '')) +
       kv('Sewa hartanah sebulan', rm(r.pasif.sewa)) +
       kv('Kos penyelenggaraan sebulan', rm(r.pasif.kos)) +
       kv('Peluang krisis politik', r.pasif.imej ? Math.round((1 - r.pasif.imej) * 100) + '% daripada asas' : '100% asas') +

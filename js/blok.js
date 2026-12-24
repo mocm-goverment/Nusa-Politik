@@ -133,11 +133,11 @@
   /** Calon Ketua Bahagian tahun ini (tetap, berbenih) dengan tawaran maksimum masing-masing. */
   function senaraiCalon(p) {
     var d = D(), s = S(), m = meter(p) || { nilai: 40 }, C = CONFIG;
-    var rng = d.createRng(String(p.id || p.nama || 'nusa') + '|' + p.tahun + '|blok_calon'), out = [];
+    var rng = d.createRng(String(p.id || p.nama || 'nusa') + '|' + p.tahun + '|blok_calon'), out = [], elak = {};
     for (var i = 0; i < C.BIL_CALON; i++) {
       var lelaki = rng() < 0.8, kekuatan = clamp(Math.round(44 + rng() * 32), 40, 78);
       var maks = clamp(Math.round(1 + (80 - kekuatan) / 8 + (m.nilai - 50) / 50), C.MIN_MAKS_TAWARAN, C.MAKS_MATA);
-      out.push({ id: 'c' + (i + 1), nama: d.janaNama(rng, lelaki ? 'L' : 'P', 'bahagian'), kekuatan: kekuatan, gaya: GAYA[Math.floor(rng() * GAYA.length)], maksMata: maks });
+      out.push({ id: 'c' + (i + 1), nama: d.janaNama(rng, lelaki ? 'L' : 'P', 'bahagian', { elak: elak }), kekuatan: kekuatan, gaya: GAYA[Math.floor(rng() * GAYA.length)], maksMata: maks });
     }
     return out;
   }

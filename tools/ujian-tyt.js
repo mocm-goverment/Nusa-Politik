@@ -21,6 +21,8 @@ const srv = http.createServer((q, r) => { const u = decodeURIComponent(q.url.spl
     if (EN) { const t = await k.innerText(); if (RE.test(t)) { gagal.push(n + ': BM bocor (Profil): ' + t.slice(0, 300)); } }
     if (out) { await k.screenshot({ path: out + '/tyt-tawaran-' + n + '.png' }); }
     await pg.click('[data-tyt="terima"]'); await pg.waitForTimeout(700);
+    /* v16.06: istiadat Tun 3D dimainkan dahulu */
+    for (let i = 0; i < 40 && await pg.$('.g3'); i++) { await pg.keyboard.press('Escape'); await pg.waitForTimeout(400); }
     const tabOk = await pg.evaluate(() => !document.getElementById('tab-istana').hidden && !document.getElementById('panel-istana').hidden); if (!tabOk) { gagal.push(n + ': tab Istana tidak dibuka'); }
     await pg.click('[data-tyt="hadap:tegur"]'); await pg.waitForTimeout(300); await pg.click('[data-tyt="majlis"]'); await pg.waitForTimeout(300);
     for (let i = 0; i < 3; i++) { await pg.evaluate((i) => { const c = document.querySelectorAll('[data-tyt-calon]')[i]; if (c) { c.click(); } }, i); await pg.waitForTimeout(150); }

@@ -59,7 +59,7 @@
         h += '<h3 class="m2-h">⚠️ Usul tidak percaya terhadap Ketua Bahagian</h3><div class="loy__row"><div class="loy__label"><span>Tandatangan perwakilan (⅓ untuk Mesyuarat Agung Khas)</span><b>' + tp.tandatangan + ' / ' + tp.sasaran + '</b></div>' +
           '<div class="progress progress--sm"><div class="progress__bar" style="width:' + w + '%"></div></div></div><div class="roles">' +
           btn('tp', '✍️ Kumpul tandatangan (' + C.TIDAK_PERCAYA.ap + ' AP, RM ' + rm(C.TIDAK_PERCAYA.myr) + ')', tp.bulanIni ? 'Sudah mengumpul tandatangan bulan ini.' : null) + (tp.tandatangan >= tp.sasaran ? btn('egm', '⚖️ Mesyuarat Agung Khas', null, 'btn--gold') : '') + '</div>' +
-          '<p class="note">Berjaya: Reputasi +' + C.TIDAK_PERCAYA.ganjaran.rep + ', IP +' + C.TIDAK_PERCAYA.ganjaran.ip + '. Gagal: Reputasi ' + C.TIDAK_PERCAYA.gagal.rep + ', Kesetiaan AJK ' + C.TIDAK_PERCAYA.gagal.ajk + '.</p>';
+          '<p class="note">Berjaya: Reputasi +' + C.TIDAK_PERCAYA.ganjaran.rep + ', IP +' + NusaIP(C.TIDAK_PERCAYA.ganjaran.ip) + '. Gagal: Reputasi ' + C.TIDAK_PERCAYA.gagal.rep + ', Kesetiaan AJK ' + C.TIDAK_PERCAYA.gagal.ajk + '.</p>';
       }
       // I: minit
       h += '<h3 class="m2-h">📚 Minit &amp; rekod</h3><p class="note"><span>Pembawa usul: ' + r.statistik.lulus + ' lulus / ' + r.statistik.ditolak + ' ditolak.</span>' + (r.pakatan ? ' <span>🤝 Pakatan puak: anda mesti menyokong</span> "' + esc(r.pakatan.tajuk) + '".' : '') + '</p>';
@@ -111,6 +111,15 @@
     var p = S.loadPlayer(), H = C.HUJAH;
     var per = await md({ tajuk: '🎙️ Bahas interaktif', isi: '<p class="note">Pilih peranan dan pendirian.</p><ul class="acara__pil">' + opsi('pembawa:sokong', 'Bawa usul (2 AP)', '<span>Pembawa sentiasa menyokong</span>') + opsi('pembahas:sokong', 'Bahas: Sokong (1 AP)', '') + opsi('pembahas:bantah', 'Bahas: Bantah (1 AP)', '') + '</ul>', butang: [] });
     if (!per) { return null; }
+    var M3 = W.NusaMini3D, ps = per.split(':'), jenisM = lvl === 'pau' ? (ps[1] === 'sokong' ? 'pau' : '') : /^(bahagian|sayap_bahagian)$/.test(lvl) ? 'debat' : '';   // v16.31: mini game 3D
+    if (M3 && M3.guna() && jenisM && M2.bahasMini) {
+      var kos = W.MyPolitikMeeting.CONFIG.KOS_AP[ps[0]]; if ((Number(p.ap) || 0) < kos) { return { ok: false, ralat: 'AP tidak mencukupi (perlu ' + kos + ').' }; }
+      var cr = await md({ tajuk: '🎙️ Bahas interaktif', isi: '<p class="note">Pilih cara.</p><ul class="acara__pil">' + (jenisM === 'pau' ? opsi('mini', '🏟️ Pujuk blok perwakilan', '<span>Mini game 3D</span>') : opsi('mini', '⚔️ Perbahasan Usul', '<span>Mini game 3D</span>')) + opsi('biasa', '📝 Pilih dua hujah', '<span>Cara biasa</span>') + '</ul>', butang: [] }); if (!cr) { return null; }
+      if (cr === 'mini') {
+        var ag = ((p.mesyuarat || {})[lvl] || {}).agenda || [], us = ag.filter(function (z) { return z.id === id; })[0], v = jenisM === 'pau' ? await M3.pau(id, W.MyPolitikMeeting.jangkaSokongan(p, lvl, us, ps[0], ps[1])) : await M3.debat(id);
+        if (v === undefined) { return null; } var rm3 = M2.bahasMini(lvl, id, ps[0], ps[1], v); if (W.MyPolitikUndo) { W.MyPolitikUndo.rawak(); } return rm3;
+      }
+    }
     var hj = function (kecuali) { return '<ul class="acara__pil">' + Object.keys(H).filter(function (k) { return k !== kecuali; }).map(function (k) {
       return opsi(k, H[k].ikon + ' ' + esc(H[k].nama), { fakta: '<span>Stabil +4</span>', sentimen: '<span>+2 hingga +8</span>', serang: '<span>60%: +6, jika gagal −4</span>', kompromi: '<span>+1, blok penentang −3</span>' }[k]); }).join('') + '</ul>'; };
     var h1 = await md({ tajuk: '🎙️ Hujah pertama', isi: hj(null), butang: [] }); if (!h1) { return null; }

@@ -45,6 +45,7 @@
   /** v14.50: pencabar ikut jawatan tertinggi pemain (maks 2: peringkat utama + sayap). */
   function peringkatPemain(p) {
     var js = Array.isArray(p.jawatanList) ? p.jawatanList : [], ada = function (pr) { return js.some(function (j) { return j && j.peringkat === pr; }); };
+    if (p.parti === 'BERSAMA') { return ada('pusat') ? ['pusat'] : []; }   // v16.15: tiada jawatan cawangan / bahagian untuk dicabar
     var l = [ada('pusat') ? 'pusat' : ada('bahagian') ? 'bahagian' : 'cawangan'];
     if (p.sayap && p.sayap !== 'utama' && l[0] !== 'pusat') { l.push('sayap'); }
     return l;
@@ -54,7 +55,7 @@
   function janaNama(p, lv, siri) {
     var r = rngBenih(p, lv, siri), lelaki = lv === 'sayap' ? p.sayap === 'pemuda' : r() < 0.7;
     var DT = root.MyPolitikData;                   // v11.3: pencabar parti Sarawak boleh bernama Dayak (ikut komposisi DUN)
-    if (DT && DT.janaNama && p.parti && p.parti !== 'UMNO') { return DT.janaNama(r, lelaki ? 'L' : 'P', lv === 'bahagian' ? 'bahagian' : null); }      // v13.20: semua parti bukan UMNO ikut kaum majoriti parti
+    if (DT && DT.janaNama) { return DT.janaNama(r, lelaki ? 'L' : 'P', lv === 'bahagian' ? 'bahagian' : lv === 'pusat' ? 'dato' : null, { sayap: lv === 'sayap' ? p.sayap : null }); }   // v15.05: semua parti      // v13.20: semua parti bukan UMNO ikut kaum majoriti parti
     var a = (lelaki ? NAMA_L : NAMA_P)[Math.floor(r() * (lelaki ? NAMA_L.length : NAMA_P.length))], b = NAMA_2[Math.floor(r() * NAMA_2.length)];
     var G = G0();                                  // v8.24: gelaran NPC (Bahagian: sebahagian sahaja)
     return ((lv === 'bahagian' || lv === 'pusat') && G && G.awalanNPC ? G.awalanNPC(r, lv === 'pusat' ? 'dato' : 'bahagian', lelaki ? 'L' : 'P') : '') + a + ' ' + b;
@@ -175,7 +176,7 @@
     pen.tindak = idx(p); pen.kuasa = clamp(Math.round((pen.kuasa + t.kuasa) * 10) / 10, 10, 95);
     if (jenis === 'rangkul') {
       if (rng() < t.undur) { var lama = pen.nama, nb = baru(p, lv, (r.siri || 1) * 10 + idx(p) % 10); nb.kuasa = Math.max(10, cfg(p).mula - 10); nb.tindak = idx(p); r.senaraiPencabar[lv] = nb; mesej = lama + ' berundur dan kini menyokong anda. Pencabar baharu yang lebih lemah muncul: ' + nb.nama + '.'; }
-      else { mesej = 'Anda merangkul ' + pen.nama + '. Kuasa pencabar ' + t.kuasa + '.'; }
+      else { mesej = 'Anda merangkul ' + pen.nama + '. Kuasa pencabar ' + t.kuasa + '.'; var DTp = root.MyPolitikData, pg = DTp && DTp.panggilan ? DTp.panggilan(pen.nama, /\s(binti|a\/p)\s/.test(pen.nama) ? 'P' : 'L') : ''; if (pg) { mesej += ' Kini anda memanggilnya ' + pg + '.'; } }   // v15.05: nama panggilan mesra
     } else if (jenis === 'dedah') {
       var E = root.MyPolitikEtika || (typeof require === 'function' ? tryReq('./etika.js') : null);
       if (E && E.getEtika) { var e = E.getEtika(p); e.risiko = clamp((Number(e.risiko) || 0) + t.etika, 0, 100); e.modal = clamp((Number(e.modal) || 0) + t.modal, 0, 100); patch.etika = e; }
@@ -209,8 +210,9 @@
   }
   function htmlKad(p) {
     if (!p || !S()) { return ''; }
+    if (p.parti === 'BERSAMA' && !peringkatPemain(p).length) { return ''; }   // v16.15
     var r = p.rival && p.rival.senaraiPencabar ? p.rival : null, c = cfg(p);
-    var h = '<section class="card pp-rival" aria-label="Pencabar Utama"><h2 class="stats-panel__title">⚠️ Pencabar Utama <small>· Bulan ' + esc(p.bulan) + ' · ' + esc(c.label) + ' (dikunci)</small></h2>';
+    var h = '<section class="card pp-rival" aria-label="Pencabar Utama"><h2 class="stats-panel__title">⚠️ Pencabar Utama <small>· Bulan ' + esc(root.MyPolitikCalendar && root.MyPolitikCalendar.bulanTeks ? root.MyPolitikCalendar.bulanTeks(p.bulan) : p.bulan) + ' · ' + esc(c.label) + ' (dikunci)</small></h2>';
     if (!r) { return h + '<p class="note">Pencabar mula muncul apabila bulan bertukar. ' + esc(c.lalaiAI) + '.</p></section>'; }
     Object.keys(r.senaraiPencabar).forEach(function (lv) {
       var pen = r.senaraiPencabar[lv], a = peratusAnda(p, pen, lv), b = 100 - a, an = ancaman(pen, p, lv), kelas = an === 'TINGGI' ? 'b' : an === 'SEDERHANA' ? 'k' : 'o';

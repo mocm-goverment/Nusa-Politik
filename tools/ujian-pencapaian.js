@@ -20,7 +20,7 @@ for(let i=0;i<6;i++){const b=await pg.$('#modal.is-open button');if(!b)break;awa
 await pg.locator('#tab-profil').first().evaluate((e)=>e.click()).catch(()=>{});await pg.waitForTimeout(300);
 await pg.evaluate(()=>{try{NusaUI.subProfil('pencapaian',true);}catch(e){}const d=document.querySelector('details[data-lipat="pf-pencapaian"]');if(d){d.open=true;}});await pg.waitForTimeout(400);
 const sel='details[data-lipat="pf-pencapaian"]';
-semak(await pg.$$eval(sel+' .pc-kad',x=>x.length)===42,'42 kad');semak(await pg.$$eval(sel+' .pc-kat',x=>x.length)===6,'6 kategori');
+semak(await pg.$$eval(sel+' .pc-kad',x=>x.length)===48,'48 kad (v16.41: + 2 Bebas; v15.03: + 4 Veteran UMNO)');semak(await pg.$$eval(sel+' .pc-kat',x=>x.length)===6,'6 kategori');
 const buka=await pg.$$eval(sel+' .pc-kad.is-buka',x=>x.length);semak(buka>=2,'trofi dibuka: '+buka);
 const bmRe=/\b(yang|dan|untuk|dengan|anda|kepada|tidak|dalam|pada|atau|bulan|Pencapaian|Dibuka|dibuka|Kemajuan|Pingat|Gangsa|Perak|Emas|Menang|Dilantik|Pegang|kerusi|jawatan|Semua|Belum|Trofi|watak|penggal|peringkat)\b/;
 const bocor=async(s,nm)=>{if(process.env.BM)return;const out=await pg.evaluate(([src,s])=>{const re=new RegExp(src),o=[];const r=document.querySelector(s);if(!r)return['(tiada)'];const w=document.createTreeWalker(r,4);let n;while((n=w.nextNode())){if(n.parentElement.closest('[data-i18n-skip]'))continue;const t=n.textContent.trim();if(t&&re.test(t))o.push(t);}return o;},[bmRe.source,s]);semak(!out.length,nm+' BM bocor:\n    '+out.slice(0,15).join('\n    '));};

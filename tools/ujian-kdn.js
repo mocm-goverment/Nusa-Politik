@@ -37,7 +37,7 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   const BOCOR = async (sel) => pg.evaluate(([src, s]) => { const re = new RegExp(src, 'i'), out = []; document.querySelectorAll(s).forEach((k) => { const w = document.createTreeWalker(k, 4); let n; while ((n = w.nextNode())) { const t = n.textContent.trim(); if (t && re.test(t)) { out.push(t); } } }); return out; }, [BM.source, sel]);
   await pg.evaluate(() => { const p = MyPolitikSave.loadPlayer(), k = MyPolitikKabinet.getKabinet(p); Object.assign(k, { hasGovernmentRole: true, roleLevel: 'MENTERI_PENUH', portfolioName: 'Menteri Dalam Negeri', lobi: null, acara: null });
     MyPolitikSave.applyEffects({}, { kiraTindakan: false, patch: { kabinet: k, tahun: 2027, bulan: 4, ap: 10, kdn: Object.assign(MyPolitikKDN.getKDN({}), { ancaman: { jenis: 'pati', bulan: 2 } }) } }); NusaUI.render(); });
-  await pg.click('[data-tab="tindakan"]').catch(() => {}); await pg.waitForTimeout(400);
+  await pg.click('[data-tab="tindakan"]:visible').catch(() => {}); await pg.waitForTimeout(400);
   semak(await pg.$('[data-pru="exco-tab"][data-id="kdn"]') !== null, 'tab Pejabat KDN');
   await pg.click('[data-pru="exco-tab"][data-id="kdn"]'); await pg.waitForTimeout(400);
   const t1 = await pg.evaluate(() => document.body.innerText);
@@ -52,7 +52,7 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   await pg.click('[data-kdn="dasar"][data-d="permit"][data-id="longgar"]'); await pg.waitForTimeout(300);
   semak(await pg.evaluate(() => MyPolitikSave.loadPlayer().kdn.dasar.permit === 'longgar'), 'permit longgar');
   await pg.evaluate(() => { const p = MyPolitikSave.loadPlayer(); p.kdn.ancaman = { jenis: 'himpunan', bulan: 1 }; p.kdn.opsBulan = 0; MyPolitikSave.applyEffects({}, { kiraTindakan: false, patch: { kdn: p.kdn } }); MyPolitikI18n.setLanguage('EN'); });
-  await pg.waitForTimeout(700); await pg.click('[data-tab="tindakan"]').catch(() => {}); await pg.waitForTimeout(400);
+  await pg.waitForTimeout(700); await pg.click('[data-tab="tindakan"]:visible').catch(() => {}); await pg.waitForTimeout(400);
   const b1 = await pg.evaluate(([src]) => { const re = new RegExp(src + "|\\b(sebulan|juta|berlarutan)\\b", "i"), out = []; const s = document.querySelector(".kdn-m").closest('section'); const w = document.createTreeWalker(s, 4); let x; while ((x = w.nextNode())) { const t = x.textContent.trim(); if (t && re.test(t)) { out.push(t); } } return out; }, [BM.source]);
   semak(b1.length === 0, 'EN: BM bocor di Pejabat KDN:\n    ' + b1.slice(0, 12).join('\n    '));
   await SK(process.env.SKRIN2);

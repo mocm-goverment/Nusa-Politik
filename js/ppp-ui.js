@@ -40,7 +40,7 @@
       if (k.parlimen) { h += kv('Bahagian ' + esc(k.parlimen.n), 'Bumiputera ' + k.parlimen.m + '% · Cina ' + k.parlimen.c + '% · India ' + k.parlimen.i + '%'); }
       var seterus = M.tahunSeterusnya(p, p.tahun), kini = M.adalahTahunPemilihan(p, p.tahun);
       h += kv('Pemilihan parti', kini ? '🗳️ Tahun ini (' + p.tahun + ')' : 'Seterusnya ' + seterus + ' (setiap 5 tahun)');
-      var l = M.lantikanSemasa(p); if (l) { h += kv('Lantikan anda', esc(l.jawatan) + ' · IP +' + l.ip + ' sebulan'); }
+      var l = M.lantikanSemasa(p); if (l) { h += kv('Lantikan anda', esc(l.jawatan) + ' · IP +' + NusaIP(l.ip) + ' sebulan'); }
       // Tuntut Kerusi BN
       h += '<h3 class="ppp-h">Pengaruh dalam BN</h3><p class="note">PPP tiada kerusi tetap dalam BN. Bina Pengaruh supaya BN memberi PPP satu kerusi dalam PRU.</p>' +
         meter('Pengaruh dalam BN', pg, Math.round(pg) + ' / 100');

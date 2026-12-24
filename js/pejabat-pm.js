@@ -61,7 +61,7 @@
   };
 
   function adalahPM(p) { var P = PM(); return !!(p && P && P.isPrimeMinister(p)); }
-  function blokPN(p) { return /^(PAS|BERSATU|GERAKAN)$/.test(String(p && p.parti || '')); }
+  function blokPN(p) { var G = modul('MyPolitikGabunganSendiri', 'gabungan-sendiri.js'); return /^(PAS|BERSATU|GERAKAN)$/.test(String(p && (G ? G.wakilKod(p) : p.parti) || '')); }
   function kerajaanNegeri(p, n) {
     var P = PRU(), v = null;
     if (P && P.kerajaanSemasa && P.negeriADUN && String(P.negeriADUN(p)).toLowerCase() === n.toLowerCase() && P.pegang(p, 'ADUN')) { v = P.kerajaanSemasa(p, 'ADUN'); }

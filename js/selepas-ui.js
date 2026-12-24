@@ -70,6 +70,17 @@
     lapor({ ok: true, mesej: msg });
   }
 
+  /** v16.40 (baris 139): kad letak jawatan (tab Istana, Kedutaan, Dewan Negara dan Profil). */
+  var NAMA_LETAK = { duta: 'Letak jawatan Duta', tyt: 'Letak jawatan Yang di-Pertua Negeri', senat: 'Letak jawatan Senator', tunggu: 'Kembali ke politik' };
+  function kadLetak(p, jenis) {
+    try { var j = SL.bolehLetak(p); if (!j || (jenis && jenis !== j)) { return ''; }
+      return '<section class="card sl-letak"><h2 class="card__title" style="margin:0 0 4px">🚪 <span>' + NAMA_LETAK[j] + '</span></h2><p class="note">' + (j === 'senat' ? 'Kerusi Senat tamat. Jika anda Senator Menteri, jawatan itu turut tamat.' : 'Anda kembali ke politik sebagai ahli biasa dan boleh bertanding semula.') + '</p>' + (SL.LETAK[j] ? '<div class="kv"><span>Reputasi</span><b class="neg">−' + Math.abs(SL.LETAK[j]) + '</b></div>' : '') + btn('letak', j === 'tunggu' ? 'Kembali ke politik' : 'Letak jawatan', true) + '</section>';
+    } catch (e) { return ''; }
+  }
+  async function letakJawatan() {
+    var j = SL.bolehLetak(S.loadPlayer()); if (!j) { return; } var ya = await UI().modal({ tajuk: NAMA_LETAK[j] + '?', isi: '<p>' + (j === 'senat' ? 'Kerusi Senat anda tamat serta-merta.' : 'Anda kembali ke politik sebagai ahli biasa. Jawatan lama tidak dikembalikan.') + '</p>', butang: [{ label: 'Batal', nilai: false }, { label: 'Ya, teruskan', nilai: true, kelas: 'btn--danger' }] }); if (!ya) { return; }
+    var r = SL.letak(); lapor(r); if (r.ok && UI().gotoTab) { UI().gotoTab('profil'); }
+  }
   /** Kad tab Profil: menunggu TYT atau limbo (pilih semula). */
   function kad(p) {
     try {
@@ -109,10 +120,11 @@
     var b = ev.target && ev.target.closest ? ev.target.closest('[data-sl]') : null; if (!b || b.disabled) { return; }
     var a = b.getAttribute('data-sl');
     if (a === 'langkau') { langkau(); return; }
+    if (a === 'letak') { letakJawatan(); return; }
     if (a.indexOf('pilih:') === 0) { jalan(a.slice(6), SL.pilihan(S.loadPlayer())); return; }
     if (a.indexOf('t:') === 0) { lapor(D.tindak(a.slice(2))); return; }
     if (a.indexOf('krisis:') === 0) { lapor(D.krisis(a.slice(7))); return; }
     if (a.indexOf('lanjut:') === 0) { lapor(D.terimaLanjut(a.slice(7) === 'ya')); }
   });
-  W.MyPolitikSelepasUI = { bersara: bersara, kad: kad, panel: panel, langkau: langkau };
+  W.MyPolitikSelepasUI = { bersara: bersara, kad: function (p) { return kad(p) + (SL.bolehLetak(p) ? kadLetak(p) : ''); }, panel: function (p) { return panel(p) + kadLetak(p, 'duta'); }, kadLetak: kadLetak, langkau: langkau };
 })(window);

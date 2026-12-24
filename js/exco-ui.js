@@ -15,7 +15,7 @@
     function m(label, isi, ok) { return '<div class="ex-m"><span>' + label + '</span><b class="' + (ok === true ? 'ex-ok' : ok === false ? 'ex-no' : '') + '">' + isi + '</b></div>'; }
     return '<div class="ex-meter">' + m('Kecekapan purata', n.kecekapan + ' → <span>Tadbir Urus</span> ' + n.tadbir) +
       m('Kesetiaan purata', n.kesetiaan + ' → <span>Kestabilan</span> ' + (n.stabilBulanan > 0 ? '+' : '') + n.stabilBulanan + '/<span>bulan</span>') +
-      (n.adaRakan ? m('Rakan gabungan', n.rakan + ' / ' + EX.CONFIG.KUOTA_RAKAN + (n.penaltiRakan ? ' (−' + n.penaltiRakan + ')' : ' ✓'), !n.penaltiRakan) : '') +
+      (n.adaRakan ? m('Rakan gabungan', n.rakan + ' / ' + (n.kuotaRakan || EX.CONFIG.KUOTA_RAKAN) + (n.penaltiRakan ? ' (−' + n.penaltiRakan + ')' : ' ✓'), !n.penaltiRakan) : '') +
       m('EXCO wanita', n.wanita + ' / ' + EX.CONFIG.KUOTA_WANITA + (n.penaltiWanita ? ' (−' + n.penaltiWanita + ')' : ' ✓'), !n.penaltiWanita) + '</div>' +
       (n.pencabar ? '<p class="note">⚠️ <span>Pencabar dalam parti dilantik: kuasa pencabar -15%.</span></p>' : '') +
       (n.kananTertinggal ? '<p class="note">⚠️ <span>Ketua Bahagian kanan tidak dilantik: Sokongan Perwakilan</span> −' + (n.kananTertinggal * EX.CONFIG.KANAN_PENALTI) + '.</p>' : '') +

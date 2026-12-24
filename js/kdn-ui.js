@@ -39,7 +39,7 @@
     if (r.ancaman) {
       var a = r.ancaman;
       h += '<div class="banner banner--warn" role="alert"><strong>🚨 Ancaman semasa: ' + esc(a.nama) + '</strong>Ketenteraman awam ' + a.tenteram + ' sebulan sehingga ditangani · ' + a.bulan + ' bulan berlarutan</div>';
-      h += '<div class="exco-tx"><b>' + a.opsIkon + ' ' + esc(a.ops) + '</b><p>Kos ' + jt(a.kos) + ' · peluang berjaya ' + a.peluang + '% (ikut kesiapsiagaan). Berjaya: ancaman tamat, ketenteraman +' + C.OPS_TENTERAM + ', IP +' + C.OPS_IP + '. Gagal: separuh kesan, ancaman kekal.</p>' +
+      h += '<div class="exco-tx"><b>' + a.opsIkon + ' ' + esc(a.ops) + '</b><p>Kos ' + jt(a.kos) + ' · peluang berjaya ' + a.peluang + '% (ikut kesiapsiagaan). Berjaya: ancaman tamat, ketenteraman +' + C.OPS_TENTERAM + ', IP +' + NusaIP(C.OPS_IP) + '. Gagal: separuh kesan, ancaman kekal.</p>' +
         '<button type="button" class="btn btn--sm btn--primary" data-kdn="ops"' + (a.boleh ? '' : ' disabled title="' + esc(a.sebab) + '"') + '>Lancar operasi</button></div>';
     } else {
       h += '<p class="note">Tiada ancaman semasa. Peluang ancaman baharu bulan depan lebih tinggi jika kesiapsiagaan rendah.</p>';

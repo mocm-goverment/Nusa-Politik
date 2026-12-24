@@ -38,7 +38,7 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   await pg.evaluate(() => { const p = MyPolitikSave.loadPlayer(), k = MyPolitikKabinet.getKabinet(p); Object.assign(k, { hasGovernmentRole: true, roleLevel: 'PERDANA_MENTERI', portfolioName: 'Perdana Menteri', lobi: null, acara: null });
     const pm = MyPolitikPM.getPM({}); pm.tuntutan = { blok: 'borneo', jenis: 'peruntukan', bulan: 1 }; pm.blok.borneo.kepuasan = 30; pm.nationalCrisisLevel = 65;
     MyPolitikSave.applyEffects({}, { kiraTindakan: false, patch: { kabinet: k, tahun: 2027, bulan: 4, ap: 10, pm: pm, kerusiNasional: { parti: 70, rakan: 52, pembangkang: 95, bebas: 5, kerajaan: true, tahun: 2026, bulan: 11 } } }); NusaUI.render(); });
-  await pg.click('[data-tab="tindakan"]').catch(() => {}); await pg.waitForTimeout(400);
+  await pg.click('[data-tab="tindakan"]:visible').catch(() => {}); await pg.waitForTimeout(400);
   semak(await pg.$('[data-pru="exco-tab"][data-id="pm"]') !== null, 'tab Pejabat PM');
   await pg.click('[data-pru="exco-tab"][data-id="pm"]'); await pg.waitForTimeout(400);
   const t1 = await pg.evaluate(() => document.body.innerText);
@@ -54,7 +54,7 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   await pg.click('[data-pm="darurat"]'); await pg.waitForTimeout(300);
   semak(await pg.evaluate(() => MyPolitikPM.daruratAktif(MyPolitikSave.loadPlayer())), 'darurat aktif');
   await pg.evaluate(() => { const p = MyPolitikSave.loadPlayer(); p.pm.tuntutan = { blok: 'rakan', jenis: 'jawatan', bulan: 0 }; p.pm.blok.rakan.tarik = true; MyPolitikSave.applyEffects({}, { kiraTindakan: false, patch: { pm: p.pm } }); MyPolitikPejabatPMUI.tab('ringkasan'); MyPolitikI18n.setLanguage('EN'); });
-  await pg.waitForTimeout(700); await pg.click('[data-tab="tindakan"]').catch(() => {}); await pg.waitForTimeout(400);
+  await pg.waitForTimeout(700); await pg.click('[data-tab="tindakan"]:visible').catch(() => {}); await pg.waitForTimeout(400);
   const b1 = await pg.evaluate(([src]) => { const re = new RegExp(src + "|\\b(sebulan|juta|bilion|kepuasan|kestabilan|krisis|kerusi|blok|ambang|lebihan|darurat|tuntutan|sokongan|rakan)\\b", "i"), out = []; const s = document.querySelector(".kdn-m").closest('section'); const w = document.createTreeWalker(s, 4); let x; while ((x = w.nextNode())) { const t = x.textContent.trim(); if (t && re.test(t)) { out.push(t); } } return out; }, [BM.source]);
   semak(b1.length === 0, 'EN: BM bocor di Pejabat PM:\n    ' + b1.slice(0, 12).join('\n    '));
   await SK(process.env.SKRIN2);

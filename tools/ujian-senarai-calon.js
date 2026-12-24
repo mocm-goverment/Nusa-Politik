@@ -36,7 +36,7 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   // Timbalan Ketua Bahagian: dahulu tidak layak Parlimen
   await pg.evaluate(() => { const S = MyPolitikSave; S.applyEffects({}, { kiraTindakan: false, patch: { ip: 1000, myr: 40000, ap: 10, reputasi: 50, jawatan: 'Timbalan Ketua Bahagian', jawatanList: [{ kod: 'timbalan_ketua_bahagian', jawatan: 'Timbalan Ketua Bahagian', peringkat: 'bahagian', kumpulan: 'utama', pangkat: 6.5, tahun: 2026 }] } });
     MyPolitikPRU.isytihar('tamat_penggal'); NusaUI.render(); });
-  await pg.waitForTimeout(500); await pg.click('[data-tab="pilihanraya"]').catch(() => {}); await pg.waitForTimeout(400);
+  await pg.waitForTimeout(500); await pg.click('[data-tab="pilihanraya"]:visible').catch(() => {}); await pg.waitForTimeout(400);
   await pg.click('[data-pru="buka"]').catch(() => {}); await pg.waitForTimeout(700);
   let isi = await pg.textContent('#modal').catch(() => '');
   semak(/Serahkan nama ke senarai pencalonan/.test(isi) && /−10: Timbalan \/ Naib Ketua Bahagian/.test(isi) && /"Top 5" UMNO/.test(isi), 'modal pencalonan: serah nama, tahap −10, Top 5 (' + isi.slice(0, 400) + ')');

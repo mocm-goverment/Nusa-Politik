@@ -277,9 +277,8 @@
     Object.keys(g.warna).forEach(function (a) { s = s.split(a).join(g.warna[a]); });
     return s + (g.janggut ? janggut(g.janggut) : '') + (g.kepala || '');
   }
-  /* v14.11: set avatar khas PKR (biru muda, merah, putih; berbilang kaum; semangat Reformasi).
-     AMK (pemuda): kemeja-T biru muda berjalur merah; Wanita KEADILAN: tudung biru muda, baju biru tua; induk (biasa): kemeja biru muda, blazer biru tua, tali leher merah;
-     veteran: batik biru, berkaca mata; veteran perempuan: tudung putih, baju kurung biru muda. */
+  /* v14.11: set avatar khas PKR (berbilang kaum). v16.01: baju korporat rasmi bagi semua (rujukan pemain): lelaki kemeja putih, kolar biru muda berlapik merah,
+     poket berjalur biru; wanita blaus putih berjalur merah, tudung putih (Veteran: biru cair). */
   var BIRU = '#4BA8E6', BIRU_G = '#2A7DBA', BIRU_T = '#1C3F73', MERAH = '#D7262E';
   /** Lencana logo PKR ringkas (mata): bulatan biru muda, mata putih, anak mata merah. */
   function logoPKR(x, y, r) {
@@ -287,48 +286,36 @@
       '<path d="M-7.5 0 Q0 -7 7.5 0 Q0 7 -7.5 0Z" fill="#fff"/><circle r="3.4" fill="' + MERAH + '"/><circle r="1.3" fill="' + BIRU_T + '"/>' +
       '<path d="M-6 5.6 Q0 9.4 6 5.6" fill="none" stroke="' + MERAH + '" stroke-width="1.4" stroke-linecap="round"/></g>';
   }
-  function bahagianPKR(kod) {
-    var s;
-    if (kod === 'pemuda') {
-      s = bahagianUmum('pemuda');
-      s = s.replace('fill="#F4F6F8"/>', 'fill="' + BIRU + '"/>');                                         // kemeja-T biru muda
-      s = s.replace(/<path d="M40 69 L48 80[^>]*>/, '<path d="M38 68.5 Q48 76 58 68.5" fill="none" stroke="' + MERAH + '" stroke-width="3"/><path d="M38 68.5 Q48 76 58 68.5" fill="none" stroke="#fff" stroke-width="1"/>');
-      s = s.replace(/<path d="M48 74 L45\.5 96[^>]*>/, logoPKR(63, 83, 5.5));
-      s += '<path d="M32 40 C30 20 60 18 65 34 C60 28 50 25 41 30 C37 32 34 36 32 40Z" fill="#15171D"/>';   // rambut moden belah tepi
-      return s;
-    }
-    if (kod === 'wanita') {
-      s = bahagian('puteri', false);
-      var w = { '#E9729B': BIRU, '#C84F7E': BIRU_G, '#F7A9C4': '#8CCBF2', '#FDFCFA': BIRU_T, '#F4E6EE': '#24508E', '#E4DCE2': '#12305A', '#E9C9D9': '#3A68A8', '#EADDE6': '#3A68A8', '#E2B93B': MERAH, '#B8860B': '#9A1A20' };
-      Object.keys(w).forEach(function (k) { s = s.split(k).join(w[k]); });
-      return s + logoPKR(62, 86, 4.8);
-    }
-    if (kod === 'biasa') {
-      s = bahagianUmum('biasa');
-      s = s.split('fill="#F4F6F8"').join('fill="#BFE0F7"').split('#B8860B').join(MERAH).split('#2F3E5C').join(BIRU_T);
-      return s + logoPKR(31, 80, 4.2);
-    }
-    if (kod === 'veteran') {
-      s = bahagianUmum('veteran');
-      s = s.split('#7B5B3A').join('#2C6FB0').split('#5A4128').join('#173E6B').split('#E2B93B').join(MERAH);
-      s = s.replace('<path d="M6 96 C8 76 26 68 48 68 C70 68 88 76 90 96Z" fill="#2C6FB0"/>', '<path d="M6 96 C8 76 26 68 48 68 C70 68 88 76 90 96Z" fill="#2C6FB0"/><path d="M14 86 q6 -6 12 0 t12 0 M58 86 q6 -6 12 0 t12 0 M20 94 q6 -6 12 0 M64 94 q6 -6 12 0" fill="none" stroke="#8CCBF2" stroke-width="1.6" opacity=".8"/>');   // corak batik
-      return s + logoPKR(64, 84, 4.6);
-    }
-    if (kod === 'wanita2') {                                                              // Wanita KEADILAN tanpa tudung: blaus biru muda, rambut paras bahu
-      s = bahagianUmum('wanita');
-      s = s.split('#1F7A6B').join(BIRU).split('#1E1A17').join('#2A1A12');
-      s = s.replace('<path d="M38 69 Q48 80 58 69" fill="#fff" opacity=".9"/>', '<path d="M38 69 Q48 80 58 69" fill="#fff" opacity=".95"/><path d="M41 70 Q48 77 55 70" fill="none" stroke="' + MERAH + '" stroke-width="1.6"/>');
-      return s + '<circle cx="34" cy="52" r="1.3" fill="#F2D27A"/><circle cx="62" cy="52" r="1.3" fill="#F2D27A"/>' + logoPKR(63, 84, 4.8);
-    }
-    if (kod === 'veteran_p') {
-      s = bahagian('veteran_p', false);
-      var v = { '#B3122B': BIRU, '#7E0A1D': BIRU_G, '#C93249': '#8CCBF2', '#E3E5EB': '#FAFAFA', '#A9AEBB': '#CFD6E0' };
-      Object.keys(v).forEach(function (k) { s = s.split(k).join(v[k]); });
-      return s.replace(/<g transform="translate\(33 76\)">[\s\S]*?<\/g>/, '') + logoPKR(33, 80, 4.4);
-    }
-    return bahagianUmum(kod);
+  /** v16.01: baju korporat rasmi (rujukan pemain): putih, kolar biru muda berlapik merah, plaket, poket bergaris biru, lencana. */
+  function bajuPKR(w) {
+    var s = '<path d="M6 96 C8 76 26 68 48 68 C70 68 88 76 90 96Z" fill="#FBFCFE"/><path d="M6 96 C8 76 26 68 48 68 C70 68 88 76 90 96" fill="none" stroke="#B9C6D2" stroke-width="1.5"/>' +
+      '<path d="M23 83 Q25 90 24 96 M73 83 Q71 90 72 96" fill="none" stroke="#CFD9E2" stroke-width="1.5" stroke-linecap="round"/>';
+    if (w) { return s + '<path d="M48 78 V96" stroke="' + MERAH + '" stroke-width="2.6"/><path d="M50.6 80 V96" stroke="#CFD9E2" stroke-width="1"/>'; }
+    return s + '<path d="M48 78 V96" stroke="#CFD9E2" stroke-width="1.5"/><circle cx="48" cy="86" r="1.1" fill="#A9B8C6"/><circle cx="48" cy="93" r="1.1" fill="#A9B8C6"/>' +
+      '<path d="M57 96 V88.6 H71 V96" fill="none" stroke="#CFD9E2" stroke-width="1.2"/><path d="M57 89 H71" stroke="' + BIRU + '" stroke-width="1.9"/>';
   }
-  var LATAR_PKR = { pemuda: { bg1: '#3FA9F5', bg2: '#0B4F8A' }, wanita: { bg1: '#E8344F', bg2: '#8A0F24' }, wanita2: { bg1: '#E8344F', bg2: '#8A0F24' }, biasa: { bg1: '#2F7FCC', bg2: '#0A2F5A' }, veteran: { bg1: '#8CC3EC', bg2: '#2B5D8A' }, veteran_p: { bg1: '#8CC3EC', bg2: '#2B5D8A' } };
+  function kolarPKR(kulit) {
+    return '<path d="M42 64 L48 77 L54 64Z" fill="' + kulit + '"/><path d="M40 65 L48 81.5 L56 65 L53 65 L48 75.5 L43 65Z" fill="' + MERAH + '"/>' +
+      '<path d="M40 64.2 L34 70 L41.4 81.4 L47.4 80.2Z M56 64.2 L62 70 L54.6 81.4 L48.6 80.2Z" fill="' + BIRU + '" stroke="' + BIRU_G + '" stroke-width="1.1" stroke-linejoin="round"/>';
+  }
+  function bahagianPKR(kod) {
+    var s, i, TELINGA = '<circle cx="32.5" cy="46" r="3.2"';
+    if (kod === 'wanita' || kod === 'veteran_p') {                                        // bertudung: putih (Wanita), biru cair (Veteran)
+      var v = kod === 'veteran_p', peta = v ? { '#E3E5EB': '#CBE6F8', '#A9AEBB': '#7FB4DA' } : { '#E9729B': '#F8FAFC', '#C84F7E': '#B4C1CE', '#F7A9C4': '#FFFFFF' };
+      s = bahagian(v ? 'veteran_p' : 'puteri', false); s = s.slice(s.indexOf(v ? '<path d="M20 50' : '<path d="M21 48'));
+      s = v ? s.replace(/<g transform="translate\(33 76\)">[\s\S]*?<\/g>/, '') : s.slice(0, s.indexOf('<circle cx="48" cy="77.5"'));
+      Object.keys(peta).forEach(function (k) { s = s.split(k).join(peta[k]); });
+      return bajuPKR(1) + '<path d="M35 76 L42.6 88.4 L48 82 L53.4 88.4 L61 76Z" fill="' + BIRU + '" stroke="' + BIRU_G + '" stroke-width="1.1" stroke-linejoin="round"/>' + s + logoPKR(64, 87, 4.6);
+    }
+    var asas = kod === 'wanita2' ? 'wanita' : GAYA_UMUM[kod] ? kod : 'pemuda', g = GAYA_UMUM[asas];
+    s = bahagianUmum(asas); s = s.slice(s.indexOf('<rect x="42" y="56"')); i = s.indexOf(TELINGA);
+    s = bajuPKR(kod === 'wanita2') + s.slice(0, i) + kolarPKR(g.kulit) + s.slice(i);
+    if (kod === 'pemuda') { s += '<path d="M32 40 C30 20 60 18 65 34 C60 28 50 25 41 30 C37 32 34 36 32 40Z" fill="#15171D"/>'; }   // rambut moden belah tepi
+    if (kod === 'biasa') { s += '<rect x="36.2" y="41" width="10.4" height="8.4" rx="3.2" fill="none" stroke="#1B1D24" stroke-width="1.3"/><rect x="49.4" y="41" width="10.4" height="8.4" rx="3.2" fill="none" stroke="#1B1D24" stroke-width="1.3"/><path d="M46.6 44 h2.8" stroke="#1B1D24" stroke-width="1.3"/>'; }
+    if (kod === 'wanita2') { s = s.replace('M32 40 C31 24 65 24 64 40', 'M32 40 C31 19.5 65 19.5 64 40').split('#1E1A17').join('#2A1A12') + '<circle cx="33" cy="52" r="1.3" fill="#F2D27A"/><circle cx="63" cy="52" r="1.3" fill="#F2D27A"/>'; }
+    return s + logoPKR(64, kod === 'wanita2' ? 85 : 81.5, 4.5);
+  }
+  var LATAR_PKR = { pemuda: { bg1: '#4DB8F5', bg2: '#0B4F8A' }, wanita: { bg1: '#4DB8F5', bg2: '#1C3F73' }, wanita2: { bg1: '#4DB8F5', bg2: '#1C3F73' }, biasa: { bg1: '#2F8FDC', bg2: '#0A2F5A' }, veteran: { bg1: '#6FB4E4', bg2: '#1F4C78' }, veteran_p: { bg1: '#6FB4E4', bg2: '#1F4C78' } };
   /* v14.12: set avatar khas DAP (merah, putih, biru tua; lencana roket). DAPSY (pemuda): polo merah berkolar putih;
      Wanita DAP: rambut paras bahu, blazer merah (pilihan kedua: tudung merah); induk: kemeja putih, tali leher merah;
      veteran: blazer biru tua, berkaca mata; veteran perempuan: rambut uban pendek, kardigan merah. */
@@ -425,6 +412,10 @@
   var KHAS = {
     BERSATU: { gaya: 'melayu', u: '#D7262E', g: '#8E1219', c: '#F2787D', wn: 'merah', latar: ['#2B2B30', '#0E0E12'] },
     BERJASA: { gaya: 'melayu', u: '#7A2A5E', g: '#4A1438', c: '#B76A9A', wn: 'ungu', kopiah: true, latar: ['#2E8B6E', '#0E3B2E'] },
+    PEJUANG: { gaya: 'melayu', u: '#005A78', g: '#003547', c: '#FFFFFF', wn: 'biru', latar: ['#E8F1F5', '#005A78'] },   // v16.17
+    MUDA: { gaya: 'moden', u: '#1B1B1B', g: '#000000', c: '#FFCF00', wn: 'hitam', latar: ['#FFCF00', '#1B1B1B'] },   // v16.16
+    BERSAMA: { gaya: 'moden', u: '#1D3A8F', g: '#10225A', c: '#F5C518', wn: 'biru', latar: ['#F5C518', '#1D3A8F'] },   // v16.15
+    PSM: { gaya: 'moden', u: '#C8102E', g: '#7A0A1C', c: '#F2787D', wn: 'merah', latar: ['#C8102E', '#5A0812'] },   // v14.96
     PBB: { gaya: 'melayu', u: '#2F6E3E', g: '#1A4325', c: '#E8C234', wn: 'hijau', w2: true, latar: ['#C8102E', '#6A0816'] },
     GAGASAN: { gaya: 'borneo', u: '#D7262E', g: '#8E1219', c: '#5EC2E6', wn: 'merah', tudung: true, w2: true, latar: ['#5EC2E6', '#1E6C8A'] },
     WARISAN: { gaya: 'borneo', u: '#16306B', g: '#0A1A40', c: '#5EC2E6', wn: 'biru tua', tudung: true, w2: true, latar: ['#5EC2E6', '#1E6C8A'] },
@@ -443,6 +434,10 @@
     PSB: { gaya: 'borneo', u: '#D7262E', g: '#1C1C1C', c: '#E8C234', wn: 'merah', latar: ['#2B2B30', '#0E0E12'] }
   };
   function warnaGelap(h, t) { var n = parseInt(h.slice(1), 16), k = function (x) { return Math.round(x * (t || 0.7)); }; return '#' + [k(n >> 16 & 255), k(n >> 8 & 255), k(n & 255)].map(function (x) { return (x < 16 ? '0' : '') + x.toString(16); }).join('').toUpperCase(); }
+  /* v16.11: parti sendiri: warna ikut logo pilihan pemain. */
+  function gelapkan(h) { var n = parseInt(String(h).slice(1), 16) || 0; return '#' + [n >> 16, n >> 8 & 255, n & 255].map(function (x) { return ('0' + Math.round(x * 0.6).toString(16)).slice(-2); }).join(''); }
+  function warnaSendiri() { var P = (typeof globalThis !== 'undefined' ? globalThis : {}).MyPolitikParti; if (P && P.kini) { try { P.kini(); } catch (e) { /* abai */ } } return (P && P.SENARAI && P.SENARAI.PSENDIRI && P.SENARAI.PSENDIRI.warna) || '#555B66'; }
+  KHAS.PSENDIRI = { gaya: 'melayu', w2: true, wn: 'parti', get u() { return warnaSendiri(); }, get g() { return gelapkan(warnaSendiri()); }, get c() { return gelapkan(warnaSendiri()); }, latar: ['#6B7387', '#242834'] };
   function lencanaLogo(parti, x, y, r) {
     var P = (typeof globalThis !== 'undefined' ? globalThis : {}).MyPolitikParti, inf = P && P.info ? P.info(parti) : null, src = inf && inf.logo ? inf.logo : null, id = 'mpl' + (++seq);
     if (!src) { return ''; }
@@ -506,7 +501,7 @@
      Kekalkan jantina, peringkat umur, ton kulit dan pilihan tudung pemain; gaya Melayu (songkok) jika parti asal bergaya Melayu.
      TYT: pakaian istiadat hitam bersulam emas, selempang kuning, bintang kebesaran, latar emas.
      Duta: sut gelap, tali leher biru perak, pin Jalur Gemilang, latar biru diplomatik. */
-  var PARTI_MELAYU = { UMNO: 1, PAS: 1, AMANAH: 1, BERSATU: 1, BERJASA: 1, PBB: 1 };
+  var PARTI_MELAYU = { UMNO: 1, PAS: 1, AMANAH: 1, BERSATU: 1, PEJUANG: 1, BERJASA: 1, PBB: 1 };
   function pinBendera(x, y) {
     var s = '<g transform="translate(' + x + ' ' + y + ')"><rect x="-4" y="-2.6" width="8" height="5.2" fill="#fff" stroke="#999" stroke-width=".3"/>';
     for (var i = 0; i < 4; i++) { s += '<rect x="-4" y="' + (-2.6 + i * 1.3) + '" width="8" height=".65" fill="#CC0001"/>'; }
@@ -561,6 +556,8 @@
   /* v14.23: jubah Yang di-Pertua Dewan Negara (hitam, jalur emas, kolar putih, pingat) dan pin Senator "DN" (merah, Dewan Negara). */
   var JUBAH_YDP = '<path d="M2 96 C4 76 24 67 48 67.5 C72 67 92 76 94 96Z" fill="#111"/><path d="M30 70 L40 96 M66 70 L56 96" stroke="#D4AF37" stroke-width="3"/><path d="M30 70 L40 96 M66 70 L56 96" stroke="#8E6B12" stroke-width=".6" stroke-dasharray="1.5 1"/>' +
     '<path d="M40 68 Q48 74 56 68 L57 73 Q48 79 39 73Z" fill="#fff"/><path d="M45 74 L48 84 L51 74Z" fill="#fff" stroke="#ccc" stroke-width=".4"/><circle cx="48" cy="88" r="3" fill="#D4AF37" stroke="#8E6B12" stroke-width=".6"/><path d="M38 72 Q48 92 58 72" fill="none" stroke="#D4AF37" stroke-width="1.2" stroke-dasharray="1.4 1"/>';
+  /** v15.03: pin pingat Veteran UMNO di dada kiri (1 ahli, 2 Pengerusi: bertepi emas tebal). */
+  function pinVeteran(t) { return t ? '<g transform="translate(29.5 73) scale(0.2)"><path d="M8 0h10l6 18h-10z" fill="#C8102E"/><path d="M22 0h10l-6 18h-10z" fill="#fff"/><path d="M18 0h4l2 18h-8z" fill="#F2B705"/><circle cx="20" cy="34" r="15" fill="#F2B705" stroke="#8A6400" stroke-width="' + (t > 1 ? 5 : 2.5) + '"/><path d="M20 25.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z" fill="#C8102E"/></g>' : ''; }
   var PIN_DN = '<g><circle cx="62" cy="80" r="4.2" fill="#B3122B" stroke="#F5C518" stroke-width="1"/><text x="62" y="81.8" font-size="4.2" font-weight="800" text-anchor="middle" fill="#fff" font-family="sans-serif">DN</text></g>';
   function partiOpts(opts) {
     var k = opts && opts.parti; if (!k) { try { var P = (typeof globalThis !== 'undefined' ? globalThis : {}).MyPolitikParti; k = P && P.kini ? P.kini() : 'UMNO'; } catch (e) { k = 'UMNO'; } }
@@ -581,10 +578,10 @@
       '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + c.bg1 + '"/><stop offset="1" stop-color="' + c.bg2 + '"/></linearGradient>' +
       '<clipPath id="' + id + 'c"><circle cx="48" cy="48" r="48"/></clipPath></defs>' +
       '<circle cx="48" cy="48" r="48" fill="url(#' + id + ')"/>' +
-      '<g clip-path="url(#' + id + 'c)">' + (rasmi ? bahagianRasmi(rasmi, kodAsal, pk) : partiOpts(opts) === 'PAS' ? bahagianPAS(kod) : partiOpts(opts) === 'PKR' ? bahagianPKR(kod) : partiOpts(opts) === 'DAP' ? bahagianDAP(kod) : partiOpts(opts) === 'AMANAH' ? bahagianAMANAH(kod) : KHAS[partiOpts(opts)] ? bahagianKhas(partiOpts(opts), kod) : bahagian(kod, bukanUMNO(opts))) + (opts.pinDN && !rasmi ? PIN_DN : '') + '</g></svg>';   // v14.23: pin Senator
+      '<g clip-path="url(#' + id + 'c)">' + (rasmi ? bahagianRasmi(rasmi, kodAsal, pk) : partiOpts(opts) === 'PAS' ? bahagianPAS(kod) : partiOpts(opts) === 'PKR' ? bahagianPKR(kod) : partiOpts(opts) === 'DAP' ? bahagianDAP(kod) : partiOpts(opts) === 'AMANAH' ? bahagianAMANAH(kod) : KHAS[partiOpts(opts)] ? bahagianKhas(partiOpts(opts), kod) : bahagian(kod, bukanUMNO(opts))) + (opts.pinDN && !rasmi ? PIN_DN : '') + (opts.pinVeteran && !rasmi ? pinVeteran(opts.pinVeteran) : '') + '</g></svg>';   // v14.23: pin Senator
   }
   var PENERANGAN_UMUM = { pemuda: 'Lelaki muda, kemeja putih dan tali leher', wanita: 'Perempuan, blaus dan rambut panjang', biasa: 'Lelaki pertengahan umur, blazer biru tua', veteran: 'Lelaki berusia, berkaca mata, baju batik coklat' };
-  var PENERANGAN_PKR = { pemuda: 'AMK: lelaki muda, kemeja-T biru muda berjalur merah, lencana PKR', wanita: 'Wanita KEADILAN: tudung biru muda, baju biru tua', wanita2: 'Wanita KEADILAN: blaus biru muda, rambut paras bahu (tanpa tudung)', biasa: 'Lelaki pertengahan umur, kemeja biru muda, blazer biru tua, tali leher merah', veteran: 'Lelaki berusia, batik biru, berkaca mata' };   // v14.11
+  var PENERANGAN_PKR = { pemuda: 'AMK: lelaki muda, kemeja korporat putih, kolar biru muda berlapik merah', wanita: 'Wanita KEADILAN: tudung putih, blaus korporat putih berjalur merah', wanita2: 'Wanita KEADILAN: blaus korporat putih berjalur merah, rambut paras bahu (tanpa tudung)', biasa: 'Lelaki pertengahan umur, kemeja korporat putih, kolar biru muda, bercermin mata', veteran: 'Lelaki berusia, kemeja korporat putih, kolar biru muda, berkaca mata' };   // v14.11, v16.01
   var PENERANGAN_DAP = { pemuda: 'DAPSY: lelaki muda, polo merah berkolar putih, lencana roket', wanita: 'Wanita DAP: rambut paras bahu, blazer merah, kemeja putih', wanita2: 'Wanita DAP: tudung merah, kebaya putih (bertudung)', biasa: 'Lelaki pertengahan umur, kemeja putih, tali leher merah', veteran: 'Lelaki berusia, blazer biru tua, tali leher merah, berkaca mata' };   // v14.12
   var PENERANGAN_AMANAH = { pemuda: 'Pemuda AMANAH: lelaki muda, baju Melayu oren, songkok hitam', puteri: 'WARDA: wanita muda, tudung oren cerah, kebaya putih', wanita: 'AWAN: tudung oren tua, baju kurung putih', biasa: 'Lelaki pertengahan umur, baju Melayu putih, samping oren, songkok hitam', veteran: 'Lelaki berusia, baju Melayu krim, songkok, janggut pendek uban, berkaca mata' };   // v14.13
   var PENERANGAN_PAS = { pemuda: 'Lelaki muda, baju Melayu putih, kopiah putih', wanita: 'Perempuan, jubah hitam, tudung labuh hijau', biasa: 'Lelaki pertengahan umur, jubah hijau tua, kopiah putih, berjanggut', veteran: 'Lelaki berusia, jubah putih, serban putih, janggut beruban' };

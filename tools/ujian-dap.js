@@ -57,7 +57,7 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   await pg.evaluate(() => { const p = MyPolitikSave.loadPlayer(); MyPolitikSave.applyEffects({}, { kiraTindakan: false, patch: { ap: 10, myr: 20000, jawatan: 'Ketua Bahagian', jawatanList: [{ kod: 'ketua_bahagian', jawatan: 'Ketua Bahagian', peringkat: 'bahagian', kumpulan: 'utama', pangkat: 7, tahun: p.tahun }],
     pru: Object.assign({}, MyPolitikPRU.getPRU(p), { status: { jenis: 'MP', kerusi: 'Tanjong', kerajaan: true, sejakTahun: p.tahun, sejakBulan: p.bulan }, sejarah: [{ jenis: 'PARLIMEN', kerusi: 'Tanjong', hasil: 'menang', majoriti: 15120, tahun: p.tahun, bulan: p.bulan }] }),
     kerusiNasional: { tahun: p.tahun, bulan: p.bulan, parti: 81, rakan: 32, pembangkang: 105, bebas: 4, kerajaan: true, gabungan: ['BN'], ubah: { PH: -30, PN: 0 }, pecahTetap: false, dun: { jumlah: 40, kerajaan: 29, bebas: 0, pembangkang: 11, negeri: 'Pulau Pinang' } } } }); NusaUI.render(); });
-  await pg.click('[data-tab="profil"]'); await pg.waitForTimeout(500);
+  await pg.click('[data-tab="profil"]:visible'); await pg.waitForTimeout(500);
   const pf = await pg.textContent('#panel-profil');
   semak(/DAP: Parti/.test(pf) && /kuota DAP/.test(pf) && /Wakil Cawangan/.test(pf) && /PKR/.test(pf) && /Kongres Kebangsaan/.test(pf), 'kad DAP (PH, kuota, Kongres)');
   semak(/Penyelaras JPKP/.test(pf) && !/Ketua Bahagian/.test(pf) && !/Setiausaha JPKP/.test(pf), 'pilihan (b): Ahli Parlimen = Penyelaras JPKP');
@@ -72,7 +72,7 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   // v13.38: Fasa 2: Mesyuarat Pertama JTP (2028, bulan 4)
   await pg.evaluate(() => { const p = MyPolitikSave.loadPlayer(); MyPolitikSave.applyEffects({}, { kiraTindakan: false, patch: { tahun: 2028, bulan: 4, ap: 20, myr: 30000, keahlian: { sejakTahun: 2020, sejakBulan: 1 },
     jawatanList: p.jawatanList.concat([{ kod: 'ahli_mkt', jawatan: 'Ahli MKT', peringkat: 'pusat', kumpulan: 'utama', pangkat: 8, tahun: 2028 }]) } }); MyPolitikDAP.prosesBulan(); NusaUI.render(); });
-  await pg.click('[data-tab="profil"]'); await pg.waitForTimeout(400);
+  await pg.click('[data-tab="profil"]:visible'); await pg.waitForTimeout(400);
   const f2 = await pg.textContent('.dap-kad');
   semak(/Hubungan JTP/.test(f2) && /Pencalonan Cawangan &? ?.*Mesyuarat Pertama JTP/.test(f2) && /Fasal IV\.12/.test(f2) && !(await pg.$('.dap-kad [data-dap="sasaran"]')), 'kad DAP Fasa 2: Hubungan JTP + pautan ke tab Pemilihan (v14.68)');
   semak(!!(await pg.$('#tab-pemilihan .tab-seru')), 'v14.68: lencana "!" pada tab Pemilihan (Ahli JTP belum pilih sasaran)');
@@ -91,18 +91,18 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   semak(/Perlembagaan DAP, Fasal VII\.2/.test(fs0[0]) && /Perlembagaan DAP, Fasal VII\.3/.test(fs0[1]), 'rujukan disiplin -> Fasal VII: ' + fs0.join(' | '));
   const kr = await pg.evaluate(() => { const h = window.NusaPaparan.htmlKerusi(MyPolitikSave.loadPlayer()); const d = document.createElement('div'); d.innerHTML = h; return d.textContent; });
   semak(/Pakatan Harapan \(★ parti anda\)/.test(kr) && /Barisan Nasional/.test(kr) && /Perikatan Nasional/.test(kr), 'kad kerusi PH: ' + kr.slice(0, 200));
-  await pg.click('#tab-dewan').catch(() => {}); await pg.waitForTimeout(600);
+  await pg.evaluate(() => document.querySelector('#tab-dewan').click()).catch(() => {}); await pg.waitForTimeout(600);
   const hm = await pg.evaluate(() => { const h = document.querySelector('#panel-dewan .dw-hemi'); return h ? { leg: h.querySelector('.dw-hemi-leg').textContent, n: h.querySelectorAll('circle').length } : null; });
   semak(hm && /DAP/.test(hm.leg) && /BN/.test(hm.leg) && /PN/.test(hm.leg) && hm.n === 222, 'carta hemisikal Dewan Rakyat dengan DAP, BN dan PN: ' + JSON.stringify(hm));
-  if (process.env.SKRIN) { await pg.addStyleTag({ content: '.toast-stack,.toast,#mpa-bar,.tut-fab{display:none!important}' }); await pg.click('[data-tab="profil"]'); await pg.waitForTimeout(400); const k = await pg.$('.dap-kad'); if (k) { await k.screenshot({ path: process.env.SKRIN }).catch(() => {}); } }
+  if (process.env.SKRIN) { await pg.addStyleTag({ content: '.toast-stack,.toast,#mpa-bar,.tut-fab{display:none!important}' }); await pg.click('[data-tab="profil"]:visible'); await pg.waitForTimeout(400); const k = await pg.$('.dap-kad'); if (k) { await k.screenshot({ path: process.env.SKRIN }).catch(() => {}); } }
   await pg.evaluate(() => MyPolitikI18n.setLanguage('EN')); await pg.waitForTimeout(700);
-  await pg.click('[data-tab="profil"]').catch(() => {}); await pg.waitForTimeout(500);
+  await pg.click('[data-tab="profil"]:visible').catch(() => {}); await pg.waitForTimeout(500);
   const bocor = await pg.evaluate((src) => { const re = new RegExp(src, 'i'), out = []; const k = document.querySelector('.dap-kad'); if (!k) { return ['(tiada kad)']; } const w = document.createTreeWalker(k, 4); let n; while ((n = w.nextNode())) { const t = n.textContent.trim(); if (t && re.test(t)) { out.push(t.slice(0, 140)); } } return out; }, BM.source);
   semak(bocor.length === 0, 'EN: tiada BM bocor dalam kad DAP:\n    ' + bocor.slice(0, 15).join('\n    '));
   const bocorSemua = [];
   for (const tab of ['profil', 'tindakan', 'pemilihan', 'mesyuarat', 'dewan']) {
-    await pg.click('[data-tab="' + tab + '"]').catch(() => {}); await pg.waitForTimeout(500);
-    const b = await pg.evaluate(([src, tb]) => { const re = new RegExp(src, 'i'), out = []; const k = document.querySelector('#panel-' + tb); if (!k) { return ['(tiada panel ' + tb + ')']; } const w = document.createTreeWalker(k, 4); let n; while ((n = w.nextNode())) { const t = n.textContent.trim(); const pe = n.parentElement; if (t && re.test(t) && pe && pe.offsetParent !== null && !pe.closest('select')) { out.push(t.slice(0, 120)); } } return out; }, [BM.source, tab]);
+    await pg.click('[data-tab="' + tab + '"]:visible').catch(() => {}); await pg.waitForTimeout(500);
+    const b = await pg.evaluate(([src, tb]) => { const re = new RegExp(src, 'i'), out = []; const k = document.querySelector('#panel-' + tb); if (!k) { return ['(tiada panel ' + tb + ')']; } const w = document.createTreeWalker(k, 4); let n; while ((n = w.nextNode())) { const t = n.textContent.trim(); const pe = n.parentElement; if (t && re.test(t) && pe && pe.offsetParent !== null && !pe.closest('select') && !pe.closest('[data-i18n-skip]')) { out.push(t.slice(0, 120)); } } return out; }, [BM.source, tab]);   // v14.89: nama tempat (data-i18n-skip) bukan BM bocor
     b.forEach((x) => bocorSemua.push(tab + ': ' + x));
   }
   if (process.env.SENARAI) { console.log(bocorSemua.join('\n')); }

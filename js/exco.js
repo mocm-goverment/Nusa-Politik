@@ -36,7 +36,7 @@
   };
   var JENIS_LABEL = { anda: 'Parti anda', rakan: 'Rakan gabungan' };
   /* Rakan gabungan dalam kerajaan negeri (ANDAIAN: komposisi gabungan semasa). */
-  var RAKAN = { UMNO: ['MCA', 'MIC'], MCA: ['UMNO', 'MIC'], MIC: ['UMNO', 'MCA'], PPP: ['UMNO', 'MCA'], PAS: ['BERSATU'], BERSATU: ['PAS'], PKR: ['DAP', 'AMANAH'], DAP: ['PKR', 'AMANAH'],
+  var RAKAN = { UMNO: ['MCA', 'MIC'], MCA: ['UMNO', 'MIC'], MIC: ['UMNO', 'MCA'], PPP: ['UMNO', 'MCA'], PAS: ['BERSATU'], BERSATU: ['PAS'], PEJUANG: ['PAS', 'BERSATU'], PKR: ['DAP', 'AMANAH'], DAP: ['PKR', 'AMANAH'],
     AMANAH: ['PKR', 'DAP'], PBB: ['PRS', 'SUPP', 'PDP'], PRS: ['PBB', 'SUPP', 'PDP'], SUPP: ['PBB', 'PRS', 'PDP'], PDP: ['PBB', 'PRS', 'SUPP'], GAGASAN: ['PBS', 'UPKO'], PBS: ['GAGASAN', 'UPKO'],
     UPKO: ['GAGASAN', 'PBS'], LDP: ['GAGASAN', 'PBS'], PHRS: ['GAGASAN', 'PBS'], PCS: ['GAGASAN', 'PBS'], PBRS: ['UMNO', 'GAGASAN'], WARISAN: [] };
   var BERAJA = ['johor', 'kedah', 'kelantan', 'negeri sembilan', 'pahang', 'perak', 'perlis', 'selangor', 'terengganu'];
@@ -46,11 +46,15 @@
   function adalahExco(p) { var k = p ? kab(p) : null; return !!(k && k.hasGovernmentRole && k.roleLevel === 'EXCO_NEGERI'); }
   function negeri(p) { return String((p && p.negeri) || '').toLowerCase(); }
   function beraja(p) { var K = KB(); return BERAJA.indexOf(negeri(p)) >= 0 && !(K && (K.SW(p.parti) || K.SB(p))); }
-  function rakanParti(p) { return (RAKAN[p && p.parti] || []).slice(); }
+  var RAKAN_NG = { PH: ['PKR', 'DAP', 'AMANAH'], PN: ['PAS', 'BERSATU'], BN: ['UMNO', 'MCA'] };
+  function pjNegeri(p) { var M = modul('MyPolitikMeja', 'meja.js'); return M && M.perjanjianNegeri ? M.perjanjianNegeri(p) : null; }   // v16.28
+  function rakanParti(p) { var l = (RAKAN[p && p.parti] || []).slice(), pj = pjNegeri(p); if (pj) { pj.rakan.forEach(function (k) { (RAKAN_NG[k] || []).forEach(function (x) { if (x !== p.parti && l.indexOf(x) < 0) { l.push(x); } }); }); } return l; }
+  /** v16.28: kerusi EXCO yang dijanjikan kepada rakan rundingan ditambah kepada kuota rakan. */
+  function kuotaRakan(p) { var pj = pjNegeri(p); return CONFIG.KUOTA_RAKAN + (pj ? Math.min(3, pj.exco || 0) : 0); }
   /** Senarai portfolio EXCO bagi negeri pemain (tanpa portfolio MB). */
   function portfolio(p) {
     var K = KB(); if (!K || !K.PORTFOLIO) { return []; }
-    var L = K.SW(p.parti) ? K.PORTFOLIO.SARAWAK : K.SB(p) ? K.PORTFOLIO.SABAH : K.PORTFOLIO.DUN;
+    var L = K.SW(p.parti) ? K.PORTFOLIO.SARAWAK.filter(function (d) { return !d.timbalan; }) : K.SB(p) ? K.PORTFOLIO.SABAH : K.PORTFOLIO.DUN;
     return (L || []).filter(function (d) { return d.id !== 'exco_agama' || !K.bolehAgama || K.bolehAgama(p); }).map(function (d) { return { id: d.id, nama: String(d.nama), ikon: d.ikon || '' }; });
   }
   /** Kunci penggal: lantikan MB terakhir (tahun-bulan) + negeri. */
@@ -67,12 +71,15 @@
     var n = d.janaNama(rng, j, rng() < 0.4 ? 'dato' : null, { etnik: et });
     return { nama: n.replace(/^Datin( Paduka)? /, "Dato' "), wanita: j === 'P' };
   }
+  /** v16.25: EXCO Agama Islam dipegang orang Islam (rng berasingan). */
+  function orangIslam(n) { return /\s(bin|binti|bt|bte)\s/i.test(String(n || '')); }
+  function namaIslam(p, garam, wanita) { var r = rngUntuk(p, 'agama|' + garam), d = D(), n = ''; for (var i = 0; i < 12; i++) { n = d && d.janaNama ? d.janaNama(r, wanita ? 'P' : 'L', null, { etnik: 'melayu' }) : 'ADUN NPC'; if (orangIslam(n)) { break; } } return n; }
   function garamCalon(p) { var e = p.exco || {}; return kunciPenggal(p) + '|' + (e.tahunRombak || 0); }
   /** Calon: 3 bagi setiap portfolio (parti sendiri x2, rakan x1 jika ada rakan; jika tiada rakan, 3 parti sendiri). */
   function calon(p) {
     var rng = rngUntuk(p, 'calon|' + garamCalon(p)), rk = rakanParti(p), port = portfolio(p), dipakai = {}, bilPencabar = 0;
     function satu(i, jenis, k) {
-      var n; do { n = nama(rng, jenis); } while (dipakai[n.nama]); dipakai[n.nama] = 1;
+      var n; do { n = nama(rng, jenis); } while (dipakai[n.nama]); if (port[i].id === 'exco_agama' && !orangIslam(n.nama)) { n = { nama: namaIslam(p, garamCalon(p) + '|' + k, n.wanita), wanita: n.wanita }; } dipakai[n.nama] = 1;
       var x = { id: port[i].id + ':' + k, nama: n.nama, wanita: n.wanita, jenis: jenis, parti: jenis === 'rakan' ? rk[Math.floor(rng() * rk.length)] : p.parti,
         dun: 'N.' + ('0' + antara(rng, 1, 45)).slice(-2), kecekapan: antara(rng, 50, 88), kesetiaan: antara(rng, jenis === 'rakan' ? 40 : 50, jenis === 'rakan' ? 72 : 88),
         integriti: antara(rng, 30, 90), pencabar: false, kanan: false };
@@ -100,7 +107,7 @@
         if (!terbaik) { break; } pl[terbaik.s.id] = terbaik.c.id; ada++;
       }
     }
-    if (rakanParti(p).length) { penuhi(function (c) { return c.jenis === 'rakan'; }, CONFIG.KUOTA_RAKAN); }
+    if (rakanParti(p).length) { penuhi(function (c) { return c.jenis === 'rakan'; }, kuotaRakan(p)); }
     penuhi(function (c) { return c.wanita; }, CONFIG.KUOTA_WANITA);
     return pl;
   }
@@ -113,7 +120,7 @@
     var kananTertinggal = Math.min(CONFIG.KANAN_MAKS, kanan.filter(function (x) { return dipilih.indexOf(x) < 0; }).length);
     return { slot: sl, pilih: pl, dipilih: dipilih, kecekapan: cek, kesetiaan: set, tadbir: Math.round(CONFIG.TADBIR_ASAS + cek * CONFIG.TADBIR_FAKTOR),
       stabilBulanan: set >= CONFIG.SETIA_TINGGI ? CONFIG.STABIL.tinggi : set >= CONFIG.SETIA_SEDERHANA ? CONFIG.STABIL.sederhana : CONFIG.STABIL.rendah,
-      rakan: rakan, adaRakan: adaRakan, penaltiRakan: adaRakan ? Math.max(0, CONFIG.KUOTA_RAKAN - rakan) * CONFIG.PENALTI_RAKAN : 0,
+      rakan: rakan, adaRakan: adaRakan, kuotaRakan: kuotaRakan(p), penaltiRakan: adaRakan ? Math.max(0, kuotaRakan(p) - rakan) * CONFIG.PENALTI_RAKAN : 0,
       wanita: wanita, penaltiWanita: wanita < CONFIG.KUOTA_WANITA ? CONFIG.PENALTI_WANITA : 0, pencabar: dipilih.filter(function (c) { return c.pencabar; }).length,
       kananTertinggal: kananTertinggal, beraja: beraja(p), risikoIstana: beraja(p) ? dipilih.filter(function (c) { return c.integriti < CONFIG.INTEGRITI_ISTANA; }).length : 0 };
   }
@@ -179,10 +186,10 @@
   /** Senarai EXCO untuk paparan: MB (pemain) -> senarai dilantik; pemain EXCO / ADUN kerajaan -> senarai NPC berbenih, portfolio pemain = Anda. */
   function senarai(p) {
     if (!p) { return []; }
-    if (adalahKetua(p) && p.exco && p.exco.umum && p.exco.kunci === kunciPenggal(p)) { return p.exco.senarai; }
+    if (adalahKetua(p) && p.exco && p.exco.umum && p.exco.kunci === kunciPenggal(p)) { return p.exco.senarai.map(function (x) { return x.id === 'exco_agama' && !orangIslam(x.nama) ? Object.assign({}, x, { nama: namaIslam(p, garamCalon(p) + '|s', x.wanita) }) : x; }); }
     var K = KB(), kn = K && K.kepimpinanNegeri ? K.kepimpinanNegeri(p) : {}, rng = rngUntuk(p, 'npc|' + negeri(p) + '|' + ((p.pru && p.pru.tahunPRN) || p.tahun)), rk = rakanParti(p);
     return portfolio(p).map(function (d) {
-      var jenis = rk.length && rng() < 0.3 ? 'rakan' : 'anda', n = nama(rng, jenis), anda = kn.portfolioId === d.id;
+      var jenis = rk.length && rng() < 0.3 ? 'rakan' : 'anda', n = nama(rng, jenis), anda = kn.portfolioId === d.id; if (d.id === 'exco_agama' && !orangIslam(n.nama)) { n.nama = namaIslam(p, 'npc', n.wanita); }
       return { id: d.id, portfolio: d.nama, ikon: d.ikon, nama: anda ? (p.nama || 'Anda') : n.nama, parti: jenis === 'rakan' ? rk[Math.floor(rng() * rk.length)] : p.parti, jenis: jenis, wanita: n.wanita, anda: anda };
     });
   }

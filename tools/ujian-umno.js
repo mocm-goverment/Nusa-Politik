@@ -37,7 +37,7 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   semak(await pg.evaluate(() => { const p = MyPolitikSave.loadPlayer(); return p.umno && p.umno.v === 135 && !p.umno.lama; }), 'profil baharu bertanda v13.5');
   semak(await pg.evaluate(() => [MyPolitikCalendar.getTetingkap('cawangan', 1).mula, MyPolitikCalendar.getTetingkap('bahagian', 1).mula, MyPolitikCalendar.getTetingkap('pau', 1).mula].join()) === '4,6,9', 'takwim 4/6/9');
   await pg.evaluate(() => { MyPolitikSave.applyEffects({}, { kiraTindakan: false, patch: { bulan: 2, jawatan: 'Ketua Bahagian', jawatanList: [{ kod: 'ketua_bahagian', jawatan: 'Ketua Bahagian', peringkat: 'bahagian', kumpulan: 'utama', pangkat: 7, tahun: 2026 }, { kod: 'ketua_cawangan', jawatan: 'Ketua Cawangan', peringkat: 'cawangan', kumpulan: 'utama', pangkat: 3, tahun: 2026 }], ap: 20, myr: 50000, ip: 500, negeriBP: { dekat: 60 } } }); NusaUI.render(); });
-  await pg.click('[data-tab="profil"]'); await pg.waitForTimeout(500);
+  await pg.click('[data-tab="profil"]:visible'); await pg.waitForTimeout(500);
   let pf = await pg.textContent('#panel-profil');
   semak(/UMNO: Pemilihan/.test(pf) && /191 Bahagian/.test(pf) && /Lantikan Ketua Bahagian/.test(pf) && /Lantikan Ketua Cawangan/.test(pf) && /Majlis Penerangan/.test(pf), 'kad UMNO (Pusat, lantikan Ketua, Majlis Penerangan)');
   const kodJ = await pg.$eval('[data-umno-bhg]', (x) => x.value);
@@ -52,24 +52,24 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   semak(/kolej 191 Bahagian/.test(pf) && /Bahagian condong/.test(pf) && /Sengit \(45–55%\)/.test(pf) && /Undi popular/.test(pf) && /1 Bahagian tetap 1 undi/.test(pf), 'v14.73: kad UMNO kolej Bahagian (condong, sengit, undi popular)');
   const kj = await pg.evaluate(() => { const E = MyPolitikElection; MyPolitikSave.applyEffects({}, { kiraTindakan: false, patch: { bulan: 6, ip: 900, penggalSelesai: true } }); const d = E.daftarBertanding('ahli_mkt'); if (!d.ok) { return 'daftar: ' + d.ralat; } const r = E.jalankanPemilihan('ahli_mkt'); NusaUI.render(); return r.ok ? r.keputusan.kolej : 'undi: ' + r.ralat; });
   semak(kj === 191, 'v14.73: MKT diundi ikut kolej 191 Bahagian (' + kj + ')');
-  await pg.click('[data-tab="pemilihan"]'); await pg.waitForTimeout(500);
+  await pg.click('[data-tab="pemilihan"]:visible'); await pg.waitForTimeout(500);
   semak(await pg.$eval('#panel-pemilihan', (x) => !!x.querySelector('.tb-kolej') && /Bahagian, [\d,]+ undi perwakilan/.test(x.textContent)).catch(() => false), 'v14.73: jadual keputusan kolej (Bahagian dan undi perwakilan)');
-  if (process.env.SKRIN) { await pg.addStyleTag({ content: '.toast-stack,.toast,#mpa-bar,.tut-fab{display:none!important}' }); const it = await pg.$('#panel-pemilihan .item:has(.tb-kolej)'); if (it) { await it.screenshot({ path: process.env.SKRIN.replace(/\.png$/, '-keputusan.png') }).catch(() => {}); } await pg.click('[data-tab="profil"]'); await pg.waitForTimeout(400); const kd = await pg.$('.umno-kad'); if (kd) { await kd.screenshot({ path: process.env.SKRIN }).catch(() => {}); } await pg.click('[data-tab="pemilihan"]'); await pg.waitForTimeout(400); }
+  if (process.env.SKRIN) { await pg.addStyleTag({ content: '.toast-stack,.toast,#mpa-bar,.tut-fab{display:none!important}' }); const it = await pg.$('#panel-pemilihan .item:has(.tb-kolej)'); if (it) { await it.screenshot({ path: process.env.SKRIN.replace(/\.png$/, '-keputusan.png') }).catch(() => {}); } await pg.click('[data-tab="profil"]:visible'); await pg.waitForTimeout(400); const kd = await pg.$('.umno-kad'); if (kd) { await kd.screenshot({ path: process.env.SKRIN }).catch(() => {}); } await pg.click('[data-tab="pemilihan"]:visible'); await pg.waitForTimeout(400); }
   const pm = await pg.textContent('#panel-pemilihan');
   semak(/Tempoh Pemilihan/.test(pm), 'banner Tempoh Pemilihan');
   semak(/diundi oleh perwakilan Mesyuarat Perwakilan Bahagian di 191 Bahagian/.test(pm) && !/Pemilihan Pusat \(PAU\)/.test(pm), 'tajuk Pemilihan Pusat di Bahagian');
   // tangguh (Fasal 10.16)
   await pg.evaluate(() => { MyPolitikSave.applyEffects({}, { kiraTindakan: false, patch: { tahun: 2035, bulan: 2, pru: { tahunPRU: 2036, bulanPRU: 3, riwayat: [{ tahun: 2031, bulan: 3, jenis: 'PRU' }] }, umno: Object.assign(MyPolitikSave.loadPlayer().umno, { kit: { biasa: 2035, lepas: [{ tahun: 2032, i: 2032 * 12 + 6, khas: false }], putus: {} } }) } }); NusaUI.render(); });
-  await pg.click('[data-tab="pemilihan"]'); await pg.waitForTimeout(500);
+  await pg.click('[data-tab="pemilihan"]:visible'); await pg.waitForTimeout(500);
   semak(/Pemilihan 2035 ditangguhkan/.test(await pg.textContent('#panel-pemilihan')), 'banner tangguh');
   // Presiden
   await pg.evaluate(() => { MyPolitikSave.applyEffects({}, { kiraTindakan: false, patch: { jawatan: 'Presiden', jawatanList: [{ kod: 'presiden', jawatan: 'Presiden', peringkat: 'pusat', kumpulan: 'utama', pangkat: 12, tahun: 2032 }] } }); NusaUI.render(); });
-  await pg.click('[data-tab="profil"]'); await pg.waitForTimeout(500);
+  await pg.click('[data-tab="profil"]:visible'); await pg.waitForTimeout(500);
   pf = await pg.textContent('#panel-profil'); semak(/13 ahli MKT/.test(pf) && /Perhimpunan Agung Khas/.test(pf), 'kad Presiden');
   if (process.env.SKRIN) { await (await pg.$('.umno-kad')).screenshot({ path: process.env.SKRIN }).catch(() => {}); }
   await pg.evaluate(() => MyPolitikI18n.setLanguage('EN')); await pg.waitForTimeout(700);
   for (const tab of ['profil', 'pemilihan']) {
-    await pg.click('[data-tab="' + tab + '"]').catch(() => {}); await pg.waitForTimeout(500);
+    await pg.click('[data-tab="' + tab + '"]:visible').catch(() => {}); await pg.waitForTimeout(500);
     const bocor = await pg.evaluate((src) => { const re = new RegExp(src, 'i'), out = []; document.querySelectorAll('.umno-kad, .umno-banner').forEach((k) => { const w = document.createTreeWalker(k, 4); let n; while ((n = w.nextNode())) { const t = n.nodeValue.trim(); if (t && re.test(t)) { out.push(t.slice(0, 90)); } } }); return out; }, BM.source);
     semak(bocor.length === 0, 'EN: tiada BM bocor (' + tab + '):\n    ' + bocor.slice(0, 15).join('\n    '));
   }

@@ -48,7 +48,7 @@
     selangor: 'Selangor', terengganu: 'Terengganu', sabah: 'Sabah', sarawak: 'Sarawak', 'wilayah persekutuan': 'Wilayah Persekutuan' };
   var TIADA_UMNO = ['sarawak'];                                    // UMNO tiada cawangan/bahagian di Sarawak: tiada lantikan Pengerusi/Ketua Negeri
   /* v14.29: negeri tanpa cawangan/bahagian parti (ikut data parti): Presiden / Ketua Sayap Pusat tidak melantik Pengerusi atau Ketua Sayap di negeri itu */
-  var TIADA_PARTI = { UMNO: ['sarawak'], PAS: ['sabah', 'sarawak'], BERJASA: ['sabah', 'sarawak'], PPP: ['kedah', 'kelantan', 'pahang', 'perlis', 'terengganu', 'sabah', 'sarawak'],
+  var TIADA_PARTI = { UMNO: ['sarawak'], PAS: ['sabah', 'sarawak'], BERJASA: ['sabah', 'sarawak'], PSM: ['sabah', 'sarawak'], BERSAMA: ['sabah', 'sarawak'], MUDA: ['sabah', 'sarawak'], PEJUANG: ['sabah', 'sarawak'], PSENDIRI: ['sarawak'], PPP: ['kedah', 'kelantan', 'pahang', 'perlis', 'terengganu', 'sabah', 'sarawak'],
     MCA: ['sarawak'], MIC: ['sarawak'], AMANAH: ['sarawak'], BERSATU: ['sarawak'], WARISAN: ['sarawak'], PKR: [], DAP: [],
     GAGASAN: ['johor', 'kedah', 'kelantan', 'melaka', 'negeri sembilan', 'pahang', 'pulau pinang', 'perak', 'perlis', 'selangor', 'terengganu', 'sarawak'] };
   function tiadaDi(p) { return TIADA_PARTI[(p && p.parti) || 'UMNO'] || TIADA_UMNO; }
@@ -76,6 +76,12 @@
     runding: { label: 'Runding Kerusi BN Negeri', ap: 4, myr: 5000, had: 'tahun', kesan: { reputasi: 3, ip: 6 }, mesej: 'Rundingan kerusi dengan rakan komponen berjalan lancar.' }
   };
 
+  /** v15.21: label tindakan ikut gabungan parti pemain (bukan "BN" bagi PKR/DAP/PAS…). */
+  function labelTindak(p, k) {
+    var d = TINDAKAN[k]; if (k !== 'runding') { return d.label; }
+    var PT = root.MyPolitikParti, inf = PT && PT.SENARAI ? PT.SENARAI[(p && p.parti) || 'UMNO'] : null, g = inf ? inf.gabungan : 'BN';
+    return g ? 'Runding Kerusi ' + g + ' Negeri' : 'Runding Kerusi Pakatan Negeri';
+  }
   function bina(ctx) {
   /* terjemah istilah induk -> sayap pada sempadan output sahaja (data tersimpan kekal istilah induk) */
   function WN() { var p0 = S() && S().loadPlayer(); return (p0 && NAMA_SAYAP[p0.sayap]) || 'Sayap'; }
@@ -142,7 +148,7 @@
   function namaPresiden(p) {
     if (sayaPresiden(p)) { return p.nama || 'Anda'; }
     var OG = root.MyPolitikOrganisasi;
-    try { if (OG && OG.getStruktur) { var st = OG.getStruktur(p); return (ctx.sayap ? st.sayap[p.sayap].peringkat.pusat : st.induk.pusat).ketua.nama; } } catch (e) { /* jatuh ke lalai */ }
+    try { if (OG && OG.blok) { return OG.blok(p, 'pusat', ctx.sayap ? p.sayap : null).ketua.nama; } if (OG && OG.getStruktur) { var st = OG.getStruktur(p); return (ctx.sayap ? st.sayap[p.sayap].peringkat.pusat : st.induk.pusat).ketua.nama; } } catch (e) { /* jatuh ke lalai */ }   // v14.86: satu blok sahaja (Profil lambat)
     return ctx.sayap ? 'Ketua Sayap' : 'Presiden Parti';
   }
 
@@ -156,9 +162,9 @@
     return Math.round(clamp(s, 0, 100) * 10) / 10;
   }
   function wanitaCtx() { return !!ctx.sayap && WN() !== 'Pemuda'; }                  // v7.41: Puteri/Wanita = nama perempuan
-  function janaNama(rng, wanita, tahap) {                                           // v8.24: gelaran mengikut tahap (dato | bahagian | tiada), lelaki dan perempuan
+  function janaNama(rng, wanita, tahap, sy) {                                           // v8.24: gelaran mengikut tahap (dato | bahagian | tiada), lelaki dan perempuan
     var DTn = root.MyPolitikData, pp = null; try { pp = S().loadPlayer(); } catch (e0) { pp = null; }
-    if (DTn && DTn.janaNama && pp && pp.parti && pp.parti !== 'UMNO') { return DTn.janaNama(rng, wanita ? 'P' : 'L', tahap || null); }   // v13.20: nama ikut kaum majoriti parti
+    if (DTn && DTn.janaNama) { return DTn.janaNama(rng, wanita ? 'P' : 'L', tahap || null, { sayap: sy || (ctx.sayap && pp ? pp.sayap : null), elak: ctx.elakNama || null }); }   // v13.20: nama ikut kaum majoriti parti; v15.05: semua parti (termasuk UMNO) guna enjin nama generasi
     var a = wanita ? NAMA_P[Math.floor(rng() * NAMA_P.length)] : NAMA_L[Math.floor(rng() * NAMA_L.length)], b = NAMA_2[Math.floor(rng() * NAMA_2.length)];
     var G = root.MyPolitikGelaran || (typeof require === 'function' ? (function () { try { return require('./gelaran.js'); } catch (e) { return null; } })() : null);
     return (G && G.awalanNPC ? G.awalanNPC(rng, tahap, wanita ? 'P' : 'L') : '') + a + ' ' + b;
@@ -166,7 +172,7 @@
 
   /** Senarai Ketua Bahagian dengan skor. musim = benih supaya NPC stabil. */
   function senaraiCalon(p, bp, musim) {
-    var n = bilBahagian(p), rng = S().rngBerbenih(String(p.id) + ctx.kunci + '|negeriBP|' + musim), out = [], ada = layak(p), pemainDi = Math.floor(rng() * n);
+    ctx.elakNama = {}; var n = bilBahagian(p), rng = S().rngBerbenih(String(p.id) + ctx.kunci + '|negeriBP|' + musim), out = [], ada = layak(p), pemainDi = Math.floor(rng() * n);
     for (var i = 0; i < n; i++) {
       var nama = janaNama(rng, wanitaCtx(), 'bahagian'), skor = 25 + rng() * 40;
       if (bp && bp.pengerusi && !bp.pengerusi.pemain && bp.pengerusi.id === 'b' + (i + 1)) { skor += CONFIG.BONUS_PENYANDANG; }
@@ -178,9 +184,9 @@
 
   /** Calon lantikan luar (bukan Ketua Bahagian). */
   function calonLuar(p, benih) {
-    var rng = S().rngBerbenih(String(p.id) + ctx.kunci + '|luar|' + benih), out = [], sayap = ['Ketua Pemuda Negeri', 'Ketua Wanita Negeri', 'Ketua Puteri Negeri'];
+    ctx.elakNama = {}; var rng = S().rngBerbenih(String(p.id) + ctx.kunci + '|luar|' + benih), out = [], sayap = ['Ketua Pemuda Negeri', 'Ketua Wanita Negeri', 'Ketua Puteri Negeri'];
     if (ctx.sayap) { for (var q = 0; q < 3; q++) { out.push({ id: 'l-s' + q, nama: janaNama(rng, WN() !== 'Pemuda', null), bahagian: 'Ketua Sayap Cawangan', kategori: 'sayap' }); } }
-    else { sayap.forEach(function (s, i) { out.push({ id: 'l-s' + i, nama: janaNama(rng, i > 0, 'bahagian'), bahagian: s, kategori: 'sayap' }); }); }
+    else { sayap.forEach(function (s, i) { out.push({ id: 'l-s' + i, nama: janaNama(rng, i > 0, 'bahagian', ['pemuda', 'wanita', 'puteri'][i]), bahagian: s, kategori: 'sayap' }); }); }
     for (var t = 0; t < 3; t++) { out.push({ id: 'l-t' + t, nama: janaNama(rng, wanitaCtx() || t === 2, t === 0 ? 'bahagian' : 'dato'), bahagian: ['ADUN', 'Bekas Exco', 'Tokoh Parti'][t], kategori: 'tokoh' }); }
     var kolam = kolamBhg(p, true);
     for (var k = 0; k < 3; k++) { out.push({ id: 'l-n' + k, nama: janaNama(rng, wanitaCtx(), 'bahagian'), bahagian: 'Naib Ketua Bahagian ' + (kolam.length ? kolam[Math.floor(rng() * kolam.length)] : (k + 1)), kategori: 'naib' }); }
@@ -205,6 +211,13 @@
       var c = senaraiCalon(p, bp, 'mula').filter(function (x) { return !x.pemain; })[0];
       bp.pengerusi = { id: c.id, nama: c.nama, bahagian: c.bahagian, pemain: false }; bp.tahunLantik = p.tahun; bp.musimLantik = 0;
       bp.ajk = ajkNpc(p, bp, c.id); bp.wajib = negeriKecil(p) ? wajibKB(p, bp, c.id) : [];
+    }
+    var AMn = !ctx.sayap && p && p.parti === 'AMANAH' ? root.MyPolitikAmanah : null, jnA = AMn && AMn.jawatanNegeri ? AMn.jawatanNegeri(p) : null;   // v14.86 (maklum balas pemain, baris 77)
+    if (jnA && jnA.jawatan === 'pengerusi' && !(bp.pengerusi && bp.pengerusi.pemain)) {        // Pengerusi Negeri dipilih Konvensyen Negeri AMANAH = Pengerusi dalam Struktur / syarat MB
+      bp.pengerusi = { id: 'pemain', nama: p.nama || 'Anda', bahagian: p.bahagian || '', pemain: true }; bp.ajk = (bp.ajk || []).filter(function (x) { return x.id !== 'pemain'; });
+    }
+    else if (AMn && !(jnA && jnA.jawatan === 'pengerusi') && bp.pengerusi && bp.pengerusi.id === 'pemain') {   // penggal Konvensyen tamat: kembali kepada Pengerusi NPC
+      var cA = senaraiCalon(p, bp, 'amanah' + p.tahun).filter(function (x) { return !x.pemain; })[0]; if (cA) { bp.pengerusi = { id: cA.id, nama: cA.nama, bahagian: cA.bahagian, pemain: false }; }
     }
     if (wanitaCtx() && !bp.namaP) {                                // v7.41: simpanan lama sayap perempuan menyimpan nama lelaki (Dato' ...): jana semula nama NPC secara tetap
       var baiki = function (e) { if (e && !e.pemain && /^Dato' /.test(e.nama || '')) { e.nama = janaNama(S().rngBerbenih(String(p.id) + ctx.kunci + '|nmP|' + e.id), true, 'bahagian'); } };
@@ -267,7 +280,7 @@
   function simpanLain(lain, kesan, log) { var patch = {}; patch[kunciLain()] = lain; return S().applyEffects(kesan || {}, { kiraTindakan: false, patch: patch, log: log || undefined }); }
   /** Calon Pengerusi bagi negeri lain: Ketua-Ketua Bahagian NPC negeri itu (skor menurun). */
   function calonNegeri(p, key, benih) {
-    var n = BIL_BAHAGIAN[key], rng = S().rngBerbenih(String(p.id) + ctx.kunci + '|lain|' + key + '|' + benih), kolam = kolamBhg(p, true, KEY_NAMA[key]), out = [];
+    ctx.elakNama = {}; var n = BIL_BAHAGIAN[key], rng = S().rngBerbenih(String(p.id) + ctx.kunci + '|lain|' + key + '|' + benih), kolam = kolamBhg(p, true, KEY_NAMA[key]), out = [];
     for (var i = 0; i < n; i++) {
       out.push({ id: 'l' + (i + 1), nama: janaNama(rng, wanitaCtx(), 'bahagian'), bahagian: kolam[i] || ('Bahagian ' + (i + 1)), skor: Math.round((25 + rng() * 40) * 10) / 10 });
     }
@@ -434,16 +447,17 @@
   }
 
   /** Kuasa Pengerusi: lawatan | media | syor | runding. */
-  function tindakan(id) {
+  function tindakan(id, mini) {                                       // v15.22: mini = hasil mini game rundingan (kos sudah dibayar dalam mini game)
     var s = S(), p = s.loadPlayer(), d = TINDAKAN[id]; if (!p || !d) { return { ok: false, ralat: 'Tindakan tidak sah.' }; }
     var bp = keadaan(p); if (!bp.pengerusi.pemain) { return { ok: false, ralat: 'Hanya Pengerusi Badan Perhubungan boleh melakukan ini.' }; }
     var tempoh = d.had === 'bulan' ? p.tahun + '-' + p.bulan : String(p.tahun);
-    if (bp.guna[id] === tempoh) { return { ok: false, ralat: d.label + ' sudah dilakukan ' + (d.had === 'bulan' ? 'bulan ini' : 'tahun ini') + '.' }; }
+    if (bp.guna[id] === tempoh) { return { ok: false, ralat: labelTindak(p, id) + ' sudah dilakukan ' + (d.had === 'bulan' ? 'bulan ini' : 'tahun ini') + '.' }; }
     var kesan = { ap: -d.ap, myr: -d.myr, ip: d.kesan.ip, reputasi: d.kesan.reputasi, kesetiaan: d.kesan.kesetiaan };
+    if (mini) { bp.guna[id] = tempoh; var rm = simpan(bp, mini.tamat === 'berjaya' ? { ip: d.kesan.ip, reputasi: d.kesan.reputasi } : {}, { tindakan: 'tindakan_negeri', nama: labelTindak(p, id) + ' (mini game)', peringkat: 'negeri' }); return rm.ok ? { ok: true, mesej: mini.tamat === 'berjaya' ? d.mesej : 'Rundingan kerusi negeri tidak berjaya.' } : { ok: false, ralat: rm.ralat }; }
     if ((Number(p.ap) || 0) < d.ap) { return { ok: false, ralat: 'Mata Tindakan (AP) tidak mencukupi.' }; }
     if (d.myr && (Number(p.myr) || 0) < kos(p, d.myr)) { return { ok: false, ralat: ralatDana(p, d.myr) }; }   // v8.0: kos ikut tahap kesukaran
     bp.guna[id] = tempoh;
-    var r = simpan(bp, kesan, { tindakan: 'tindakan_negeri', nama: d.label, peringkat: 'negeri' });
+    var r = simpan(bp, kesan, { tindakan: 'tindakan_negeri', nama: labelTindak(p, id), peringkat: 'negeri' });
     return r.ok ? { ok: true, mesej: d.mesej } : { ok: false, ralat: r.ralat };
   }
 
@@ -609,7 +623,8 @@
     h += '<p class="note">Pengerusi: ' + esc(bp.pengerusi.nama) + (bp.pengerusi.pemain ? ' (anda)' : '') + '. Senarai penuh pemimpin ada dalam <b>Struktur</b>.</p>';
     if (st.layak && !st.sayaPresiden) {
       h += '<div class="kv"><span>Kedekatan dengan Presiden</span><b>' + bp.dekat + '%</b></div><div class="rv-m"><i class="a" style="width:' + bp.dekat + '%"></i><i class="b" style="width:' + (100 - bp.dekat) + '%"></i></div>';
-      h += '<div class="kv"><span>Kedudukan anda</span><b>#' + st.kedudukan + ' / ' + st.jumlah + ' Ketua Bahagian (skor ' + st.skor + ')</b></div>';
+      h += st.sayaPengerusi ? '<div class="kv"><span>Skor prestasi anda</span><b>' + st.skor + (st.skor < 45 ? ' ⚠️' : '') + '</b></div><p class="note">Skor di bawah 45 berisiko digugurkan pada pertengahan penggal. Kedekatan menyumbang 45% skor.</p>'   // v15.21: Pengerusi: bukan kedudukan calon
+        : '<div class="kv"><span>Kedudukan anda</span><b>#' + st.kedudukan + ' / ' + st.jumlah + ' Ketua Bahagian (skor ' + st.skor + ')</b></div>';
       if (tawaranLobi(p)) { h += '<button type="button" class="btn btn--gold" data-act="lobi-presiden" data-b="' + ctx.id + '">Lobi Presiden</button> '; }
       h += '<button type="button" class="btn btn--gold" data-act="dekati-presiden" data-b="' + ctx.id + '">Dekati Presiden (' + CONFIG.KOS_AP + ' AP, RM ' + kos(p, CONFIG.KOS_MYR).toLocaleString('ms-MY') + ')</button>';
     } else if (!st.sayaPresiden) { h += '<p class="note">Anda belum layak dilantik: hanya <b>Ketua Bahagian</b> negeri ini layak menjadi Pengerusi.</p>'; }
@@ -628,13 +643,23 @@
     if (st.sayaPengerusi) {
       h += '<p class="note" style="margin-top:.6rem"><b>Kuasa Pengerusi</b> (ex-officio MKT; +' + CONFIG.BONUS_IP + ' IP dan +' + CONFIG.BONUS_AJK + ' sokongan AJK sebulan)</p><div class="pp-negeri__tindak">' + Object.keys(TINDAKAN).map(function (k) {
         var d = TINDAKAN[k], guna = bp.guna[k] === (d.had === 'bulan' ? p.tahun + '-' + p.bulan : String(p.tahun));
-        return '<button type="button" class="btn btn--ghost" data-act="negeri-tindak" data-b="' + ctx.id + '" data-id="' + k + '"' + (guna ? ' disabled' : '') + '>' + esc(d.label) + '<small> ' + d.ap + ' AP' + (d.myr ? ', RM ' + kos(p, d.myr).toLocaleString('ms-MY') : '') + (d.had === 'bulan' ? ' &middot; sebulan' : ' &middot; setahun') + '</small></button>'; }).join(' ') + '</div>';
+        return '<button type="button" class="btn btn--ghost" data-act="negeri-tindak" data-b="' + ctx.id + '" data-id="' + k + '"' + (guna ? ' disabled' : '') + '>' + esc(labelTindak(p, k)) + '<small> ' + d.ap + ' AP' + (d.myr ? ', RM ' + kos(p, d.myr).toLocaleString('ms-MY') : '') + (d.had === 'bulan' ? ' &middot; sebulan' : ' &middot; setahun') + '</small></button>'; }).join(' ') + '</div>';
     }
     return tr(h + '</div>');
   }
 
+  /** v15.21: lencana Profil bagi Pengerusi Badan Perhubungan / Ketua Sayap Negeri (pemain). */
+  /** v15.24: data lencana untuk disusun ikut pangkat (Pengerusi = ex-officio MKT pangkat 8; Ketua Sayap Negeri pangkat 6, js/jawatan.js). */
+  function lencanaData(p) {
+    if (!p || !ctx.aktif(p)) { return null; } var bp = p[ctx.kunci]; if (!bp || !bp.pengerusi || !bp.pengerusi.pemain) { return null; }
+    return { inner: '<span class="bo-teks"><span>' + esc(tr('Pengerusi Badan Perhubungan')) + '</span> <span data-i18n-skip>' + esc(namaNegeri(p)) + '</span></span>', kelas: 'mt', pangkat: ctx.sayap ? 6 : 8, title: 'ex-officio' };
+  }
+  function lencanaHTML(p) {
+    if (!p || !ctx.aktif(p)) { return ''; } var bp = p[ctx.kunci]; if (!bp || !bp.pengerusi || !bp.pengerusi.pemain) { return ''; }
+    return ' <span class="badge-office badge-office--mt" title="ex-officio"><span class="bo-teks"><span>' + esc(tr('Pengerusi Badan Perhubungan')) + '</span> <span data-i18n-skip>' + esc(namaNegeri(p)) + '</span></span></span>';   // v15.23: satu anak flex (dahulu "Pera k" terpotong)
+  }
   var API = { CONFIG: CONFIG, LOBI: LOBI, TINDAKAN: TINDAKAN, prosesBulan: prosesBulan, tawaranLobi: tawaranLobi, lobi: lobi, dekatiPresiden: dekatiPresiden, tindakan: tindakan,
-    pilihPengerusi: pilihPengerusi, lantikSemuaLain: lantikSemuaLain, senaraiLantikan: senaraiLantikan, sahkanLantikan: sahkanLantikan, lantikAjk: lantikAjk, menunggu: menunggu, status: status, htmlKad: htmlKad, htmlStruktur: htmlStruktur, htmlPusat: htmlPusat, senaraiPengerusiNegeri: senaraiPengerusiNegeri, layak: layak, negeriKecil: negeriKecil, namaNegeri: namaNegeri,
+    pilihPengerusi: pilihPengerusi, lantikSemuaLain: lantikSemuaLain, senaraiLantikan: senaraiLantikan, sahkanLantikan: sahkanLantikan, lantikAjk: lantikAjk, menunggu: menunggu, status: status, htmlKad: htmlKad, lencanaHTML: lencanaHTML, lencanaData: lencanaData, htmlStruktur: htmlStruktur, htmlPusat: htmlPusat, senaraiPengerusiNegeri: senaraiPengerusiNegeri, layak: layak, negeriKecil: negeriKecil, namaNegeri: namaNegeri,
     _senaraiCalon: senaraiCalon, _keadaan: keadaan, _bil: bilBahagian, id: ctx.id, aktif: ctx.aktif, tr: tr };
   if (ctx.sayap) {
     ['prosesBulan', 'tawaranLobi', 'lobi', 'dekatiPresiden', 'tindakan', 'pilihPengerusi', 'lantikAjk', 'menunggu', 'sahkanLantikan'].forEach(function (k) { var f = API[k]; API[k] = function () { return trObj(f.apply(null, arguments)); }; });
@@ -643,7 +668,7 @@
   }
 
   /* v11.2: tiada Badan Perhubungan negeri untuk parti Sarawak (PBB, PRS, SUPP, PDP); parti itu sendiri bertaraf negeri. */
-  function partiSW(p) { return !!p && /^(PBB|PRS|SUPP|PDP|PSB)$/.test(p.parti || ''); }
+  function partiSW(p) { return !!p && /^(PBB|PRS|SUPP|PDP|PSB|BERSAMA)$/.test(p.parti || ''); }   // v16.15: BERSAMA tiada Badan Perhubungan
   var CTX_INDUK = { id: 'induk', kunci: 'negeriBP', sayap: false, aktif: function (p) { return !partiSW(p) && !serantau(p); }, kodKB: function () { return 'ketua_bahagian'; }, kodPemberi: function () { return 'presiden'; } };
   var CTX_SAYAP = { id: 'sayap', kunci: 'negeriSayap', sayap: true, aktif: function (p) { return !!p && !partiSW(p) && !serantau(p) && NAMA_SAYAP[p.sayap] !== undefined; },
     kodKB: function (p) { return 'sayap_bahagian_' + p.sayap; }, kodPemberi: function (p) { return 'sayap_pusat_' + p.sayap; } };

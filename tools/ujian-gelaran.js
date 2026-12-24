@@ -37,14 +37,14 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   semak(await pg.evaluate(() => MyPolitikSave.loadPlayer().pendidikan.tahap === 'phd'), 'profil: PhD');
   semak(/^Dr\. /.test(await pg.textContent('#p-nama')), 'nama profil bermula Dr. (' + await pg.textContent('#p-nama') + ')');
   await pg.evaluate(() => { const p = MyPolitikSave.loadPlayer(); MyPolitikSave.applyEffects({}, { kiraTindakan: false, patch: { myr: 100000, pendidikan: { tahap: 'sarjana' }, gelaran: { dato: { tahun: 2029, bulan: 1 }, negeri: { t1: { tahun: 2029, bulan: 1 } }, bulanPM: 5, bulanN2: 3, luar: [{ negeri: 'Pahang', nama: "Dato'", sebab: 'fed', tahun: 2033, bulan: 2 }], bulanLuarF: 9 } } }); NusaUI.render(); });
-  await pg.click('[data-tab="profil"]'); await pg.waitForTimeout(500);
+  await pg.click('[data-tab="profil"]:visible'); await pg.waitForTimeout(500);
   const pf = await pg.textContent('#panel-profil');
   semak(/Pendidikan/.test(pf) && /Sarjana/.test(pf) && /Sambung PhD/.test(pf), 'kad Pendidikan');
   await pg.click('[data-pdk="sambung"]'); await pg.waitForTimeout(500); await pg.click('#modal-kaki button:has-text("Mula pengajian")'); await pg.waitForTimeout(500);   // v14.76: modal pilih bidang / institusi
   semak(await pg.evaluate(() => { const d = MyPolitikPendidikan.getPendidikan(MyPolitikSave.loadPlayer()); return d.belajar && d.belajar.ke === 'phd'; }), 'sambung PhD bermula');
   semak(/PhD · Sains Politik \(UKM \/ USM \/ UPM\)/.test(await pg.textContent('#panel-profil')), 'meter pengajian');
   if (process.env.SKRIN) { await (await pg.$('.pdk-kad')).screenshot({ path: process.env.SKRIN }).catch(() => {}); }
-  await pg.click('[data-tab="tindakan"]').catch(() => {}); await pg.waitForTimeout(500);
+  await pg.click('[data-tab="tindakan"]:visible').catch(() => {}); await pg.waitForTimeout(500);
   const tk = await pg.evaluate(() => document.body.textContent);
   semak(/Datuk · Ketua Sayap Pusat/.test(tk) && /Tun · bekas/.test(tk) && /Gelaran Negeri/.test(tk) && /Dato' Seri/.test(tk), 'kad Anugerah & Gelaran (Datuk, Tun, negeri): ' + tk.slice(tk.indexOf('Gelaran Kurniaan'), tk.indexOf('Gelaran Kurniaan') + 400).replace(/\n/g, ' | '));
   semak(/Gelaran Negeri Lain \(1 \/ 3\)/.test(tk) && /Pahang/.test(tk) && /9 \/ 24 bulan/.test(tk), 'v13.30: gelaran negeri lain dipapar');
@@ -52,12 +52,12 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   if (process.env.SKRIN2) { await pg.click('text=Jawatan & Aset Luar').catch(() => {}); await pg.waitForTimeout(300); const k = await pg.$('xpath=//section[h2[contains(., "Anugerah")]]'); if (k) { await k.screenshot({ path: process.env.SKRIN2 }).catch(() => {}); } }
   const kutip = (sel) => pg.evaluate(([src, s]) => { const re = new RegExp(src, 'i'), out = []; document.querySelectorAll(s).forEach((k) => { const w = document.createTreeWalker(k, 4); let n; while ((n = w.nextNode())) { const t = n.textContent.trim(); if (t && re.test(t)) { out.push(t); } } }); return out; }, [BM.source, sel]);
   await pg.evaluate(() => MyPolitikI18n.setLanguage('EN')); await pg.waitForTimeout(700);
-  await pg.click('[data-tab="tindakan"]').catch(() => {}); await pg.waitForTimeout(500);
+  await pg.click('[data-tab="tindakan"]:visible').catch(() => {}); await pg.waitForTimeout(500);
   await pg.evaluate(() => { document.querySelectorAll('section.card').forEach((s) => { if (/Award|Anugerah/.test(s.querySelector('h2') ? s.querySelector('h2').textContent : '')) { s.classList.add('uji-gelaran'); } }); });
   semak(await pg.$$eval('.uji-gelaran', (l) => l.length) === 1, 'kad Gelaran ditemui dalam EN');
   const b1 = await kutip('.uji-gelaran');
   semak(b1.length === 0, 'EN: tiada BM bocor dalam kad Gelaran:\n    ' + b1.slice(0, 15).join('\n    '));
-  await pg.click('[data-tab="profil"]').catch(() => {}); await pg.waitForTimeout(500);
+  await pg.click('[data-tab="profil"]:visible').catch(() => {}); await pg.waitForTimeout(500);
   const b2 = await kutip('.pdk-kad');
   semak(b2.length === 0, 'EN: tiada BM bocor dalam kad Pendidikan:\n    ' + b2.slice(0, 15).join('\n    '));
   // borang pendaftaran EN

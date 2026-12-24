@@ -206,7 +206,7 @@
 
   function cariSasaran(l) {
     var d = doc(); if (!d || !l.sasaran) { return null; }
-    var e = null; try { e = d.querySelector(l.sasaran); } catch (x) { e = null; }
+    var e = root.NusaTelefon ? root.NusaTelefon.sasar(l.sasaran) : null; if (!e) { try { e = d.querySelector(l.sasaran); } catch (x) { e = null; } }
     if (!e) { return null; }
     var r = e.getBoundingClientRect();
     if (!r.width || !r.height) { return null; }
@@ -268,6 +268,7 @@
         var l = LANGKAH[ui.i];
         if (!l || !l.klik || !l.sasaran || ev.target.closest('#lat-ov')) { return; }
         var t = null; try { t = ev.target.closest(l.sasaran); } catch (e) { t = null; }
+        if (!t && root.NusaTelefon) { var tt = root.NusaTelefon.sasar(l.sasaran); if (tt && tt.contains(ev.target)) { t = tt; } }
         if (t) { var n = ui.i; setTimeout(function () { if (ui.i === n && aktif()) { ke(n + 1); } }, 700); }
       }, true);
     }

@@ -26,7 +26,7 @@
           kv('DUN anda', q.dun ? '✅ Dalam kuota' : '⛔ Di luar kuota') + kv('Kekuatan kerusi', String(r.ofset));
         h += '<p class="note">Pemulihan 50 ke atas: 3 kerusi DUN; 70 ke atas: 4 kerusi DUN dan 1 kerusi Parlimen. Kerusi sasaran ialah kubu DAP, Warisan dan GRS.</p>';
       } else {
-        h += r.senator ? kv('Senator', '✅ Sehingga ' + esc(M.tb(r.senator.sehingga))) : '<p class="note">Selepas PRN Sabah, Ketua Bahagian ke atas dengan Pemulihan ' + C.SENATOR.pemulihan + ' ke atas berpeluang ' + Math.round(C.SENATOR.peluang * 100) + '% dilantik Senator (' + C.SENATOR.bulan + ' bulan, IP +' + C.SENATOR.ip + ' dan ' + rm(C.SENATOR.myr) + ' sebulan).</p>';
+        h += r.senator ? kv('Senator', '✅ Sehingga ' + esc(M.tb(r.senator.sehingga))) : '<p class="note">Selepas PRN Sabah, Ketua Bahagian ke atas dengan Pemulihan ' + C.SENATOR.pemulihan + ' ke atas berpeluang ' + Math.round(C.SENATOR.peluang * 100) + '% dilantik Senator (' + C.SENATOR.bulan + ' bulan, IP +' + NusaIP(C.SENATOR.ip) + ' dan ' + rm(C.SENATOR.myr) + ' sebulan).</p>';
       }
       return h + '<p class="note" style="margin-top:8px">Pemulihan susut 1 sebulan ke arah ' + C.MULA + '. Kalah PRN ' + C.PRN.kalah + ', menang kerusi +' + C.PRN.menang + '. Angka ialah andaian permainan.</p></section>';
     } catch (e) { return ''; }

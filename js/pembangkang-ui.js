@@ -34,13 +34,13 @@
     try {
       var k = PB.keadaan(p); if (!k) { return ''; }
       var st = k.status, C = PB.CONFIG, h = '<section class="card pbg" aria-labelledby="pbg-tajuk">';
-      h += '<div class="pbg-ban"><b id="pbg-tajuk">🏛️ ' + (st.kp ? 'Ketua Pembangkang Dewan Rakyat' : 'Ahli Parlimen Pembangkang') + '</b><small>Blok anda ' + st.kami + ' kerusi' + (st.lain ? ' · blok pembangkang lain ' + st.lain : '') + ' · kerajaan ' + st.kerajaan + ' (majoriti ' + st.majoriti + ')</small></div>';
+      h += '<div class="pbg-ban"><b id="pbg-tajuk">🏛️ ' + (st.kp ? 'Ketua Pembangkang Dewan Rakyat' : st.bebas ? 'Ahli Parlimen Bebas (pembangkang)' : 'Ahli Parlimen Pembangkang') + '</b><small>' + (st.bebas ? 'Kerusi pembangkang ' : 'Blok anda ') + st.kami + ' kerusi' + (st.lain ? ' · blok pembangkang lain ' + st.lain : '') + ' · kerajaan ' + st.kerajaan + ' (majoriti ' + st.majoriti + ')</small></div>';
       if (st.kp) { h += '<div class="jm-meter__t"><span>Elaun bulanan</span><b>' + rm(C.ELAUN.myr) + ' + ' + C.ELAUN.ip + ' IP</b></div>'; }
-      else { h += '<p class="note">' + (st.presiden ? 'Blok pembangkang lain lebih besar: anda bukan Ketua Pembangkang.' : 'Ketua Pembangkang ialah Presiden parti blok pembangkang terbesar.') + ' Anda boleh mengemukakan Soalan Lisan dan membahas RUU.</p>'; }
+      else { h += '<p class="note">' + (st.bebas ? 'Sebagai wakil Bebas, anda tidak boleh menjadi Ketua Pembangkang.' : st.presiden ? 'Blok pembangkang lain lebih besar: anda bukan Ketua Pembangkang.' : 'Ketua Pembangkang ialah Presiden parti blok pembangkang terbesar.') + ' Anda boleh mengemukakan Soalan Lisan dan membahas RUU.</p>'; }
       h += '<div class="jm-meter__t"><span>Naratif Pembangkang</span><b>' + k.naratif + '/100</b></div><div class="prkl-bar" style="background:var(--bg-elev-1)"><i style="width:' + k.naratif + '%"></i></div>';
-      h += '<small class="note">PRU akan datang: ' + (k.bonusKerusi ? '+' + k.bonusKerusi + ' kerusi Parlimen parti' : 'tiada bonus kerusi (perlu Naratif melebihi 55)') + '. Naratif susut 1 sebulan ke arah 50.</small>';
+      h += '<small class="note">' + (st.bebas ? 'Bonus kerusi parti tidak terpakai bagi wakil Bebas' : 'PRU akan datang: ' + (k.bonusKerusi ? '+' + k.bonusKerusi + ' kerusi Parlimen parti' : 'tiada bonus kerusi (perlu Naratif melebihi 55)')) + '. Naratif susut 1 sebulan ke arah 50.</small>';
       h += '<h3 style="margin:10px 0 4px">⚔️ Tindakan Dewan</h3>';
-      h += act('🙋 Soalan Lisan kepada Menteri', C.SOALAN.ap + ' AP · sekali sebulan · berjaya: Naratif +' + C.SOALAN.naratif + ', IP +' + C.SOALAN.ip, k.soalan, btn('soalan', 'Tanya', k.soalan));
+      h += act('🙋 Soalan Lisan kepada Menteri', C.SOALAN.ap + ' AP · sekali sebulan · berjaya: Naratif +' + C.SOALAN.naratif + ', IP +' + NusaIP(C.SOALAN.ip), k.soalan, btn('soalan', 'Tanya', k.soalan));
       if (k.ruu.tajuk) {
         h += act('📜 Bahas RUU Kerajaan: ' + esc(k.ruu.tajuk), 'Sokong: Reputasi +1, Naratif -2 · Bantah: Naratif +4 · Pinda: ' + C.RUU.pinda.ap + ' AP, peluang 40%: Naratif +6, IP +40', k.ruu,
           '<span class="pbg-3">' + btn('ruu:sokong', 'Sokong', k.ruu) + btn('ruu:bantah', 'Bantah', k.ruu) + btn('ruu:pinda', 'Pinda', { boleh: k.ruu.boleh && k.pindaBoleh }) + '</span>');

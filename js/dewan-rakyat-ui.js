@@ -23,7 +23,7 @@
       if (t.jenis === 'soalan') { h += '<small>Satu soalan lisan bagi setiap sidang.</small><div class="sn-opt">' + k.pilihanSoalan.map(function (o) {   // v14.62
           return '<button type="button" class="sn-o' + (o.id === 'pedas' ? ' is-r' : '') + '" data-dr="soal:' + esc(t.kunci) + ':' + o.id + '"' + (o.boleh ? '' : ' disabled title="' + esc(o.sebab) + '"') + '><b>' + o.ikon + ' ' + esc(o.nama) + ' · ' + o.ap + ' AP</b>' + (o.huraian ? '<span>' + esc(o.huraian) + '</span> · ' : '') + bh(esc(o.kesan)) + '</button>';
         }).join('') + '</div></div>'; return; }
-      if (t.jenis === 'titah') { h += '<small>Ucapan perbahasan titah Yang di-Pertuan Agong pada pembukaan penggal. Percuma.</small><div class="sn-opt"><button type="button" class="sn-o" data-dr="bahas:' + esc(t.kunci) + ':titah"><b>🎤 Berucap</b>IP +' + DR.CONFIG.TITAH.ip + '</button></div></div>'; return; }
+      if (t.jenis === 'titah') { h += '<small>Ucapan perbahasan titah Yang di-Pertuan Agong pada pembukaan penggal. Percuma.</small><div class="sn-opt"><button type="button" class="sn-o" data-dr="bahas:' + esc(t.kunci) + ':titah"><b>🎤 Berucap</b>IP +' + NusaIP(DR.CONFIG.TITAH.ip) + '</button></div></div>'; return; }
       h += '<small>Pilih pendekatan ucapan anda (sekali bagi RUU ini).</small><div class="sn-opt">' + k.pilihanBahas.map(function (o) {
         return '<button type="button" class="sn-o' + (o.id === 'bangkang' ? ' is-r' : '') + '" data-dr="bahas:' + esc(t.kunci) + ':' + o.id + '"' + (o.boleh ? '' : ' disabled title="' + esc(o.sebab) + '"') + '><b>' + o.ikon + ' ' + esc(o.nama) + ' · ' + o.ap + ' AP</b>' + bh(esc(o.kesan)) + '</button>';
       }).join('') + '</div></div>';
@@ -41,7 +41,7 @@
     var j = k.jpkInfo, T = DR.CONFIG.TUGAS_JPK, L = DR.CONFIG.LOBI_JPK;
     h += '<p class="note">' + j.ikon + ' <b>' + esc(j.nama) + '</b> · ' + (k.jpk.pengerusi ? '<span class="badge">Pengerusi</span> · elaun RM ' + fmt(L.elaun) + ' sebulan' : 'Ahli') + '</p>';
     h += '<div class="sn-opt"><button type="button" class="sn-o" data-dr="jpk-tugas"><b>' + (j.id === 'pac' ? '🔍 Siasat laporan Ketua Audit Negara' : '📝 Sediakan laporan jawatankuasa') + ' · ' + T.ap + ' AP</b>' +
-      (j.id === 'pac' ? Math.round(T.pacPeluang * 100) + '%: dedah salah guna (Akar Umbi +' + T.pacAkar + (k.kerajaan ? ', Hubungan Gabungan −' + T.pacHubungan : '') + '); jika tidak: Integriti +' + T.pacIntegriti : 'IP +' + (T.ip * (k.jpk.pengerusi ? 2 : 1)) + ' · Reputasi +' + T.reputasi) + ' · sekali sebulan</button>';
+      (j.id === 'pac' ? Math.round(T.pacPeluang * 100) + '%: dedah salah guna (Akar Umbi +' + T.pacAkar + (k.kerajaan ? ', Hubungan Gabungan −' + T.pacHubungan : '') + '); jika tidak: Integriti +' + T.pacIntegriti : 'IP +' + NusaIP((T.ip * (k.jpk.pengerusi ? 2 : 1))) + ' · Reputasi +' + T.reputasi) + ' · sekali sebulan</button>';
     if (!k.jpk.pengerusi) { h += '<button type="button" class="sn-o" data-dr="jpk-lobi"' + (k.bolehPengerusi.boleh ? '' : ' disabled') + '><b>🤝 Lobi jawatan Pengerusi · ' + L.ap + ' AP</b>Peluang ' + k.peluangPengerusi + '% · sekali sepenggal</button>'; }
     h += '</div>';
     if (!k.jpk.pengerusi && !k.bolehPengerusi.boleh) { h += nota(esc(k.bolehPengerusi.sebab)); }

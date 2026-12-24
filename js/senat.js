@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Nusa Politik — js/senat.js   (v14.21, Dewan Negara Fasa 1, mockup dipersetujui)
+   Nusa Politik — js/senat.js   (v14.21; v16.24: laluan ke Kabinet)
    Senator Dewan Negara untuk semua parti.
      - Perlembagaan: 70 kerusi (26 dipilih DUN, 44 dilantik Agong atas nasihat PM), penggal 3 tahun, maksimum 2 penggal
        (Perkara 45), umur minimum 30 (Perkara 47), tidak boleh ahli kedua-dua Dewan (Perkara 49), RUU ditolak hanya
@@ -45,7 +45,10 @@
     PONTENG: -10, SUSUT_HADIR: -2, MULA: { pengaruh: 40, hubungan: 60, kehadiran: 90 },
     /* v14.22 Fasa 2 */
     MAJORITI: 36, KEKOSONGAN: 4, BULAN_KOSONG: [1, 7], TANGGUH_RUU: 0.30,
-    TAWARAN: { pangkat: 10, peluang: { 10: 0.5, 11: 0.8, 12: 1 } }, KUOTA: { parti: 2, rakan: 3, ngo: 1 },
+    /* v16.24: tawaran selepas PRU (jawatan tinggi / pengalaman lama), rombakan Julai, lobi tahunan ikut prestasi Senat */
+    TAWARAN: { pangkat: 10, peluang: { 10: 0.5, 11: 0.8, 12: 1 }, sayap: 0.5, pilihan: 3, lama: { tahun: 15, reputasi: 55, asas: 0.25, setahun: 0.01, maks: 0.40 } },
+    ROMBAK: { bulan: 7, khidmat: 6, hubungan: 70, pengaruh: 55, asas: 0.08, setHub: 0.005, setPeng: 0.003, kanan: 0.08, maks: 0.30, tolak: -5 },
+    LOBI_SENAT: { had: 0.10, pengaruh: 40, hubungan: 60, set: 0.002 }, KUOTA: { parti: 2, rakan: 3, ngo: 1 },
     MENTERI: { jawab: { ap: 1, kpi: 3, pengaruh: 2 }, bentang: { ap: 2, kpi: 4, kpiTangguh: -2, pengaruh: 2 } },
     /* v14.23 Fasa 3: Yang di-Pertua (Perkara 56), Selepas Politik */
     YDP: { pengaruh: 70, ap: 3, asas: 0.15, elaun: 5000 }, TYDP: { pengaruh: 60, ap: 2, asas: 0.35, elaun: 3500 }, KOSONG_YDP: 0.10, USUL: 0.25,
@@ -189,7 +192,7 @@
   /** Tamat perkhidmatan: sebab = 'penggal' | 'bertanding' | 'tolak' | 'mp' */
   function tamatkan(p, s, sebab) {
     var a = s.aktif; if (!a) { return null; }
-    s.sejarah = s.sejarah.concat([{ sumber: a.sumber, negeri: a.negeri, dari: a.tahunMula, hingga: p.tahun, penggal: a.penggal, sebab: sebab }]); s.aktif = null;
+    s.sejarah = s.sejarah.concat([{ sumber: a.sumber, negeri: a.negeri, dari: a.tahunMula, hingga: p.tahun, penggal: a.penggal, sebab: sebab }]); s.aktif = null; if (s.tawaran && s.tawaran.jenis === 'rombak') { s.tawaran = null; }
     return s;
   }
   /** Letak jawatan Senator untuk bertanding PRU (dipanggil oleh js/pru.js / pru-ui.js). */
@@ -222,7 +225,7 @@
   /** Bulanan (calendar.js). */
   function prosesBulan(o) {
     var Sv = S(), p = Sv && Sv.loadPlayer(), ev = [], r = rng(o);
-    if (p && !p.tamat && p.senat && p.senat.aktif && p.senat.aktif.sumber === 'sbn' && !sbnAktif(p)) { Sv.applyEffects({}, { kiraTindakan: false, patch: { senat: tamatkan(p, getSN(p), 'penggal') } }); return { peristiwa: ev }; }   // penggal MIC Sabah tamat (mesej oleh sabah-bn.js)
+    if (p && !p.tamat && p.senat && p.senat.aktif && p.senat.aktif.sumber === 'sbn' && !sbnAktif(p)) { Sv.applyEffects({}, { kiraTindakan: false, patch: { senat: tamatkan(p, getSN(p), 'penggal') } }); var lcB = lucutMenteri(Sv.loadPlayer(), 'Penggal Senator anda tamat.'); if (lcB) { ev.push(lcB); } return { peristiwa: ev }; }   // penggal MIC Sabah tamat (mesej oleh sabah-bn.js)
     if (p && !p.tamat) { ev = ev.concat(prosesGlobal(p, r)); p = Sv.loadPlayer(); }   // v14.22: komposisi, kuota PM, tawaran Senator-Menteri
     if (!p || p.tamat || !aktif(p)) { return { peristiwa: ev }; }
     var s = getSN(p), a = aktifRekod(p, s), kini = idx(p), kes = {};
@@ -241,6 +244,12 @@
       var baru = ruuBaharu(p, r, a); a.ruu = a.ruu.concat(baru);
       if (baru.length) { ev.push({ jenis: 'senat', mesej: '📜 Sidang Dewan Negara: ' + baru.length + ' RUU dari Dewan Rakyat menunggu undian anda (tab Dewan).' }); }
     }
+    var rb = parseInt(p.bulan, 10) === CONFIG.ROMBAK.bulan && !s.tawaran && a.rombak !== p.tahun ? semakRombak(p) : null;   // v16.24: rombakan Kabinet setiap Julai
+    if (rb && rb.boleh) {
+      a.rombak = p.tahun;
+      if (r() * 100 < rb.peluang) { var tp = tahapTawaran(p); s.tawaran = { jenis: 'rombak', tahap: tp, i: kini, pengirim: 'pm', pilihan: pilihPortfolio(p, tp, r) }; ev.push({ jenis: 'senat', mesej: '📜 Rombakan Kabinet: Perdana Menteri menawarkan jawatan ' + (tp === 'MENTERI_PENUH' ? 'Menteri' : 'Timbalan Menteri') + ' kepada anda sebagai Senator. Jawab di tab Dewan atau Tindakan.' }); }
+      else { ev.push({ jenis: 'senat', mesej: 'Rombakan Kabinet: nama anda ditimbang (peluang ' + rb.peluang + '%), tetapi tidak dipilih kali ini.' }); }
+    }
     var el = a.jawatan === 'ydp' ? CONFIG.YDP.elaun : a.jawatan === 'tydp' ? CONFIG.TYDP.elaun : CONFIG.ELAUN;
     if (a.sumber !== 'sbn' || a.jawatan) { kes.myr = el; }
     Sv.applyEffects(kes, { kiraTindakan: false, pindahan: true, patch: { senat: s }, log: kes.myr ? { tindakan: 'elaun_senator', nama: 'Elaun Senator: +RM ' + el, peringkat: 'bulan' } : undefined });
@@ -248,8 +257,53 @@
   }
   /* ---------- v14.22 Fasa 2 ---------- */
   function adalahPM(p) { return kab(p).roleLevel === 'PERDANA_MENTERI'; }
+  /* ---------- v16.24: laluan Senator ke Kabinet ---------- */
+  function pangkatUtama(p) { var j = J(); return j && j.pangkatTertinggi ? Number(j.pangkatTertinggi(p, 'utama')) || 0 : 0; }
+  function ketuaSayapPusat(p) { var j = J(); return j && j.getJawatan ? j.getJawatan(p).filter(function (x) { return /^sayap_pusat_/.test(x.kod || ''); })[0] || null : null; }
+  function jawatanKanan(p) { return pangkatUtama(p) >= CONFIG.TAWARAN.pangkat || !!ketuaSayapPusat(p); }
+  function namaJawatanKanan(p) { var j = J(), t = j && j.getJawatan ? j.getJawatan(p).filter(function (x) { return (Number(x.pangkat) || 0) >= CONFIG.TAWARAN.pangkat && x.kumpulan !== 'sayap'; }).sort(function (a, b) { return b.pangkat - a.pangkat; })[0] : null, sy = ketuaSayapPusat(p); return t ? t.jawatan : sy ? sy.jawatan : ''; }
+  /** Tahap tawaran (rombakan dan selepas PRU): Timbalan Presiden ke atas = Menteri; yang lain = Timbalan Menteri. */
+  function tahapTawaran(p) { return pangkatUtama(p) >= 11 ? 'MENTERI_PENUH' : 'TIMBALAN_MENTERI'; }
+  function tahunAhli(p) { var k = p && p.keahlian, t = k && parseInt(k.sejakTahun, 10); return t ? Math.max(0, Math.floor((idx(p) - (t * 12 + (parseInt(k.sejakBulan, 10) || 1))) / 12)) : 0; }
+  /** Rekod memimpin: pernah wakil rakyat, atau Ketua Bahagian ke atas. Pulang label atau ''. */
+  function rekodPimpin(p) {
+    var P = PR(), pr = P && P.getPRU ? P.getPRU(p) : {}, st = P && P.semuaStatus ? P.semuaStatus(p) : [], sj = pr.sejarah || [];
+    if (st.some(function (x) { return x.jenis === 'ADUN'; })) { return 'ADUN'; }
+    if (sj.some(function (x) { return x && /^(MP|PARLIMEN)$/.test(x.jenis) && x.hasil === 'menang'; })) { return 'Bekas Ahli Parlimen'; }
+    if (sj.some(function (x) { return x && /^(ADUN|DUN)$/.test(x.jenis) && x.hasil === 'menang'; })) { return 'Bekas ADUN'; }
+    if (pangkatUtama(p) >= CONFIG.PANGKAT) { return 'Ketua Bahagian ke atas'; }
+    return (Number(p.jawatanTertinggi && p.jawatanTertinggi.pangkat) || 0) >= CONFIG.PANGKAT ? 'Bekas Ketua Bahagian ke atas' : '';
+  }
+  /** Tawaran selepas PRU: syarat asas + (jawatan tinggi ATAU pengalaman lama). peluang dalam %. */
+  function semakTawaran(p) {
+    var T = CONFIG.TAWARAN, L = T.lama, s = getSN(p), th = tahunAhli(p), rep = Math.round(Number(p.reputasi) || 0), rk = rekodPimpin(p), pk = pangkatUtama(p), ig = Math.round(integriti(p));
+    var asas = [{ ok: kerajaanPusat(p), teks: 'Parti dalam kerajaan persekutuan' }, { ok: !adaMP(p), teks: 'Bukan Ahli Parlimen' }, { ok: umur(p) >= CONFIG.UMUR, teks: 'Umur ' + CONFIG.UMUR + ' tahun ke atas' }, { ok: ig >= CONFIG.INTEGRITI, teks: 'Integriti ' + CONFIG.INTEGRITI + ' ke atas', nilai: String(ig) }];
+    if (penggalDigunakan(s) >= CONFIG.MAKS_PENGGAL) { asas.push({ ok: false, teks: 'Belum ' + CONFIG.MAKS_PENGGAL + ' penggal Senator' }); }
+    if (kab(p).hasGovernmentRole) { asas.push({ ok: false, teks: 'Tidak memegang jawatan kerajaan' }); }
+    var syaratLama = [{ ok: th >= L.tahun, teks: 'Tahun dalam parti', nilai: th + ' / ' + L.tahun }, { ok: rep >= L.reputasi, teks: 'Reputasi', nilai: rep + ' / ' + L.reputasi }, { ok: !!rk, teks: 'Pernah jadi wakil rakyat atau Ketua Bahagian', nilai: '' }];
+    var okJ = jawatanKanan(p), okL = syaratLama.every(function (x) { return x.ok; });
+    var pj = !okJ ? 0 : pk >= T.pangkat ? T.peluang[Math.min(12, Math.floor(pk))] : T.sayap, pl = okL ? Math.min(L.maks, L.asas + (th - L.tahun) * L.setahun) : 0;
+    var okA = asas.every(function (x) { return x.ok; }) && !aktif(p) && !luar(p) && !p.tamat;
+    return { asas: asas, okAsas: okA, jawatan: { ok: okJ, nama: namaJawatanKanan(p), peluang: Math.round(pj * 100) }, lama: { ok: okL, syarat: syaratLama, tahun: th, reputasi: rep, rekod: rk, peluang: Math.round(pl * 100) },
+      punca: pj >= pl && okJ ? 'jawatan' : okL ? 'lama' : null, peluang: okA ? Math.round(Math.max(pj, pl) * 100) : 0, tahap: tahapTawaran(p) };
+  }
+  /** Rombakan Kabinet setiap Julai bagi Senator. */
+  function semakRombak(p) {
+    var R = CONFIG.ROMBAK, a = getSN(p).aktif || {}, k = kab(p), kini = idx(p), kh = a.mula ? Math.max(0, kini - a.mula + (a.penggal === 2 ? CONFIG.PENGGAL : 0)) : 0, hb = Number(a.hubungan) || 0, pg = Number(a.pengaruh) || 0;
+    var sy = [{ ok: kerajaanPusat(p), teks: 'Parti dalam kerajaan persekutuan', nilai: '' }, { ok: kh >= R.khidmat, teks: 'Berkhidmat ' + R.khidmat + ' bulan', nilai: kh + ' bulan' }, { ok: hb >= R.hubungan, teks: 'Hubungan Kerajaan ' + R.hubungan + '+', nilai: String(hb) }, { ok: pg >= R.pengaruh, teks: 'Pengaruh Senat ' + R.pengaruh + '+', nilai: String(pg) }];
+    var sebab = !aktif(p) ? 'Hanya Senator.' : a.jawatan === 'ydp' ? 'Yang di-Pertua berkecuali dan tidak memegang jawatan kerajaan.' : k.hasGovernmentRole ? 'Anda sudah memegang jawatan kerajaan.' : luar(p) ? 'Anda di luar politik kepartian.' : '';
+    var LT = modul('MyPolitikLetak', 'letak.js'); if (!sebab && LT && LT.bertenang && LT.bertenang(p)) { sebab = 'Tempoh bertenang selepas letak jawatan belum tamat.'; }
+    var ok = !sebab && sy.every(function (x) { return x.ok; });
+    var pel = clamp(R.asas + (hb - R.hubungan) * R.setHub + (pg - R.pengaruh) * R.setPeng + (jawatanKanan(p) ? R.kanan : 0), 0, R.maks);
+    return { boleh: ok, sebab: sebab, syarat: sy, peluang: ok ? Math.round(pel * 100) : 0 };
+  }
+  /** Kesan prestasi Senat ke atas peluang lobi portfolio (-0.10 hingga +0.10). Dipanggil oleh js/kabinet.js. */
+  function kesanLobi(p) { var L = CONFIG.LOBI_SENAT, a = getSN(p).aktif || {}, M = CONFIG.MULA, pg = a.pengaruh === undefined ? M.pengaruh : Number(a.pengaruh), hb = a.hubungan === undefined ? M.hubungan : Number(a.hubungan); return clamp(-L.had + (pg - L.pengaruh) * L.set + (hb - L.hubungan) * L.set, -L.had, L.had); }
+  function pilihPortfolio(p, tahap, r) { var K = KB(), pool = K && K.kolamSenator ? K.kolamSenator(p, tahap) : [], out = []; while (pool.length && out.length < CONFIG.TAWARAN.pilihan) { out.push(pool.splice(Math.floor(r() * pool.length), 1)[0].id); } return out; }
+  /** Tawaran simpanan lama (sebelum v16.24) tiada senarai portfolio: lengkapkan secara tetap. */
+  function lengkap(p, t) { if (!t || (t.pilihan && t.pilihan.length)) { return t; } t = salin(t); var n = 0; t.pilihan = pilihPortfolio(p, t.tahap, function () { return benih(p.id + '|tawaran|' + t.i + '|' + n++); }); t.jenis = t.jenis || 'pru'; t.pengirim = t.pengirim || 'pm'; return t; }
+  function pengirim(p) { var K = KB(); return pangkatUtama(p) >= 12 || (p.parti !== 'PBB' && K && K.pmPartiSendiri && K.pmPartiSendiri(p)) ? 'pm' : 'presiden'; }
   function kunciPRU(p) { var k = p.kerusiNasional; return k && k.tahun ? String(k.tahun) + '|' + (k.parti || 0) + '|' + (k.kerajaan ? 1 : 0) : null; }
-  function tahapTawaran(pk) { return pk >= 12 ? 'MENTERI_PENUH' : 'TIMBALAN_MENTERI'; }
   /** Bahagian global (bukan hanya Senator): pertukaran kerajaan, kekosongan Jan/Jul (kuota PM), tawaran Senator-Menteri selepas PRU. */
   function prosesGlobal(p, r) {
     var Sv = S(), s = getSN(p), ev = [], ubah = false, kini = idx(p), kp = kerajaanPusat(p), b = parseInt(p.bulan, 10);
@@ -264,30 +318,42 @@
       if (kp && adalahPM(p)) { s.kuota = { i: kini, n: CONFIG.KEKOSONGAN }; ev.push({ jenis: 'senat', mesej: '🏛️ ' + CONFIG.KEKOSONGAN + ' kekosongan Senator lantikan. Agihkan kuota di tab Tindakan › Kerajaan sebelum bulan depan.' }); }
       else if (s.kerajaan < CONFIG.KERAJAAN) { s.kerajaan = Math.min(CONFIG.KERAJAAN, s.kerajaan + CONFIG.KEKOSONGAN); }   // kerajaan NPC mengisi kekosongan
     }
-    var kunci = kunciPRU(p), pk = pangkat(p), PRm = PR(), pa = PRm && PRm.getPRU ? PRm.getPRU(p).aktif : null;
+    var kunci = kunciPRU(p), PRm = PR(), pa = PRm && PRm.getPRU ? PRm.getPRU(p).aktif : null;
     if (kunci && kunci !== s.tawaranKunci && !pa && Math.abs((parseInt(p.kerusiNasional.tahun, 10) || 0) - (parseInt(p.tahun, 10) || 0)) <= 0) {   // PRU tahun ini sahaja
       s.tawaranKunci = kunci; ubah = true;
-      var sy = syarat(p).filter(function (x, i) { return i !== 2; }).every(function (x) { return x.ok; });
-      if (kp && sy && !aktif(p) && !adaMP(p) && !luar(p) && !kab(p).hasGovernmentRole && (pk >= CONFIG.TAWARAN.pangkat || (ketuaSayap(p) && pk >= 9))) {
-        var pel = CONFIG.TAWARAN.peluang[Math.min(12, Math.floor(pk))] || CONFIG.TAWARAN.peluang[10];
-        if (r() < pel) { s.tawaran = { tahap: tahapTawaran(pk), i: kini }; ev.push({ jenis: 'senat', mesej: '📜 Perdana Menteri menawarkan lantikan Senator dan jawatan ' + (s.tawaran.tahap === 'MENTERI_PENUH' ? 'Menteri' : 'Timbalan Menteri') + '. Jawab di tab Tindakan.' }); }
+      var sm = semakTawaran(p), thn = parseInt(p.kerusiNasional.tahun, 10) || 0;
+      if (sm.okAsas && sm.punca && s.tawaranPRU !== thn) {                        // sekali selepas setiap PRU
+        s.tawaranPRU = thn;
+        if (r() * 100 < sm.peluang) {
+          var pru0 = PRm && PRm.getPRU ? PRm.getPRU(p) : {};
+          s.tawaran = { jenis: 'pru', tahap: sm.tahap, i: kini, punca: sm.punca, pengirim: pengirim(p), tanding: (pru0.sejarah || []).some(function (x) { return x && /^(MP|PARLIMEN)$/.test(x.jenis) && parseInt(x.tahun, 10) === thn; }),
+            jawatan: sm.jawatan.nama, tahun: sm.lama.tahun, reputasi: sm.lama.reputasi, rekod: sm.lama.rekod, pilihan: pilihPortfolio(p, sm.tahap, r) };
+          ev.push({ jenis: 'senat', mesej: '📜 ' + (s.tawaran.pengirim === 'presiden' ? 'Presiden parti mencadangkan anda untuk lantikan' : 'Perdana Menteri menawarkan lantikan') + ' Senator dan jawatan ' + (sm.tahap === 'MENTERI_PENUH' ? 'Menteri' : 'Timbalan Menteri') + '. Jawab di tab Tindakan.' });
+        }
       }
     }
-    if (s.tawaran && s.tawaran.i < kini - 2) { s.tawaran = null; ubah = true; ev.push({ jenis: 'senat', mesej: 'Tawaran Senator-Menteri luput kerana tidak dijawab.' }); }
+    if (s.tawaran && s.tawaran.i <= kini - 2) { s.tawaran = null; ubah = true; ev.push({ jenis: 'senat', mesej: 'Tawaran jawatan Kabinet luput kerana tidak dijawab.' }); }
     if (ubah) { Sv.applyEffects(kes, { kiraTindakan: false, patch: { senat: s } }); }
     return ev;
   }
-  /** Jawab tawaran Senator-Menteri. */
+  /** Jawab tawaran (selepas PRU atau rombakan Julai). o.portfolio = id pilihan (lalai: yang pertama). */
   function jawabTawaran(ya, o) {
     var Sv = S(), p = Sv.loadPlayer(), s = getSN(p); if (!s.tawaran) { return { ok: false, ralat: 'Tiada tawaran.' }; }
-    var t = s.tawaran; s.tawaran = null;
-    if (!ya) { var h0 = Sv.applyEffects({ reputasi: 1 }, { kiraTindakan: false, patch: { senat: s }, log: { tindakan: 'senat_tawaran_tolak', nama: 'Tolak tawaran Senator-Menteri', peringkat: 'ahli' } }); return h0.ok ? { ok: true, mesej: 'Anda menolak tawaran itu. Reputasi +1 (tidak dilihat mengejar jawatan).' } : { ok: false, ralat: h0.ralat }; }
-    s.aktif = baharu(p, 'pm');
-    var h = Sv.applyEffects({}, { kiraTindakan: true, patch: { senat: s }, log: { tindakan: 'senat_lantik', nama: 'Dilantik Senator (Senator-Menteri)', peringkat: 'ahli' } }); if (!h.ok) { return { ok: false, ralat: h.ralat }; }
-    var K = KB(), l = K && K.lantikSenator ? K.lantikSenator(t.tahap, o) : { ok: false, ralat: 'Modul kabinet tiada.' };
-    return l.ok ? { ok: true, mesej: 'Anda mengangkat sumpah sebagai Senator dan dilantik ' + l.portfolio + '.' } : { ok: false, ralat: l.ralat };
+    var t = lengkap(p, s.tawaran), rombak = t.jenis === 'rombak', jn = t.tahap === 'MENTERI_PENUH' ? 'Menteri' : 'Timbalan Menteri';
+    if (!ya) {
+      s.tawaran = null; var R = CONFIG.ROMBAK.tolak; if (rombak && s.aktif) { laras(s.aktif, { hubungan: R }); }
+      var h0 = Sv.applyEffects(rombak ? {} : { reputasi: 1 }, { kiraTindakan: false, patch: { senat: s }, log: { tindakan: 'senat_tawaran_tolak', nama: 'Tolak tawaran jawatan ' + jn, peringkat: 'ahli' } });
+      return h0.ok ? { ok: true, mesej: rombak ? 'Anda menolak tawaran rombakan Kabinet. Hubungan Kerajaan ' + R + '.' : 'Anda menolak tawaran itu. Reputasi +1 (tidak dilihat mengejar jawatan).' } : { ok: false, ralat: h0.ralat };
+    }
+    var id = o && o.portfolio ? o.portfolio : t.pilihan[0]; if (t.pilihan.indexOf(id) < 0) { return { ok: false, ralat: 'Portfolio tidak tersedia.' }; }
+    var sekat = kab(p).hasGovernmentRole ? 'Anda sudah memegang jawatan kerajaan.' : adaMP(p) ? 'Anda kini Ahli Parlimen; tawaran Senator tidak lagi terpakai.' : rombak && !aktif(p) ? 'Anda bukan lagi Senator.' : '';
+    if (sekat) { return { ok: false, ralat: sekat }; }
+    s.tawaran = null; if (!rombak && !aktif(p)) { s.aktif = baharu(p, 'pm'); }
+    var h = Sv.applyEffects({}, { kiraTindakan: true, patch: { senat: s }, log: { tindakan: rombak ? 'senat_rombak' : 'senat_lantik', nama: rombak ? 'Terima tawaran rombakan Kabinet' : 'Dilantik Senator (Senator-Menteri)', peringkat: 'ahli' } }); if (!h.ok) { return { ok: false, ralat: h.ralat }; }
+    var K = KB(), l = K && K.lantikSenator ? K.lantikSenator(t.tahap, { portfolio: id }) : { ok: false, ralat: 'Modul kabinet tiada.' };
+    return l.ok ? { ok: true, mesej: rombak ? 'Anda dilantik ' + l.portfolio + ' dalam rombakan Kabinet.' : 'Anda mengangkat sumpah sebagai Senator dan dilantik ' + l.portfolio + '.' } : { ok: false, ralat: l.ralat };
   }
-  /** Senator biasa membuka Lobi Portfolio (sekali setiap penggal). */
+  /** Senator biasa membuka Lobi Portfolio (v16.24: sekali setahun). */
   function semakLobi(p) {
     if (!aktif(p)) { return { boleh: false, sebab: 'Hanya Senator.' }; }
     var a = getSN(p).aktif || {}, k = kab(p);
@@ -295,14 +361,14 @@
     if (k.hasGovernmentRole) { return { boleh: false, sebab: 'Anda sudah memegang jawatan kerajaan.' }; }
     if (k.lobi) { return { boleh: false, sebab: 'Lobi sudah dibuka: pilih portfolio di tab Tindakan.' }; }
     if (!kerajaanPusat(p)) { return { boleh: false, sebab: 'Parti anda tidak berada dalam kerajaan persekutuan.' }; }
-    if (a.lobiPenggal === a.penggal) { return { boleh: false, sebab: 'Lobi sudah digunakan penggal ini.' }; }
+    if (a.lobiTahun === p.tahun) { return { boleh: false, sebab: 'Lobi sudah digunakan tahun ini. Dibuka semula Januari.' }; }
     return { boleh: true };
   }
   function bukaLobi() {
     var Sv = S(), p = Sv.loadPlayer(), x = semakLobi(p); if (!x.boleh) { return { ok: false, ralat: x.sebab }; }
-    var s = getSN(p); aktifRekod(p, s); s.aktif.lobiPenggal = s.aktif.penggal; Sv.applyEffects({}, { kiraTindakan: false, patch: { senat: s } });
-    var K = KB(), r = K && K.bukaLobi ? K.bukaLobi('SENAT') : { ok: false };
-    return r.ok ? { ok: true, mesej: 'Lobi Portfolio Kerajaan dibuka (1 percubaan, peluang 10% lebih rendah kerana tiada kerusi). Pilih portfolio di tab Tindakan.' } : { ok: false, ralat: r.ralat || 'Lobi tidak dapat dibuka.' };
+    var K = KB(), r = K && K.bukaLobi ? K.bukaLobi('SENAT') : { ok: false }; if (!r.ok) { return { ok: false, ralat: r.ralat || 'Lobi tidak dapat dibuka.' }; }
+    p = Sv.loadPlayer(); var s = getSN(p); aktifRekod(p, s); s.aktif.lobiTahun = p.tahun; Sv.applyEffects({}, { kiraTindakan: false, patch: { senat: s } });
+    return { ok: true, mesej: 'Lobi Portfolio Kerajaan dibuka (satu percubaan). Pilih portfolio di tab Tindakan.' };
   }
   /** Tugas Senator-Menteri: jawab | bentang */
   function tugasMenteri(jenis, o) {
@@ -367,7 +433,7 @@
     var c = mesti(); if (c.ralat) { return { ok: false, ralat: c.ralat }; }
     var x = semakCalon(c.p, jenis); if (!x.boleh) { return { ok: false, ralat: x.sebab }; }
     var a = c.a, C = jenis === 'ydp' ? CONFIG.YDP : CONFIG.TYDP, menang = rng(o)() * 100 < x.peluang; a.pemilihan[jenis] = true;
-    if (menang) { a.jawatan = jenis; a.kewibawaan = a.kewibawaan || 60; if (jenis === 'ydp') { c.s.ydpPernah = true; a.pemilihan = null; } }
+    if (menang) { a.jawatan = jenis; a.kewibawaan = a.kewibawaan || 60; if (jenis === 'ydp') { c.s.ydpPernah = true; a.pemilihan = null; if (c.s.tawaran && c.s.tawaran.jenis === 'rombak') { c.s.tawaran = null; } } }
     var nm = namaJawatan(jenis), h = S().applyEffects({ ap: -C.ap }, { kiraTindakan: true, patch: { senat: c.s }, log: { tindakan: 'senat_' + jenis, nama: (menang ? 'Dipilih ' : 'Kalah pemilihan ') + nm, peringkat: 'ahli' } });
     if (!h.ok) { return { ok: false, ralat: h.ralat }; }
     return { ok: true, berjaya: menang, mesej: menang ? 'Dewan Negara memilih anda sebagai ' + nm + '. Elaun RM ' + C.elaun.toLocaleString('en') + ' sebulan.' + (jenis === 'ydp' ? ' Anda kini mempengerusikan sidang dan tidak mengundi RUU.' : '') : 'Dewan Negara memilih calon lain sebagai ' + nm + '.' };
@@ -408,7 +474,7 @@
     var H = modul('MyPolitikHayat', 'hayat.js'), r = H && H.tamatkan ? H.tamatkan('senator') : null;
     return r ? { ok: true, tamat: true, mesej: 'Penggal Senator anda tamat. Anda bersara sepenuhnya daripada kehidupan awam.' } : null;
   }
-  function keadaanPM(p) { var s = getSN(p); return { kuota: s.kuota || null, tawaran: s.tawaran || null, komposisi: komposisi(p), pm: adalahPM(p) }; }
+  function keadaanPM(p) { var s = getSN(p); return { kuota: s.kuota || null, tawaran: lengkap(p, s.tawaran) || null, komposisi: komposisi(p), pm: adalahPM(p) }; }
   function keadaan(p) {
     var s = getSN(p); if (!aktif(p)) { return { aktif: false, sejarah: s.sejarah }; }
     var a = aktifRekod(p, s), kini = idx(p);
@@ -416,12 +482,12 @@
     return { aktif: true, a: a, label: label(a), bulanKe: a.lanjut ? CONFIG.PENGGAL : clamp(kini - (a.tamat - CONFIG.PENGGAL) + 1, 1, CONFIG.PENGGAL), kerajaan: kp.kerajaan, komposisi: kp,
       jawatan: a.jawatan || null, namaJawatan: namaJawatan(a.jawatan), kewibawaan: a.kewibawaan || 0, usul: a.usul || null, pemilihan: a.pemilihan ? { ydp: semakCalon(p, 'ydp'), tydp: semakCalon(p, 'tydp') } : null,
       ydp: { pengerusi: a.y_pengerusi !== kini && (Number(p.ap) || 0) >= CONFIG.TUGAS_YDP.pengerusi.ap, lawatan: a.y_lawatan !== p.tahun && (Number(p.ap) || 0) >= CONFIG.TUGAS_YDP.lawatan.ap, ganti: a.y_ganti !== kini && (Number(p.ap) || 0) >= CONFIG.TUGAS_YDP.ganti.ap },
-      menteri: mn ? { portfolio: kb.portfolioName, kpi: Number(kb.governanceRating) || 0, jawab: a.m_jawab !== kini && (Number(p.ap) || 0) >= CONFIG.MENTERI.jawab.ap, bentang: a.m_bentang !== kini && (Number(p.ap) || 0) >= CONFIG.MENTERI.bentang.ap } : null, lobi: semakLobi(p),
+      menteri: mn ? { portfolio: kb.portfolioName, kpi: Number(kb.governanceRating) || 0, jawab: a.m_jawab !== kini && (Number(p.ap) || 0) >= CONFIG.MENTERI.jawab.ap, bentang: a.m_bentang !== kini && (Number(p.ap) || 0) >= CONFIG.MENTERI.bentang.ap } : null, lobi: semakLobi(p), kesanLobi: Math.round(kesanLobi(p) * 100), rombak: semakRombak(p),
       boleh: { bahas: a.bahas !== kini && (Number(p.ap) || 0) >= CONFIG.TUGAS.bahas.ap, soalan: a.soalan !== kini && (Number(p.ap) || 0) >= CONFIG.TUGAS.soalan.ap, jk: a.jk !== kini && (Number(p.ap) || 0) >= CONFIG.TUGAS.jk.ap }, sejarah: s.sejarah };
   }
 
-  return { CONFIG: CONFIG, setRng: function (f) { rngLalai = f || Math.random; }, getSN: getSN, aktif: aktif, syarat: syarat, laluan: laluan, mohon: mohon, undi: undi, tugas: tugas,
+  return { CONFIG: CONFIG, setRng: function (f) { rngLalai = f || Math.random; }, getSN: getSN, baharu: baharu, tamatkan: tamatkan, aktif: aktif, syarat: syarat, laluan: laluan, mohon: mohon, undi: undi, tugas: tugas,
     letakUntukBertanding: letakUntukBertanding, terimaLanjut: terimaLanjut, prosesBulan: prosesBulan, keadaan: keadaan, label: label,
-    komposisi: komposisi, tambahKerajaan: tambahKerajaan, tangguhRUU: tangguhRUU, menteriSenat: menteriSenat, jawabTawaran: jawabTawaran, semakLobi: semakLobi, bukaLobi: bukaLobi, tugasMenteri: tugasMenteri, agihKuota: agihKuota, keadaanPM: keadaanPM,
+    komposisi: komposisi, tambahKerajaan: tambahKerajaan, tangguhRUU: tangguhRUU, menteriSenat: menteriSenat, jawabTawaran: jawabTawaran, semakLobi: semakLobi, bukaLobi: bukaLobi, tugasMenteri: tugasMenteri, semakTawaran: semakTawaran, semakRombak: semakRombak, kesanLobi: kesanLobi, agihKuota: agihKuota, keadaanPM: keadaanPM,
     calonkan: calonkan, semakCalon: semakCalon, tugasYDP: tugasYDP, putusUsul: putusUsul, mulaSelepas: mulaSelepas, namaJawatan: namaJawatan, kerajaanPusat: kerajaanPusat, penggalDigunakan: function (p) { return penggalDigunakan(getSN(p)); } };
 });

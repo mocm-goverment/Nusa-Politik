@@ -136,6 +136,24 @@
   function luarPolitik(p) { var sl = (p && p.selepas) || {}; return !!(p && (sl.jalur === 'tyt' || sl.limbo || (p.duta && p.duta.aktif) || (p.tyt && p.tyt.aktif) || (p.senat && p.senat.aktif && p.senat.aktif.sumber === 'selepas'))); }   // v14.23: Senator negarawan
 
   /** Bulanan (calendar.js), selepas js/tyt.js: tamatkan penantian bila TYT dilantik atau tawaran tiada / ditolak. */
+  /* ---------- v16.40 (baris 139): letak jawatan / tarik balik laluan selepas politik; pemain kembali sebagai ahli biasa ---------- */
+  var LETAK = { duta: -3, tyt: -5, senat: -2, tunggu: 0 };
+  function bolehLetak(p) {
+    if (!p || p.tamat) { return ''; } var sl = getSL(p); if (p.tyt && p.tyt.aktif) { return 'tyt'; } if (p.duta && p.duta.aktif) { return 'duta'; } if (sl.jalur === 'tyt' || sl.limbo) { return 'tunggu'; }
+    return p.senat && p.senat.aktif && p.senat.aktif.sumber !== 'sbn' ? 'senat' : '';
+  }
+  function letak() {
+    var Sv = S(), p = Sv.loadPlayer(), j = bolehLetak(p), sl = getSL(p), patch = {}, nama; if (!j) { return { ok: false, ralat: 'Tiada jawatan untuk dilepaskan.' }; }
+    if (p.pru && p.pru.aktif) { return { ok: false, ralat: 'Pilihan raya sedang berjalan.' }; }
+    if (j === 'duta') { var d = DT().getD(p), a = d.aktif; nama = DT().gelaran(a.pos); d.sejarah = d.sejarah.concat([{ pos: a.pos, dari: a.tahunMula, hingga: p.tahun, penggal: a.penggal, hubungan: a.hubungan, letak: true }]); d.aktif = null; patch.duta = d; sl.dutaSelesai = true; }
+    else if (j === 'tyt') { var t = T().getT(p), b = t.aktif; nama = 'Yang di-Pertua Negeri'; t.sejarah = t.sejarah.concat([{ negeri: b.negeri, dari: b.tahunMula, hingga: p.tahun, penggal: b.penggal, kewibawaan: b.kewibawaan, letak: true }]); t.aktif = null; t.tawaran = null; t.tolak[b.negeri] = T().kosongSeterusnya(b.negeri, parseInt(p.tahun, 10)); patch.tyt = t; }
+    else if (j === 'senat') { var SN = modul('MyPolitikSenat', 'senat.js'); nama = 'Senator'; patch.senat = SN.tamatkan(p, SN.getSN(p), 'letak'); }
+    else { nama = ''; if (p.tyt && p.tyt.tawaran) { var t2 = T().getT(p); t2.tolak[t2.tawaran.negeri] = t2.tawaran.tahun; t2.tawaran = null; patch.tyt = t2; } }
+    sl.jalur = null; sl.limbo = false; patch.selepas = sl; var K = KB(), kb = j === 'senat' && K ? K.getKabinet(p) : null, menteri = !!(kb && kb.hasGovernmentRole && kb.senatorMenteri);
+    var h = Sv.applyEffects(LETAK[j] ? { reputasi: LETAK[j] } : {}, { kiraTindakan: true, patch: patch, log: { tindakan: 'selepas_letak', nama: nama ? 'Letak jawatan: ' + nama : 'Kembali ke politik', peringkat: 'ahli' } }); if (!h.ok) { return { ok: false, ralat: h.ralat }; }
+    if (menteri) { K.lucutJawatan('Anda meletak jawatan Senator.'); }
+    return { ok: true, jenis: j, mesej: j === 'tunggu' ? 'Anda kembali ke politik sebagai ahli biasa.' : 'Anda meletak jawatan ' + nama + '. Reputasi ' + LETAK[j] + '.' };
+  }
   function prosesBulan() {
     var Sv = S(), p = Sv && Sv.loadPlayer(), ev = [];
     if (!p || p.tamat) { return { peristiwa: ev }; }
@@ -152,6 +170,6 @@
   /** Bulan sasaran langkau (Januari tahun kekosongan) semasa menunggu TYT. */
   function sasaranLangkau(p) { var sl = getSL(p); return sl.jalur === 'tyt' && sl.kosong ? sl.kosong * 12 + 1 : null; }
 
-  return { CONFIG: CONFIG, getSL: getSL, tokohNasional: tokohNasional, pilihan: pilihan, kosongTerdekat: kosongTerdekat, pilihTYT: pilihTYT, pilihDuta: pilihDuta, pilihSenat: pilihSenat, bersara: bersara,
+  return { bolehLetak: bolehLetak, letak: letak, LETAK: LETAK, CONFIG: CONFIG, getSL: getSL, tokohNasional: tokohNasional, pilihan: pilihan, kosongTerdekat: kosongTerdekat, pilihTYT: pilihTYT, pilihDuta: pilihDuta, pilihSenat: pilihSenat, bersara: bersara,
     luarPolitik: luarPolitik, prosesBulan: prosesBulan, sasaranLangkau: sasaranLangkau, idx: idx };
 });

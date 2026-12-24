@@ -88,7 +88,7 @@
     if ((j !== 'L' && j !== 'P') || !isFinite(umur) || umur < (parti === 'DAP' ? 17 : 18)) { return null; }   // v13.37: DAP umur minimum 17 (Fasal III.2)
     if (umur >= 60) { return 'veteran'; }
     if (j === 'L') { return umur <= (parti === 'PKR' || parti === 'DAP' ? 35 : 40) ? 'pemuda' : 'biasa'; }   // v13.34: Angkatan Muda PKR had umur 35 tahun (Fasal 25.1); v13.37: DAPSY 35 (ANDAIAN)
-    return umur <= (parti === 'BERJASA' ? 40 : 35) && !(parti && parti !== 'UMNO' && parti !== 'MIC' && parti !== 'PPP' && parti !== 'GAGASAN' && parti !== 'WARISAN' && parti !== 'AMANAH' && parti !== 'BERSATU' && parti !== 'BERJASA') ? 'puteri' : 'wanita';   // v13.67: Pemudi ANGKASA (BERJASA) bawah 40        // v10.6: parti selain UMNO tiada Puteri; v13.3: MIC ada Puteri (bawah 35)
+    return umur <= (parti === 'BERJASA' ? 40 : 35) && !(parti && parti !== 'UMNO' && parti !== 'MIC' && parti !== 'PPP' && parti !== 'GAGASAN' && parti !== 'WARISAN' && parti !== 'AMANAH' && parti !== 'BERSATU' && parti !== 'PEJUANG' && parti !== 'BERJASA') ? 'puteri' : 'wanita';   // v13.67: Pemudi ANGKASA (BERJASA) bawah 40        // v10.6: parti selain UMNO tiada Puteri; v13.3: MIC ada Puteri (bawah 35)
   }
 
   /** Tentukan kategori demografi pemain. jantina: 'L' | 'P'. Pulang null jika tidak sah. */
@@ -687,23 +687,49 @@
   /* ------------------------------------------------------------------------
      7. PENJANA AHLI CAWANGAN
      ------------------------------------------------------------------------ */
-  var NAMA_LELAKI = ['Ahmad', 'Muhammad', 'Mohd', 'Abdul', 'Hasan', 'Hussein', 'Ismail', 'Ibrahim', 'Yusof', 'Zulkifli',
-    'Azman', 'Faizal', 'Hafiz', 'Khairul', 'Rosli', 'Shahrul', 'Syafiq', 'Aizat', 'Amirul', 'Danial', 'Fauzi', 'Hakim',
-    'Kamal', 'Latif', 'Mazlan', 'Nasir', 'Omar', 'Rahim', 'Salleh', 'Taufik', 'Zainal', 'Razak', 'Samad', 'Jamal',
-    'Harun', 'Idris', 'Azlan', 'Roslan', 'Shamsul', 'Badrul'];
-  var NAMA_LELAKI_2 = ['Faiz', 'Hafiz', 'Amir', 'Iskandar', 'Aiman', 'Zaki', 'Shafiq', 'Redzuan', 'Hanafi', 'Izzat',
-    'Farhan', 'Syukri', 'Afiq', 'Adli', 'Nazmi', 'Hilmi', 'Rizal', 'Azri', 'Fitri', 'Luqman'];
-  var NAMA_PEREMPUAN = ['Nur', 'Siti', 'Nor', 'Noraini', 'Aishah', 'Fatimah', 'Zainab', 'Halimah', 'Rohani', 'Salmah',
-    'Normah', 'Rosnah', 'Mariam', 'Khadijah', 'Asmah', 'Aminah', 'Habsah', 'Zaleha', 'Rokiah', 'Sharifah', 'Nurul',
-    'Farah', 'Aina', 'Balqis', 'Hidayah', 'Izzati', 'Liyana', 'Syuhada', 'Wardah', 'Yasmin'];
-  var NAMA_PEREMPUAN_2 = ['Aisyah', 'Huda', 'Ain', 'Atiqah', 'Batrisyia', 'Husna', 'Izzah', 'Nabilah', 'Nadia', 'Najwa',
-    'Sofea', 'Syazwani', 'Zulaikha', 'Amalina', 'Farhana', 'Hanis', 'Dayana', 'Alia', 'Syafiqah', 'Suhana'];
-
-  /* v11.3: nama Dayak (Iban, Bidayuh, Orang Ulu) untuk parti Sarawak: format "<nama> anak <nama bapa>". Gabungan rekaan, bukan individu sebenar. */
-  var DAYAK_L = ['Jimbun', 'Linggang', 'Nyipa', 'Unggang', 'Ambau', 'Saling', 'Empaling', 'Gerinang', 'Kalong', 'Lasah', 'Nyandang', 'Rabong', 'Tedong', 'Uyat', 'Jaul', 'Sanggau', 'Ngelai', 'Belayong', 'Entering', 'Lingka', 'Mawan', 'Ngumbang', 'Sujang', 'Tinggang'];
-  var DAYAK_KRISTIAN_L = ['Robert', 'Peter', 'Joseph', 'Michael', 'Stephen', 'Anthony', 'Gabriel', 'Wilfred', 'Jonathan', 'Dennis', 'Francis', 'Albert', 'Simon', 'Paulus'];
-  var DAYAK_P = ['Inja', 'Sumbang', 'Ingkun', 'Lenggu', 'Senah', 'Mayang', 'Entalai', 'Dimah', 'Lemiding', 'Rinda', 'Jenai', 'Sebaya'];
-  var DAYAK_KRISTIAN_P = ['Rita', 'Mary', 'Agnes', 'Lucy', 'Margaret', 'Christina', 'Doris', 'Jenny', 'Selina', 'Ruth', 'Monica', 'Theresa'];
+  /* v15.05 (mockup v15.05-nama): enjin nama NPC ikut GENERASI (klasik <= 1965, pertengahan 1966–1985, moden >= 1986),
+     ejaan pelbagai, bentuk 1–3 perkataan, keturunan (Wan / Nik / Megat / Syed / Raja), Haji pada nama bapa, Dr. / Ir. / Ustaz,
+     gaya negeri (Kelantan-Terengganu, Kedah-Perlis, Johor, Sabah), senarai larangan nama ahli politik sebenar, opts.elak (tiada pendua).
+     Semua gabungan rekaan. ANDAIAN: julat umur, peratus dan kolam ialah penyeimbang simulasi. */
+  var ML = {
+    klasik: ['Hashim', 'Othman', 'Sulaiman', 'Jaafar', 'Mustapha', 'Ariffin', 'Shamsuddin', 'Kamaruddin', 'Ismail', 'Ibrahim', 'Yusof', 'Hassan', 'Hussin', 'Salleh', 'Harun', 'Idris', 'Omar', 'Abu Bakar',
+      'Ahmad', 'Daud', 'Musa', 'Yaakob', 'Ishak', 'Hamzah', 'Kassim', 'Ali', 'Zakaria', 'Mokhtar', 'Mahmud', 'Ramli', 'Bahari', 'Sidek', 'Tahir', 'Saad', 'Rashid', 'Jamaluddin', 'Badaruddin', 'Nordin',
+      'Zainuddin', 'Shaari', 'Hasbullah', 'Rahmat', 'Ghazali', 'Sabri', 'Baharom', 'Lokman', 'Rejab', 'Sapuan', 'Talib', 'Yahaya', 'Zainal Abidin', 'Mohd Nor', 'Mohd Yusof', 'Mohd Salleh', 'Mohd Ali',
+      'Abdul Ghani', 'Abdul Hamid', 'Abdul Rahman', 'Abdul Rahim', 'Abdul Aziz', 'Abdul Kadir', 'Abdul Majid', 'Abdul Wahab', 'Abdul Latif', 'Abdul Samad', 'Abdul Jalil', 'Abdul Manan', 'Abdullah',
+      'Abdul Karim', 'Abdul Halim', 'Mansor', 'Sharif', 'Basri', 'Muhamad Said', 'Ramlan', 'Anuar', 'Hamdan', 'Saleh', 'Arshad', 'Jusoh', 'Awang', 'Mat Isa', 'Sulong', 'Bakri', 'Dahalan'],
+    pertengahan: ['Azman', 'Rosli', 'Mazlan', 'Zulkifli', 'Shahrir', 'Kamal', 'Hisham', 'Azhar', 'Roslan', 'Azlan', 'Shamsul', 'Badrul', 'Zainal', 'Fauzi', 'Nasir', 'Razali', 'Rosmadi', 'Zulkarnain',
+      'Tajuddin', 'Khairuddin', 'Shahrizal', 'Marzuki', 'Kamarulzaman', 'Norazman', 'Azizan', 'Rizal', 'Faizal', 'Hairul', 'Khairul Anuar', 'Mohd Rosli', 'Ahmad Fauzi', 'Mohd Shahrizal', 'Mohd Azmi',
+      'Mohd Fadzli', 'Mohd Hanafi', 'Mohd Zaki', 'Saiful Bahri', 'Shahrul Nizam', 'Ahmad Tarmizi', 'Mohd Ridzuan', 'Abd Rahim', 'Abd Latif', 'Azmi', 'Fadzil', 'Johari', 'Kamarul', 'Norhisham',
+      'Redzuan', 'Rozaimi', 'Suhaimi', 'Zahari', 'Zaidi', 'Anuar', 'Hasnan', 'Asri', 'Faizul', 'Mustafa Kamal', 'Shahril', 'Nazaruddin', 'Rusli', 'Zamri', 'Hasrul', 'Ahmad Nizam', 'Mohd Nizar',
+      'Kamarudin', 'Radzi', 'Rahimi', 'Sallehuddin', 'Hazman', 'Khairil', 'Azrul', 'Mohd Faizal', 'Ahmad Zaki', 'Mohd Khairi', 'Norizan', 'Effendi', 'Halim', 'Sabarudin', 'Rosdi', 'Azhari'],
+    moden: ['Muhammad Aiman', 'Amirul Hakim', 'Danial', 'Syafiq', 'Luqman', 'Iskandar', 'Haziq', 'Aizat', 'Afiq', 'Hafiz', 'Izzat', 'Irfan', 'Haikal', 'Adam', 'Harith', 'Fikri', 'Nazmi', 'Arif',
+      'Hakimi', 'Aqil', 'Hariz', 'Firdaus', 'Syahmi', 'Zharif', 'Muhammad Faris', 'Muhammad Hafiz', 'Ahmad Syahir', 'Muhammad Amin', 'Ikhwan', 'Akmal', 'Asyraf', 'Ammar', 'Rayyan', 'Muhammad Danish',
+      'Wafiy', 'Adib', 'Muhammad Afif', 'Nabil', 'Naim', 'Aidil', 'Amir Hamzah', 'Muhammad Syazwan', 'Khairul Azmi', 'Afnan', 'Ariff', 'Muhammad Shafiq', 'Iqbal', 'Hazim', 'Fahmi', 'Azim']
+  };
+  var MP = {
+    klasik: ['Kalsom', 'Zabedah', 'Rahmah', 'Maimunah', 'Fauziah', 'Saodah', 'Rubiah', 'Zainab', 'Halimah', 'Salmah', 'Aminah', 'Habsah', 'Khadijah', 'Mariam', 'Asmah', 'Rokiah', 'Fatimah', 'Esah',
+      'Zaharah', 'Hasnah', 'Ramlah', 'Jamilah', 'Latifah', 'Rosnah', 'Normah', 'Hamidah', 'Sabariah', 'Kamariah', 'Zaiton', 'Siti Hawa', 'Siti Aminah', 'Puteh', 'Hindon', 'Zubaidah', 'Saripah',
+      'Che Som', 'Bedah', 'Rahimah', 'Som', 'Mahani', 'Hajar', 'Aini', 'Ruqiah', 'Zainon', 'Yah', 'Siti Rahmah'],
+    pertengahan: ['Norazah', 'Zaleha', 'Noraini', 'Rosmawati', 'Siti Zubaidah', 'Norhayati', 'Rosnani', 'Noriah', 'Rozita', 'Suraya', 'Norliza', 'Rohani', 'Faridah', 'Haslinda', 'Norashikin', 'Zarina',
+      'Azlina', 'Juliana', 'Siti Rohani', 'Nurhayati', 'Shahida', 'Salina', 'Rosliza', 'Haryati', 'Marina', 'Rahayu', 'Norlela', 'Maznah', 'Zakiah', 'Nor Hafizah', 'Kamsiah', 'Aida', 'Suhaila',
+      'Liza', 'Rohana', 'Marlina', 'Hasnita', 'Norsiah', 'Hanizah', 'Nor Azian', 'Rosmaliza', 'Haslina', 'Zuraini', 'Norizan', 'Zanariah', 'Hayati', 'Norsuhana', 'Wahida', 'Rafeah'],
+    moden: ['Nur Batrisyia', 'Nurul Izzati', 'Sofea', 'Aina', 'Syazwani', 'Balqis', 'Nur Aisyah', 'Nur Atiqah', 'Nurul Huda', 'Alya', 'Damia', 'Hana', 'Qistina', 'Syafiqah', 'Nabila', 'Nur Insyirah',
+      'Aqilah', 'Farah Ain', 'Najwa', 'Zulaikha', 'Hanis', 'Wardah', 'Iman', 'Dhia', 'Aleesya', 'Nur Amira', 'Nur Syahirah', 'Afiqah', 'Husna', 'Natasha', 'Adriana', 'Sarah', 'Nur Farhana', 'Izzati']
+  };
+  var M2 = { L: { klasik: ['Shah'], pertengahan: ['Anuar', 'Nizam', 'Azmi', 'Bahari', 'Hisham', 'Effendi', 'Iskandar', 'Shah', 'Rizal', 'Hafiz', 'Fadzil', 'Azam', 'Hakim', 'Fitri'], moden: ['Ikhwan', 'Hakimi', 'Danish', 'Irfan', 'Haziq', 'Aqil', 'Rayyan', 'Hariz', 'Zafran', 'Aidil', 'Haikal', 'Amsyar'] },
+    P: { klasik: ['Ton', 'Bee'], pertengahan: ['Azura', 'Hanim', 'Suriani', 'Ayu', 'Hayati', 'Liza', 'Ain', 'Diana', 'Wati'], moden: ['Sofea', 'Humaira', 'Qaisara', 'Damia', 'Medina', 'Alisya', 'Irdina', 'Aleya'] } };
+  var SABAH_L = ['Jainal', 'Sapawi', 'Arshad', 'Jaujan', 'Saidil', 'Jumat', 'Hamsah', 'Ampong', 'Matbali', 'Bakhtiar', 'Sahari', 'Abdul Gani', 'Kamarlin', 'Jainuddin', 'Mohd Arifin', 'Hasbi', 'Rasidi'];
+  var SABAH_P = ['Jainab', 'Salbiah', 'Masnah', 'Norbaya', 'Rusnah', 'Norhaya', 'Siti Aidah', 'Norjanah', 'Jamilah', 'Rubiah'];
+  var PANTAI_TIMUR_L = ['Deraman', 'Mamat', 'Jusoh', 'Embong', 'Awang', 'Mat', 'Sulong', 'Ghani', 'Yusoff'], PANTAI_TIMUR_P = ['Mek', 'Esah', 'Wook', 'Minah', 'Teh', 'Limah'];
+  var EJAAN = { 'Mohd': [['Mohd', 50], ['Mohamad', 15], ['Mohamed', 10], ['Muhammad', 15], ['Md', 10]], 'Abdul': [['Abdul', 70], ['Abd', 30]], 'Yusof': [['Yusof', 50], ['Yusoff', 30], ['Yusuf', 20]],
+    'Hassan': [['Hassan', 60], ['Hasan', 40]], 'Othman': [['Othman', 70], ['Osman', 30]], 'Mustapha': [['Mustapha', 50], ['Mustafa', 35], ['Mustaffa', 15]], 'Ariffin': [['Ariffin', 60], ['Arifin', 40]],
+    'Hussin': [['Hussin', 40], ['Hussein', 40], ['Husin', 20]], 'Ramli': [['Ramli', 75], ['Ramlee', 25]], 'Yahaya': [['Yahaya', 60], ['Yahya', 40]], 'Shamsuddin': [['Shamsuddin', 60], ['Shamsudin', 40]],
+    'Kamaruddin': [['Kamaruddin', 60], ['Kamarudin', 40]], 'Zakaria': [['Zakaria', 75], ['Zakariya', 25]], 'Ismail': [['Ismail', 90], ['Ismael', 10]], 'Nor': [['Nor', 60], ['Noor', 40]] };
+  var DAYAK_L = ['Jimbun', 'Linggang', 'Nyipa', 'Unggang', 'Ambau', 'Saling', 'Empaling', 'Gerinang', 'Kalong', 'Lasah', 'Nyandang', 'Rabong', 'Tedong', 'Uyat', 'Jaul', 'Sanggau', 'Ngelai', 'Belayong', 'Entering', 'Lingka', 'Mawan', 'Ngumbang', 'Sujang', 'Tinggang',
+    'Bunsu', 'Janting', 'Nanta', 'Ugak', 'Dagang', 'Jugah', 'Luta', 'Mering', 'Nyalau', 'Sandai', 'Tuah', 'Gindau', 'Rentap', 'Kanyan', 'Sumok', 'Ladi', 'Jenang', 'Bujang', 'Nawi', 'Liman', 'Gani', 'Taha'];
+  var DAYAK_KRISTIAN_L = ['Robert', 'Peter', 'Joseph', 'Michael', 'Stephen', 'Anthony', 'Gabriel', 'Wilfred', 'Jonathan', 'Dennis', 'Francis', 'Albert', 'Simon', 'Paulus', 'Edwin', 'Patrick', 'Benedict', 'Lawrence', 'Ignatius', 'Nicholas', 'Gerald', 'Alexander', 'Jeffery', 'Willie', 'Kenneth', 'Bryan'];
+  var DAYAK_P = ['Inja', 'Sumbang', 'Ingkun', 'Lenggu', 'Senah', 'Mayang', 'Entalai', 'Dimah', 'Lemiding', 'Rinda', 'Jenai', 'Sebaya', 'Indai', 'Mina', 'Siah', 'Endu', 'Ripai', 'Sepi', 'Lentai', 'Kumang', 'Lulong', 'Iba'];
+  var DAYAK_KRISTIAN_P = ['Rita', 'Mary', 'Agnes', 'Lucy', 'Margaret', 'Christina', 'Doris', 'Jenny', 'Selina', 'Ruth', 'Monica', 'Theresa', 'Josephine', 'Veronica', 'Florence', 'Elizabeth', 'Rosalind', 'Juliana', 'Stella', 'Bernadette', 'Cecilia'];
   /** Peluang nama Dayak mengikut parti pemain (PBB: ikut komposisi DUN; PRS: majoriti Dayak); 0 untuk parti lain. */
   function peluangDayak() {
     var S = globalThis.MyPolitikSave, p = null; try { p = S && S.loadPlayer ? S.loadPlayer() : null; } catch (e) { p = null; }
@@ -713,36 +739,129 @@
     var e = p.dunInfo && p.dunInfo.e, d = e ? ((e.iban || 0) + (e.bidayuh || 0) + (e.orangUlu || 0)) / 100 : 0.35;
     return Math.max(0.1, Math.min(0.9, p.parti === 'PDP' ? d * 0.6 : d));
   }
-  function janaNamaDayak(rng, jantina) {
-    var bapa = pick(rng, DAYAK_L), krist = rng() < 0.55, nama;
+  /* ---- konteks: pemain (negeri, tahun) dan generasi ---- */
+  function pemainKini() { var S = globalThis.MyPolitikSave; try { return S && S.loadPlayer ? S.loadPlayer() : null; } catch (e) { return null; } }
+  function tahunKini(pp) { var t = pp && parseInt(pp.tahun, 10); return t > 1900 ? t : 2026; }
+  var TAHAP_SENIOR = { dato: 1, tan: 1, pehin: 1, patinggi: 1, amar: 1, pusat: 1 };
+  /** Kumpulan umur NPC: muda (sayap Pemuda / Puteri / siswa), senior (bergelar / pusat / veteran), biasa. */
+  function kumpulanUmur(tahap, opts) {
+    var o = opts || {};
+    if (o.kumpulan) { return o.kumpulan; }
+    if (o.sayap === 'pemuda' || o.sayap === 'puteri' || o.sayap === 'siswa' || o.generasi === 'moden') { return 'muda'; }
+    if (o.senior || o.generasi === 'klasik' || (tahap && TAHAP_SENIOR[tahap])) { return 'senior'; }
+    return 'biasa';
+  }
+  var JULAT_UMUR = { muda: [21, 38], biasa: [30, 62], senior: [48, 74] };
+  function generasiLahir(t) { return t <= 1965 ? 'klasik' : t <= 1985 ? 'pertengahan' : 'moden'; }
+  function tahunLahir(rng, tahap, opts, pp) {
+    if (opts && isFinite(Number(opts.umur)) && opts.umur !== null && opts.umur !== undefined) { return tahunKini(pp) - Number(opts.umur); }
+    var j = JULAT_UMUR[kumpulanUmur(tahap, opts)]; return tahunKini(pp) - (j[0] + Math.floor(rng() * (j[1] - j[0] + 1)));
+  }
+  function wilayah(pp, opts) {
+    var n = String((opts && opts.negeri) || (pp && pp.negeri) || '');
+    return /Kelantan|Terengganu/.test(n) ? 'timur' : /Kedah|Perlis/.test(n) ? 'utara' : /Johor/.test(n) ? 'johor' : /Sabah|Labuan/.test(n) ? 'sabah' : '';
+  }
+  function pilihBerat(rng, s) { var t = 0, i; for (i = 0; i < s.length; i++) { t += s[i][1]; } var r = rng() * t; for (i = 0; i < s.length; i++) { r -= s[i][1]; if (r < 0) { return s[i][0]; } } return s[0][0]; }
+  /** Ejaan pelbagai: Mohd / Mohamad / Md, Abdul / Abd, Yusof / Yusoff ... (Kedah-Perlis: Md lebih kerap). */
+  function ejaan(rng, s, wil) {
+    return s.split(' ').map(function (w) {
+      var v = EJAAN[w]; if (!v) { return w; }
+      if (w === 'Mohd' && wil === 'utara' && rng() < 0.3) { return 'Md'; }
+      return pilihBerat(rng, v);
+    }).join(' ');
+  }
+  /** Nama diri Melayu ikut generasi (1–3 perkataan). */
+  function namaDiriMelayu(rng, j, gen, wil, bapa) {
+    var kolam = (j === 'L' ? ML : MP)[gen], nm = pick(rng, kolam), sat = nm.indexOf(' ') < 0, r = rng();
+    if (wil === 'sabah' && rng() < 0.3) { nm = pick(rng, j === 'L' ? SABAH_L : SABAH_P); sat = nm.indexOf(' ') < 0; }
+    else if (wil === 'timur' && gen !== 'moden' && rng() < 0.25) { nm = pick(rng, j === 'L' ? PANTAI_TIMUR_L : PANTAI_TIMUR_P); sat = true; }
+    if (sat && j === 'L') {
+      var pM = gen === 'klasik' ? 0.15 : gen === 'pertengahan' ? 0.3 : 0.1, pD = gen === 'klasik' ? 0.04 : gen === 'pertengahan' ? 0.22 : 0.4;
+      if (gen === 'moden' && r < 0.25) { nm = 'Muhammad ' + nm; } else if (r < pM) { nm = 'Mohd ' + nm; } else if (rng() < pD && !bapa) { nm = nm + ' ' + pick(rng, M2.L[gen]); }
+    } else if (sat && j === 'P') {
+      var aw = gen === 'klasik' ? [['Siti ', 15], ['', 85]] : gen === 'pertengahan' ? [['Nor ', 15], ['Siti ', 10], ['', 75]] : [['Nur ', 25], ['Nurul ', 10], ['', 65]];
+      var a = pilihBerat(rng, aw); if (a) { nm = a + nm; } else if (rng() < (gen === 'klasik' ? 0.04 : gen === 'pertengahan' ? 0.18 : 0.3)) { nm = nm + ' ' + pick(rng, M2.P[gen]); }
+    }
+    return ejaan(rng, nm, wil);
+  }
+  /** Generasi bapa: lahir 22–35 tahun lebih awal. */
+  function genBapa(rng, lahir) { return generasiLahir(lahir - (22 + Math.floor(rng() * 14))); }
+  /** Keturunan (pewaris kepada bapa): Wan / Nik / Megat / Syed-Sharifah / Raja / Ku / Pengiran. */
+  function keturunan(rng, wil) {
+    var p = wil === 'timur' ? 0.16 : wil === 'sabah' ? 0.05 : 0.055; if (rng() >= p) { return null; }
+    if (wil === 'sabah') { return 'Pengiran'; }
+    var s = wil === 'timur' ? [['Wan', 45], ['Nik', 40], ['Syed', 8], ['Raja', 7]] : wil === 'utara' ? [['Wan', 25], ['Syed', 25], ['Ku', 25], ['Megat', 10], ['Raja', 15]] : [['Wan', 25], ['Syed', 25], ['Megat', 15], ['Raja', 20], ['Nik', 15]];
+    return pilihBerat(rng, s);
+  }
+  function awalanKeturunan(k, j) { if (k === 'Syed') { return j === 'L' ? 'Syed' : 'Sharifah'; } if (k === 'Megat') { return j === 'L' ? 'Megat' : 'Puteri'; } if (k === 'Pengiran') { return j === 'L' ? 'Pengiran' : 'Dayang'; } return k; }
+  function namaMelayu(rng, j, tahap, opts, pp) {
+    var o = opts || {}, wil = wilayah(pp, o), lahir = tahunLahir(rng, tahap, o, pp), gen = generasiLahir(lahir), kt = o.polos ? null : keturunan(rng, wil);
+    var diri = namaDiriMelayu(rng, j, gen, wil), gB = genBapa(rng, lahir), bapa = namaDiriMelayu(rng, 'L', gB === 'moden' ? 'pertengahan' : gB, wil, true);
+    if (!kt && !o.polos && wil === 'timur' && rng() < 0.08 && diri.indexOf(' ') < 0) { diri = 'Che ' + diri; }
+    var senior = kumpulanUmur(tahap, o) === 'senior';
+    if (kt) { diri = awalanKeturunan(kt, j) + ' ' + diri; bapa = (kt === 'Pengiran' ? 'Pengiran' : kt) + ' ' + bapa; }
+    else if (!o.polos && rng() < (senior ? 0.25 : gB === 'klasik' ? 0.15 : 0.06) * (wil === 'johor' ? 1.5 : 1)) { bapa = 'Haji ' + bapa; }
+    if (bapa.split(' ').pop() === diri.split(' ').pop()) { bapa = namaDiriMelayu(rng, 'L', 'klasik', wil, true); }
+    return diri + (j === 'L' ? ' bin ' : ' binti ') + bapa;
+  }
+  function janaNamaDayak(rng, jantina, lahir) {
+    var bapa = pick(rng, DAYAK_L), krist = rng() < (lahir && lahir > 1975 ? 0.65 : 0.5), nama;
     if (jantina === 'L') { nama = (krist ? pick(rng, DAYAK_KRISTIAN_L) + ' ' + pick(rng, DAYAK_L) : pick(rng, DAYAK_L)); }
     else { nama = krist ? pick(rng, DAYAK_KRISTIAN_P) : pick(rng, DAYAK_P); }
+    for (var c = 0; c < 4 && nama.split(' ').pop() === bapa; c++) { bapa = pick(rng, DAYAK_L); }
     return nama + ' anak ' + bapa;
   }
-  /* v13.20 (maklum balas pengguna): nama NPC ikut kaum majoriti parti. Gabungan rekaan, bukan individu sebenar.
-     Cina: "<nama keluarga> <nama> <nama>" (sebahagian dengan nama Inggeris); India: "<nama> a/l | a/p <nama bapa>"; KDM (Kadazan-Dusun-Murut): "<nama Kristian> <nama asli>". */
-  var CINA_KELUARGA = ['Tan', 'Lim', 'Lee', 'Wong', 'Ng', 'Chong', 'Chan', 'Ong', 'Teo', 'Goh', 'Chua', 'Yap', 'Leong', 'Liew', 'Chin', 'Koh', 'Low', 'Kok', 'Loh', 'Hew', 'Chew', 'Foo', 'Lau', 'Yeoh'];
-  var CINA_L = ['Kok', 'Wei', 'Seng', 'Chee', 'Keong', 'Hock', 'Boon', 'Kian', 'Meng', 'Chun', 'Hong', 'Yong', 'Kah', 'Tiong', 'Kean', 'Choon', 'Siang', 'Wah'];
-  var CINA_P = ['Siew', 'Mei', 'Ling', 'Hui', 'Yee', 'Lay', 'Peng', 'Choo', 'Pei', 'Yin', 'Kim', 'Fong', 'Wan', 'Li', 'Suan', 'Geok'];
-  var INGGERIS_L = ['David', 'Jason', 'Michael', 'Kenneth', 'Steven', 'Andrew', 'Daniel', 'Vincent', 'Alan', 'Richard'];
-  var INGGERIS_P = ['Jessica', 'Angela', 'Michelle', 'Grace', 'Irene', 'Jenny', 'Vivian', 'Elaine', 'Karen', 'Shirley'];
-  var INDIA_L = ['Saravanan', 'Murugan', 'Ganesan', 'Ramesh', 'Suresh', 'Vijay', 'Kumar', 'Rajendran', 'Subramaniam', 'Krishnan', 'Sivakumar', 'Mahendran', 'Prakash', 'Rajan', 'Selvam', 'Arumugam', 'Kannan', 'Muthu', 'Ravi', 'Balakrishnan'];
-  var INDIA_P = ['Kavitha', 'Saraswathy', 'Devi', 'Shanthi', 'Malar', 'Revathi', 'Uma', 'Vasantha', 'Thilaga', 'Priya', 'Kalaivani', 'Mangai', 'Sumathi', 'Jayanthi'];
-  var KDM_ASLI = ['Gontili', 'Sondoh', 'Majalan', 'Lojungin', 'Ansibin', 'Sintoh', 'Moujing', 'Gaanin', 'Kinsun', 'Gimbang', 'Sapadan', 'Lingkapo', 'Tingkalor', 'Mojinun', 'Gunsalam', 'Ambotang'];
+  /* v13.20: nama NPC ikut kaum majoriti parti. Cina: "<nama keluarga> <nama> <nama>" (sebahagian nama Inggeris, lebih kerap bagi generasi muda);
+     India: "<nama> a/l | a/p <nama bapa>" (bapa klasik; ~8% Sikh "Singh / Kaur"); KDM: "<nama Kristian> <nama asli>". */
+  var CINA_KELUARGA = ['Tan', 'Lim', 'Lee', 'Wong', 'Ng', 'Chong', 'Chan', 'Ong', 'Teo', 'Goh', 'Chua', 'Yap', 'Leong', 'Liew', 'Chin', 'Koh', 'Low', 'Kok', 'Loh', 'Hew', 'Chew', 'Foo', 'Lau', 'Yeoh',
+    'Teh', 'Khoo', 'Cheah', 'Ooi', 'Ho', 'Yong', 'Lai', 'Soh', 'Toh', 'Kang', 'Chai', 'Sim', 'Yeo', 'Phang', 'Seow', 'Tey', 'Lam', 'Choong', 'Gan', 'Neo', 'Poh', 'Chia', 'Hii', 'Ting', 'Wee', 'Siow'];
+  var CINA_L = ['Kok', 'Wei', 'Seng', 'Chee', 'Keong', 'Hock', 'Boon', 'Kian', 'Meng', 'Chun', 'Hong', 'Yong', 'Kah', 'Tiong', 'Kean', 'Choon', 'Siang', 'Wah', 'Leong', 'Heng', 'Beng', 'Soon', 'Kheng',
+    'Teck', 'Guan', 'Ming', 'Jun', 'Hao', 'Zhi', 'Yew', 'Fook', 'Sing', 'Hin', 'Thian', 'Kiat', 'Wai', 'Onn', 'Poh', 'Eng', 'Huat'];
+  var CINA_P = ['Siew', 'Mei', 'Ling', 'Hui', 'Yee', 'Lay', 'Peng', 'Choo', 'Pei', 'Yin', 'Kim', 'Fong', 'Wan', 'Li', 'Suan', 'Geok', 'Sook', 'Bee', 'Lian', 'Kuan', 'Xin', 'Jia', 'Shan', 'Wen', 'Ying', 'Chin', 'Hoon', 'Eng', 'Mun', 'Kheng'];
+  var INGGERIS_L = ['David', 'Jason', 'Michael', 'Kenneth', 'Steven', 'Andrew', 'Daniel', 'Vincent', 'Alan', 'Richard', 'Eric', 'Raymond', 'Benjamin', 'Ivan', 'Calvin', 'Desmond', 'Gary', 'Edmund', 'Jeremy', 'Marcus'];
+  var INGGERIS_P = ['Jessica', 'Angela', 'Michelle', 'Grace', 'Irene', 'Jenny', 'Vivian', 'Elaine', 'Karen', 'Shirley', 'Joanne', 'Melissa', 'Rachel', 'Yvonne', 'Cheryl', 'Evelyn', 'Stephanie', 'Belinda'];
+  var INDIA_L = ['Saravanan', 'Murugan', 'Ganesan', 'Ramesh', 'Suresh', 'Vijay', 'Kumar', 'Rajendran', 'Subramaniam', 'Krishnan', 'Sivakumar', 'Mahendran', 'Prakash', 'Rajan', 'Selvam', 'Arumugam', 'Kannan', 'Muthu', 'Ravi', 'Balakrishnan',
+    'Anand', 'Baskaran', 'Chandran', 'Dinesh', 'Elangovan', 'Gunasegaran', 'Jeyakumar', 'Kalidas', 'Logeswaran', 'Manikam', 'Nanthakumar', 'Parthiban', 'Rajasegaran', 'Sathiyaseelan', 'Thanabalan', 'Uthayakumar',
+    'Vasudevan', 'Yogeswaran', 'Ganapathy', 'Mogan', 'Sundram', 'Pandian', 'Kalai', 'Moorthy', 'Shanmugam', 'Thinesh', 'Kishen', 'Tharshan', 'Darshan', 'Vikram', 'Prem', 'Arvind', 'Naveen', 'Kavin', 'Rishi', 'Sanjay'];
+  var INDIA_P = ['Kavitha', 'Saraswathy', 'Devi', 'Shanthi', 'Malar', 'Revathi', 'Uma', 'Vasantha', 'Thilaga', 'Priya', 'Kalaivani', 'Mangai', 'Sumathi', 'Jayanthi', 'Anusha', 'Bhavani', 'Chitra', 'Geetha',
+    'Indra', 'Jamuna', 'Kamala', 'Lalitha', 'Meena', 'Nalini', 'Padma', 'Rani', 'Selvi', 'Thamarai', 'Vani', 'Yamuna', 'Komathi', 'Letchumi', 'Pushpa', 'Sharmila', 'Deepa', 'Kasturi', 'Nithya', 'Tharani', 'Keerthana', 'Divya', 'Sangeetha'];
+  var INDIA_BAPA = ['Muniandy', 'Arumugam', 'Veerasamy', 'Sinnathamby', 'Kuppusamy', 'Ramasamy', 'Perumal', 'Subramaniam', 'Govindasamy', 'Marimuthu', 'Krishnan', 'Narayanan', 'Raju', 'Supramaniam', 'Rajoo', 'Maniam',
+    'Chelliah', 'Ponnusamy', 'Sinniah', 'Letchumanan', 'Karuppiah', 'Palaniappan', 'Thangavelu', 'Velayutham', 'Murugesu', 'Muthusamy', 'Annamalai', 'Kandasamy', 'Nadarajah', 'Rengasamy', 'Sivalingam', 'Ganesan', 'Rajendran', 'Selvaraju'];
+  var SIKH_L = ['Gurdev', 'Harbans', 'Jasbir', 'Ranjit', 'Sukhdev', 'Balwant', 'Kuldip', 'Amarjit', 'Manjit', 'Paramjit', 'Harjit', 'Inderjit', 'Gurcharan', 'Jagjit', 'Sarjit'];
+  var SIKH_P = ['Jasvinder', 'Harjeet', 'Manjeet', 'Rajinder', 'Gurmeet', 'Kuldeep', 'Sarabjit', 'Amrit', 'Baljit', 'Navjot'];
+  var KDM_ASLI = ['Gontili', 'Sondoh', 'Majalan', 'Lojungin', 'Ansibin', 'Sintoh', 'Moujing', 'Gaanin', 'Kinsun', 'Gimbang', 'Sapadan', 'Lingkapo', 'Tingkalor', 'Mojinun', 'Gunsalam', 'Ambotang',
+    'Gonsibol', 'Sinsoh', 'Majitol', 'Lantip', 'Kumbong', 'Guntod', 'Masudal', 'Sobitun', 'Tangkuyah', 'Liansin', 'Jinuin', 'Ombudin'];
   /** Pemberat kaum nama NPC bagi parti bukan Sarawak (andaian ikut kaum majoriti ahli). */
   var KAUM_PARTI = { MCA: { cina: 1 }, MIC: { india: 1 }, PPP: { india: 0.6, cina: 0.25, melayu: 0.15 }, PBRS: { kdm: 0.9, cina: 0.1 }, SUPP: { cina: 0.75, dayak: 0.25 }, DAP: { cina: 0.75, india: 0.15, melayu: 0.1 }, PKR: { melayu: 0.6, cina: 0.2, india: 0.2 }, GAGASAN: { melayu: 0.55, kdm: 0.4, cina: 0.05 }, PBS: { kdm: 0.85, cina: 0.15 }, UPKO: { kdm: 0.85, cina: 0.15 }, LDP: { cina: 0.9, kdm: 0.1 }, PHRS: { melayu: 0.6, cina: 0.4 }, PCS: { kdm: 0.6, melayu: 0.4 }, WARISAN: { melayu: 0.45, kdm: 0.3, cina: 0.2, india: 0.05 } };   // v13.54: GRS (ANDAIAN)   // v13.42: DAP / PKR (ANDAIAN campuran kaum ahli)
-  function partiPemain() { var S = globalThis.MyPolitikSave, p = null; try { p = S && S.loadPlayer ? S.loadPlayer() : null; } catch (e) { p = null; } return p ? p.parti : null; }
-  function namaCina(rng, jantina) {
-    var kel = pick(rng, CINA_KELUARGA), a = pick(rng, jantina === 'L' ? CINA_L : CINA_P), b = pick(rng, jantina === 'L' ? CINA_L : CINA_P), ing = rng() < 0.25 ? pick(rng, jantina === 'L' ? INGGERIS_L : INGGERIS_P) + ' ' : '';
+  function partiPemain() { var p = pemainKini(); return p ? p.parti : null; }
+  function namaCina(rng, jantina, lahir) {
+    var kel = pick(rng, CINA_KELUARGA), s = jantina === 'L' ? CINA_L : CINA_P, a = pick(rng, s), b = pick(rng, s);
+    for (var c = 0; c < 4 && (b === a || b === kel); c++) { b = pick(rng, s); }
+    var pI = lahir > 1985 ? 0.45 : lahir > 1965 ? 0.25 : 0.08, ing = rng() < pI ? pick(rng, jantina === 'L' ? INGGERIS_L : INGGERIS_P) + ' ' : '';
     return ing + kel + ' ' + a + ' ' + b;
   }
-  function namaIndia(rng, jantina) { return pick(rng, jantina === 'L' ? INDIA_L : INDIA_P) + (jantina === 'L' ? ' a/l ' : ' a/p ') + pick(rng, INDIA_L); }
-  function namaKDM(rng, jantina) { var a = pick(rng, jantina === 'L' ? DAYAK_KRISTIAN_L : DAYAK_KRISTIAN_P), tengah = rng() < 0.3 ? pick(rng, KDM_ASLI) + ' ' : ''; return a + ' ' + tengah + pick(rng, KDM_ASLI); }
-  function awalanTahap(rng, tahap, jantina) {
-    if (!tahap) { return ''; }
-    var G = globalThis.MyPolitikGelaran || (typeof require === 'function' ? (function () { try { return require('./gelaran.js'); } catch (e) { return null; } })() : null);
-    return G && G.awalanNPC ? G.awalanNPC(rng, tahap, jantina) : '';
+  function namaIndia(rng, jantina, lahir) {
+    if (rng() < 0.08) { return (jantina === 'L' ? pick(rng, SIKH_L) + ' Singh a/l ' : pick(rng, SIKH_P) + ' Kaur a/p ') + pick(rng, SIKH_L) + ' Singh'; }
+    var bapa = lahir > 1985 && rng() < 0.6 ? pick(rng, INDIA_L.slice(0, 36)) : pick(rng, INDIA_BAPA), diri = pick(rng, jantina === 'L' ? INDIA_L : INDIA_P);
+    for (var c = 0; c < 4 && diri === bapa; c++) { diri = pick(rng, jantina === 'L' ? INDIA_L : INDIA_P); }
+    return diri + (jantina === 'L' ? ' a/l ' : ' a/p ') + bapa;
   }
+  function namaKDM(rng, jantina) { var a = pick(rng, jantina === 'L' ? DAYAK_KRISTIAN_L : DAYAK_KRISTIAN_P), tengah = rng() < 0.3 ? pick(rng, KDM_ASLI) + ' ' : '', akhir = pick(rng, KDM_ASLI); if (tengah && tengah.trim() === akhir) { tengah = ''; } return a + ' ' + tengah + akhir; }
+  function Gel() { return globalThis.MyPolitikGelaran || (typeof require === 'function' ? (function () { try { return require('./gelaran.js'); } catch (e) { return null; } })() : null); }
+  function awalanTahap(rng, tahap, jantina) { if (!tahap) { return ''; } var G = Gel(); return G && G.awalanNPC ? G.awalanNPC(rng, tahap, jantina) : ''; }
+  /** Dr. / Ir. (NPC senior) atau Ustaz / Ustazah (Majlis Ulama, PAS) selepas gelaran kehormat. */
+  function awalanProfesional(rng, tahap, opts, kaum, j, pp) {
+    var o = opts || {}; if (o.polos) { return ''; }
+    if (kaum === 'melayu' && (o.peranan === 'ulama' || (pp && pp.parti === 'PAS' && kumpulanUmur(tahap, o) !== 'muda')) && rng() < (o.peranan === 'ulama' ? 0.6 : 0.2)) { return j === 'L' ? 'Ustaz ' : 'Ustazah '; }
+    return kumpulanUmur(tahap, o) === 'senior' && rng() < 0.06 ? (rng() < 0.75 ? 'Dr. ' : 'Ir. ') : '';
+  }
+  /** Gabungan menyerupai ahli politik sebenar (dijana semula). */
+  var LARANGAN = [/\bzahid\b.*hamidi/, /muhyiddin/, /hishammuddin/, /\bnajib\b.*razak/, /\banwar\b.*ibrahim/, /mahathir/, /rafizi/, /khairy/, /saifuddin.*nasution/, /guan eng/, /kit siang/, /wee ka siong/,
+    /liow tiong lai/, /loke siew fook/, /chow kon yeow/, /saravanan.*murugan/, /vigneswaran/, /kulasegaran/, /gobind/, /karpal/, /azizah.*ismail/, /nurul izzah/, /rosmah.*mansor/, /rafidah.*aziz/,
+    /zuraida.*kamaruddin/, /fadhlina.*sidek/, /shahidan.*kassim/, /nazri.*aziz/, /hadi.*awang/, /tuan ibrahim/, /takiyuddin/, /sanusi.*nor/, /hajiji/, /shafie.*apdal/, /abang johari/, /fadillah.*yusof/,
+    /ismail sabri/, /abdullah.*badawi/, /zafrul/, /hamzah.*zainudin/, /\bazmin\b/, /mohamad sabu/, /amirudin.*shari/, /annuar.*musa/, /mohamad.*hasan$/, /johari.*ghani/, /mustapa.*mohamed/,
+    /ahmad maslan/, /puad.*zarkashi/, /akmal.*saleh/, /asyraf.*wajdi/, /lokman.*adam/, /masidi/, /samy ?vellu/, /tengku razaleigh/, /mahdzir.*khalid/, /idris.*jusoh/, /ahmad.*samsuri/];
+  function dilarang(n) { var s = String(n).toLowerCase(); for (var i = 0; i < LARANGAN.length; i++) { if (LARANGAN[i].test(s)) { return true; } } return false; }
   /** Kaum nama NPC: opts.etnik ('dayak' | 'melayu' | 'cina' | 'india' | 'kdm'), atau ikut parti pemain (satu nombor rawak, sama seperti sebelum v13.20). */
   function kaumNama(rng, opts) {
     var et = opts && opts.etnik; if (et) { return et; }
@@ -751,26 +870,36 @@
     var c = 0, k; for (k in w) { c += w[k]; if (r0 < c) { return k; } }
     return 'melayu';
   }
-  /** opts.etnik: 'dayak' | 'melayu' | 'cina' | 'india' | 'kdm' | tiada (ikut parti pemain). */
+  function janaNamaSekali(rng, jantina, tahap, opts, pp) {
+    var kaum = kaumNama(rng, opts), lahir = tahunLahir(rng, tahap, opts, pp), j = jantina === 'P' ? 'P' : 'L', nk;
+    if (kaum === 'cina') { nk = namaCina(rng, j, lahir); } else if (kaum === 'india') { nk = namaIndia(rng, j, lahir); } else if (kaum === 'kdm') { nk = namaKDM(rng, j); }
+    else if (kaum === 'dayak') { nk = janaNamaDayak(rng, j, lahir); }
+    else { nk = namaMelayu(rng, j, tahap, Object.assign({}, opts || {}, { umur: tahunKini(pp) - lahir }), pp); }
+    return { nama: nk, kaum: kaum };
+  }
+  /** opts: etnik, sayap ('pemuda'|'puteri'|'wanita'|'siswa'), senior, umur, generasi, negeri, peranan ('ulama'), polos (tiada keturunan / Haji / Dr.), elak (Set | {} | [] nama sedia ada). */
   function janaNama(rng, jantina, tahap, opts) {
-    var kaum = kaumNama(rng, opts), dayak = kaum === 'dayak';
-    if (kaum === 'cina' || kaum === 'india' || kaum === 'kdm') { var nk = kaum === 'cina' ? namaCina(rng, jantina) : kaum === 'india' ? namaIndia(rng, jantina) : namaKDM(rng, jantina); return awalanTahap(rng, tahap, jantina) + nk; }
-    if (dayak) {
-      var nm = janaNamaDayak(rng, jantina), aw = '';
-      if (tahap) { var G2 = globalThis.MyPolitikGelaran || (typeof require === 'function' ? (function () { try { return require('./gelaran.js'); } catch (e) { return null; } })() : null); if (G2 && G2.awalanNPC) { aw = G2.awalanNPC(rng, tahap, jantina); } }
-      return aw + nm;
+    var o = opts || {}, pp = pemainKini(), el = o.elak, ada = function (n) { return !el ? false : Array.isArray(el) ? el.indexOf(n) >= 0 : typeof el.has === 'function' ? el.has(n) : !!el[n]; }, h, full;
+    if (o.tahun && pp) { pp = Object.assign({}, pp, { tahun: o.tahun }); }   // v16.09: tahun rujukan tetap (nama berbenih tidak bertukar setiap Januari)
+    for (var c = 0; c < 8; c++) {
+      h = janaNamaSekali(rng, jantina, tahap, o, pp);
+      full = awalanTahap(rng, tahap, jantina) + awalanProfesional(rng, tahap, o, h.kaum, jantina === 'P' ? 'P' : 'L', pp) + h.nama;
+      if (!dilarang(h.nama) && !ada(full)) { break; }
     }
-    var bapa = pick(rng, NAMA_LELAKI), nama, awalan = '';
-    if (jantina === 'L') {
-      nama = pick(rng, NAMA_LELAKI) + ' ' + pick(rng, NAMA_LELAKI_2) + ' bin ' + bapa;
-    } else {
-      nama = pick(rng, NAMA_PEREMPUAN) + ' ' + pick(rng, NAMA_PEREMPUAN_2) + ' binti ' + bapa;
-    }
-    if (tahap) {                                                   // v8.24: gelaran NPC mengikut tahap (dato | tan | bahagian); tanpa tahap = tiada gelaran
-      var G = globalThis.MyPolitikGelaran || (typeof require === 'function' ? (function () { try { return require('./gelaran.js'); } catch (e) { return null; } })() : null);
-      if (G && G.awalanNPC) { awalan = G.awalanNPC(rng, tahap, jantina); }
-    }
-    return awalan + nama;
+    if (el) { if (Array.isArray(el)) { el.push(full); } else if (typeof el.add === 'function') { el.add(full); } else { el[full] = true; } }
+    return full;
+  }
+  /** Nama panggilan mesra (teks dialog sahaja): Pak Man, Kak Som, Abang Li, Ah Seng. umurPemain: untuk Pak / Abang. */
+  function panggilan(nama, jantina, umurNPC, umurPemain) {
+    var n = String(nama || '').replace(/^(Tun|Tan Sri|Puan Sri|Toh Puan|Pehin Sri|Datuk Patinggi|Datuk Amar|Dato Sri|Tuan Guru|Datin Paduka|Datuk Seri|Dato' Sri|Dato' Seri|Datuk|Dato'|Datin|Dr\.|Ir\.|Ustaz|Ustazah)\s+/g, '').replace(/^(Dr\.|Ir\.|Ustaz|Ustazah)\s+/, '');
+    var tua = isFinite(Number(umurNPC)) && isFinite(Number(umurPemain)) ? Number(umurNPC) - Number(umurPemain) : 0;
+    if (/\sa\/[lp]\s/.test(n) || /\sanak\s/.test(n)) { var f = n.split(/\s+/)[0]; return (jantina === 'P' ? (tua > 12 ? 'Aunty ' : 'Kak ') : (tua > 12 ? 'Uncle ' : 'Abang ')) + f; }
+    if (!/\s(bin|binti)\s/.test(n)) { var w = n.split(/\s+/), suku = w[w.length - 1]; return (tua > 12 ? (jantina === 'P' ? 'Aunty ' : 'Uncle ') : 'Ah ') + suku; }
+    var diri = n.split(/\s+(bin|binti)\s+/)[0].replace(/^(Wan|Nik|Megat|Syed|Sharifah|Raja|Puteri|Ku|Pengiran|Dayang|Che|Mohd|Mohamad|Mohamed|Muhammad|Md|Abdul|Abd|Nur|Nurul|Nor|Noor|Siti)\s+/, '');
+    var k = diri.split(/\s+/)[0], m = k.match(/[^aeiou]?[aeiou]+[^aeiou]*$/i), pendek = m ? m[0] : k;
+    if (pendek.length <= 2 && jantina === 'P') { var m2 = k.match(/[^aeiou]?[aeiou]+[^aeiou]*[aeiou]+[^aeiou]*$/i); if (m2) { pendek = m2[0]; } }
+    pendek = pendek.charAt(0).toUpperCase() + pendek.slice(1).toLowerCase();
+    return (jantina === 'P' ? (tua > 12 ? 'Mak ' : 'Kak ') : (tua > 12 ? 'Pak ' : 'Abang ')) + pendek;
   }
 
   /**
@@ -1080,7 +1209,7 @@
 
     // penjana
     createRng: createRng,
-    janaNama: janaNama, KAUM_PARTI: KAUM_PARTI,
+    janaNama: janaNama, KAUM_PARTI: KAUM_PARTI, panggilan: panggilan, generasiLahir: generasiLahir, dilarang: dilarang,
     createGameSeed: createGameSeed,
     generateAhliCawangan: generateAhliCawangan,
 

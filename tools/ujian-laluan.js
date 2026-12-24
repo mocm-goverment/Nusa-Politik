@@ -92,6 +92,24 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   let b3 = await bocorK('#modal'); semak(b3.length === 0, 'EN: BM bocor (kompromi):\n    ' + b3.slice(0, 20).join('\n    '));
   await pg.evaluate(() => MyPolitikI18n.setLanguage('MS')); await pg.waitForTimeout(400);
   await pilih('terima'); await pg.waitForTimeout(400); await tutup();
+  // ---- 4. v14.85: Presiden memilih MB dalam rundingan nasional ----
+  await tutup();
+  await pg.evaluate(() => {
+    const S = MyPolitikSave, PR = MyPolitikPRU;
+    S.applyEffects({}, { kiraTindakan: false, patch: { kabinet: null, laluan: {}, jawatan: 'Presiden', jawatanList: [{ kod: 'presiden', jawatan: 'Presiden', peringkat: 'pusat', kumpulan: 'utama', sayap: null, pangkat: 12, tahun: 2026 }],
+      pru: Object.assign({}, PR.getPRU(S.loadPlayer()), { status: { jenis: 'MP', kerusi: 'P.001', kerajaan: true }, statusKedua: { jenis: 'ADUN', kerusi: 'N.01', kerajaan: true } }) } });
+    const p = S.loadPlayer(), pr = PR.getPRU(p), n = Object.assign(PR.janaNasional(p, pr, null, {}, true), { status: 'MAJORITI', bolehPM: true, selesai: false });
+    S.applyEffects({}, { kiraTindakan: false, patch: { pru: Object.assign(pr, { nasional: n }) } });
+    NusaPRU_UI.nasional();
+  });
+  await pg.waitForTimeout(700); await pg.click('#modal.is-open .btn--gold').catch(() => {}); await pg.waitForTimeout(600);
+  let tn = await teksModal(); semak(/Majoriti Mudah/.test(tn) && /Kekal di negeri/.test(tn), 'pilihan MB bagi Presiden (majoriti sendiri) (' + tn.slice(0, 160) + ')');
+  if (process.env.SKRIN) { await (await pg.$('#modal.is-open .modal, #modal.is-open')).screenshot({ path: process.env.SKRIN.replace('.png', '-nasional.png') }).catch(() => {}); }
+  await pg.evaluate(() => MyPolitikI18n.setLanguage('EN')); await pg.waitForTimeout(800);
+  let b4 = await bocorK('#modal'); semak(b4.length === 0, 'EN: BM bocor (nasional MB):\n    ' + b4.slice(0, 20).join('\n    '));
+  await pg.evaluate(() => MyPolitikI18n.setLanguage('MS')); await pg.waitForTimeout(400);
+  if (await pg.$('#modal.is-open [data-pilih="MB"]')) { await pilih('MB'); await pg.waitForTimeout(500); tn = await teksModal(); semak(/kekal di negeri/.test(tn), 'keputusan MB (' + tn.slice(0, 160) + ')'); } else { semak(false, 'butang MB'); }
+  await tutup();
   semak(ralat.length === 0, 'ralat halaman: ' + ralat.join(' | '));
   await br.close(); srv.close();
   if (gagal.length) { console.log('GAGAL:\n - ' + gagal.join('\n - ')); process.exit(1); }

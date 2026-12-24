@@ -21,8 +21,8 @@ const JS = path.join(__dirname, '..', 'js');
 
 /* Susunan sama seperti dashboard.html, tanpa modul yang bergantung pada DOM (app, pru-ui, dewan-ui, lagu, pwa, menu, slotpanel, tema, map). */
 const SUSUNAN = ['data', 'parti', 'sarawak', 'sayap', 'blok', 'misi', 'save', 'pencapaian', 'sfx', 'krisis-peta', 'kerjaya', 'harta', 'kewangan', 'pendapatan', 'sprm', 'riwayat', 'kawasan', 'glc', 'komuniti', 'pindah', 'lompat', 'tyt', 'duta', 'selepas', 'senat', 'keluarga', 'undo', 'infra', 'calendar', 'avatar', 'ordinaryMember', 'incumbent', 'struktur', 'jawatan', 'etika',
-  'election', 'rival', 'negeri', 'meeting', 'mesyuarat2', 'laluan', 'EventDatabase', 'events', 'geo', 'slot', 'latihan', 'tutorial', 'watak', 'perlembagaan',
-  'organisasi', 'stress', 'hayat', 'polling', 'warroom', 'pru', 'kabinet-data', 'kabinet', 'mof', 'kdn', 'mindef', 'kkdw', 'pm', 'kln', 'kementerian', 'kpm', 'kkm', 'ke', 'kpkt', 'sabah-km', 'sarawak-premier', 'mb-km', 'jemaah', 'exco', 'isu', 'prk', 'ElectionEngine', 'CabinetEngine', 'WingEngine', 'dewan', 'dewan-rakyat', 'pejabat-pm', 'tpm', 'sokong', 'gerakan', 'pembangkang', 'dun', 'paparan', 'tular', 'mca-data', 'mca', 'mic-data', 'mic', 'umno-data', 'umno', 'ppp-data', 'ppp', 'sabah', 'pbrs-data', 'pbrs', 'pas-data', 'pas', 'pkr-data', 'ph-sarawak', 'pkr', 'dap-data', 'dap', 'berjasa-data', 'berjasa', 'grs-data', 'grs', 'warisan-data', 'warisan', 'amanah-data', 'amanah', 'bersatu-data', 'bersatu', 'letak', 'pendidikan', 'friends-bn', 'sabah-bn', 'npc', 'kerusi-semasa', 'prk-luar', 'rundingan'];
+  'election', 'rival', 'negeri', 'meeting', 'mesyuarat2', 'laluan', 'populariti', 'kerusi-parti', 'runding', 'dhpp', 'rizab', 'prestasi', 'kerabat', 'putaran', 'sosial', 'psm-data', 'psm', 'bersama-data', 'bersama', 'muda-data', 'muda', 'pejuang-data', 'pejuang', 'parti-sendiri', 'gabungan-sendiri', 'veteran', 'bebas', 'badan', 'EventDatabase', 'events', 'geo', 'slot', 'latihan', 'tutorial', 'watak', 'perlembagaan',
+  'organisasi', 'stress', 'hayat', 'polling', 'warroom', 'pru', 'kabinet-data', 'kabinet', 'mof', 'kdn', 'mindef', 'kkdw', 'pm', 'kln', 'kementerian', 'kpm', 'kkm', 'ke', 'kpkt', 'sabah-km', 'sarawak-premier', 'mb-km', 'jemaah', 'exco', 'wakil', 'berita', 'isu', 'prk', 'ElectionEngine', 'CabinetEngine', 'WingEngine', 'dewan', 'dewan-rakyat', 'pejabat-pm', 'tpm', 'sokong', 'gerakan', 'pembangkang', 'dun', 'paparan', 'tular', 'mca-data', 'mca', 'mic-data', 'mic', 'umno-data', 'umno', 'ppp-data', 'ppp', 'sabah', 'pbrs-data', 'pbrs', 'pas-data', 'pas', 'pkr-data', 'ph-sarawak', 'pkr', 'dap-data', 'dap', 'berjasa-data', 'berjasa', 'grs-data', 'grs', 'warisan-data', 'warisan', 'amanah-data', 'amanah', 'bersatu-data', 'bersatu', 'letak', 'pendidikan', 'friends-bn', 'sabah-bn', 'npc', 'kerusi-semasa', 'prk-luar', 'rundingan', 'meja', 'pemerintah', 'pegawai', 'keluarga-pilihan', 'mini-game', 'krisis-negara', 'gps-parlimen', 'pejabat-khidmat', 'kewangan-parti', 'tukar-kerajaan'];
 
 function storanBaharu() {
   const m = new Map();
@@ -77,7 +77,7 @@ function daftar(o) {
   const dem = D.tentukanDemografi(jantina, umur);
   const prof = S.buildPlayerProfile({
     nama: o.nama || 'Pemain Ujian', demografik: dem, cawangan: caw, avatar: dem.kod, sayap: o.sayap || 'utama',
-    difficultyLevel: o.kesukaran || 'NORMAL', careerBackground: o.careerBackground, tahunAhli: o.tahunAhli === undefined ? 5 : o.tahunAhli
+    difficultyLevel: o.kesukaran || 'NORMAL', careerBackground: o.careerBackground, modalMula: o.modalMula, tahunAhli: o.tahunAhli === undefined ? 5 : o.tahunAhli
   });
   const r = S.savePlayer(prof);
   if (!r.ok) { throw new Error('Pendaftaran gagal: ' + r.ralat); }

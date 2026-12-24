@@ -139,6 +139,7 @@
         id: d.id, nama: d.nama, penerangan: d.penerangan,
         kos: { ap: Math.abs(Math.min(0, d.kesan.ap || 0)), myr: Math.abs(Math.min(0, kp.myr || 0)) },
         kesan: salin(d.kesan),
+        stres: d.stres ? salin(d.stres) : null,
         ringkas: S.ringkasPerubahan({ ip: kp.ip || 0, myr: kp.myr || 0, ap: kp.ap || 0, reputasi: kp.reputasi || 0, kesetiaan: kp.kesetiaan || {} })
           + (d.etika && d.etika.modal ? ', +' + d.etika.modal + ' Modal Sosial' : '')
           + (d.denganIsu ? ', isu tempatan' : ''),
@@ -206,7 +207,7 @@
     var cukupIP = ip >= min;
     var kekurangan = 'Perlukan ' + min + ' IP (anda ada ' + ip + ').';
     var kodSayap = p && p.demografik ? p.demografik.kategoriKod : null;
-    if (kodSayap === 'puteri' && p && p.parti && p.parti !== 'UMNO' && p.parti !== 'MIC' && p.parti !== 'PPP' && p.parti !== 'GAGASAN' && p.parti !== 'WARISAN' && p.parti !== 'AMANAH' && p.parti !== 'BERSATU') { kodSayap = 'wanita'; }      // v10.6: parti selain UMNO tiada Puteri
+    if (kodSayap === 'puteri' && p && p.parti && p.parti !== 'UMNO' && p.parti !== 'MIC' && p.parti !== 'PPP' && p.parti !== 'GAGASAN' && p.parti !== 'WARISAN' && p.parti !== 'AMANAH' && p.parti !== 'BERSATU' && p.parti !== 'PEJUANG') { kodSayap = 'wanita'; }      // v10.6: parti selain UMNO tiada Puteri
     var jawatanSayap = SAYAP_JAWATAN[kodSayap] || null;
 
     function masuk(kod, jawatan, peringkat, terbuka, sebab, ipPerlu) {

@@ -16,7 +16,7 @@
     var o = [];
     if (g.akarUmbi) { o.push(sp('akar umbi +' + g.akarUmbi)); }
     if (g.reputasi) { o.push(sp('reputasi +' + g.reputasi)); }
-    if (g.ip) { o.push(sp('IP +' + g.ip)); }
+    if (g.ip) { o.push(sp('IP +' + NusaIP(g.ip))); }
     if (g.myr) { o.push(sp(rm(g.myr))); }
     return o.join(', ');
   }

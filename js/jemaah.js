@@ -41,7 +41,7 @@
 
   var CONFIG = {
     UTAMA: ['Menteri Kewangan', 'Menteri Dalam Negeri', 'Menteri Pertahanan', 'Menteri Pendidikan', 'Menteri Kesihatan', 'Menteri Luar Negeri', 'Menteri Ekonomi', 'Menteri Kerja Raya'],
-    KUOTA_RAKAN: 3, KUOTA_BORNEO: 2, PENALTI_RAKAN: 10, PENALTI_BORNEO: 5,
+    MUNGKIR_TPM: 15, KUOTA_RAKAN: 3, KUOTA_BORNEO: 2, PENALTI_RAKAN: 10, PENALTI_BORNEO: 5,
     TADBIR_ASAS: 40, TADBIR_FAKTOR: 0.3,
     TEKANAN: { tinggi: -2, sederhana: 0, rendah: 2 }, SETIA_TINGGI: 60, SETIA_SEDERHANA: 45,
     PENCABAR_KURANG: 0.15, ROMBAK_AP: 3, BIL_PENCABAR: 2,
@@ -54,22 +54,36 @@
   function kab(p) { var K = KB(); return K && K.getKabinet ? K.getKabinet(p) : (p.kabinet || {}); }
   function adalahPM(p) { return !!p && kab(p).roleLevel === 'PERDANA_MENTERI'; }
   function dalamKerajaan(p) { var k = p ? kab(p) : null; return !!(k && k.hasGovernmentRole && ['TIMBALAN_MENTERI', 'MENTERI_PENUH', 'TIMBALAN_PM', 'PERDANA_MENTERI'].indexOf(k.roleLevel) >= 0); }
+  /** v16.27 (maklum balas baris 122): senarai kabinet untuk semua ahli gabungan kerajaan, bukan pemegang jawatan sahaja. */
+  function gabunganMemerintah(p) { var kn = p && p.kerusiNasional, P = modul('MyPolitikPRU', 'pru.js'), n = P && P.getPRU ? P.getPRU(p).nasional : null; return !!(kn && kn.kerajaan && !(n && !n.selesai) && !(n && n.hasil === 'PEMBANGKANG' && n.tahun === kn.tahun && n.bulan === kn.bulan)); }
   /** Kunci penggal: lantikan kerajaan persekutuan terakhir (tahun-bulan). */
   function kunciPenggal(p) {
     var sj = (kab(p).sejarah || []).filter(function (x) { return x && x.hasil === 'dilantik'; }), x = sj[sj.length - 1];
+    var kn = p.kerusiNasional; if (kn && kn.tahun && !adalahPM(p) && !(x && x.tahun * 12 + x.bulan > kn.tahun * 12 + kn.bulan && dalamKerajaan(p))) { return kn.tahun + '-' + kn.bulan; }   // v16.27: kunci PRU, supaya nama menteri tidak bertukar apabila pemain dilantik
     return x ? x.tahun + '-' + x.bulan : String(p.tahun || '');
   }
-  function rngUntuk(p, garam) { var Sv = S(); return Sv.rngBerbenih(String(p.id || p.nama || 'nusa') + '|jemaah|' + garam); }
+  var thnNama = null;   // v16.09: nama menteri ikut tahun penggal, bukan tahun semasa (dahulu bertukar setiap Januari bagi pemain bukan PM)
+  function rngUntuk(p, garam) { var Sv = S(); thnNama = parseInt(kunciPenggal(p), 10) || null; return Sv.rngBerbenih(String(p.id || p.nama || 'nusa') + '|jemaah|' + garam); }
   function senaraiPortfolio() { var d = KD(); return d && d.menteri && d.menteri.length ? d.menteri.map(function (m) { return m.nama; }) : CONFIG.UTAMA.slice(); }
   /** v13.42 (maklum balas baris 32): menteri rakan gabungan termasuk wakil Cina dan India (cth MCA, MIC, DAP). ANDAIAN: Melayu 40%, Cina 40%, India 20%. */
   function etnikRakan(x) { return x < CONFIG.ETNIK_RAKAN.melayu ? 'melayu' : x < CONFIG.ETNIK_RAKAN.melayu + CONFIG.ETNIK_RAKAN.cina ? 'cina' : 'india'; }
   function nama(rng, jenis, gelar) {
     var d = D(), j = rng() < 0.75 ? 'L' : 'P';
     if (!d || !d.janaNama) { return 'Pemimpin NPC'; }
-    var n = d.janaNama(rng, j, gelar ? 'dato' : null, { etnik: jenis === 'borneo' ? (rng() < 0.6 ? 'dayak' : 'melayu') : jenis === 'rakan' ? etnikRakan(rng()) : undefined });   // 'anda': ikut kaum parti pemain (cth DAP / MCA)
+    var n = d.janaNama(rng, j, gelar ? 'dato' : null, { tahun: thnNama, etnik: jenis === 'borneo' ? (rng() < 0.6 ? 'dayak' : 'melayu') : jenis === 'rakan' ? etnikRakan(rng()) : undefined });   // 'anda': ikut kaum parti pemain (cth DAP / MCA)
     return n.replace(/^Datin( Paduka)? /, "Dato' ");                // menteri wanita memegang gelaran sendiri (bukan gelaran isteri)
   }
   function bulat(n) { return Math.round(n); }
+  /** v16.25 (maklum balas baris 120): portfolio Hal Ehwal Agama (Menteri dan Timbalan) dipegang orang Islam. rng berasingan supaya nama jawatan lain tidak berubah. */
+  function portfolioAgama(nm) { return /Hal Ehwal Agama/.test(String(nm || '')); }
+  function orangIslam(n) { return /\s(bin|binti|bt|bte)\s/i.test(String(n || '')); }
+  function namaIslam(p, garam, gelar) { var r = rngUntuk(p, 'agama|' + garam), d = D(), n = ''; for (var i = 0; i < 12; i++) { n = d && d.janaNama ? d.janaNama(r, 'L', gelar ? 'dato' : null, { tahun: thnNama, etnik: 'melayu' }) : 'Pemimpin NPC'; if (orangIslam(n)) { break; } } return n; }
+  function betulAgama(p, l) {
+    return l ? l.map(function (r) {
+      if (!portfolioAgama(r.portfolio)) { return r; } var m = r.menteri && !orangIslam(r.menteri), t = r.timbalan && !orangIslam(r.timbalan); if (!m && !t) { return r; }
+      var x = Object.assign({}, r), g = kunciPenggal(p); if (m) { x.menteri = namaIslam(p, 'm|' + g, true); delete x.jawatanParti; } if (t) { x.timbalan = namaIslam(p, 't|' + g, false); } return x;
+    }) : l;
+  }
 
   function ORG() { return modul('MyPolitikOrganisasi', 'organisasi.js'); }
   function antara(r, a, b) { return bulat(a + r() * (b - a)); }
@@ -160,7 +174,7 @@
     var semua = dipilih.concat(lain, tpm ? [tpm] : []), n = semua.length || 1;
     var cek = bulat(semua.reduce(function (a, c) { return a + c.kecekapan; }, 0) / n), set = bulat(semua.reduce(function (a, c) { return a + c.kesetiaan; }, 0) / n);
     var tp = k.parti.filter(function (x) { return x.kat === 'tp'; })[0] || null, tpTPM = !!(tp && tpm && tpm.id === tp.id);
-    var tpLangkau = !!(tp && tpm && !tpTPM && !pl.lama);
+    var MJ0 = modul('MyPolitikMeja', 'meja.js'), pj0 = MJ0 ? MJ0.perjanjian(p) : null, tpLangkau = !!(tp && tpm && !tpTPM && !pl.lama) && !(pj0 && pj0.tpm);   // v16.26: TPM dijanjikan kepada rakan
     var pemimpin = k.parti.filter(function (x) { return x.kat === 'np' || x.kat === 'sayap'; }), tertinggal = pemimpin.filter(function (x) { return ids.indexOf(x.id) < 0; });
     var npDalam = k.parti.filter(function (x) { return x.kat === 'np' && ids.indexOf(x.id) >= 0; }).length, npJumlah = k.parti.filter(function (x) { return x.kat === 'np'; }).length;
     var adjSetia = pl.lama ? 0 : (tpTPM ? CONFIG.TPM_TRADISI : tpLangkau ? -CONFIG.TPM_LANGKAU : 0) - tertinggal.length * CONFIG.PEMIMPIN_TERTINGGAL;
@@ -168,23 +182,33 @@
     var tekno = semua.filter(function (c) { return c.jenis === 'teknokrat'; }).length;   // v14.22
     var rakan = dipilih.filter(function (c) { return c.jenis === 'rakan' || c.jenis === 'borneo'; }).length, borneo = dipilih.filter(function (c) { return c.jenis === 'borneo'; }).length + (tpm && tpm.jenis === 'borneo' ? 1 : 0);
     var tekanan = set >= CONFIG.SETIA_TINGGI ? CONFIG.TEKANAN.tinggi : set >= CONFIG.SETIA_SEDERHANA ? CONFIG.TEKANAN.sederhana : CONFIG.TEKANAN.rendah;
-    var penaltiHub = Math.max(0, CONFIG.KUOTA_RAKAN - rakan) * CONFIG.PENALTI_RAKAN + (borneo < CONFIG.KUOTA_BORNEO ? CONFIG.PENALTI_BORNEO : 0);
+    var MJ = modul('MyPolitikMeja', 'meja.js'), pj = MJ ? MJ.perjanjian(p) : null, kuotaR = Math.min(6, Math.max(CONFIG.KUOTA_RAKAN, pj ? pj.menteri : 0)), katT = pj && pj.tpm ? (/^(GPS|GRS)$/.test(pj.tpm) ? 'ketua_borneo' : 'ketua_rakan') : null, mungkir = !!(katT && tpm && tpm.kat !== katT);   // v16.26: perjanjian gabungan
+    var penaltiHub = (mungkir ? CONFIG.MUNGKIR_TPM : 0) + Math.max(0, kuotaR - rakan) * CONFIG.PENALTI_RAKAN + (borneo < CONFIG.KUOTA_BORNEO ? CONFIG.PENALTI_BORNEO : 0);
     var bonusHub = tpm && tpm.kat === 'ketua_rakan' ? CONFIG.TPM_HUB_RAKAN : tpm && tpm.kat === 'ketua_borneo' ? CONFIG.TPM_HUB_BORNEO : 0;
     var pencabarTiada = k.parti.filter(function (x) { return x.pencabar && ids.indexOf(x.id) < 0; });
-    return { lengkap: dipilih.length === CONFIG.UTAMA.length && !!tpm && !dup.length, bil: dipilih.length, bilLain: lain.length, kecekapan: semua.length ? cek : 0, kesetiaan: semua.length ? set : 0, rakan: rakan, borneo: borneo,
+    return { lengkap: dipilih.length === CONFIG.UTAMA.length && !!tpm && !dup.length, kuotaRakan: kuotaR, janjiTPM: pj && pj.tpm || null, mungkir: mungkir, bil: dipilih.length, bilLain: lain.length, kecekapan: semua.length ? cek : 0, kesetiaan: semua.length ? set : 0, rakan: rakan, borneo: borneo,
       tadbir: bulat(CONFIG.TADBIR_ASAS + (semua.length ? cek : 0) * CONFIG.TADBIR_FAKTOR), tekananBulanan: tekanan, penaltiHubungan: penaltiHub, bonusHubungan: bonusHub,
       pencabar: semua.filter(function (c) { return c.pencabar; }).length, tpm: tpm, tp: tp, tpTPM: tpTPM, tpLangkau: tpLangkau, npDalam: npDalam, npJumlah: npJumlah,
       tertinggal: tertinggal.map(function (x) { return x.jawatan; }), pencabarTiada: pencabarTiada.map(function (x) { return x.jawatan; }),
       duplikat: dup.map(function (id) { var c = cariCalon(k, id); return c ? c.nama : id; }), pilih: pl, teknokrat: tekno };
   }
 
+  /** v16.15 (maklum balas baris 105): bahagian kerusi kerajaan milik parti pemain. kecil = parti kecil dalam kerajaan: PM daripada rakan, menteri ikut bilangan kerusi. */
+  function bahagianParti(p) {
+    var kn = p && p.kerusiNasional, a = kn ? Number(kn.parti) || 0 : 0, r = kn ? Number(kn.rakan) || 0 : 0, PR = modul('MyPolitikPRU', 'pru.js'), n = PR && PR.getPRU ? PR.getPRU(p).nasional : null;
+    if (!kn || !kn.kerajaan || a + r <= 0) { return { kecil: false, had: 999 }; }
+    var kecil = a / (a + r) < 0.34; return { kecil: kecil, pmRakan: kecil || !!(n && n.rakanPM), bahagi: a / (a + r), had: kecil ? Math.max(0, a - 1) : 999 };
+  }
   /** Senarai penuh Jemaah Menteri (29 portfolio + PM/TPM). pilihan: { 'Timbalan Perdana Menteri': calon, portfolio: calon } (jika ada). */
   function binaSenarai(p, garam, pilihan) {
     var rng = rngUntuk(p, 'senarai|' + garam), k = kab(p), port = senaraiPortfolio(), out = [];
     pilihan = pilihan || {};
-    function jenisRawak() { var r = rng(); return r < 0.6 ? 'anda' : r < 0.85 ? 'rakan' : 'borneo'; }
-    var pm = k.roleLevel === 'PERDANA_MENTERI', tpm = k.roleLevel === 'TIMBALAN_PM';
-    out.push({ portfolio: 'Perdana Menteri', menteri: pm ? null : nama(rng, 'anda', true), jenis: 'anda', anda: pm });
+    var pm = k.roleLevel === 'PERDANA_MENTERI', tpm = k.roleLevel === 'TIMBALAN_PM', bp = pm ? { kecil: false, had: 999 } : bahagianParti(p), baki = bp.had, jpm = pm || !bp.pmRakan ? 'anda' : 'rakan';
+    function jenisRawak() {
+      var r = rng(); if (!bp.kecil) { return r < 0.6 ? 'anda' : r < 0.85 ? 'rakan' : 'borneo'; }
+      var a = Math.min(0.34, bp.bahagi * 1.3); if (r < a && baki > 0) { baki--; return 'anda'; } return r < a + (1 - a) * 0.72 ? 'rakan' : 'borneo';
+    }
+    out.push({ portfolio: 'Perdana Menteri', menteri: pm ? null : nama(rng, jpm, true), jenis: jpm, anda: pm });
     var jt = rng() < 0.5 ? 'borneo' : 'rakan', ct = pilihan['Timbalan Perdana Menteri'], nt = nama(rng, jt, true);
     out.push({ portfolio: 'Timbalan Perdana Menteri', menteri: tpm ? null : ct ? ct.nama : nt, jenis: tpm ? 'anda' : ct ? ct.jenis : jt, jawatanParti: ct && ct.jenis === 'anda' ? ct.jawatan : undefined, anda: tpm });
     port.forEach(function (nm) {
@@ -198,11 +222,16 @@
     });
     return out;
   }
+  /** v16.29: anak pemain yang dilantik Menteri (js/keluarga-pilihan.js) menggantikan nama NPC portfolio itu. */
+  function anakMenteri(p, l) {
+    var a = l && p.keluarga && Array.isArray(p.keluarga.anak) ? p.keluarga.anak.filter(function (z) { return z.lantik && z.lantik.kod === 'menteri'; })[0] : null; if (!a) { return l; }
+    return l.map(function (r) { if (r.portfolio !== a.lantik.portfolio || r.anda || r.jenis === 'anda' && r.menteri === p.nama) { return r; } var x = Object.assign({}, r, { menteri: a.nama }); delete x.jawatanParti; return x; });
+  }
   function senarai(p) {
-    if (!dalamKerajaan(p)) { return null; }
+    if (!dalamKerajaan(p) && !gabunganMemerintah(p)) { return null; }
     var j = p.jemaah;
-    if (adalahPM(p) && j && j.umum && j.kunci === kunciPenggal(p) && j.senarai) { return j.senarai; }
-    return binaSenarai(p, kunciPenggal(p), null);
+    if (adalahPM(p) && j && j.umum && j.kunci === kunciPenggal(p) && j.senarai) { return anakMenteri(p, betulAgama(p, j.senarai)); }
+    return anakMenteri(p, betulAgama(p, binaSenarai(p, kunciPenggal(p), null)));
   }
 
   function umumkan(pilih) {
@@ -215,6 +244,8 @@
     if (!n.tpm) { return { ok: false, ralat: 'Pilih Timbalan Perdana Menteri.' }; }
     if (!n.lengkap) { return { ok: false, ralat: 'Pilih menteri bagi semua ' + CONFIG.UTAMA.length + ' portfolio utama.' }; }
     if (n.teknokrat > CONFIG.TEKNOKRAT_MAKS) { return { ok: false, ralat: 'Maksimum ' + CONFIG.TEKNOKRAT_MAKS + ' teknokrat (Senator baharu).' }; }
+    var salahA = Object.keys(n.pilih.m).some(function (nm) { var c = portfolioAgama(nm) && n.pilih.m[nm] ? cariCalon(kolam(p), n.pilih.m[nm]) : null; return c && !orangIslam(c.nama); });
+    if (salahA) { return { ok: false, ralat: 'Portfolio Hal Ehwal Agama perlu dipegang orang Islam.' }; }
     var kl = kolam(p), pilihan = { 'Timbalan Perdana Menteri': n.tpm }, lama = p.jemaah || {};
     Object.keys(n.pilih.m).forEach(function (nm) { var c = cariCalon(kl, n.pilih.m[nm]); if (c) { pilihan[nm] = c; } });
     var kunci = kunciPenggal(p), j = { kunci: kunci, umum: true, rombak: false, tahunRombak: lama.tahunRombak || 0, pilih: { tpm: n.pilih.tpm, m: n.pilih.m },
@@ -265,6 +296,6 @@
     return { peristiwa: ev };
   }
 
-  return { CONFIG: CONFIG, JENIS_LABEL: JENIS_LABEL, adalahPM: adalahPM, dalamKerajaan: dalamKerajaan, perluBentuk: perluBentuk, calon: calon, nilai: nilai, kolam: kolam, calonTPM: calonTPM, senaraiPortfolio: senaraiPortfolio,
+  return { portfolioAgama: portfolioAgama, orangIslam: orangIslam, CONFIG: CONFIG, JENIS_LABEL: JENIS_LABEL, adalahPM: adalahPM, dalamKerajaan: dalamKerajaan, perluBentuk: perluBentuk, calon: calon, nilai: nilai, kolam: kolam, calonTPM: calonTPM, senaraiPortfolio: senaraiPortfolio,
     senarai: senarai, umumkan: umumkan, bolehRombak: bolehRombak, rombak: rombak, prosesBulan: prosesBulan };
 });

@@ -45,7 +45,8 @@
     HAD_UMUR: [[85, 60], [75, 75], [65, 90]],
     PENJARA: 3,
     REHAT: { stress: -15, kesihatan: 4 },
-    PERCUTIAN: { ap: 3, myr: 3000, stress: -30, kesihatan: 8 }
+    PERCUTIAN: { ap: 3, myr: 3000, stress: -30, kesihatan: 8 },
+    LEBIH: { stress: [5, 8, 12], had: 80 }   // v16.19: kerja lebih masa: +1 AP setiap kali; ditutup jika Stress akan melepasi had
   };
   var NAMA_KAB = { EXCO_NEGERI: 'EXCO Negeri', TIMBALAN_MENTERI: 'Timbalan Menteri', MENTERI_PENUH: 'Menteri', MENTERI_BESAR: 'Ketua Kerajaan Negeri', TIMBALAN_PM: 'Timbalan Perdana Menteri', PERDANA_MENTERI: 'Perdana Menteri' };
 
@@ -107,6 +108,28 @@
   /** v14.49: Rehat sekali sebulan. */
   function semakRehat(p) { return getRehat(p).bulan === idxB(p) ? { boleh: false, sebab: 'Rehat sudah diambil bulan ini.' } : { boleh: true, sebab: '' }; }
   function tandaRehat() { var s = S(), p = s && s.loadPlayer(); if (!p) { return; } var r = getRehat(p); r.bulan = idxB(p); s.applyEffects({}, { kiraTindakan: false, patch: { rehat: r } }); }
+  /** v16.19: Kerja lebih masa: +1 AP dibayar dengan Stress, sehingga 3 kali sebulan (makin mahal). */
+  function kaliLebih(p) { var l = p && p.lebihMasa; return l && typeof l === 'object' && Number(l.bulan) === idxB(p) ? clamp(Number(l.kali) || 0, 0, CONFIG.LEBIH.stress.length) : 0; }
+  function kosLebih(p, i) { var R = root.MyPolitikRival; return Math.round(CONFIG.LEBIH.stress[i] * (R ? R.pengali(p, 'stress') : 1)); }   // ikut tahap kesukaran, sama seperti laras()
+  function semakLebih(p) {
+    var L = CONFIG.LEBIH, kali = kaliLebih(p), n = nilai(p), ap = Number(p && p.ap) || 0, K = modul('MyPolitikCalendar', 'calendar.js'), maks = K && K.apTetapan ? K.apTetapan(p).maks : 20;
+    var o = { boleh: false, sebab: '', kod: '', kali: kali, had: L.stress.length, stressHad: L.had, senarai: L.stress.map(function (x, i) { return kosLebih(p, i); }), ap: ap, stress: n.stress };
+    o.kos = kali < o.had ? o.senarai[kali] : 0; o.stressBaru = n.stress + o.kos; o.label = labelStress(o.stressBaru);
+    if (p && p.tamat) { o.kod = 'tamat'; o.sebab = 'Kerjaya sudah tamat.'; }
+    else if (dipenjara(p)) { o.kod = 'penjara'; o.sebab = 'Tidak tersedia semasa dipenjara.'; }
+    else if (kali >= o.had) { o.kod = 'had'; o.sebab = 'Sudah 3 kali bulan ini. Dibuka semula bulan depan.'; }
+    else if (o.stressBaru > L.had) { o.kod = 'letih'; o.sebab = 'Stress akan melepasi 80. Ambil rehat dahulu.'; }
+    else if (ap >= maks) { o.kod = 'penuh'; o.sebab = 'AP sudah penuh.'; }
+    else { o.boleh = true; }
+    return o;
+  }
+  function kerjaLebih() {
+    var s = S(), p = s && s.loadPlayer(); if (!p) { return { ok: false, ralat: 'Tiada profil.' }; }
+    var c = semakLebih(p); if (!c.boleh) { return { ok: false, ralat: c.sebab }; }
+    var r = s.applyEffects({ ap: 1 }, { kiraTindakan: false, patch: { stress: c.stressBaru, lebihMasa: { bulan: idxB(p), kali: c.kali + 1 } }, log: { tindakan: 'lebih_masa', nama: 'Kerja lebih masa', peringkat: 'ahli' } });
+    if (!r || !r.ok) { return { ok: false, ralat: r && r.ralat }; }
+    return { ok: true, mesej: 'Kerja lebih masa: +1 AP, Stress +' + c.kos + '.', kos: c.kos };
+  }
   function pengganda(p) { var EV = modul('MyPolitikEvents', 'events.js'); try { return EV && EV.pengganda ? EV.pengganda(p) : 1; } catch (e) { return 1; } }
   function kosCuti(p) { return Math.round(CONFIG.PERCUTIAN.myr * pengganda(p)); }
   function semakCuti(p) {
@@ -239,7 +262,7 @@
     return { peristiwa: ev, tamat: null };
   }
 
-  return {
+  return { semakLebih: semakLebih, kerjaLebih: kerjaLebih,
     CONFIG: CONFIG, peranan: peranan, hadKesihatan: hadKesihatan, semakRehat: semakRehat, tandaRehat: tandaRehat, semakCuti: semakCuti, percutian: percutian, ringkasan: ringkasan, bebanJawatan: bebanJawatan, bebanEfektif: bebanEfektif, kadarKesihatan: kadarKesihatan, risikoTambahan: risikoTambahan,
     labelStress: labelStress, labelKesihatan: labelKesihatan, laras: laras, lepasJawatan: lepasJawatan, lucutJawatan: lucutJawatan, pecahanBeban: pecahanBeban, bebanSatu: bebanSatu, prosesBulan: prosesBulan
   };

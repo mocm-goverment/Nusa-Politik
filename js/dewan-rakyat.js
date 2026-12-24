@@ -71,7 +71,8 @@
   function adaMP(p) { var P = PRU(); return !!(P && P.pegang && P.pegang(p, 'MP')); }
   function penggal(p) { var P = PRU(), r = P && P.getPRU ? P.getPRU(p) : null; return r && r.mulaIdx ? r.mulaIdx : 0; }
   function menteri(p) { var K = KB(), k = K && K.getKabinet ? K.getKabinet(p) : {}; return !!(k.hasGovernmentRole && TAHAP_MENTERI.indexOf(k.roleLevel) >= 0); }
-  function kerajaan(p) { var P = PRU(), v = P && P.kerajaanSemasa ? P.kerajaanSemasa(p, 'MP') : null; if (v === null && p.kerusiNasional && typeof p.kerusiNasional.kerajaan === 'boolean') { v = p.kerusiNasional.kerajaan; } return v !== false; }
+  function kerajaan(p) { var Bb = modul('MyPolitikBebas', 'bebas.js'), sb = Bb && Bb.statusBebas ? Bb.statusBebas(p).filter(function (s) { return s.jenis === 'MP'; })[0] : null; if (sb) { return sb.sikap === 'kerajaan'; }   // v15.17
+    var P = PRU(), v = P && P.kerajaanSemasa ? P.kerajaanSemasa(p, 'MP') : null; if (v === null && p.kerusiNasional && typeof p.kerusiNasional.kerajaan === 'boolean') { v = p.kerusiNasional.kerajaan; } return v !== false; }
   function integriti(p) { var I = INT(); return I && I.getIntegriti ? I.getIntegriti(p).skor : 50; }
   function speaker(p) { var d = getDR(p), s = d.speaker; return s && s.penggal === penggal(p) ? s : null; }
   function aktif(p) { return !!p && !p.tamat && (adaMP(p) || !!speaker(p)); }
@@ -114,11 +115,12 @@
     if (z.akar) { kesan.kesetiaan = { akarUmbi: z.akar }; bh.push('Sokongan Akar Umbi +' + z.akar); }
     if (z.ip) { kesan.ip = z.ip; bh.push('IP +' + z.ip); }
     if (z.imej && p.media && typeof p.media === 'object') { var md = salin(p.media); md.persepsi = clamp((Number(md.persepsi) || 0) - z.imej, 0, 100); patch.media = md; bh.push('Imej Awam +' + z.imej); }
-    if (z.whip && INT()) { var ig = INT().getIntegriti(p); ig.whip = clamp((Number(ig.whip) || 0) - z.whip, 0, 100); patch.integriti = ig; bh.push('Pematuhan Whip −' + z.whip); }
+    if (z.whip && INT()) { var ig = INT().getIntegriti(p); ig.whip = clamp((Number(ig.whip) || 0) - z.whip, 0, 100); patch.integriti = ig; bh.push('Pematuhan Whip −' + z.whip); var tg = gabLawan(p); if (tg) { patch.pru = tg.pru; bh.push(tg.nota); } }
     var d = getDR(p); d.bahas[kunci] = pilihan; rekod(d, p, 'Soalan lisan: ' + x.nama);
     var r = simpan(d, kesan, { tindakan: 'dr_soalan', nama: 'Soalan lisan: ' + x.nama, peringkat: 'parlimen' }, patch);
     return r.ok ? { ok: true, mesej: ipBetul('Soalan lisan (' + x.nama + '): ' + bh.join(', ') + '.', r) } : r;
   }
+  function gabLawan(p) { var G = modul('MyPolitikGabunganSendiri', 'gabungan-sendiri.js'); return G ? G.tentang(p) : null; }   // v16.13: parti sendiri dalam gabungan kerajaan
   function pilihanBahas(p) {
     var gov = kerajaan(p), ap = Number(p.ap) || 0;
     return Object.keys(CONFIG.BAHAS).map(function (id) {
@@ -145,7 +147,9 @@
     else if (pilihan === 'pindaan') { kesan.ip = x.ip; var lulus = rng(o)() < x.peluang; if (lulus) { kesan.reputasi = x.reputasi; } mesej = 'Pindaan dicadangkan untuk ' + t.tajuk + ': IP +' + x.ip + (lulus ? '. Pindaan diterima: Reputasi +' + x.reputasi + '.' : '. Pindaan tidak diterima.'); }
     else {
       kesan.kesetiaan = { akarUmbi: x.akar }; mesej = 'Ucapan membangkang ' + t.tajuk + ': Sokongan Akar Umbi +' + x.akar + '.';
-      if (kerajaan(p) && INT()) { var ig = INT().getIntegriti(p); ig.whip = clamp((Number(ig.whip) || 0) - x.whip, 0, 100); patch.integriti = ig; mesej += ' Anda ahli kerajaan: Pematuhan Whip −' + x.whip + '.'; }
+      var Bb2 = modul('MyPolitikBebas', 'bebas.js'), bebasMesra = Bb2 && Bb2.sikap && Bb2.sikap(p) === 'kerajaan';
+      if (kerajaan(p) && INT() && !bebasMesra) { var ig = INT().getIntegriti(p); ig.whip = clamp((Number(ig.whip) || 0) - x.whip, 0, 100); patch.integriti = ig; mesej += ' Anda ahli kerajaan: Pematuhan Whip −' + x.whip + '.'; var tg = gabLawan(p); if (tg) { patch.pru = tg.pru; mesej += ' ' + tg.nota + '.'; } }
+      if (bebasMesra) { var lg = Bb2.langgar(p); if (lg) { mesej += ' ' + lg; } p = S().loadPlayer(); d.bahas = Object.assign({}, getDR(p).bahas, d.bahas); }   // v15.17
     }
     d.bahas[kunci] = pilihan; rekod(d, p, 'Bahas ' + t.tajuk + ': ' + x.nama);
     var r = simpan(d, kesan, { tindakan: 'dr_bahas', nama: 'Perbahasan: ' + t.tajuk, peringkat: 'parlimen' }, patch);

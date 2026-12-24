@@ -115,8 +115,13 @@
   function faktorHarta(p) { var H = typeof globalThis !== 'undefined' ? globalThis.MyPolitikHarta : null; return H && H.faktorKrisis ? H.faktorKrisis(p) : 1; }
   var ACARA_MEDIA = ['fitnah_media_sosial', 'krisis_kenyataan_media'];   // v14.51: berkongsi satu kitaran berita sebulan
   function beritaPenuh(p) { var M = modul('MyPolitikMedia', 'media.js'); try { return !!(M && M.bolehBerita && !M.bolehBerita(p)); } catch (e) { return false; } }
+  /* v15.18: pemain dipecat (Bebas): hanya acara tanpa unsur parti (bukan cawangan / sayap / AJK / Tataetika parti). */
+  var BEBAS_KAT = ['wakil', 'luar', 'kewangan', 'sprm'], BEBAS_ID = ['kebakaran_rumah', 'dewan_ponteng_tular', 'pembangkang_dokumen_kerajaan', 'pembangkang_demonstrasi'];
+  function dipecatP(p) { var P = modul('MyPolitikPRU', 'pru.js'); try { if (P && P.dipecat) { return !!P.dipecat(p); } } catch (e) { /* abai */ } return !!(p && p.etika && p.etika.status === 'dipecat'); }
+  function bebasAcara(a) { return BEBAS_KAT.indexOf(a.kategori) >= 0 || BEBAS_ID.indexOf(a.id) >= 0; }
   function beratAcara(a, p) {
     if (luarParti(p) && !a.luarParti) { return 0; }
+    if (dipecatP(p) && !bebasAcara(a)) { return 0; }
     if (ACARA_MEDIA.indexOf(a.id) >= 0 && beritaPenuh(p)) { return 0; }               // v14.43: Duta / TYT (keahlian parti digantung): tiada acara parti
     if (a.syarat && !a.syarat(p)) { return 0; }
     var b = typeof a.berat === 'function' ? a.berat(p) : (a.berat == null ? 1 : a.berat);
@@ -310,7 +315,7 @@
   return {
     KEY: KEY, CONFIG: CONFIG,
     senaraiAcara: function () { return ACARA.map(function (a) { return { id: a.id, kategori: a.kategori, tajuk: a.tajuk }; }); },
-    janaAcara: janaAcara, pengganda: pengganda, skala: skala, luarParti: luarParti,
+    janaAcara: janaAcara, pengganda: pengganda, skala: skala, luarParti: luarParti, beratAcara: function (id, p) { var a = def(id); return a ? beratAcara(a, p) : 0; },
     selepasAktiviti: selepasAktiviti,
     getTertunggak: getTertunggak,
     pilih: pilih,

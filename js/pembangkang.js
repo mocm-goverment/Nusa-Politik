@@ -62,7 +62,14 @@
     var o = { mp: false, kp: false, kami: 0, lain: 0, kerajaan: 0, majoriti: 0, presiden: presiden(p) };
     if (!p || p.tamat || SW(p.parti)) { return o; }
     var P = PRU(), D = DW(); if (!P || !D || !P.pegang || !P.pegang(p, 'MP')) { return o; }
-    var k = D.kerusi(p); if (!k || k.kerajaanBN !== false) { return o; }
+    var k = D.kerusi(p); if (!k) { return o; }
+    var Bb = modul('MyPolitikBebas', 'bebas.js'), sb = Bb && Bb.statusBebas ? Bb.statusBebas(p).filter(function (x) { return x.jenis === 'MP'; })[0] : null;
+    if (sb) {                                                                // v15.18: wakil Bebas: bukan blok parti; mesra kerajaan = tiada kad pembangkang
+      if (sb.sikap === 'kerajaan') { return o; }
+      var kj = k.kerajaanBN === false ? k.jumlah - k.BN : k.BN - 1;
+      o.mp = true; o.bebas = true; o.presiden = false; o.kami = k.jumlah - kj; o.kerajaan = kj; o.majoriti = kj - (k.jumlah - kj); return o;
+    }
+    if (k.kerajaanBN !== false) { return o; }
     // kerajaan = blok PH/PN terbesar (+ kerusi lain) jika cukup majoriti; jika tidak, PH + PN bergabung (tiada blok pembangkang lain)
     var besar = Math.max(k.PH, k.PN), kecil = Math.min(k.PH, k.PN), sendiri = besar + (k.LAIN || 0) >= k.ambang;
     o.mp = true; o.kami = k.BN; o.lain = sendiri ? kecil : 0; o.kerajaan = k.jumlah - o.kami - o.lain; o.majoriti = o.kerajaan - (k.jumlah - o.kerajaan);

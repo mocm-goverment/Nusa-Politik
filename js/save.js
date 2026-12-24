@@ -45,6 +45,8 @@
   });
 
   // Nilai permulaan setiap pemain baharu.
+  /* v16.30 (maklum balas baris 112): dana permulaan. Lebih banyak dana = sokongan Akar Umbi lebih rendah pada awal. */
+  var MODAL_MULA = { sederhana: { myr: 1000, akarUmbi: 0 }, selesa: { myr: 10000, akarUmbi: -4 }, berada: { myr: 50000, akarUmbi: -8 } };
   var DEFAULTS = Object.freeze({ jawatan: 'Ahli Biasa', ip: 10, myr: 1000, ap: 5, tahun: 2026, bulan: 1, reputasi: 50 });
 
   // v3.8: Pengaruh (IP) makin sukar ditambah apabila makin tinggi. Gandaan = 1 - IP/k, tidak kurang daripada lantai.
@@ -98,7 +100,7 @@
     p.ip = Math.max(0, Math.round(Number(p.ip) || 0));
     p.ap = Math.max(0, Math.round(Number(p.ap) || 0));
     p.myr = Math.max(0, Math.round(Number(p.myr) || 0));
-    var rep = Number(p.reputasi);                    // Reputasi Parti, 0 hingga 100
+    var rep = Number(p.reputasi);                    // Reputasi, 0 hingga 100
     p.reputasi = isFinite(rep) ? clamp(Math.round(rep), 0, 100) : DEFAULTS.reputasi;
     if (!p.kesetiaan || typeof p.kesetiaan !== 'object') { p.kesetiaan = {}; }
     Object.keys(KESETIAAN_LALAI).forEach(function (k) {
@@ -195,24 +197,26 @@
       keahlianJenis: (input.parti === 'PAS' || input.parti === 'BERSATU') && input.keahlianJenis === 'bersekutu' ? 'bersekutu' : undefined,   // v13.89: Ahli Bersekutu BERSATU (Fasal 7.4)   // v13.32: Ahli Bersekutu PAS (Fasal 11(2))   // v13.13: pendidikan tertinggi
       careerBackground: KERJAYA_SAH.indexOf(input.careerBackground) >= 0 ? input.careerBackground : 'korporat',   // v8.12: latar belakang profesional (dikunci)
       avatar: avatarSah(input.avatar) ? input.avatar : (avatarSah(d.kod) ? d.kod : 'pemuda'),   // pilihan watak (kosmetik)
-      parti: SW(input.parti) || input.parti === 'MCA' || input.parti === 'MIC' || input.parti === 'PPP' || input.parti === 'PBRS' || input.parti === 'PAS' || input.parti === 'PKR' || input.parti === 'DAP' || input.parti === 'AMANAH' || input.parti === 'BERSATU' || input.parti === 'BERJASA' || /^(GAGASAN|PBS|UPKO|LDP|PHRS|PCS|WARISAN)$/.test(input.parti) ? input.parti : 'UMNO',   // v13.31: PAS                // v13.8: PPP                // v13.1: MCA; v13.3: MIC
+      parti: SW(input.parti) || input.parti === 'MCA' || input.parti === 'MIC' || input.parti === 'PPP' || input.parti === 'PBRS' || input.parti === 'PAS' || input.parti === 'PKR' || input.parti === 'DAP' || input.parti === 'AMANAH' || input.parti === 'BERSATU' || input.parti === 'BERJASA' || input.parti === 'PSM' || /^(GAGASAN|PBS|UPKO|LDP|PHRS|PCS|WARISAN|PSENDIRI|BERSAMA|MUDA|PEJUANG)$/.test(input.parti) ? input.parti : 'UMNO',   // v13.31: PAS                // v13.8: PPP                // v13.1: MCA; v13.3: MIC
       blokPBB: input.parti === 'PBB' && (input.blokPBB === 'bumiputera' || input.blokPBB === 'pesaka') ? input.blokPBB : undefined,   // v9.0
       komunitiPBS: input.parti === 'PBS' && /^(bbi|bi|cina)$/.test(input.komunitiPBS || '') ? input.komunitiPBS : undefined,   // v13.65: komuniti dalam PBS
       dunInfo: SW(input.parti) && input.dunInfo && typeof input.dunInfo === 'object' ? input.dunInfo : undefined,   // v8.33: ringkasan DUN (etnik, pemilih) untuk PRN Sarawak            // v8.32: PBB = parti regional Sarawak (lalai UMNO)
-      sayap: input.parti === 'PAS' && input.keahlianJenis === 'bersekutu' ? 'utama' : SY && SY.sah(input.sayap) && (input.sayap === 'utama' || input.sayap === d.kod || ((SW(input.parti) || input.parti === 'MCA' || input.parti === 'PBRS' || input.parti === 'PAS' || input.parti === 'PKR' || input.parti === 'DAP' || input.parti === 'BERJASA' || /^(PBS|UPKO|LDP|PHRS|PCS)$/.test(input.parti)) && input.sayap === 'wanita' && d.kod === 'puteri') || ((input.parti === 'MIC' || input.parti === 'PPP') && input.sayap === 'putera' && d.kod === 'pemuda' && parseInt(d.umur, 10) <= 29)) ? input.sayap : (SY ? SY.cadangan(d.jantina, d.umur, input.parti) : 'utama'),   // v5.9: laluan kerjaya (Utama / Pemuda / Puteri / Wanita)
+      sayap: input.parti === 'PAS' && input.keahlianJenis === 'bersekutu' ? 'utama' : input.parti === 'BERSAMA' || input.parti === 'MUDA' ? 'utama' : SY && SY.sah(input.sayap) && (input.sayap === 'utama' || input.sayap === d.kod || ((SW(input.parti) || input.parti === 'MCA' || input.parti === 'PBRS' || input.parti === 'PAS' || input.parti === 'PKR' || input.parti === 'DAP' || input.parti === 'BERJASA' || input.parti === 'PSM' || /^(PBS|UPKO|LDP|PHRS|PCS)$/.test(input.parti)) && input.sayap === 'wanita' && d.kod === 'puteri') || ((input.parti === 'MIC' || input.parti === 'PPP') && input.sayap === 'putera' && d.kod === 'pemuda' && parseInt(d.umur, 10) <= 29)) ? input.sayap : (SY ? SY.cadangan(d.jantina, d.umur, input.parti) : 'utama'),   // v5.9: laluan kerjaya (Utama / Pemuda / Puteri / Wanita)
       jawatan: DEFAULTS.jawatan,
       ip: DEFAULTS.ip,
-      myr: DEFAULTS.myr,
+      myr: modalMula(input).myr,
       ap: DEFAULTS.ap,
       tahun: DEFAULTS.tahun,
       bulan: DEFAULTS.bulan,
-      kesetiaan: salin(KESETIAAN_LALAI),
+      kesetiaan: kesetiaanMula(input),
       keahlian: { sejakTahun: DEFAULTS.tahun - tahunAhli(input.tahunAhli, d.umur), sejakBulan: 1 },
-      umno: SW(input.parti) || input.parti === 'MCA' || input.parti === 'MIC' || input.parti === 'PPP' || input.parti === 'PBRS' || input.parti === 'PAS' || input.parti === 'PKR' || input.parti === 'DAP' || input.parti === 'AMANAH' || input.parti === 'BERSATU' || input.parti === 'BERJASA' || /^(GAGASAN|PBS|UPKO|LDP|PHRS|PCS|WARISAN)$/.test(input.parti) ? undefined : { v: 135 },   // v13.5: penanda profil baharu (takwim Fasa B)
+      umno: SW(input.parti) || input.parti === 'MCA' || input.parti === 'MIC' || input.parti === 'PPP' || input.parti === 'PBRS' || input.parti === 'PAS' || input.parti === 'PKR' || input.parti === 'DAP' || input.parti === 'AMANAH' || input.parti === 'BERSATU' || input.parti === 'BERJASA' || input.parti === 'PSM' || /^(GAGASAN|PBS|UPKO|LDP|PHRS|PCS|WARISAN|PSENDIRI|BERSAMA|MUDA|PEJUANG)$/.test(input.parti) ? undefined : { v: 135 },   // v13.5: penanda profil baharu (takwim Fasa B)
       dicipta: new Date().toISOString()
     });
   }
 
+  function modalMula(input) { return MODAL_MULA[input && input.modalMula] || MODAL_MULA.sederhana; }
+  function kesetiaanMula(input) { var k = salin(KESETIAAN_LALAI); k.akarUmbi = Math.max(0, (Number(k.akarUmbi) || 0) + modalMula(input).akarUmbi); return k; }
   function siarkan(profil, meta) {
     try {
       if (root.window && typeof root.window.dispatchEvent === 'function' && typeof CustomEvent === 'function') {
@@ -295,13 +299,18 @@
   }
 
   /** Muat profil (sentiasa lengkap). Pulang objek atau null jika tiada. Data rosak dipulihkan daripada sandaran jika ada. */
+  /* v14.86 (maklum balas pemain: Profil lambat, lag selepas lama bermain): satu render memanggil loadPlayer ~150 kali; setiap panggilan
+     JSON.parse seluruh simpanan (kos meningkat dengan saiz). Dalam tetingkap snapshot (render), hasil dikongsi selagi teks simpanan sama. */
+  var snapAras = 0, snapCache = null;
+  function snapshot(buka) { snapAras = Math.max(0, snapAras + (buka ? 1 : -1)); if (!snapAras) { snapCache = null; } }
   function loadPlayer() {
     var s = storan();
     if (!s) { return null; }
     var mentah;
     try { mentah = s.getItem(KEY); } catch (e) { return null; }
     if (mentah === null) { return null; }
-    try { var p = JSON.parse(mentah); if (sah(p)) { return normalisasi(migrasi(p, function (lama) { try { s.setItem(KEY_BAK, JSON.stringify(lama)); } catch (x) { /* abaikan */ } })); } } catch (e) { /* rosak: cuba sandaran */ }
+    if (snapAras && snapCache && snapCache.mentah === mentah) { return snapCache.p; }
+    try { var p = JSON.parse(mentah); if (sah(p)) { if (snapAras) { var pn = normalisasi(migrasi(p, function (lama) { try { s.setItem(KEY_BAK, JSON.stringify(lama)); } catch (x) { /* abaikan */ } })); snapCache = { mentah: mentah, p: pn }; return pn; } return normalisasi(migrasi(p, function (lama) { try { s.setItem(KEY_BAK, JSON.stringify(lama)); } catch (x) { /* abaikan */ } })); } } catch (e) { /* rosak: cuba sandaran */ }
     return pulihDariSandaran(s);
   }
 
@@ -463,7 +472,7 @@
     if (perubahan.ip) { bahagian.push(tanda(perubahan.ip) + ' IP'); }
     if (perubahan.myr) { bahagian.push((perubahan.myr > 0 ? '+' : '-') + 'MYR ' + Math.abs(perubahan.myr).toLocaleString('ms-MY')); }
     if (perubahan.ap) { bahagian.push(tanda(perubahan.ap) + ' AP'); }
-    if (perubahan.reputasi) { bahagian.push(tanda(perubahan.reputasi) + ' Reputasi Parti'); }
+    if (perubahan.reputasi) { bahagian.push(tanda(perubahan.reputasi) + ' Reputasi'); }
     Object.keys(perubahan.kesetiaan || {}).forEach(function (k) {
       bahagian.push(tanda(perubahan.kesetiaan[k]) + ' Sokongan ' + KESETIAAN_LABEL[k]);
     });
@@ -517,7 +526,7 @@
     buildPlayerProfile: buildPlayerProfile,
     identitiKawasan: identitiKawasan,
     savePlayer: savePlayer,
-    loadPlayer: loadPlayer,
+    loadPlayer: loadPlayer, snapshot: snapshot,
     saveGame: saveGame,
     loadGame: loadGame,
     selamatSerial: selamatSerial,
@@ -531,3 +540,5 @@
     subscribe: subscribe
   };
 });
+/* v16.27 (maklum balas baris 123): IP sebenar yang akan diterima (redaman IP + kelebihan sayap) untuk teks kesan dalam paparan. */
+(function (r) { r.NusaIP = function (n) { var S = r.MyPolitikSave, p = S && S.loadPlayer ? S.loadPlayer() : null; return p && S.ipSebenar ? S.ipSebenar(p, n) : n; }; })(typeof globalThis !== 'undefined' ? globalThis : self);

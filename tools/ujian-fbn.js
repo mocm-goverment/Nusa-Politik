@@ -33,20 +33,20 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   semak(/dashboard\.html/.test(pg.url()), 'beralih ke dashboard');
   await pg.evaluate(() => { try { MyPolitikTutorial.skip(); } catch (e) { /* abaikan */ } });
   for (let i = 0; i < 4; i++) { const b = await pg.$('#modal.is-open button'); if (!b) { break; } await b.click(); await pg.waitForTimeout(300); }
-  await pg.click('[data-tab="pemilihan"]').catch(() => {}); await pg.waitForTimeout(500);
+  await pg.click('[data-tab="pemilihan"]:visible').catch(() => {}); await pg.waitForTimeout(500);
   semak(/Friends of BN: 3 kerusi Parlimen \(KIMMA, Makkal Sakti, IPF\)/.test(await pg.evaluate(() => document.body.textContent)), 'nota kuota Friends of BN');
   await pg.evaluate(() => { MyPolitikSave.applyEffects({}, { kiraTindakan: false, patch: { jawatan: 'Presiden', fbn: { menunggu: MyPolitikSave.loadPlayer().tahun, komponen: false, tahunMT: 0, sejarah: [] } } }); NusaUI.render(); });
-  await pg.click('[data-tab="tindakan"]').catch(() => {}); await pg.waitForTimeout(500);
+  await pg.click('[data-tab="tindakan"]:visible').catch(() => {}); await pg.waitForTimeout(500);
   semak(await pg.$$eval('.fbn-kad [data-fbn]', (l) => l.length) === 3, 'kad usul MT BN (3 pilihan)');
   if (process.env.SKRIN) { await (await pg.$('.fbn-kad')).screenshot({ path: process.env.SKRIN }).catch(() => {}); }
   const kutip = (sel) => pg.evaluate(([src, s]) => { const re = new RegExp(src, 'i'), out = []; document.querySelectorAll(s).forEach((k) => { const w = document.createTreeWalker(k, 4); let n; while ((n = w.nextNode())) { const t = n.textContent.trim(); if (t && re.test(t)) { out.push(t); } } }); return out; }, [BM.source, sel]);
   await pg.evaluate(() => MyPolitikI18n.setLanguage('EN')); await pg.waitForTimeout(700);
-  await pg.click('[data-tab="tindakan"]').catch(() => {}); await pg.waitForTimeout(500);
+  await pg.click('[data-tab="tindakan"]:visible').catch(() => {}); await pg.waitForTimeout(500);
   const b1 = await kutip('.fbn-kad'); semak(b1.length === 0, 'EN: tiada BM bocor dalam kad usul:\n    ' + b1.slice(0, 15).join('\n    '));
-  await pg.click('[data-tab="pemilihan"]').catch(() => {}); await pg.waitForTimeout(500);
+  await pg.click('[data-tab="pemilihan"]:visible').catch(() => {}); await pg.waitForTimeout(500);
   const b2 = await kutip('.fbn-nota'); semak(b2.length === 0, 'EN: tiada BM bocor dalam nota kuota:\n    ' + b2.slice(0, 15).join('\n    '));
   await pg.evaluate(() => MyPolitikI18n.setLanguage('BM')); await pg.waitForTimeout(500);
-  await pg.click('[data-tab="tindakan"]').catch(() => {}); await pg.waitForTimeout(400);
+  await pg.click('[data-tab="tindakan"]:visible').catch(() => {}); await pg.waitForTimeout(400);
   await pg.click('.fbn-kad [data-fbn="sokong"]'); await pg.waitForTimeout(500);
   semak(await pg.evaluate(() => { const f = MyPolitikFBN.getFBN(MyPolitikSave.loadPlayer()); return !f.menunggu && f.tahunMT > 0; }), 'undi Sokong diproses');
   semak(await pg.$$eval('.fbn-kad', (l) => l.length) === 0, 'kad usul hilang selepas mengundi');
