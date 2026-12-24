@@ -137,14 +137,23 @@
   var PARTI_MOD = (function () {
     var api = window.MyPolitikParti;
     var p = profil();
+
+    var fallback = [
+      'UMNO', 'PBB', 'PRS', 'SUPP', 'PDP', 'PSB',
+      'MCA', 'MIC', 'PPP', 'PBRS', 'PAS', 'PKR',
+      'DAP', 'AMANAH', 'BERSATU', 'BERJASA',
+      'PSM', 'BERSAMA', 'PEJUANG', 'MUDA',
+      'GAGASAN', 'PBS', 'UPKO', 'LDP',
+      'PHRS', 'PCS', 'WARISAN', 'PSENDIRI'
+    ];
+
     var kod = api && Array.isArray(api.SENARAI_KOD)
       ? api.SENARAI_KOD.slice()
-      : [
-          'UMNO','MCA','MIC','PPP','PBRS','PAS','PKR','DAP',
-          'PBB','PRS','SUPP','PDP','BERJASA','GAGASAN',
-          'PBS','UPKO','LDP','PHRS','PCS','WARISAN',
-          'AMANAH','BERSATU'
-        ];
+      : [];
+
+    fallback.forEach(function (k) {
+      if (kod.indexOf(k) === -1) kod.push(k);
+    });
 
     return kod.filter(function (k) {
       return k !== 'PSENDIRI' ||
