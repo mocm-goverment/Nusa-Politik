@@ -134,11 +134,23 @@
     return S.loadPlayer();
   }
 
-  var PARTI_MOD = [
-    'UMNO','MCA','MIC','PPP','PBRS','PAS','PKR','DAP','PBB','PRS','SUPP',
-    'PDP','BERJASA','GAGASAN','PBS','UPKO','LDP','PHRS','PCS','WARISAN',
-    'AMANAH','BERSATU'
-  ];
+  var PARTI_MOD = (function () {
+    var api = window.MyPolitikParti;
+    var p = profil();
+    var kod = api && Array.isArray(api.SENARAI_KOD)
+      ? api.SENARAI_KOD.slice()
+      : [
+          'UMNO','MCA','MIC','PPP','PBRS','PAS','PKR','DAP',
+          'PBB','PRS','SUPP','PDP','BERJASA','GAGASAN',
+          'PBS','UPKO','LDP','PHRS','PCS','WARISAN',
+          'AMANAH','BERSATU'
+        ];
+
+    return kod.filter(function (k) {
+      return k !== 'PSENDIRI' ||
+        !!(p && p.parti === 'PSENDIRI' && p.partiSendiri);
+    });
+  })();
 
   function isiPilihanParti(el) {
     if (!el) return;
@@ -146,7 +158,10 @@
     PARTI_MOD.forEach(function (parti) {
       var op = document.createElement('option');
       op.value = parti;
-      op.textContent = parti;
+      var p = profil();
+      op.textContent = parti === 'PSENDIRI' && p && p.partiSendiri
+        ? (p.partiSendiri.sk || p.partiSendiri.nm || 'Parti anda')
+        : parti;
       el.appendChild(op);
     });
   }
@@ -400,6 +415,13 @@
         throw new Error('Nama, jawatan dan parti tidak boleh kosong.');
       }
 
+      var tukarParti = perubahan.parti !== p.parti;
+
+      if (tukarParti) {
+        perubahan.jawatan = 'Ahli Biasa';
+        perubahan.jawatanList = [];
+      }
+
       var result = S.updatePlayer(perubahan);
 
       if (!result || !result.ok) {
@@ -407,9 +429,15 @@
       }
 
       document.getElementById('mod-office-party').value = perubahan.parti;
+
+      var jawatanEl = overlay.querySelector('[data-key="jawatan"]');
+      if (jawatanEl) jawatanEl.value = perubahan.jawatan;
+
       muatJawatan();
-      document.getElementById('mod-status').textContent =
-        '✓ Perubahan berjaya disimpan. Muat semula halaman jika paparan belum berubah.';
+
+      document.getElementById('mod-status').textContent = tukarParti
+        ? '✓ Parti ditukar. Semua jawatan lama dilucutkan. Anda kini Ahli Biasa.'
+        : '✓ Perubahan berjaya disimpan. Muat semula halaman jika paparan belum berubah.';
     } catch (err) {
       document.getElementById('mod-status').textContent =
         'Ralat: ' + err.message;
