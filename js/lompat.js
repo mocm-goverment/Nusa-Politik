@@ -158,6 +158,12 @@
     if (kos.length > 1) { n.letak = { kabinetSehingga: 0, prk: kos.slice(1), sejarah: [] }; }   // kerusi kedua: PRK calon parti
     n.log = (Array.isArray(n.log) ? n.log : []).concat([{ tahun: lama.tahun, bulan: lama.bulan, tindakan: 'lompat_parti', nama: (lama.mulaBebas ? 'Menyertai parti: Bebas' : 'Lompat parti: ' + (lama.parti || 'UMNO')) + ' → ' + n.parti, peringkat: 'ahli' }]);
     delete n.lompatTertunda;
+    var bersih = false; try { bersih = !!JSON.parse(localStorage.getItem('nusa_mod')).lompatBersih; } catch (eM) { bersih = false; }   // NUSA MOD
+    if (bersih) {
+      ['lompat', 'ip', 'reputasi', 'keahlian', 'media', 'pru', 'letak'].forEach(function (k) { if (lama[k] === undefined) { delete n[k]; } else { n[k] = salin(lama[k]); } });
+      if (n.pru) { n.pru.aktif = null; }
+      n.log = salin(lama.log || []);
+    }
     return n;
   }
 

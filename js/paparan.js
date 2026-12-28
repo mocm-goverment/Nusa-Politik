@@ -310,6 +310,7 @@
       o.rakan += hN.tambah; o.bebas = Math.max(0, o.bebas - hN.ambilBebas); o.pembangkang = J - o.parti - o.rakan - o.bebas;
       o.ubah = { PH: hN.ubah.PH, PN: hN.ubah.PN }; o.pecahTetap = false; o.kerajaan = true; o.gabungan = hN.setuju.map(function (x) { return x.kod; }); o.npcGabungan = true;
     }
+    if (typeof window !== 'undefined' && window.NusaMod && window.NusaMod.ubahKerusi) { window.NusaMod.ubahKerusi(o, CONFIG.JUMLAH_PARLIMEN, CONFIG.MAJORITI); }   // NUSA MOD
     return o;
   }
   function kunciRekod(p) {

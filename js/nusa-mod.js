@@ -5,7 +5,27 @@
   function baca(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
   function tulis(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
   var on = baca('nusa_mod') || {};
-  W.NusaMod = { on: function (k) { return !!on[k]; } };
+  var NEGERI = ['Johor', 'Kedah', 'Kelantan', 'Melaka', 'Negeri Sembilan', 'Pahang', 'Perak', 'Perlis', 'Pulau Pinang', 'Sabah', 'Sarawak', 'Selangor', 'Terengganu', 'Kuala Lumpur', 'Putrajaya', 'Labuan'];
+  function sokongNegeri(n) { var m = on.negeri || {}, k = NEGERI.filter(function (x) { return x.toLowerCase() === String(n || '').toLowerCase(); })[0]; return k && m[k] !== undefined ? m[k] : null; }
+  function had(v, maks) { return Math.max(0, Math.min(maks, Math.round(v))); }
+  function kerusi(J) { if (on.sapu) { return J; } return typeof on.nP === 'number' ? had(on.nP, J) : null; }
+  W.NusaMod = {
+    on: function (k) { return !!on[k]; },
+    kerusi: kerusi,
+    bonusNegeri: function (n) { var v = sokongNegeri(n); return v === null ? 0 : (v - 50) * 0.6; },
+    ubahKerusi: function (o, J, maj) {
+      var n = kerusi(J), d = o.dun;
+      if (n !== null) {
+        o.parti = n; o.rakan = 0; o.bebas = 0; o.pembangkang = J - n; o.kerajaan = n >= maj;
+        ['pecah', 'gs', 'gabungan', 'ubah', 'rundingNPC', 'npcGabungan'].forEach(function (k) { delete o[k]; });
+      }
+      if (d) {
+        var v = sokongNegeri(d.negeri), m = on.sapu ? d.jumlah : typeof on.nD === 'number' ? had(on.nD, d.jumlah) : v === null ? null : had(d.jumlah * v / 100, d.jumlah);
+        if (m !== null) { d.kerajaan = m; d.bebas = 0; d.pembangkang = d.jumlah - m; }
+      }
+    }
+  };
+  function setOn(k, v) { if (v === null) { delete on[k]; } else { on[k] = v; } tulis('nusa_mod', on); }
 
   var SOKONG = ['ketuaCawangan', 'ajk', 'akarUmbi', 'perwakilan', 'penentang'];
   function sokongMax(p) { p.kesetiaan = p.kesetiaan || {}; SOKONG.forEach(function (k) { p.kesetiaan[k] = 100; }); }
@@ -33,25 +53,25 @@
   var host = D.createElement('div'); host.setAttribute('translate', 'no');
   var R = host.attachShadow({ mode: 'open' });
   R.innerHTML = '<style>' +
-    '*{box-sizing:border-box;margin:0;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;color:#d6ffe6}' +
-    'select{flex:1;min-width:0;min-height:40px;background:#0a1a10;border:1px solid #1d5b38;border-radius:8px}textarea{width:100%;height:240px;background:#000;border:1px solid #1d5b38;padding:8px;font-size:12px}#cari{margin:8px 12px 0}[hidden]{display:none!important}button,input{background:#0a1a10;border:1px solid #1d5b38;border-radius:8px;min-height:40px;padding:6px 12px}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid #2bff88}' +
-    '#fab{position:fixed;z-index:2147483646;right:14px;bottom:calc(90px + env(safe-area-inset-bottom));width:48px;height:48px;border-radius:50%;font-size:22px;background:#030a06;border-color:#2bff88;touch-action:none}' +
-    '#win{position:fixed;z-index:2147483647;right:16px;top:16px;width:440px;height:min(560px,calc(100vh - 32px));display:flex;flex-direction:column;background:#030a06;border:1px solid #1d5b38;border-radius:14px;box-shadow:0 16px 48px #000a;overflow:hidden}' +
-    'header{display:flex;justify-content:space-between;align-items:center;padding:8px 8px 8px 16px;border-bottom:1px solid #12351f}header b{font-size:16px}' +
-    '#st{padding:8px 16px;color:#79b893;font-size:12px}' +
-    'main{flex:1;display:flex;min-height:0}nav{display:flex;flex-direction:column;width:108px;border-right:1px solid #12351f;padding:6px;gap:4px}nav button{background:none;border:0;text-align:left}nav button[aria-selected=true]{background:#2bff88;color:#111;font-weight:600}' +
-    '#isi{flex:1;overflow:auto;padding:4px 14px 14px}.r{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #0a1a10}.r span{flex:1}' +
-    '.r input{width:100px}.t{width:52px;flex:none}.t[aria-pressed=true]{background:#2bff88;color:#111;font-weight:700}' +
-    '#msg{padding:8px 16px;min-height:34px;color:#2bff88;font-size:12px}' +
-    '@media(max-width:600px){#win{left:0;right:0;top:auto;bottom:0;width:auto;height:78dvh;border-radius:18px 18px 0 0;padding-bottom:env(safe-area-inset-bottom)}main{flex-direction:column}nav{flex-direction:row;width:auto;overflow-x:auto;border-right:0;border-bottom:1px solid #12351f}nav button{flex:none}input{font-size:16px}}' +
-    '</style><button id="fab" aria-label="Mod menu">⚙</button><section id="win" hidden role="dialog" aria-label="Nusa Mod"><header><b>SALAND FORCE // CHEAT</b><button id="x" aria-label="Tutup">✕</button></header><input id="cari" type="search" placeholder="Cari cheat…" aria-label="Cari cheat"><div id="st"></div><main><nav></nav><div id="isi"></div></main><div id="msg" aria-live="polite"></div></section>';
+    '*{box-sizing:border-box;margin:0;font:14px/1.4 system-ui,sans-serif;color:#eceef2}' +
+    'select{flex:1;min-width:0;min-height:40px;background:#21242b;border:1px solid #343944;border-radius:8px}textarea{width:100%;height:240px;background:#0f1115;border:1px solid #343944;padding:8px;font-size:12px}#cari{margin:8px 12px 0}[hidden]{display:none!important}button,input{background:#21242b;border:1px solid #343944;border-radius:8px;min-height:40px;padding:6px 12px}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid #6ea8fe}' +
+    '#fab{position:fixed;z-index:2147483646;right:14px;bottom:calc(90px + env(safe-area-inset-bottom));width:48px;height:48px;border-radius:50%;font-size:22px;background:#16181d;border-color:#6ea8fe;touch-action:none}' +
+    '#win{position:fixed;z-index:2147483647;right:16px;top:16px;width:440px;height:min(560px,calc(100vh - 32px));display:flex;flex-direction:column;background:#16181d;border:1px solid #343944;border-radius:14px;box-shadow:0 16px 48px #000a;overflow:hidden}' +
+    'header{display:flex;justify-content:space-between;align-items:center;padding:8px 8px 8px 16px;border-bottom:1px solid #262a32}header b{font-size:16px}' +
+    '#st{padding:8px 16px;color:#9aa1ad;font-size:12px}' +
+    'main{flex:1;display:flex;min-height:0}nav{display:flex;flex-direction:column;width:108px;border-right:1px solid #262a32;padding:6px;gap:4px}nav button{background:none;border:0;text-align:left}nav button[aria-selected=true]{background:#6ea8fe;color:#111;font-weight:600}' +
+    '#isi{flex:1;overflow:auto;padding:4px 14px 14px}.r{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #21242b}.r span{flex:1}' +
+    '.r input{width:100px}.t{width:52px;flex:none}.t[aria-pressed=true]{background:#6ea8fe;color:#111;font-weight:700}' +
+    '#msg{padding:8px 16px;min-height:34px;color:#6ea8fe;font-size:12px}' +
+    '@media(max-width:600px){#win{left:0;right:0;top:auto;bottom:0;width:auto;height:78dvh;border-radius:18px 18px 0 0;padding-bottom:env(safe-area-inset-bottom)}main{flex-direction:column}nav{flex-direction:row;width:auto;overflow-x:auto;border-right:0;border-bottom:1px solid #262a32}nav button{flex:none}input{font-size:16px}}' +
+    '</style><button id="fab" aria-label="Mod menu">⚙</button><section id="win" hidden role="dialog" aria-label="Nusa Mod"><header><b>Nusa Cheat · Saland Force</b><button id="x" aria-label="Tutup">✕</button></header><input id="cari" type="search" placeholder="Cari cheat…" aria-label="Cari cheat"><div id="st"></div><main><nav></nav><div id="isi"></div></main><div id="msg" aria-live="polite"></div></section>';
   D.body.appendChild(host);
   function $(s) { return R.querySelector(s); }
   function msg(t) { $('#msg').textContent = t; }
 
   function status() {
     var p = S.loadPlayer();
-    $('#st').textContent = p ? p.nama + ', ' + p.jawatan + '. RM ' + Number(p.myr).toLocaleString('ms-MY') + ', AP ' + p.ap + ', IP ' + p.ip + ', ' + p.bulan + '/' + p.tahun : 'Tiada watak';
+    $('#st').textContent = p ? p.nama + ', ' + p.jawatan + '. Parti anda: ' + ((p.parti === 'PSENDIRI' && p.partiSendiri && (p.partiSendiri.nm || p.partiSendiri.sk)) || p.parti || 'Bebas') + '. RM ' + Number(p.myr).toLocaleString('ms-MY') + ', AP ' + p.ap + ', IP ' + p.ip + ', ' + p.bulan + '/' + p.tahun : 'Tiada watak';
   }
   function segar() { try { W.NusaUI.render(); } catch (e) { /* abai */ } status(); }
   function ubah(fn, teks) {
@@ -73,9 +93,14 @@
   function N(l, set, v) { return ['n', l, set, v]; }
   function A(l, fn, b) { return ['a', l, fn, b || 'Guna']; }
   function U(l, fn) { return A(l, function () { ubah(fn, l + ': siap'); }); }
+  function S2(l, k, maks) { return ['s', l, k, maks]; }
+  function kparti(p, fn) {
+    if (!p.kparti || p.kparti.parti !== p.parti) { p.kparti = { parti: p.parti, dana: 0, yuran: 'tahunan', yuranTahun: 0, ahli: 100, kekuatan: 50, stok: null, dermaIdx: 0, syarikatIdx: 0, barangIdx: 0, programIdx: 0, besarTahun: 0, calonPRU: 0, gelap: 0, bulan: { derma: 0, barang: 0, program: 0 }, lepas: null, belanja: 0, belanjaTahun: parseInt(p.tahun, 10), audit: null }; }
+    fn(p.kparti);
+  }
   function tambah(l, k, d) { return U(l, function (p) { p[k] = Number(p[k] || 0) + d; }); }
   var TAB = {
-    Diri: [A('MAX SEMUA', function () { ubah(function (p) { p.myr = 999999999; p.ap = 99; p.ip = 9999; p.reputasi = 100; sihat(p); sokongMax(p); mandat(p); cuci(p); }, 'Semua dimaksimumkan'); }, 'HACK'),
+    Diri: [A('MAX SEMUA', function () { ubah(function (p) { p.myr = 999999999; p.ap = 99; p.ip = 9999; p.reputasi = 100; sihat(p); sokongMax(p); mandat(p); cuci(p); }, 'Semua dimaksimumkan'); }, 'Guna'),
       tambah('+RM 10,000', 'myr', 10000), tambah('+RM 1 juta', 'myr', 1000000), tambah('+10 AP', 'ap', 10), tambah('+100 IP', 'ip', 100),
       T('ip', 'Kunci IP 9999'), T('rep', 'Kunci reputasi 100'), T('wang', 'Wang tanpa had'), T('ap', 'AP tanpa had'), T('sihat', 'Tiada stress, sentiasa sihat'),
       N('Wang (RM)', function (p, v) { p.myr = v; }, 1000000), N('AP', function (p, v) { p.ap = v; }, 50),
@@ -92,7 +117,18 @@
       U('Menang semua mandat perwakilan', function (p) { ['cawangan', 'bahagian', 'sayapCawangan', 'g10', 'g2'].forEach(function (k) { p.perwakilan[k] = p.tahun; }); }),
       U('Ahli veteran (20 tahun)', function (p) { p.keahlian.sejakTahun = p.tahun - 20; }),
       U('Populariti parti 100', function (p) { p.popParti = p.popParti || {}; p.popParti.nilai = 100; })],
-    'Pilihan raya': [T('menangParti', 'Sentiasa menang pemilihan parti'), T('menangPRU', 'Sentiasa menang PRU / PRN'),
+    Parti: [
+      N('Kekuatan parti (0–100)', function (p, v) { v = had(v, 100); if (p.parti === 'PSENDIRI' && p.partiSendiri) { p.partiSendiri.kekuatan = v; return; } return kparti(p, function (x) { x.kekuatan = v; }); }, 100),
+      N('Duit parti (RM)', function (p, v) { return kparti(p, function (x) { x.dana = v; }); }, 50000000),
+      N('Sokongan parti (%)', function (p, v) { p.popParti = p.popParti || {}; p.popParti.nilai = had(v, 100); }, 90)],
+    Negeri: [A('Semua negeri kuat (100%)', function () { var m = {}; NEGERI.forEach(function (n) { m[n] = 100; }); setOn('negeri', m); lukis(); msg('Semua negeri 100%.'); }),
+      A('Kembali asal', function () { setOn('negeri', null); lukis(); msg('Sokongan negeri ikut game.'); }, 'Reset')]
+      .concat(NEGERI.map(function (n) { return ['g', n, n]; })),
+    Lompat: [T('lompatBersih', 'Lompat tanpa rekod & penalti'), ['l', 'Lompat ke parti'],
+      U('Padam rekod lompat lama', function (p) { if (p.lompat) { p.lompat.sejarah = []; p.lompat.kali = 0; p.lompat.katakSehingga = 0; } p.log = (p.log || []).filter(function (x) { return x.tindakan !== 'lompat_parti'; }); })],
+    'Pilihan raya': [T('sapu', 'Parti menang SEMUA kerusi'), S2('Kerusi Parlimen (0–222)', 'nP', 222), S2('Kerusi DUN negeri', 'nD', 100),
+      A('Guna pada keputusan semasa', function () { ubah(function (p) { if (!p.kerusiNasional) { return 'Belum ada keputusan PRU.'; } W.NusaMod.ubahKerusi(p.kerusiNasional, 222, 112); }, 'Kerusi dikemas kini'); }),
+      T('menangParti', 'Sentiasa menang pemilihan parti'), T('menangPRU', 'Sentiasa menang PRU / PRN'),
       U('Sokongan pengundi 100', function (p) { return kempen(p, function (a) { a.voterSupport = 100; }); }),
       U('Jentera kempen 100', function (p) { return kempen(p, function (a) { a.jentera = 100; }); }),
       U('Tambah 10 hari kempen', function (p) { return kempen(p, function (a) { a.campaignDaysLeft += 10; }); })],
@@ -133,6 +169,20 @@
       } else if (x[0] === 'n') {
         var inp = el('input', '', r); inp.type = 'number'; inp.min = 0; inp.value = x[3]; inp.setAttribute('aria-label', x[1]);
         el('button', 'Set', r).onclick = function () { var v = Math.max(0, Number(inp.value) || 0); ubah(function (p) { x[2](p, v); }, x[1] + ' ditetapkan'); };
+      } else if (x[0] === 's') {
+        var s = el('input', '', r); s.type = 'number'; s.min = 0; s.max = x[3]; s.placeholder = 'asal'; s.value = on[x[2]] === undefined ? '' : on[x[2]]; s.setAttribute('aria-label', x[1]);
+        el('button', 'Set', r).onclick = function () { setOn(x[2], s.value === '' ? null : had(Number(s.value), x[3])); msg(x[1] + (s.value === '' ? ': ikut game' : ': ' + on[x[2]]) + (on.sapu ? ' (matikan "SEMUA kerusi" dahulu)' : '')); };
+      } else if (x[0] === 'g') {
+        var g = el('input', '', r); g.type = 'number'; g.min = 0; g.max = 100; g.placeholder = 'asal'; g.value = (on.negeri || {})[x[2]] === undefined ? '' : on.negeri[x[2]]; g.setAttribute('aria-label', x[1]);
+        el('button', 'Set', r).onclick = function () { var m = Object.assign({}, on.negeri); if (g.value === '') { delete m[x[2]]; } else { m[x[2]] = had(Number(g.value), 100); } setOn('negeri', m); msg(x[1] + ' disimpan.'); };
+      } else if (x[0] === 'l') {
+        var L = W.MyPolitikLompat, p1 = S.loadPlayer(), pil = L && p1 ? L.pilihan(p1) : [], sl = el('select', '', r);
+        pil.forEach(function (c) { el('option', c.nama || c.kod, sl).value = c.kod; });
+        el('button', 'Lompat', r).onclick = function () {
+          if (!sl.value) { return msg('Senarai parti belum dimuat.'); }
+          ubah(function (p) { p.lompatTertunda = { ke: sl.value, tahun: p.tahun, bulan: p.bulan }; }, 'Pilih cawangan baharu…');
+          W.location.href = 'index.html#daftar';
+        };
       } else if (x[0] === 'j') {
         var sel = el('select', '', r);
         jawatan().forEach(function (d, n) { el('option', d.jawatan + ' (' + d.peringkat + ')', sel).value = n; });
