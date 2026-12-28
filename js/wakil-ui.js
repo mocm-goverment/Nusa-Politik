@@ -21,7 +21,7 @@
   function jwt(j) { return '<span>' + esc(j.t ? j.portfolio.replace(/^Menteri/, 'Timbalan Menteri') : j.portfolio) + '</span>'; }
   function data() {                                                                 // demografi (kecil, dikongsi dengan kad kerusi parti)
     if (K.dataSegera()) { return true; }
-    if (!tunggu) { tunggu = true; K.muat().then(function (d) { tunggu = false; if (d) { segar(); } }); } return false;
+    if (!tunggu) { tunggu = true; K.muat().then(function (d) { tunggu = false; if (d) { segar(); segarDUN(); } }); } return false;
   }
   function muatPeta() { if (geo || gagal === 'muat') { return; } gagal = 'muat'; W.fetch('data/parlimen.json').then(function (r) { if (!r.ok) { throw new Error('peta'); } return r.json(); }).then(function (j) { geo = j.fitur; gagal = false; segar(); }).catch(function () { gagal = true; segar(); }); }
 
@@ -84,6 +84,34 @@
   function segar(m) { var p = S.loadPlayer(); if (!p) { return; } Array.prototype.forEach.call(D.querySelectorAll('[data-wk-kad]'), function (x) { var n = x.getAttribute('data-wk-kad'); if (!m || m === n) { x.innerHTML = isi(p, n); } }); }
   function buka() { var p = S.loadPlayer(), U = W.NusaUI; if (!p || !U || !U.modal) { return; } st.sm = { tab: 'a' }; return U.modal({ tajuk: '🏛️ Ahli Parlimen', isi: '<div class="wk" data-wk-kad="sm">' + isi(p, 'sm') + '</div>' }); }
 
+  /* v16.43 (baris 152): senarai pemenang DUN */
+  var sd = { cari: '', blok: '', had: 0 };
+  function senaraiDUN(p, w) {
+    var c = sd.cari.trim().toLowerCase(), l = w.kerusi.filter(function (z) { return (!sd.blok || z.blok === sd.blok) && (!c || (z.kod + ' ' + z.nama + ' ' + z.mp + ' ' + z.parlimen).toLowerCase().indexOf(c) >= 0); }), n = sd.had || LANGKAH, K0 = W.MyPolitikKabinet;
+    return '<p class="note" role="status">' + l.length + ' kerusi</p>' + (l.length ? '' : '<p>Tiada kerusi yang sepadan.</p>') + '<ul class="wk-l wk-dn">' + l.slice(0, n).map(function (z) {
+      return '<li' + (z.anda ? ' class="is-anda"' : '') + '><div><span><b data-i18n-skip data-jenama-skip>' + esc(z.kod + ' ' + z.nama) + '</b><br>' + (z.anda ? '<b>Anda</b>' : sk(z.mp)) + (z.ketua ? '<br><b>🏛️ <span>' + esc(K0 && K0.labelKetua ? K0.labelKetua(p) : 'Menteri Besar') + '</span></b>' : '') + (z.prk ? '<br><small>Menang PRK</small>' : '') + '</span><span><i style="background:' + warna(z.blok, p) + '"></i>' + label(z, p) + (z.pct == null ? '' : '<br>' + sk(z.pct + '%') + '<br><small><span>majoriti</span> ' + sk(fmt(z.maj)) + '</small>') + '</span></div></li>';
+    }).join('') + '</ul>' + (l.length > n ? '<button type="button" class="btn btn--sm btn--block" data-wkd="lagi">Tunjuk lagi</button>' : '');
+  }
+  function isiDUN(p) {
+    if (!data()) { return '<p class="note">Memuat data kerusi…</p>'; } var w = M.wakilDUN(p); if (!w) { return '<p class="note">Belum ada keputusan DUN untuk dipaparkan.</p>'; }
+    var bl = {}; w.kerusi.forEach(function (z) { bl[z.blok] = (bl[z.blok] || 0) + 1; });
+    return '<p><b data-i18n-skip>' + esc(w.negeri) + '</b> · <span>' + w.jumlah + ' kerusi</span> · <span>majoriti</span> ' + w.ambang + '</p><div class="wk-lg">' + KD.filter(function (k) { return bl[k]; }).map(function (k) { return '<span><i style="background:' + warna(k, p) + '"></i>' + label(w.kerusi.filter(function (z) { return z.blok === k; })[0], p) + ' ' + sk(bl[k]) + '</span>'; }).join('') + '</div>' +
+      '<div class="wk-cr"><input type="search" data-wkd-cari aria-label="Cari kerusi atau nama" placeholder="Cari kerusi atau nama" value="' + esc(sd.cari) + '"><select data-wkd-blok aria-label="Parti"><option value="">Semua parti</option>' + KD.filter(function (k) { return bl[k]; }).map(function (k) { return '<option value="' + k + '"' + (sd.blok === k ? ' selected' : '') + '>' + esc(w.kerusi.filter(function (z) { return z.blok === k; })[0].blokNama) + '</option>'; }).join('') + '</select></div><div data-wkd-jadual>' + senaraiDUN(p, w) + '</div>' +
+      '<p class="note wk-nota">ADUN lain ialah watak rekaan. Pemenang setiap kerusi ialah anggaran yang sama jumlahnya dengan carta Dewan.</p>';
+  }
+  var KD = ['PARTI', 'RAKAN', 'LAIN', 'PH', 'PN'];
+  function bukaDUN() { var p = S.loadPlayer(), U = W.NusaUI; if (!p || !U || !U.modal) { return; } sd = { cari: '', blok: '', had: 0 }; return U.modal({ tajuk: '🏛️ ADUN negeri anda', isi: '<div class="wk" data-wkd-kad>' + isiDUN(p) + '</div>' }); }
+  function segarDUN() { var x = D.querySelector('[data-wkd-kad]'), p = S.loadPlayer(); if (x && p) { x.innerHTML = isiDUN(p); } }
+  function ubahDUN(ev) {
+    var t = ev.target; if (!t || !t.hasAttribute) { return; } if (t.hasAttribute('data-wkd-cari')) { sd.cari = t.value; } else if (t.hasAttribute('data-wkd-blok')) { sd.blok = t.value; } else { return; }
+    sd.had = 0; var p = S.loadPlayer(), w = M.wakilDUN(p), j = D.querySelector('[data-wkd-jadual]'); if (w && j) { j.innerHTML = senaraiDUN(p, w); }
+  }
+  D.addEventListener('input', ubahDUN); D.addEventListener('change', ubahDUN);
+  D.addEventListener('click', function (ev) {
+    var b = ev.target && ev.target.closest ? ev.target.closest('[data-wkd]') : null; if (!b) { return; } if (b.getAttribute('data-wkd') === 'buka') { bukaDUN(); return; }
+    var p = S.loadPlayer(), w = M.wakilDUN(p), j = D.querySelector('[data-wkd-jadual]'), n = sd.had || LANGKAH; sd.had = n + LANGKAH; if (w && j) { j.innerHTML = senaraiDUN(p, w); var li = j.querySelectorAll('li')[n]; if (li) { li.tabIndex = -1; li.focus({ preventScroll: true }); } }
+  });
+
   D.addEventListener('click', function (ev) {
     var b = ev.target && ev.target.closest ? ev.target.closest('[data-wk]') : null; if (!b) { return; }
     var a = b.getAttribute('data-wk').split(':'), k = b.closest('[data-wk-kad]'), m = k ? k.getAttribute('data-wk-kad') : null; if (a[0] === 'buka') { buka(); return; } if (!m) { return; } var s = st[m];
@@ -98,5 +126,5 @@
     s.had = LANGKAH; var p = S.loadPlayer(), w = M.wakil(p), j = k.querySelector('[data-wk-jadual]'); if (w && j) { j.innerHTML = jadual(p, w, m); }
   }
   D.addEventListener('input', ubah); D.addEventListener('change', ubah);
-  W.NusaWakilUI = { kabinet: kabinet, buka: buka, segar: segar };
+  W.NusaWakilUI = { kabinet: kabinet, buka: buka, bukaDUN: bukaDUN, segar: segar };
 })(window);

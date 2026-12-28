@@ -1,5 +1,183 @@
 # Catatan Perubahan
 
+## v16.66 — Prestasi mod EN (baris 213)
+
+- `js/parti.js`: `kini()` membaca seluruh simpanan bagi setiap nod teks. Kini satu kelompok penukaran teks membaca simpanan sekali sahaja (`bekukan`), digunakan oleh pemerhati jenama dan `js/i18n.js` (`kelompok`).
+- `js/translations.js`: templat ayat disaring mengikut huruf pertama sebelum dipadankan.
+- Ujian pelayar baharu: ujian-laju-en.js (bilangan `JSON.parse` dalam EN mesti hampir sama dengan BM).
+
+## v16.65 — Hidup adik-beradik dan ibu bapa (baris 204, 205), had IP 45
+
+- `js/saudara.js` + `-ui.js`: keputusan umur 18 (ijazah RM 6,000 setahun, kerja, politik), sarjana dan PhD, tukar kerjaya (25 hingga 50 tahun, dua kali), tangga sayap Cawangan bagi ahli politik bawah 36 tahun.
+- Sakit tenat (kadar sakit setahun: bawah 40 tahun 0.6%, 40-an 1.6%, 50-an 3%, 60-an 6%; kira-kira separuh meninggal jika tidak dirawat), takziah, cuti berkabung (kos AP separuh sebulan, `p.berkabung`).
+- Kes rasuah keluarga, keputusan mahkamah selepas 3 bulan, penjara 2 hingga 6 tahun, pengampunan selepas separuh hukuman, atau guna pengaruh (PM / Menteri: 45% berjaya, Integriti −15, Risiko SPRM +25, 40% bocor dan siasatan dibuka melalui `bukaSiasat`).
+- Keputusan yang tidak dijawab diambil sendiri pada bulan berikutnya. Yang meninggal disimpan dalam `keluarga.arwah`.
+- Had IP bulanan jawatan 30 kepada 45. Ujian unit: 421; ujian pelayar baharu: ujian-saudara.js.
+
+## v16.64 — Kewangan Parti: hasil jualan barangan (baris 206)
+
+- Hasil jualan barangan sudah masuk ke dana parti sebelum ini, tetapi direkod dalam bulan lepas, jadi baris "Barangan" menunjukkan RM 0. Kini direkod pada bulan ia diterima.
+- "Bersih bulan lepas" boleh dibuka untuk melihat pecahan. Ujian unit: 420.
+
+## v16.63 — Majlis projek 3D, undian dan ucapan di PBB (baris 196)
+
+- `js/pentas-dunia.js` + `-ui.js`: majlis pecah tanah (tiga skala) dan perasmian (siapa memotong reben) bagi projek negara PM dan projek mega negeri; binaan 3D ikut jenis projek.
+- Konflik dunia: muncul rawak (10% sebulan, jeda 12 bulan) semasa anda PM atau Menteri Luar Negeri. Pujuk ASEAN, pinda usul, bawa pulang rakyat, kemudian undi dalam 3 bulan. Lulus dengan dua pertiga undi setuju dan bantah; 65% perang tamat jika lulus, 20% jika gagal. Selagi berlarutan: Dagangan −1 dan inflasi +0.1 sebulan.
+- Ucapan PM di PBB kini tiga pusingan (mesej, nada, janji) dengan meter tepukan; kesan asal kekal.
+- Enjin 3D: `tools/dewan3d/dunia.mjs` (`buatDunia`), `enjin.js?v=12`. Tanpa WebGL, kad yang sama dipaparkan tanpa pentas.
+- Semua negara dalam konflik ialah rekaan. Ujian unit: 419; ujian pelayar baharu: ujian-pentas-dunia.js.
+
+## v16.62 — IP bulanan jawatan, had AP 25
+
+- `js/ip-jawatan.js` (baris 199, 201): IP bulanan jawatan parti (Cawangan 1, Bahagian 2, Pusat 4, Presiden 8, sayap sama), ADUN 3 dan MP 4, dibayar tanpa redaman. Had 30 sebulan bersama jawatan lain; IP jawatan lain tidak dikurangkan.
+- IP bulanan Ketua Pembangkang, GLC dan pegawai khas kini dibayar penuh (`applyEffects` opts `ipPenuh`). Elaun Kabinet/EXCO sudah dibayar penuh sebelum ini.
+- Had simpanan AP (baris 203): 20/20/15 kepada 25/25/18.
+- Pratonton bulan menunjukkan pecahan "IP daripada jawatan". Ujian unit: 418.
+
+## v16.61 — Adik-beradik: umur, had ahli politik (baris 204)
+
+- Adik-beradik bawah 18 tahun berstatus "Masih belajar"; kerjaya asal (`hala`) bermula apabila berumur 18 tahun, politik bermula sebagai Ahli.
+- Had ahli politik: satu bagi 1 hingga 2 adik-beradik, dua bagi tiga ke atas. Simpanan lama dibetulkan sendiri, kecuali keluarga dinasti dan adik-beradik yang sudah memegang kerusi atau jawatan Bahagian.
+- Jawatan parti ikut umur: AJK Cawangan 20, Ketua Cawangan 25, AJK Bahagian 30, Ketua Bahagian 35, Pusat 40. Cabaran sesama keluarga daripada adik-beradik 25 tahun ke atas sahaja.
+- Ujian unit: 417.
+
+## v16.60 — AP ikut bilangan jawatan, kerusi wakil rakyat yang dipecat
+
+- AP (baris 199, 201, 202): +1 AP sebulan bagi setiap dua jawatan, maksimum +3; setiap AP tambahan menambah beban Stres +1 sebulan. Dipaparkan dalam pratonton bulan ("AP banyak jawatan").
+- Perkara 49A (baris 200): jika seorang wakil rakyat dipecat dan memegang dua kerusi, hanya kerusi yang dimenangi sebagai calon Bebas dikosongkan apabila menyertai atau melancarkan parti. Dahulu kedua-dua kerusi hilang, dan skrin parti sendiri menyatakan semua kerusi hilang.
+- Ujian unit: 416.
+
+## v16.59 — Keluarga politik (baris 193, peringkat 2)
+
+- `js/keluarga-politik.js`, `js/keluarga-politik-ui.js`: ibu atau bapa ahli politik (watak baharu, 1 dalam 6), kerjaya politik adik-beradik (parti, jawatan, kerusi, kerajaan, gelaran, pengaruh), haluan parti, runding dengan parti adik-beradik.
+- `js/election.js`: adik-beradik sebagai calon lawan (`pencabar`) dan pertandingan dikunci selepas beri laluan (`laluan`).
+- Simpanan lama: ibu bapa tidak berubah; adik-beradik yang sudah ahli politik mendapat kerjaya penuh.
+
+## v16.58 — Majlis kahwin 3D dan notis kelahiran (baris 193, peringkat 1)
+
+- `tools/dewan3d/kahwin.mjs`, `js/kahwin-3d.js`: persandingan 3D, enam tema (Melayu, Cina, India, Dayak, Kadazandusun, moden), tiga skala, boleh dipusing dan disimpan sebagai gambar. Pakaian ialah gambaran umum.
+- `js/keluarga.js`: `CONFIG.MAJLIS`, `lahirBaru`, `jawabLahir`; kos perkahwinan tidak lagi didarab tahap kesukaran dua kali.
+
+## v16.57 — Umur calon, tugas pembantu dan bendera parti (baris 188, 189, 197)
+
+- `js/keluarga.js`: `setCalonUmur` (20, 30, 40, 50) untuk perkahwinan pertama dan poligami; beza umur lebih 20 tahun: Imej Awam −2.
+- `js/pegawai.js`: tugas bulanan PA (kawasan, media, belanja, beban kerja), pengalaman, laporan dan kesilapan. `save.js` pengaliBelanja ×0.95 untuk tugas belanja.
+- `js/parti-sendiri.js`: bendera (`bd`), reka atau gambar (240 × 160 JPEG, had 40 KB, disimpan dalam peranti); tukar sekali setahun, 1 AP. Muncul di pentas ceramah dan pejabat 3D.
+
+## v16.56 — Usul Ahli Parlimen, rapor kerajaan dan paparan Bebas (baris 182, 183)
+
+- `js/usul-mp.js`: usul percaya / tidak percaya oleh Ahli Parlimen terhadap PM atau Menteri; Speaker, tiga hari kumpul undi, peluang binomial, undi automatik akhir bulan.
+- `js/rapor.js`: rapor setiap penggal untuk semua pemain, prestasi 8 Menteri, pengganti Menteri yang digugurkan.
+- `js/usul-rapor-ui.js`: kad di tab Dewan dan Tindakan › Kerajaan.
+- `js/bebas.js`: kedudukan ketiga "berkecuali"; `lantikan` / `mohonLantikan`. `js/glc.js`: skop semua / badan / swasta, `bukaBebas`, `tutupBebas`.
+- Notis pecat hilang selepas dibaca (`p.notisPecat`); sejarah keahlian di Profil › Kerjaya.
+- ANDAIAN: teguran Menteri tidak menjatuhkan kerajaan; semua angka ialah angka permainan.
+
+## v16.55 — Enam pembetulan maklum balas (baris 184, 185, 187, 191, 194, 195)
+
+- 184: `dun.kerusi` Sarawak tanpa status ADUN menganggap GPS pembangkang; kini GPS memerintah. `sarawak.kerusiDewan` mengira perubahan PRK.
+- 185: `gelaran.js` khidmat MP, Menteri dan pemimpin pusat dikira bagi negeri kerabat; gelaran negeri lain menunggu gelaran negeri kerabat; Datuk persekutuan mendahului gelaran negeri tahap 1 (kecuali pemain memilih sendiri).
+- 187: lencana kerusi Dewan mengira semua perubahan sejak PRU; log 10 → 40.
+- 191: `tyt.namaKetua` memakai rekod `pemerintah.js`; gelaran ketua kerajaan negeri ikut negeri.
+- 194: Profil sebelum politik: jawatan parti "Tiada", tiada kad pejabat, sub-tab parti dan jawatan.
+- 195: `kerusi-semasa.selepasPRKPemain` mengambil kerusi daripada blok lawan terbesar jika blok asal kosong; `dun.sidangADUN` / `berhujah` untuk ADUN bukan EXCO.
+
+## v16.54 — Dua kerusi serentak, kerajaan sementara, akhbar (baris 166, 175, 176, 178-181)
+
+- Pepijat: `pru.pilihDua` mempunyai pemboleh ubah `kodP` yang menutup fungsi `kodP()`; pencalonan Parlimen dan DUN serentak terhenti tanpa mesej.
+- `js/pemerintah.js`: `sementara(p)`; rekod PM / MB kekal semasa PRU dan rundingan, sisipan lama dibuang.
+- Banner penggantungan memaparkan perkara kesalahan.
+- `js/berita.js`: 9 jenis berita PM dan diplomasi, 8 berita negara, 6 berita ringkas.
+
+## v16.53 — Politik kampus, konvokesyen 3D, PRN satu negeri, urusan Istana (baris 165-168, 170, 172-174)
+
+- Modul baharu `js/kampus.js` dan `js/kampus-ui.js`: persatuan, MPP (empat jawatan), wakil mahasiswa kebangsaan, politik luar dengan mata disiplin, 14 peristiwa, empat pencapaian, enam peringkat. Sarjana Muda sahaja.
+- `js/profesional.js`: `tempo` (Sarjana Muda: 2 bulan, 3 giliran satu semester, 6 AP). Parti yang disokong semasa belajar diutamakan dalam jemputan.
+- Konvokesyen 3D: `NusaGelaran3D.konvo`, `tools/dewan3d/gelaran.mjs` (m.graduan); juga untuk pengajian separuh masa. Enjin ?v=9.
+- PRN satu negeri: `pru.prnSatu`, `isytihar('prn')`; Parlimen, status MP dan jadual PRU kekal. `dun.usulKeadaan` / `kemukaUsul` untuk ADUN pembangkang.
+- TYT: 14 urusan Istana bulanan; acara rakyat terkandas untuk Duta sahaja. Pehin Sri bersama watikah TYT Sarawak; Ahli Parlimen Sarawak dikira untuk Datuk dan Menteri persekutuan untuk Dato Sri.
+- Komputer: panel sisi dilipat, Bersara dan Reset dalam Menu, butang bantuan di kanan.
+- ANDAIAN: syarat MPP, mata disiplin dan peluang usul ialah angka permainan.
+
+## v16.52 — Tangga kerjaya sehingga CEO dan jemputan parti (baris 158, peringkat 2)
+
+- `js/profesional.js`: `tangga`, `naikPangkat`, `tukarSyarikat` (lima aras, sektor awam dan swasta), syarikat rekaan, `bersih` (40% bagi RM 10,000 pertama, 20% selebihnya).
+- Jemputan parti: `jemputan`, `terimaJemputan('biasa'|'calon')`, `tolakJemputan`; kerjaya hanya tamat selepas borang cawangan dihantar (`lompat.gabung`), tanpa penalti lompat parti.
+- Calon terus: pencalonan dijamin dalam pilihan raya pertama (`pru.kelayakan`); kuota kerusi parti masih terpakai.
+- `kabinet.peluang`: bonus kerjaya sepadan +12%, bekas CEO +10% bagi portfolio ekonomi.
+- ANDAIAN: gaji, syarat dan peluang ialah angka permainan.
+
+## v16.51 — Pencen jawatan awam dan nama parti lawan (baris 160, 164, 169, 171)
+
+- Modul baharu `js/pencen.js`: 36 bulan minimum, umur 50, 1/144 x bulan x gaji terakhir, had 60%, terhenti semasa memegang jawatan awam, pencen terbitan 50% selama 120 bulan kepada waris.
+- Kad Pencen dalam Harta > Pendapatan dan baris dalam penyata pendapatan. Simpanan lama: tempoh dianggar daripada rekod pilihan raya.
+- Pepijat: penjenamaan automatik menukar "UMNO" sebagai lawan kepada parti pemain. Nama lawan kini `data-jenama-skip`.
+- Jalur peringatan sidang Dewan Rakyat dan DUN.
+
+## v16.50 — Akhbar pada menu Tindakan, had penggal Presiden bermula semula (maklum balas baris 162, 163)
+### Dibetulkan
+- Kad Berita dipaparkan pada menu Tindakan telefon (dahulu hanya dalam sub-tab Utama selepas susun atur v16.35).
+- `kawasan_projek_siap` dan `tg_pindah` menjadi berita.
+- Parti sendiri: had 3 penggal ialah had berturut-turut (`rehatPenggal`); simpanan lama dibuka terus.
+
+## v16.49 — Pengajian dan kerjaya sebelum politik, peringkat 1 (maklum balas baris 158, mockup v16-pendidikan-kerjaya dipersetujui)
+### Ditambah
+- `js/profesional.js` dan `-ui.js`: laluan Pelajar dan Profesional, giliran tiga bulan, semester dan PNGK, biasiswa, pinjaman, 13 jenis kerja, prestasi, kenaikan gaji dan pemberhentian.
+- `js/pendidikan.js`: enam bidang dan lapan institusi tambahan, juga boleh dipilih dalam kad Pendidikan biasa.
+### Diubah
+- `js/kerjaya.js`: pendapatan kerjaya ikut gaji sebenar bagi pemain laluan ini. Pencabar AI tidak bergerak sebelum pemain masuk politik.
+
+## v16.48 — Debat calon di TV dan Sidang Kemuncak ASEAN 3D (mockup v16-debat-sidang-3d dipersetujui)
+### Ditambah
+- `tools/dewan3d/pentas.mjs` (enjin v8): studio debat dengan carta undian langsung dan meja bulat 11 negara.
+- `js/mini-game.js`: peraturan `topikTV`, `mataTV`, `sidangMula`, `sidangTawar`, `sidangAras`. `js/mini-3d.js`: `debatTV`, `sidang`.
+### Diubah
+- `debat` dan `debatPRK` menerima `nilai` 0-1 (julat sokongan asal kekal); `sidang` menerima `aras` 0-2 (1 = separuh kesan).
+
+## v16.47 — Tukar gabungan (maklum balas baris 154, mockup v16-tukar-gabungan dipersetujui)
+### Ditambah
+- `js/tukar-gabungan.js` dan `-ui.js`: Presiden MUDA, PSM, BERSAMA, PEJUANG, BERJASA, MCA, MIC, PPP, AMANAH dan BERSATU boleh kekal, bersendirian atau menyertai BN, PH atau PN.
+- Undian Majlis Tertinggi dengan tiga hujah, tawaran kuota, keputusan selepas tiga bulan, larangan 24 bulan dan had sekali setiap penggal.
+### Diubah
+- `gabungan-sendiri.js`: `kodP` dan `ahliKecil`; semakan gabungan dalam paparan, PRU, Dewan, PRK, EXCO dan rundingan ikut gabungan semasa.
+
+## v16.46 — Keluhan, usul dan pindaan lebih pelbagai; umur pasangan dan poligami; gaji GLC lama (maklum balas baris 156, 157)
+### Ditambah
+- 17 keluhan rakyat baharu (`kaw` bandar/luar bandar, `bila` bulan); keluhan tidak berulang dalam empat keluhan terakhir.
+- 24 usul mesyuarat baharu (cawangan, bahagian, pusat) dan enam bentuk pindaan (`PINDAAN_JENIS`).
+- Tiga calon pasangan: lebih muda, sebaya, lebih tua (minimum 21 tahun).
+- Poligami bagi lelaki Islam yang sudah berkahwin: permohonan kepada Mahkamah Syariah, kos, kesan Keharmonian, Reputasi dan Imej Awam.
+### Diubah
+- Lantikan GLC lama dipindahkan ke kadar gaji baharu.
+
+## v16.45 — Pembetulan sub-tab Tindakan di komputer (maklum balas baris 159)
+
+- `css/susun.css`: grid kad menindih atribut `hidden`, jadi Kawasan, Kerajaan, Parti dan Media muncul serentak di bawah sub-tab yang dipilih.
+
+## v16.44 — Legasi PM dan MB (maklum balas baris 144 hingga 148, mockup v16-legasi-pm dipersetujui)
+
+- `js/legasi-pm.js`, `js/legasi-pm-ui.js`: tiga sub-tab baharu Pejabat PM (Dunia, Projek, Legasi); Rekod dalam kad Prestasi Negeri untuk MB; rekod dalam Rumusan Kerjaya.
+- **Dunia (144, 146)**: lawatan rasmi, Sidang Kemuncak ASEAN (bulan 5 dan 10, tiga agenda), PBB (bulan 9), OIC (bulan 11, setiap 3 tahun), tiga tawaran pelabur dengan tiga syarat. Hubungan blok dikongsi dengan Wisma Putra; pelaburan menambah Rizab MOF jika ada.
+- **Projek (147)**: lapan projek negara dibayar bulanan daripada Dana pembangunan persekutuan; lima projek negeri tambahan (aliran ringan, jambatan, universiti, bandar pintar, pusat penyelidikan).
+- **Kedudukan (145)**: lima ukuran negara, dibandingkan dengan 10 negara ASEAN. ANDAIAN: semua markah ialah simulasi, bukan penilaian sebenar.
+- **Rekod penggal (148)**: PM dan MB, skor 0-100 dan gred. Skor semasa mengubah sokongan awal kempen (+4 / +2 / −3) selepas 12 bulan; waris mendapat Reputasi hingga +5.
+
+## v16.43 — Peringatan mesyuarat, senarai ADUN, tempoh Presiden parti sendiri (maklum balas baris 150, 152, 155)
+
+- **Peringatan (155)**: jalur di atas setiap tab apabila mesyuarat boleh dimulakan atau pendaftaran calon dibuka. Dalam tab Mesyuarat, mesyuarat yang dibuka kini paling atas.
+- **Senarai ADUN (152)**: `wakilDUN()` dalam `js/wakil.js`; butang di kad Kerusi DUN. Jumlah sama dengan carta; PRK mengubah satu kerusi sahaja. ANDAIAN: ADUN lain watak rekaan.
+- **Tempoh Presiden (150)**: parti sendiri baharu bermula dengan 5 tahun (3 tahun masih boleh dipilih); parti sedia ada boleh meminda perlembagaan (Presiden, 2 AP, bukan tahun pemilihan). Parti lain kekal ikut perlembagaan masing-masing.
+
+## v16.42 — Gaji kadar sebenar dan Projek Kawasan (maklum balas baris 138, 149, 153)
+
+- **Gaji (baris 138, jadual dipersetujui)**: `js/gaji.js`. Ahli Parlimen RM 16,000, Senator RM 11,000, ADUN / EXCO / MB ikut negeri, Timbalan Menteri RM 10,848, Menteri RM 14,907, TPM RM 18,168, PM RM 22,827.
+- Potongan bulanan: caruman parti 25%, kos pusat khidmat 40% gaji wakil rakyat (60% tanpa parti), cukai pendapatan berperingkat. Caruman DAP dan AMANAH kini dipotong bersama gaji.
+- GLC: Pengerusi RM 9,000, Ahli Lembaga RM 2,750, Pengarah RM 2,000 (sebelum mod sektor dan potongan); kos lobi dinaikkan. Lantikan lama kekal pada gaji lama.
+- Had pinjaman bank ikut gaji bersih.
+- **Projek Kawasan (baris 149)**: enam projek RM 9,000 hingga RM 40,000, dibayar beransur daripada peruntukan, lawatan tapak, +1% sokongan setiap projek di kerusi itu (maks 4%).
+- **Pembetulan (baris 153)**: lawan di kerusi lain tidak lagi daripada parti atau gabungan sendiri (cth. PAS lawan PAS di Shah Alam); kempen yang sedang berjalan turut dibetulkan.
+- ANDAIAN: ADUN Johor, Kelantan, Negeri Sembilan dan Sabah, MB negeri lain, EXCO negeri lain dan Pengarah GLC ialah anggaran. Speaker, YDP Dewan Negara, Ketua Pembangkang, Duta dan TYT kekal.
+
 ## v16.41 — Mula sebagai calon Bebas (maklum balas baris 137, mockup v16-mula-bebas dipersetujui)
 
 - Borang pendaftaran: **Bagaimana anda mahu bermula?** Sertai parti atau Calon Bebas (Wilayah: Semenanjung, Sabah dan Labuan, atau Sarawak).

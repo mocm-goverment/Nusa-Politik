@@ -14,7 +14,7 @@ await pg.addStyleTag({content:'.tut-kad,.tut-blok,.tut-sorot,.tut-fab,#mpa-bar,.
 for(let i=0;i<5;i++){const b=await pg.$('#modal.is-open button');if(!b)break;await b.click();await pg.waitForTimeout(300);}
 await pg.evaluate(()=>{NusaUI.gotoTab('tindakan');NusaUI.subTindakan('kerajaan',true);});await pg.waitForTimeout(500);
 await pg.click('[data-pru="exco-tab"][data-id="pm"]');await pg.waitForTimeout(400);
-const tabs=await pg.$$eval('[data-ppm="tab"]',x=>x.length);semak(tabs===7,'sub-tab: '+tabs);
+const tabs=await pg.$$eval('[data-ppm="tab"]',x=>x.length);semak(tabs===10,'sub-tab: '+tabs);
 const bmRe=/\b(yang|dan|untuk|dengan|anda|kepada|tidak|sudah|dalam|pada|atau|boleh|setiap|bulan|tahun|sebulan|setahun|Hubungan|Kestabilan|Populariti|Tadbir Urus|Kecekapan|Menghadap|Junjung|Ambil maklum|Tunai|Tangguh|Sekutu|Pembangkang|Pilih|Lantik|Luluskan|Rizab|Kesan|Negeri|Istiadat|Majlis|Mesyuarat|Pengerusi|Calon|Titah|Nasihat|Arahan|Teguran|Ganti|Jemaah|Draf|kementerian|bilion|Anjur|Adakan)\b/;
 const bocor=async(nm)=>{if(process.env.BM)return;const out=await pg.evaluate((src)=>{const re=new RegExp(src),o=[];const s=document.querySelector('.ppm-isi');const w=document.createTreeWalker(s,4);let n;while((n=w.nextNode())){if(n.parentElement.closest('[data-i18n-skip]'))continue;const t=n.textContent.trim();if(t&&re.test(t))o.push(t);}return o;},bmRe.source);if(process.env.DUMP)console.log('=== '+nm+'\n'+(await pg.$eval('.ppm-isi',e=>e.innerText)));semak(!out.length,nm+' BM bocor:\n    '+out.slice(0,process.env.DUMP?99:10).join('\n    '));};
 const shot=async(n)=>{if(process.env.SHOT){await (await pg.$('.ppm-isi')).evaluate(e=>{e.closest('section').id='skr-ppm';});await (await pg.$('#skr-ppm')).screenshot({path:process.env.SHOT.replace('.png','-'+n+'.png')});}};

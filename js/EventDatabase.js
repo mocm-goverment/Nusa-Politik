@@ -678,7 +678,7 @@
       },
       {
         id: 'luar_rakyat_terkandas', kategori: 'luar', peranan: true, luarParti: true, ikon: '🧳', tajuk: 'Rakyat Malaysia Terkandas',
-        syarat: function (p) { return luar(p); }, berat: 1.5,
+        syarat: function (p) { return !!(p.duta && p.duta.aktif); }, berat: 1.5,
         huraian: 'Sekumpulan rakyat Malaysia terkandas selepas syarikat pelancongan mereka muflis. Keluarga mereka merayu melalui media.',
         pilihan: [
           { id: 'a', label: 'Atur penerbangan pulang (Dana)', huraian: 'Tindakan segera.', kesan: { myr: -500, reputasi: 4, ip: 6 }, mesej: 'Mereka tiba di tanah air dan berterima kasih secara terbuka kepada anda.' },
@@ -688,7 +688,7 @@
       },
       {
         id: 'luar_jemputan_negeri', kategori: 'luar', peranan: true, luarParti: true, ikon: '✉️', tajuk: 'Jemputan Kerajaan Negeri',
-        syarat: function (p) { return luar(p); }, berat: 1.5,
+        syarat: function (p) { return !!(p.tyt && p.tyt.aktif); }, berat: 1.5,
         huraian: 'Kerajaan negeri menjemput anda merasmikan projek yang dikritik pembangkang. Kehadiran anda boleh dilihat sebagai memihak.',
         pilihan: [
           { id: 'a', label: 'Hadir sebagai tetamu kehormat', huraian: 'Menjaga hubungan.', kesan: { ip: 3, reputasi: -1 }, mesej: 'Kerajaan negeri gembira; pembangkang menuduh anda tidak berkecuali.' },

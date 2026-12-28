@@ -54,8 +54,9 @@
     return hasil(simpan(m, { ap: -C.ap }, ['muda_sekolah', 'Sekolah Politik MUDA']), 'Sekolah Politik selesai: Kekuatan parti +' + C.kekuatan + ', Sokongan Belia +' + CONFIG.BELIA.naik + '.');
   }
   function pruTerakhir(p) { var pr = modul('MyPolitikPRU', 'pru.js').getPRU(p), r = (pr.riwayat || []).filter(function (x) { return x && x.jenis !== 'PRN'; }), l = r[r.length - 1]; return l ? idx(l.tahun, l.bulan) : 0; }
-  function blokSah(p) { var b = st(p).blok; return !!b && b > pruTerakhir(p); }
-  function semakBlok(p) { return !adalah(p) ? 'Hanya untuk MUDA.' : blokSah(p) ? 'Sudah dipersetujui untuk PRU akan datang.' : kurangAP(p, CONFIG.BLOK.ap); }
+  function tukarG(p) { var T = modul('MyPolitikTukarGabungan', 'tukar-gabungan.js'); return !!(T && T.kini(p)); }   // v16.47: di luar Blok Progresif
+  function blokSah(p) { if (tukarG(p)) { return false; } var b = st(p).blok; return !!b && b > pruTerakhir(p); }
+  function semakBlok(p) { return !adalah(p) ? 'Hanya untuk MUDA.' : tukarG(p) ? 'Parti anda di luar Blok Progresif.' : blokSah(p) ? 'Sudah dipersetujui untuk PRU akan datang.' : kurangAP(p, CONFIG.BLOK.ap); }
   function bahagiKerusi() {
     var p = S().loadPlayer(), e = semakBlok(p); if (e) { return { ok: false, ralat: e }; } var m = st(p); m.blok = kini(p);
     return hasil(simpan(m, { ap: -CONFIG.BLOK.ap }, ['muda_blok', 'Bahagi kerusi Blok Progresif']), 'PSM bersetuju tidak bertanding di kerusi anda dalam PRU akan datang: undi +' + CONFIG.BLOK.ofset + '.');

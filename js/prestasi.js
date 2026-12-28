@@ -60,7 +60,12 @@
     { id: 'kemahiran', ikon: '🛠️', nama: 'Kampus kemahiran negeri', set: ['pendidikan', 'belia'], kos: 32, bulan: 8, kesan: { kerja: -0.7, khidmat: 5 } },
     { id: 'sekolah', ikon: '🏫', nama: 'Naik taraf 50 sekolah', set: ['pendidikan', 'agama'], kos: 26, bulan: 6, kesan: { khidmat: 10 } },
     { id: 'sukan', ikon: '🏟️', nama: 'Kompleks sukan belia', set: ['belia'], kos: 22, bulan: 6, kesan: { khidmat: 7, infra: 3 } },
-    { id: 'islam', ikon: '🕌', nama: 'Kompleks Islam daerah', set: ['agama'], kos: 24, bulan: 7, kesan: { khidmat: 8, infra: 3 } }
+    { id: 'islam', ikon: '🕌', nama: 'Kompleks Islam daerah', set: ['agama'], kos: 24, bulan: 7, kesan: { khidmat: 8, infra: 3 } },
+    { id: 'aliran', ikon: '🚈', nama: 'Aliran ringan bandar', set: ['ktp', 'kerjaraya'], kos: 70, bulan: 14, kesan: { infra: 16, alam: 5, kdnk: 0.6 } },   // v16.44 (baris 147)
+    { id: 'jambatan', ikon: '🌉', nama: 'Jambatan ikonik negeri', set: ['kerjaraya'], kos: 58, bulan: 12, kesan: { infra: 13, kdnk: 0.7 } },
+    { id: 'universiti', ikon: '🎓', nama: 'Universiti negeri', set: ['pendidikan'], kos: 48, bulan: 12, kesan: { khidmat: 11, kerja: -0.5 } },
+    { id: 'pintar', ikon: '🏙️', nama: 'Bandar pintar', set: ['ktp', 'pelaburan'], kos: 62, bulan: 13, kesan: { kdnk: 1.3, infra: 8, khidmat: 4 } },
+    { id: 'penyelidikan', ikon: '🔬', nama: 'Pusat penyelidikan dan pembangunan', set: ['pelaburan', 'pendidikan'], kos: 46, bulan: 11, kesan: { kdnk: 1.1, kerja: -0.4 } }
   ];
   /* kesan kecil tindakan khas EXCO bulanan (KB.tindakanEXCO) pada petunjuk */
   var KESAN_TINDAKAN = { tanah: { alam: 1 }, ktp: { infra: 1.5 }, luarbandar: { infra: 1.5 }, kerjaraya: { infra: 2 }, agama: { khidmat: 1.5 }, pelaburan: { kdnk: 0.2 }, pelancongan: { kdnk: 0.2 }, belia: { kerja: -0.1 }, kebajikan: { khidmat: 2 }, pendidikan: { khidmat: 2 } };

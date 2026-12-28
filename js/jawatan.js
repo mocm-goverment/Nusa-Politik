@@ -203,7 +203,7 @@
       var ks = MIm && MIm.semakSyarat ? MIm.semakSyarat(p, d, pertahan) : null; if (ks) { return ks; }
     }
     var StH = struktur(), hadP = d.kod === 'presiden' && StH && StH.mesyuarat ? StH.mesyuarat(p, 'hadPenggalPresiden') : null;   // v13.63: SUPP had penggal Presiden (ANDAIAN 3)
-    if (hadP && (Number(p.penggalPresiden) || 0) >= hadP) { return { terbuka: false, sebab: 'Had ' + hadP + ' penggal Presiden telah dicapai (pindaan perlembagaan parti).' }; }
+    if (hadP && (Number(p.penggalPresiden) || 0) >= hadP) { return { terbuka: false, sebab: 'Had ' + hadP + ' penggal Presiden telah dicapai' + (p.parti === 'PSENDIRI' ? '. Dibuka semula selepas satu penggal.' : ' (pindaan perlembagaan parti).') }; }
     if (pertahan) { return { terbuka: true, sebab: '', pertahan: true }; }
     var pdh = (typeof globalThis !== 'undefined' && globalThis.MyPolitikPindah) || null;                  // v8.28: tempoh menunggu selepas Pindah Cawangan
     if (!pdh) { try { pdh = require('./pindah.js'); } catch (e) { pdh = null; } }

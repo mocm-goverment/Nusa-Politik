@@ -274,6 +274,7 @@
         var hak = Et.semakHak(p, e.jenis === 'jawatan' ? 'jawatan' : 'perwakilan');
         if (!hak.boleh) { e.terbuka = false; e.sebab = hak.sebab; }
       }
+      var KPl = typeof globalThis !== 'undefined' ? globalThis.MyPolitikKeluargaPolitik : null, lal = KPl && e.terbuka ? KPl.laluan(p, e) : ''; if (lal) { e.terbuka = false; e.sebab = lal; }   // v16.59
       e.didaftar = !!st.daftar[e.kod];
       e.keputusan = st.keputusan[e.kod] || null;
       e.selesai = !!e.keputusan;
@@ -541,7 +542,7 @@
   /** Satu pusingan undi blok: setiap pengundi boleh menanda sehingga 'kerusi' calon. */
   function undi(calon, kerusi, pemilih, rng, tanpaAyunan) {
     var hadir = Math.round(pemilih * (0.55 + rng() * 0.25));
-    var ay = tanpaAyunan ? 0 : (CONFIG.AYUNAN || 0), w = calon.map(function (c) { return Math.exp((c.kekuatan + (ay ? normal(rng, 0, ay) : 0)) / 18); });   // v14.60: ayunan hari mengundi
+    var ay = tanpaAyunan ? 0 : (CONFIG.AYUNAN || 0), w = calon.map(function (c) { return Math.exp((c.kekuatan + (c.pemain && typeof window !== 'undefined' && window.NusaMod && window.NusaMod.on('menangParti') ? 400 : 0) + (ay ? normal(rng, 0, ay) : 0)) / 18); });   // v14.60: ayunan hari mengundi
     var jumlahW = w.reduce(function (a, b) { return a + b; }, 0);
     var jadual = calon.map(function (c, i) {
       var kebarangkalian = Math.min(0.97, 0.9 * kerusi * w[i] / jumlahW);
@@ -602,6 +603,9 @@
     if (cb && calon.length) {
       var sasar = calon.filter(function (c) { return c.nama === cb.penentang.nama; })[0] || calon.filter(function (c) { return (!bp || c.nama !== bp.nama) && !c.penyandang; }).sort(function (a, b) { return b.kekuatan - a.kekuatan; })[0] || calon[0];
       sasar.kekuatan = clamp(sasar.kekuatan + (cb.tahap === 'kritikal' ? CONFIG.BONUS_PENCABAR.kritikal : CONFIG.BONUS_PENCABAR.amaran), 8, 99); sasar.nama = cb.penentang.nama; sasar.pencabar = true;
+    }
+    var KPb = gR && gR.MyPolitikKeluargaPolitik, sdr = KPb ? KPb.pencabar(p, d) : null; if (sdr && calon.length) {   // v16.59 (baris 193): adik-beradik mencabar
+      var ksd = calon.filter(function (c) { return !c.penyandang && !c.pencabar; }).sort(function (a, b) { return b.kekuatan - a.kekuatan; })[0] || calon[0]; ksd.nama = sdr.nama; ksd.kekuatan = clamp(ksd.kekuatan + sdr.bonus, 8, 99); ksd.saudara = true;
     }
     var SKb = gR && gR.MyPolitikSokong, bSk = SKb && SKb.bonusSekutu ? SKb.bonusSekutu(p) : 0;
     var KLb = gR && gR.MyPolitikKeluarga; if (KLb && KLb.bonusPemilihan) { bSk += KLb.bonusPemilihan(p, peringkat); }

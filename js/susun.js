@@ -69,6 +69,13 @@
     if (n && pn && !pn.hidden && menu() && W.NusaUI) { W.NusaUI.subTindakan('menu'); W.scrollTo(0, 0); }
     if (t.closest('.tn-seg.is-menu [data-act="tn-sub"], .tn-balik')) { W.setTimeout(function () { W.scrollTo(0, 0); }, 0); }
   });
-  if (!auto()) { D.documentElement.classList.add('ss'); }
+  /* ---------- v16.53 (baris 174): komputer lebih ringkas: panel sisi dilipat, Bersara dan Reset dalam Menu ---------- */
+  function sisi() {
+    var a = D.querySelector('.dashboard-layout__side'), l = a ? Array.prototype.filter.call(a.children, function (x) { return x.id !== 'ss-datang'; }) : []; if (!l.length || a.querySelector('.ss-lain')) { return; }
+    var d = D.createElement('details'), m = W.matchMedia('(min-width: 900px)'), b = false; d.className = 'ss-lain'; d.innerHTML = '<summary>📊 <span>Sokongan, isu dan log</span></summary>'; l.forEach(function (x) { d.appendChild(x); }); a.appendChild(d);
+    try { b = W.localStorage.getItem('nusa_sisi') === '1'; } catch (e) { /* abai */ } function set() { d.open = !m.matches || b; } set(); if (m.addEventListener) { m.addEventListener('change', set); }
+    d.querySelector('summary').addEventListener('click', function () { b = !d.open; try { W.localStorage.setItem('nusa_sisi', b ? '1' : '0'); } catch (e) { /* abai */ } });
+  }
+  if (!auto()) { D.documentElement.classList.add('ss'); if (D.readyState === 'loading') { D.addEventListener('DOMContentLoaded', sisi); } else { sisi(); } }
   W.NusaSusun = { kemas: kemas, menu: menu, buka: function (el) { var x = el; while (x && x.parentElement) { if (x.tagName === 'DETAILS') { x.open = true; } x = x.parentElement; } } };
 })(window);

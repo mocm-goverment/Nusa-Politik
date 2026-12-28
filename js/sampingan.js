@@ -64,7 +64,7 @@
   function pegangKerajaan(p) { var K = KB(); return !!(K && K.getKabinet(p).hasGovernmentRole); }
   function aktif(p) {
     if (!p || p.tamat) { return false; }
-    var E = ET(); if (E && E.getEtika(p).status === 'dipecat') { return false; }
+    var E = ET(); if (E && E.getEtika(p).status === 'dipecat') { var Bs = modul('MyPolitikBebas', 'bebas.js'); return !!(Bs && Bs.statusBebas && Bs.statusBebas(p).length); }   // v16.56 (baris 182): wakil rakyat Bebas dibenarkan
     return true;
   }
   function modalAktif(d) { return d.pelaburan.reduce(function (s, x) { return s + x.modal; }, 0); }

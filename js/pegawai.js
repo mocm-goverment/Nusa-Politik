@@ -26,7 +26,11 @@
       { kod: 'mb', ikon: '🏞️', nama: 'Pegawai Khas {ketua}', pangkat: 1, ip: 25, syaratIp: 60, gaji: 1400, ipBulan: 2, asas: 0.6, perlu: 'negeri' },
       { kod: 'menteri', ikon: '🏢', nama: 'Pegawai Khas Menteri', pangkat: 1, ip: 30, syaratIp: 80, gaji: 1600, ipBulan: 2, asas: 0.55, perlu: 'pusat' },
       { kod: 'setpol', ikon: '🤝', nama: 'Setiausaha Politik Menteri', pangkat: 3, ip: 50, syaratIp: 140, gaji: 2400, ipBulan: 3, asas: 0.45, perlu: 'pusat' }],
-    PA: { gaji: 1500, ap: 1 } };
+    /* v16.57 (baris 189): tugas bulanan, pengalaman, laporan dan kesilapan pembantu */
+    PA: { gaji: 1500, ap: 1, exp: 4, belanja: 0.05, silap: 0.05, silapRep: -1, tegur: 5,
+      TUGAS: [
+        { kod: 'kawasan', ikon: '🏘️', nama: 'Urus aduan kawasan', sb: 'Selesaikan satu isu tempatan', kesan: 'Akar umbi +1' }, { kod: 'media', ikon: '📰', nama: 'Pantau media', sb: 'Pulihkan sebahagian kesan berita buruk', kesan: '−25%' },
+        { kod: 'belanja', ikon: '🧾', nama: 'Semak perbelanjaan', sb: 'Jimat kos tindakan', kesan: '−5%' }, { kod: 'jadual', ikon: '📅', nama: 'Kurangkan beban kerja', sb: 'Susun semula jadual yang padat', kesan: 'Stres −2' }] } };
   function get(p) { var x = p && p.lantikan && typeof p.lantikan === 'object' ? JSON.parse(JSON.stringify(p.lantikan)) : {}; return { semasa: x.semasa && def(x.semasa.kod) ? x.semasa : null, cuba: Number(x.cuba) || 0, bulan: Number(x.bulan) || 0, akhir: Number(x.akhir) || 0, pengalaman: !!x.pengalaman, pa: x.pa || null, paBulan: Number(x.paBulan) || 0 }; }
   function def(kod) { return CONFIG.JAWATAN.filter(function (d) { return d.kod === kod; })[0] || null; }
   function label(p, d) { var K = modul('MyPolitikKabinet', 'kabinet.js'); return d.nama.replace('{ketua}', K && K.labelKetua ? K.labelKetua(p) : 'Menteri Besar'); }
@@ -81,10 +85,31 @@
   }
   /** AP tambahan bulan depan daripada Pembantu Peribadi (pratonton bulan, js/app.js). */
   function apBulan(p) { var x = get(p), L = modul('MyPolitikKeluarga', 'keluarga.js'); return x.pa && (!L || !L.bolehPegawaiAsas || L.bolehPegawaiAsas(p)) ? CONFIG.PA.ap : 0; }
+  function tugasPA(x) { var k = x.pa && x.pa.tugas; return CONFIG.PA.TUGAS.filter(function (t) { return t.kod === k; })[0] || CONFIG.PA.TUGAS[0]; }
+  function tahapPA(x) { var e = Number(x.pa && x.pa.exp) || 0; return e >= 70 ? 3 : e >= 35 ? 2 : 1; }
+  function setTugas(kod) { var x = get(S().loadPlayer()); if (!x.pa || !CONFIG.PA.TUGAS.some(function (t) { return t.kod === kod; })) { return { ok: false, ralat: 'Pilihan tidak sah.' }; } x.pa.tugas = kod; var h = simpan(x); return h.ok ? { ok: true, mesej: 'Tugas pembantu ditukar.' } : { ok: false, ralat: h.ralat }; }
+  function tegurPA() { var x = get(S().loadPlayer()); if (!x.pa || !x.pa.silap) { return { ok: false, ralat: 'Tiada kesilapan.' }; } x.pa.silap = null; x.pa.exp = clamp((Number(x.pa.exp) || 0) + CONFIG.PA.tegur, 0, 100); var h = simpan(x); return h.ok ? { ok: true, mesej: 'Pembantu anda belajar daripada kesilapan itu. Pengalaman +' + CONFIG.PA.tegur + '.' } : { ok: false, ralat: h.ralat }; }
+  /** Kerja sebulan: ubah x.pa, kes dan patch; pulang baris laporan [teks]. */
+  function kerjaPA(p, x, kes, patch, r) {
+    var a = x.pa, C = CONFIG.PA, t = tugasPA(x), th = tahapPA(x), l = ['Jadual disusun: AP +' + C.ap + '.'], j = a.jum = a.jum || { bulan: 0, ap: 0, isu: 0, gaji: 0 }; j.bulan += 1; j.ap += C.ap; j.gaji += C.gaji; a.exp = clamp((Number(a.exp) || 0) + C.exp, 0, 100);
+    if (t.kod === 'kawasan') {
+      var n = th === 3 ? 2 : 1, isu = Array.isArray(p.isu) ? p.isu.slice() : [], ix = -1; isu.forEach(function (z, i) { if (ix < 0 && z && !z.selesai) { ix = i; } });
+      if (ix >= 0) { l.push('Isu tempatan selesai: ' + isu[ix].tajuk + '.'); isu[ix] = Object.assign({}, isu[ix], { selesai: true, cara: 'pembantu', selesaiTahun: p.tahun, selesaiBulan: p.bulan }); patch.isu = isu; j.isu += 1; } else { l.push('Aduan penduduk dijawab.'); }
+      kes.kesetiaan = { akarUmbi: n }; l.push('Akar umbi +' + n + '.');
+    } else if (t.kod === 'media') {
+      var m = p.media && typeof p.media === 'object' ? JSON.parse(JSON.stringify(p.media)) : null, kini = m ? Number(m.persepsi) || 0 : 0, naik = typeof a.imej === 'number' ? kini - a.imej : 0, pulih = naik > 0 ? Math.max(1, Math.round(naik * (th === 3 ? 0.35 : 0.25))) : 0;
+      if (m && pulih) { m.persepsi = clamp(kini - pulih, 0, 100); patch.media = m; kini = m.persepsi; l.push('Berita buruk dijawab: Imej Awam +' + pulih + '.'); } else { l.push('Media dipantau. Tiada berita buruk baharu.'); } a.imej = kini;
+    } else if (t.kod === 'belanja') { l.push('Kos tindakan dijimatkan 5%.'); } else { a.kurang = th === 3 ? 3 : 2; l.push('Beban kerja dikurangkan: Stres −' + a.kurang + '.'); }
+    if (t.kod !== 'media') { delete a.imej; }
+    if (!a.silap && r() < C.silap * (1 - a.exp / 125)) { a.silap = { idx: idx(p) }; kes.reputasi = (kes.reputasi || 0) + C.silapRep; l.push('Pembantu silap menghantar surat: Reputasi ' + C.silapRep + '.'); }
+    a.laporan = { tahun: p.tahun, bulan: p.bulan, l: l }; return l;
+  }
+  /** Ringkasan untuk kad. */
+  function ringkasPA(p) { var x = get(p); return x.pa ? { nama: x.pa.nama, tahap: tahapPA(x), exp: Number(x.pa.exp) || 0, tugas: tugasPA(x).kod, laporan: x.pa.laporan || null, jum: x.pa.jum || { bulan: 0, ap: 0, isu: 0, gaji: 0 }, silap: !!x.pa.silap } : null; }
   function berhentiPA() { var x = get(S().loadPlayer()); if (!x.pa) { return { ok: false, ralat: 'Tiada Pembantu Peribadi.' }; } var n = x.pa.nama; x.pa = null; var h = simpan(x); return h.ok ? { ok: true, mesej: n + ' tamat berkhidmat.' } : { ok: false, ralat: h.ralat }; }
 
   function prosesBulan(o) {
-    var Sv = S(), p = Sv && Sv.loadPlayer(), ev = [], r = rng(o); if (!p || p.tamat || !p.lantikan) { return { peristiwa: ev }; } var x = get(p), kes = {}, ubah = false, log;
+    var Sv = S(), p = Sv && Sv.loadPlayer(), ev = [], r = rng(o); if (!p || p.tamat || !p.lantikan) { return { peristiwa: ev }; } var x = get(p), kes = {}, ubah = false, log, tampal = {};
     if (x.semasa && x.akhir !== idx(p)) {
       ubah = true; x.akhir = idx(p); var d = def(x.semasa.kod), n = label(p, d), h = halang(p), k = kuasa(p), jatuh = (d.perlu === 'pusat' && !k.pusat) || (d.perlu === 'negeri' && !k.negeri);
       if (h || jatuh) { x.semasa = null; ev.push({ jenis: 'lantikan', mesej: '📁 Tugas anda sebagai ' + n + ' tamat. ' + (jatuh && !h ? 'Kerajaan bertukar.' : h) }); }
@@ -97,9 +122,9 @@
     }
     if (x.pa && x.pa.akhir !== idx(p) && idx(p) > x.pa.mula) {
       ubah = true; x.pa.akhir = idx(p); var L = modul('MyPolitikKeluarga', 'keluarga.js'), nm = x.pa.nama, sebab = L && L.bolehPegawaiAsas && !L.bolehPegawaiAsas(p) ? 'kerana anda tidak lagi memegang jawatan yang layak.' : (Number(p.myr) || 0) + (kes.myr || 0) < CONFIG.PA.gaji ? 'kerana dana tidak cukup untuk gaji.' : '';
-      if (sebab) { x.pa = null; ev.push({ jenis: 'lantikan', mesej: '🧑‍💼 ' + nm + ' tamat berkhidmat ' + sebab }); } else { kes.ap = CONFIG.PA.ap; kes.myr = (kes.myr || 0) - CONFIG.PA.gaji; }
+      if (sebab) { x.pa = null; ev.push({ jenis: 'lantikan', mesej: '🧑‍💼 ' + nm + ' tamat berkhidmat ' + sebab }); } else { kes.ap = CONFIG.PA.ap; kes.myr = (kes.myr || 0) - CONFIG.PA.gaji; var lp = kerjaPA(p, x, kes, tampal, r); ev.push({ jenis: 'pembantu', mesej: '🧑‍💼 Laporan ' + nm + ': ' + lp.join(' ') }); }
     }
-    if (ubah) { simpan(x, kes, { pindahan: true, tanpaKesukaran: true, log: log }); } return { peristiwa: ev };
+    if (ubah) { var kr = x.pa && x.pa.akhir === idx(p) ? x.pa.kurang : 0; if (x.pa) { delete x.pa.kurang; } tampal.lantikan = x; simpan(x, kes, { pindahan: true, tanpaKesukaran: true, ipPenuh: true, log: log, patch: tampal }); var ST = kr ? modul('MyPolitikStres', 'stress.js') : null; if (ST && ST.laras) { ST.laras({ stress: -kr }); } } return { peristiwa: ev };
   }
-  return { CONFIG: CONFIG, setRng: function (f) { rngLalai = f || Math.random; }, get: get, def: def, label: label, senarai: senarai, mohon: mohon, letak: letak, halang: halang, bonusLobi: bonusLobi, semakPA: semakPA, ambilPA: ambilPA, apBulan: apBulan, berhentiPA: berhentiPA, prosesBulan: prosesBulan };
+  return { CONFIG: CONFIG, setRng: function (f) { rngLalai = f || Math.random; }, get: get, def: def, label: label, senarai: senarai, mohon: mohon, letak: letak, halang: halang, bonusLobi: bonusLobi, semakPA: semakPA, ambilPA: ambilPA, setTugas: setTugas, tegurPA: tegurPA, ringkasPA: ringkasPA, apBulan: apBulan, berhentiPA: berhentiPA, prosesBulan: prosesBulan };
 });

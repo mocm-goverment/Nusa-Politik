@@ -15,7 +15,7 @@
   function jadual(l) { return '<ul class="pg-j">' + l.map(function (r) { return '<li' + (r.anda ? ' class="is-anda"' : '') + '><small>' + (r.ikon ? esc(r.ikon) + ' ' : '') + '<span>' + esc(r.portfolio) + '</span></small><b>' + nm(r.menteri || r.nama || '') + (r.anda ? ' <span class="badge">Anda</span>' : '') + '</b>' + (r.timbalan ? '<small><span>Timbalan:</span> ' + nm(r.timbalan) + '</small>' : '') + '</li>'; }).join('') + '</ul>'; }
   function kad(p) {
     try {
-      if (!p || p.tamat) { return ''; } var k = G.kini(p), h = '<section class="card pg-kad"><h2 class="card__title" style="margin:0 0 6px">🏛️ Siapa memerintah</h2><div class="pg-2">' + tokoh('👑', 'Perdana Menteri', k.pm, k.pusat, p) + (k.mb ? tokoh('🏞️', k.labelMB + ' ' + (p.negeri || ''), k.mb, k.negeri, p) : '') + '</div>';
+      if (!p || p.tamat) { return ''; } var k = G.kini(p), h = '<section class="card pg-kad"><h2 class="card__title" style="margin:0 0 6px">🏛️ Siapa memerintah</h2><div class="pg-2">' + tokoh('👑', 'Perdana Menteri', k.pm, k.pusat, p) + (k.mb ? tokoh('🏞️', k.labelMB + ' ' + (p.negeri || ''), k.mb, k.negeri, p) : '') + '</div>' + (G.sementara(p) ? '<p class="note"><b>⏳ <span>Kerajaan sementara</span></b> · <span>Kabinet lama menjalankan tugas harian sehingga kerajaan baharu dibentuk.</span></p>' : '');
       if (!k.pusat) { h += '<p class="note">Kabinet dan bilangan kerusi dipaparkan selepas PRU pertama.</p>'; }
       else if (!k.pusat.kami) { h += det('kab', '🗂️ Kabinet persekutuan', jadual(G.kabinetLawan(p, k.k))); }
       else { h += '<p class="note">Senarai kabinet penuh ada dalam kad Jemaah Menteri di bawah.</p>'; }

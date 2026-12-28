@@ -37,7 +37,7 @@
   function benih(s) { var h = 2166136261; s = String(s); for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return ((h >>> 0) % 1000) / 1000; }
 
   var CONFIG = {
-    KERUSI: 70, DUN: 26, LANTIK: 44, KERAJAAN: 41, UMUR: 30, INTEGRITI: 50, PANGKAT: 7, PENGGAL: 36, MAKS_PENGGAL: 2, ELAUN: 2500, LANJUT: 60,
+    KERUSI: 70, DUN: 26, LANTIK: 44, KERAJAAN: 41, UMUR: 30, INTEGRITI: 50, PANGKAT: 7, PENGGAL: 36, MAKS_PENGGAL: 2, ELAUN: 11000, LANJUT: 60,
     LOBI_PM: { ap: 3, myr: 5000, bulan: [1, 7] }, LOBI_DUN: { ap: 2, myr: 3000, bulan: 1, kekosongan: 0.35, bonus: 0.10 },
     SIDANG: [4, 8, 11], BAJET: 11,
     UNDI: { sokong: { hubungan: 3 }, sokongWang: { hubungan: 2 }, pinda: { pengaruh: 4, ip: 5, hubungan: -2, kembali: 0.4 }, tolak: { hubungan: -8, pengaruh: 2 }, tolakWang: { hubungan: -10, pengaruh: 1 }, tangguh: { pengaruh: 70, peluang: 0.3 } },
@@ -251,6 +251,7 @@
       else { ev.push({ jenis: 'senat', mesej: 'Rombakan Kabinet: nama anda ditimbang (peluang ' + rb.peluang + '%), tetapi tidak dipilih kali ini.' }); }
     }
     var el = a.jawatan === 'ydp' ? CONFIG.YDP.elaun : a.jawatan === 'tydp' ? CONFIG.TYDP.elaun : CONFIG.ELAUN;
+    var GJs = modul('MyPolitikGaji', 'gaji.js'); if (!a.jawatan && GJs) { el = GJs.senator(p).bersih; }   // v16.42: gaji sebenar, bersih selepas potongan
     if (a.sumber !== 'sbn' || a.jawatan) { kes.myr = el; }
     Sv.applyEffects(kes, { kiraTindakan: false, pindahan: true, patch: { senat: s }, log: kes.myr ? { tindakan: 'elaun_senator', nama: 'Elaun Senator: +RM ' + el, peringkat: 'bulan' } : undefined });
     return { peristiwa: ev };

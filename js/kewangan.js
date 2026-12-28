@@ -62,7 +62,7 @@
   function nilaiSaham(x) { return wang(CONFIG.KAUNTER.reduce(function (t, k) { return t + (x.saham.pegang[k.id] || 0) * x.saham.harga[k.id]; }, 0)); }
   /** Bank + saham - pinjaman (untuk kekayaan bersih js/harta.js). */
   function nilaiBersih(p) { var x = getKW(p); return Math.round(x.bank.simpanan + (x.bank.tetap ? x.bank.tetap.jumlah : 0) + nilaiSaham(x) - (x.bank.pinjaman ? x.bank.pinjaman.baki : 0)); }
-  function elaun(p) { var K = KB(), k = kab(p), t = K && K.TAHAP && k.hasGovernmentRole ? K.TAHAP[k.roleLevel] : null; return t && t.elaun ? Number(t.elaun.myr) || 0 : 0; }
+  function elaun(p) { var K = KB(), k = kab(p), t = K && K.TAHAP && k.hasGovernmentRole ? K.TAHAP[k.roleLevel] : null; return t && K.gajiJawatan ? K.gajiJawatan(p, k.roleLevel).bersih : 0; }
   function hadPinjaman(p) { var Hh = H(), nilai = Hh ? Hh.ringkasan(p).nilaiAset : 0, B = CONFIG.BANK; return Math.max(0, Math.round(B.hadElaun * Math.max(elaun(p), 3000) + B.hadAset * nilai)); }
   function jumlahSah(n) { n = Math.round(Number(n) || 0); return n > 0 ? n : 0; }
 

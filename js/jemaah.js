@@ -227,7 +227,9 @@
     var a = l && p.keluarga && Array.isArray(p.keluarga.anak) ? p.keluarga.anak.filter(function (z) { return z.lantik && z.lantik.kod === 'menteri'; })[0] : null; if (!a) { return l; }
     return l.map(function (r) { if (r.portfolio !== a.lantik.portfolio || r.anda || r.jenis === 'anda' && r.menteri === p.nama) { return r; } var x = Object.assign({}, r, { menteri: a.nama }); delete x.jawatanParti; return x; });
   }
-  function senarai(p) {
+  /** v16.56 (baris 183): Menteri yang digugurkan selepas usul Dewan diganti (js/rapor.js). */
+  function senarai(p) { var l = senaraiAsal(p), R = l && p.rapor ? modul('MyPolitikRapor', 'rapor.js') : null; return R ? R.pasang(p, l) : l; }
+  function senaraiAsal(p) {
     if (!dalamKerajaan(p) && !gabunganMemerintah(p)) { return null; }
     var j = p.jemaah;
     if (adalahPM(p) && j && j.umum && j.kunci === kunciPenggal(p) && j.senarai) { return anakMenteri(p, betulAgama(p, j.senarai)); }

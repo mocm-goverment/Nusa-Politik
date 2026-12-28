@@ -49,7 +49,12 @@
   /** Gabungan parti pemain sekarang: 'BN' | 'PH' | 'PN' | null. */
   function gab(p) { var g = p && p.parti === 'PSENDIRI' ? X(p).gab : null; return g && CONFIG.GAB[g.kod] ? g.kod : null; }
   /** Kod parti untuk logik yang bergantung pada gabungan (PSENDIRI dalam PH dilayan seperti PKR, dan seterusnya). */
-  function wakilKod(p) { if (p && p.parti === 'PEJUANG') { return 'PAS'; } var g = gab(p); return g ? CONFIG.GAB[g].wakil : p && p.parti; }
+  function TG() { return modul('MyPolitikTukarGabungan', 'tukar-gabungan.js'); }
+  /** v16.47 (baris 154): kod parti untuk semakan gabungan. Parti yang bertukar haluan memakai kod wakil gabungan baharunya ('TGSOLO' = bersendirian). */
+  function kodP(p) { var t = p && p.tg ? TG() : null; return (t && t.wakil(p)) || (p && p.parti); }
+  /** Parti pemain ialah ahli kecil dalam gabungan yang diketuai parti lain. */
+  function ahliKecil(p) { var k = p && p.tg ? kodP(p) : null; return !!p && (k && k !== p.parti ? k !== 'TGSOLO' : p.parti === 'PEJUANG' || !!gab(p)); }
+  function wakilKod(p) { var t = p && p.tg ? kodP(p) : null; if (t && t !== p.parti) { return t; } if (p && p.parti === 'PEJUANG') { return 'PAS'; } var g = gab(p); return g ? CONFIG.GAB[g].wakil : p && p.parti; }
   function hubungan(p) { var pr = p && p.pru, h = pr ? Number(pr.hubunganGabungan) : NaN; return isFinite(h) ? h : 50; }
   /** Gabungan dalam kerajaan persekutuan sekarang? null = belum diketahui (sebelum PRU pertama). */
   function kerajaan(p, g) {
@@ -108,12 +113,12 @@
     for (var i = 0; i < n; i++) { if (r() < w) { j++; } } return j;
   }
   /** Asingkan kerusi parti pemain daripada jumlah gabungan: { parti, rakan }. */
-  function asing(p, parti, rakan, pop, t, b, adaMP) { if (p && p.parti === 'PEJUANG') { return modul('MyPolitikPejuang', 'pejuang.js').asing(p, parti, rakan, t, b, adaMP); } var n = Math.min(parti, menangLain(p, pop, t, b) + (adaMP ? 1 : 0)); return { parti: n, rakan: rakan + parti - n }; }
+  function asing(p, parti, rakan, pop, t, b, adaMP) { if (p && p.tg && TG() && TG().kini(p)) { return TG().asing(p, parti, rakan, pop, t, b, adaMP); } if (p && p.parti === 'PEJUANG') { return modul('MyPolitikPejuang', 'pejuang.js').asing(p, parti, rakan, t, b, adaMP); } var n = Math.min(parti, menangLain(p, pop, t, b) + (adaMP ? 1 : 0)); return { parti: n, rakan: rakan + parti - n }; }
 
   /** Tukar perspektif kerusi nasional apabila parti masuk (ke = 'BN'|'PH'|'PN') atau keluar (ke = null). Pulang patch { kerusiNasional, kerusiSejarah } atau {}. */
-  function tukarBlok(p, ke) {
+  function tukarBlok(p, ke, o1) {
     var k = p.kerusiNasional, A = modul('NusaPaparan', 'paparan.js'); if (!k || typeof k.parti !== 'number' || !A || !A.kerusiGabungan) { return {}; }
-    var v = A.kerusiGabungan(p), g0 = gab(p), sen = k.parti, n = { tahun: k.tahun, bulan: k.bulan, bebas: v.LAIN, ubah: { PH: 0, PN: 0 }, rakan: 0 }, du = v.dun;
+    var v = A.kerusiGabungan(p), g0 = o1 ? o1.g0 : gab(p), sen = k.parti, n = { tahun: k.tahun, bulan: k.bulan, bebas: v.LAIN, ubah: { PH: 0, PN: 0 }, rakan: 0 }, du = v.dun;
     /* jumlah sebenar { pp: PH + BN dan rakan mereka, pn: PN } tanpa kerusi parti pemain */
     function nyata(z, s) {
       if (!g0) { return { pp: z.PH, pn: z.PN }; }
@@ -293,6 +298,6 @@
     }
     return ev;
   }
-  return { CONFIG: CONFIG, gab: gab, wakilKod: wakilKod, hubungan: hubungan, kerajaan: kerajaan, nilai: nilai, kuotaTawaran: kuotaTawaran, semakMohon: semakMohon, mohon: mohon, kuota: kuota, menangLain: menangLain, asing: asing, tukarBlok: tukarBlok, semakMT: semakMT, mesyuarat: mesyuarat, calonTuntut: calonTuntut, semakTuntut: semakTuntut, tandaTuntut: tandaTuntut, hasilTuntut: hasilTuntut, semakKeluar: semakKeluar, keluar: keluar, tentang: tentang, prosesBulan: prosesBulan,
+  return { CONFIG: CONFIG, gab: gab, wakilKod: wakilKod, kodP: kodP, ahliKecil: ahliKecil, tukarBlok: tukarBlok, pruBaharu: pruBaharu, hubungan: hubungan, kerajaan: kerajaan, nilai: nilai, kuotaTawaran: kuotaTawaran, semakMohon: semakMohon, mohon: mohon, kuota: kuota, menangLain: menangLain, asing: asing, tukarBlok: tukarBlok, semakMT: semakMT, mesyuarat: mesyuarat, calonTuntut: calonTuntut, semakTuntut: semakTuntut, tandaTuntut: tandaTuntut, hasilTuntut: hasilTuntut, semakKeluar: semakKeluar, keluar: keluar, tentang: tentang, prosesBulan: prosesBulan,
     gs: gs, warnaGS: warnaGS, semakNamaGS: semakNamaGS, syaratGS: syaratGS, semakGS: semakGS, daftarGS: daftarGS, kerusiRakan: kerusiRakan, jumRakan: jumRakan, blokLain: blokLain, pecahGS: pecahGS, penentu: penentu, pilihKerajaan: pilihKerajaan, semakMTgs: semakMTgs, mesyuaratGS: mesyuaratGS, tuntutan: tuntutan, semakJawab: semakJawab, jawabTuntutan: jawabTuntutan, bolehJemput: bolehJemput, semakJemput: semakJemput, jemput: jemput, kerusiSelepas: kerusiSelepas, semakBubar: semakBubar, bubar: bubar, pres: pres };
 });

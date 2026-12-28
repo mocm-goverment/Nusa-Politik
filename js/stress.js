@@ -99,7 +99,11 @@
   }
 
   /** Jumlah beban Stress sebulan daripada SEMUA jawatan dan peranan yang dipegang. */
-  function bebanJawatan(p) { return Math.round(pecahanBeban(p).reduce(function (m, x) { return m + x.efektif; }, 0)); }
+  /** v16.60 (baris 199, 201, 202): AP tambahan: +1 bagi setiap dua jawatan, maksimum +3; setiap AP itu menambah Stress +1 sebulan. */
+  var AP_JAWATAN = { setiap: 2, maks: 3, stress: 1 };
+  function bilJawatan(p) { return pecahanBeban(p).length; }
+  function apJawatan(p) { return p ? Math.min(AP_JAWATAN.maks, Math.floor(bilJawatan(p) / AP_JAWATAN.setiap)) : 0; }
+  function bebanJawatan(p) { return Math.round(pecahanBeban(p).reduce(function (m, x) { return m + x.efektif; }, 0)) + apJawatan(p) * AP_JAWATAN.stress; }
   /** v14.49: had kesihatan maksimum ikut umur. */
   function hadKesihatan(u) { for (var i = 0; i < CONFIG.HAD_UMUR.length; i++) { if (u && u >= CONFIG.HAD_UMUR[i][0]) { return CONFIG.HAD_UMUR[i][1]; } } return 100; }
   function hadkan(asal, baru, had) { return baru > asal ? Math.min(baru, Math.max(asal, had)) : baru; }
@@ -112,7 +116,7 @@
   function kaliLebih(p) { var l = p && p.lebihMasa; return l && typeof l === 'object' && Number(l.bulan) === idxB(p) ? clamp(Number(l.kali) || 0, 0, CONFIG.LEBIH.stress.length) : 0; }
   function kosLebih(p, i) { var R = root.MyPolitikRival; return Math.round(CONFIG.LEBIH.stress[i] * (R ? R.pengali(p, 'stress') : 1)); }   // ikut tahap kesukaran, sama seperti laras()
   function semakLebih(p) {
-    var L = CONFIG.LEBIH, kali = kaliLebih(p), n = nilai(p), ap = Number(p && p.ap) || 0, K = modul('MyPolitikCalendar', 'calendar.js'), maks = K && K.apTetapan ? K.apTetapan(p).maks : 20;
+    var L = CONFIG.LEBIH, kali = kaliLebih(p), n = nilai(p), ap = Number(p && p.ap) || 0, K = modul('MyPolitikCalendar', 'calendar.js'), maks = K && K.apTetapan ? K.apTetapan(p).maks : 25;
     var o = { boleh: false, sebab: '', kod: '', kali: kali, had: L.stress.length, stressHad: L.had, senarai: L.stress.map(function (x, i) { return kosLebih(p, i); }), ap: ap, stress: n.stress };
     o.kos = kali < o.had ? o.senarai[kali] : 0; o.stressBaru = n.stress + o.kos; o.label = labelStress(o.stressBaru);
     if (p && p.tamat) { o.kod = 'tamat'; o.sebab = 'Kerjaya sudah tamat.'; }
@@ -262,7 +266,7 @@
     return { peristiwa: ev, tamat: null };
   }
 
-  return { semakLebih: semakLebih, kerjaLebih: kerjaLebih,
+  return { AP_JAWATAN: AP_JAWATAN, apJawatan: apJawatan, bilJawatan: bilJawatan, semakLebih: semakLebih, kerjaLebih: kerjaLebih,
     CONFIG: CONFIG, peranan: peranan, hadKesihatan: hadKesihatan, semakRehat: semakRehat, tandaRehat: tandaRehat, semakCuti: semakCuti, percutian: percutian, ringkasan: ringkasan, bebanJawatan: bebanJawatan, bebanEfektif: bebanEfektif, kadarKesihatan: kadarKesihatan, risikoTambahan: risikoTambahan,
     labelStress: labelStress, labelKesihatan: labelKesihatan, laras: laras, lepasJawatan: lepasJawatan, lucutJawatan: lucutJawatan, pecahanBeban: pecahanBeban, bebanSatu: bebanSatu, prosesBulan: prosesBulan
   };

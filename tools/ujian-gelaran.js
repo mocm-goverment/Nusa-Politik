@@ -48,7 +48,7 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   const tk = await pg.evaluate(() => document.body.textContent);
   semak(/Datuk · Ketua Sayap Pusat/.test(tk) && /Tun · bekas/.test(tk) && /Gelaran Negeri/.test(tk) && /Dato' Seri/.test(tk), 'kad Anugerah & Gelaran (Datuk, Tun, negeri): ' + tk.slice(tk.indexOf('Gelaran Kurniaan'), tk.indexOf('Gelaran Kurniaan') + 400).replace(/\n/g, ' | '));
   semak(/Gelaran Negeri Lain \(1 \/ 3\)/.test(tk) && /Pahang/.test(tk) && /9 \/ 24 bulan/.test(tk), 'v13.30: gelaran negeri lain dipapar');
-  semak(/^Dato' Ahmad/.test(await pg.textContent('#p-nama')), 'awalan negeri menggantikan Datuk (Sarjana: tanpa Dr.) (' + await pg.textContent('#p-nama') + ')');
+  semak(/^Datuk Ahmad/.test(await pg.textContent('#p-nama')), 'v16.55: Datuk persekutuan mendahului gelaran negeri setara (Sarjana: tanpa Dr.) (' + await pg.textContent('#p-nama') + ')');
   if (process.env.SKRIN2) { await pg.click('text=Jawatan & Aset Luar').catch(() => {}); await pg.waitForTimeout(300); const k = await pg.$('xpath=//section[h2[contains(., "Anugerah")]]'); if (k) { await k.screenshot({ path: process.env.SKRIN2 }).catch(() => {}); } }
   const kutip = (sel) => pg.evaluate(([src, s]) => { const re = new RegExp(src, 'i'), out = []; document.querySelectorAll(s).forEach((k) => { const w = document.createTreeWalker(k, 4); let n; while ((n = w.nextNode())) { const t = n.textContent.trim(); if (t && re.test(t)) { out.push(t); } } }); return out; }, [BM.source, sel]);
   await pg.evaluate(() => MyPolitikI18n.setLanguage('EN')); await pg.waitForTimeout(700);

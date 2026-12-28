@@ -60,9 +60,9 @@
     { nama: 'Integriti', nota: 'Imej bersih di mata pengundi', kesan: 'Imej Awam +10' }
   ];
   var FASAL = [
-    { k: 't', nama: 'Tempoh pemilihan parti', pilihan: [['3 tahun', 'Sokongan perwakilan +5', 6], ['5 tahun', 'Presiden lebih selamat', 2]] },
+    { k: 't', nama: 'Tempoh pemilihan parti', pilihan: [['3 tahun', 'Sokongan perwakilan +5', 6], ['5 tahun', 'Tempoh Presiden lebih lama', 2]] },
     { k: 'c', nama: 'Siapa memilih Presiden', pilihan: [['Semua ahli', 'Akar umbi +5', 5], ['Perwakilan', 'Undi anda sebagai Presiden +5', 4]] },
-    { k: 'h', nama: 'Had penggal Presiden', pilihan: [['3 penggal', 'Integriti Parti +5', 7], ['Tiada had', 'Peluang ROS lebih rendah', 0]] }
+    { k: 'h', nama: 'Had penggal Presiden', pilihan: [['3 penggal berturut-turut', 'Integriti Parti +5', 7], ['Tiada had', 'Peluang ROS lebih rendah', 0]] }
   ];
   var PENAJA = [
     { ikon: '⚖️', kerja: 'Bekas peguam', kesan: 'Peluang ROS +12%', j: 'P', etnik: 'melayu' }, { ikon: '💼', kerja: 'Usahawan', kesan: 'Dana +RM 30,000', j: 'L', etnik: 'cina' },
@@ -84,6 +84,26 @@
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100"><g fill="' + a + '" stroke="#111" stroke-width="4">' + (BENTUK[d.b] || BENTUK[0]) + '</g><g transform="translate(9 9) scale(.82)" fill="' + b + '">' + s + '</g></svg>';
   }
   function logoURI(d) { return 'data:image/svg+xml,' + encodeURIComponent(logoSVG(d)); }
+
+  /* ---------- v16.57 (baris 197): bendera parti ---------- */
+  var CORAK = ['Melintang', 'Menegak', 'Serong', 'Segi tiga'], WARNA_B = [['#FFD43B', 'Kuning'], ['#FFFFFF', 'Putih'], ['#BDE3FF', 'Biru muda'], ['#D7F5C8', 'Hijau muda'], ['#C8102E', 'Merah'], ['#0B3B8C', 'Biru tua'], ['#1B1B22', 'Hitam']], LETAK = ['Tengah', 'Kiri', 'Tiada'], GAMBAR_MAKS = 40000;
+  function sahGambar(s) { return typeof s === 'string' && s.length <= GAMBAR_MAKS && /^data:image\/(jpeg|png);base64,[A-Za-z0-9+\/=]+$/.test(s); }
+  function bersihBd(x, bd) { function j(v, n, l) { v = parseInt(v, 10); return v >= 0 && v < n ? v : l; } bd = bd || {}; var o = { k: j(bd.k, 4, 0), a: j(bd.a, WARNA.length, j(x.w1, WARNA.length, 0)), b: j(bd.b, WARNA_B.length, 0), l: j(bd.l, 3, 0) }; if (sahGambar(bd.g)) { o.g = bd.g; } return o; }
+  function benderaSVG(x, bd) {
+    var d = bersihBd(x, bd || x.bd), a = WARNA[d.a][0], b = WARNA_B[d.b][0], c = '#FFFFFF', h = [
+      '<path fill="' + a + '" d="M0 0h180v40H0z"/><path fill="' + c + '" d="M0 40h180v40H0z"/><path fill="' + b + '" d="M0 80h180v40H0z"/>', '<path fill="' + a + '" d="M0 0h60v120H0z"/><path fill="' + c + '" d="M60 0h60v120H60z"/><path fill="' + b + '" d="M120 0h60v120h-60z"/>',
+      '<path fill="' + a + '" d="M0 0h180L0 120z"/><path fill="' + b + '" d="M180 0v120H0z"/>', '<path fill="' + a + '" d="M0 0h180v60H0z"/><path fill="' + b + '" d="M0 60h180v60H0z"/><path fill="' + c + '" d="M0 0l76 60L0 120z"/>'][d.k];
+    if (d.l < 2) { var kx = d.l ? 32 : 90; h += '<circle cx="' + kx + '" cy="60" r="25" fill="#fff" stroke="#111" stroke-width="2"/><g transform="translate(' + (kx - 20) + ' 40) scale(.4)" fill="' + (WARNA[x.w1] || WARNA[0])[0] + '">' + (SIMBOL[x.i] || SIMBOL[0])[1].replace(/@/g, (WARNA[x.w1] || WARNA[0])[0]) + '</g>'; }
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 120" width="360" height="240">' + h + '</svg>';
+  }
+  function benderaURI(x, bd) { var d = bersihBd(x, bd || x.bd); return d.g || 'data:image/svg+xml,' + encodeURIComponent(benderaSVG(x, d)); }
+  /** Bendera parti pemain (js/pejabat-3d.js, js/ceramah-3d.js); null jika bukan parti sendiri. */
+  function benderaPemain(p) { return adalah(p) && p.partiSendiri ? benderaURI(p.partiSendiri) : null; }
+  function semakBendera(p) { var x = p && p.partiSendiri; if (!adalah(p) || !x) { return 'Tiada parti sendiri.'; } if (x.bdTahun === p.tahun) { return 'Sekali setahun sahaja.'; } return (Number(p.ap) || 0) < 1 ? 'AP tidak mencukupi.' : ''; }
+  function tukarBendera(bd) {
+    var Sv = S(), p = Sv.loadPlayer(), e = semakBendera(p); if (e) { return { ok: false, ralat: e }; } var x = st(p); x.bd = bersihBd(x, bd); x.bdTahun = p.tahun;
+    var h = Sv.applyEffects({ ap: -1 }, { kiraTindakan: true, patch: { partiSendiri: x }, log: { tindakan: 'parti_bendera', nama: 'Bendera parti ditukar', peringkat: 'ahli' } }); return h.ok ? { ok: true, mesej: 'Bendera parti ditukar.' } : { ok: false, ralat: h.ralat };
+  }
 
   /* ---------- 1. syarat dan borang ---------- */
   function semakNama(nm, sk) {
@@ -118,7 +138,7 @@
   }
   function bolehMohon(p) { var s = sekatan(p); return s ? { boleh: false, sebab: s } : { boleh: syarat(p).every(function (x) { return x.ok; }), sebab: 'Syarat belum dipenuhi.' }; }
   /** Kerusi yang hilang sebaik memohon (menang atas tiket parti) dan kerusi Bebas (dikosongkan hanya apabila parti dilancarkan). */
-  function kesan(p) { var P = PRU(), l = P && P.semuaStatus ? P.semuaStatus(p).filter(function (s) { return s.jenis === 'MP' || s.jenis === 'ADUN'; }) : [], dp = !!(p.etika && p.etika.status === 'dipecat'); return { dipecat: dp, parti: dp ? [] : l.filter(function (s) { return !s.bebas; }), bebas: dp ? l : [], ip: Math.round(((Number(p.ip) || 0) - CONFIG.PENAJA * CONFIG.PENAJA_IP) * CONFIG.IP_KEKAL) }; }
+  function kesan(p) { var P = PRU(), l = P && P.semuaStatus ? P.semuaStatus(p).filter(function (s) { return s.jenis === 'MP' || s.jenis === 'ADUN'; }) : [], dp = !!(p.etika && p.etika.status === 'dipecat'); return { dipecat: dp, parti: dp ? [] : l.filter(function (s) { return !s.bebas; }), bebas: dp ? l.filter(function (s) { return s.bebas; }) : [], ip: Math.round(((Number(p.ip) || 0) - CONFIG.PENAJA * CONFIG.PENAJA_IP) * CONFIG.IP_KEKAL) }; }
   /** 6 calon penaja (nama tetap bagi setiap watak). */
   function calonPenaja(p) {
     var D = modul('MyPolitikData', 'data.js'), r = S().rngBerbenih(String(p.id) + '|' + p.nama + '|penaja'), elak = {}; elak[p.nama] = true;
@@ -137,7 +157,7 @@
     function julat(v, n) { v = parseInt(v, 10) || 0; return v >= 0 && v < n ? v : 0; }
     var cal = calonPenaja(p), x = { status: 'proses', nm: String(d.nm).trim().replace(/\s+/g, ' '), sk: String(d.sk).trim().toUpperCase(), b: julat(d.b, BENTUK.length), i: julat(d.i, SIMBOL.length), w1: julat(d.w1, WARNA.length), w2: julat(d.w2, WARNA_S.length), a: julat(d.a, DASAR.length),
       pl: { t: julat(d.pl && d.pl.t, 2), c: julat(d.pl && d.pl.c, 2), h: julat(d.pl && d.pl.h, 2) }, pj: pj.map(function (n) { return { i: n, nama: cal[n].nama }; }), dari: p.parti || 'UMNO', bulan: 0, q: null, tolak: 0, rayu: false };
-    x.logo = logoURI(x); x.warna = WARNA[x.w1][0];
+    x.logo = logoURI(x); x.warna = WARNA[x.w1][0]; x.bd = bersihBd(x, d.bd);
     var ks = kesan(p), Et = modul('MyPolitikEtika', 'etika.js'), patch = { partiSendiri: x, ip: Math.max(0, ks.ip) };
     if (!ks.dipecat) {
       var et = salin(Et.getEtika(p)); et.status = 'dipecat'; et.modal = 0; et.siasatan = null; et.notisRayu = true;
@@ -268,10 +288,20 @@
 
   /* pemilihan parti */
   function kitaran(p) { return X(p).pl && X(p).pl.t ? 5 : 3; }
-  function mulaT(p) { return X(p).mula ? X(p).mula.tahun : 2026; }
+  function mulaT(p) { if (X(p).asasK) { return X(p).asasK; } return X(p).mula ? X(p).mula.tahun : 2026; }
   function adalahTahunPemilihan(p, tahun) { var t = parseInt(tahun, 10) - mulaT(p); return t > 0 && t % kitaran(p) === 0; }
   function tahunSeterusnya(p, tahun) { var k = kitaran(p), t = parseInt(tahun, 10) - mulaT(p); return mulaT(p) + (t <= 0 ? k : Math.ceil(t / k) * k); }
   function tahunLepas(p, tahun) { var k = kitaran(p), t = parseInt(tahun, 10) - mulaT(p); return t < k ? null : mulaT(p) + Math.floor(t / k) * k; }
+  /** v16.43 (baris 150): pinda tempoh jawatan Presiden kepada 5 tahun (parti yang diasaskan dengan 3 tahun). Bukan pada tahun pemilihan. */
+  function semakPindaTempoh(p) {
+    var x = X(p); if (!adalah(p) || !x.pl || x.pl.t) { return 'Tempoh sudah 5 tahun.'; } var P = PRU(); if (!(P && P.adalahPresiden && P.adalahPresiden(p))) { return 'Hanya Presiden boleh mencadangkan pindaan.'; }
+    if (adalahTahunPemilihan(p, p.tahun)) { return 'Tunggu selepas tahun pemilihan parti.'; } return (Number(p.ap) || 0) < 2 ? 'AP tidak mencukupi.' : '';
+  }
+  function pindaTempoh() {
+    var p = pemain(), sb = semakPindaTempoh(p); if (sb) { return { ok: false, ralat: sb }; } var x = salin(X(p)), th = parseInt(p.tahun, 10), l = tahunLepas(p, th); x.asasK = l || mulaT(p); x.pl.t = 1;
+    while (x.asasK + 5 <= th) { x.asasK += 1; }
+    var r = simpanX(x, { ap: -2 }, ['ps_pinda', 'Perlembagaan parti dipinda: tempoh jawatan Presiden 5 tahun']); return r.ok ? { ok: true, mesej: 'Perlembagaan parti dipinda. Pemilihan parti kini setiap 5 tahun; seterusnya pada ' + (x.asasK + 5) + '.' } : r;
+  }
   function ringkasPusat(p) {
     var x = X(p), b = Math.max(1, (x.bahagian || []).length), P0 = CONFIG.PUSAT, semuaAhli = !(x.pl && x.pl.c), pengundi = semuaAhli ? clamp(Math.round((x.ahli || 1000) * 0.3), 100, 5000) : b * P0.wakilBahagian + P0.mt, purata = 55 + Math.min(15, kekuatan(p) / 5);
     return { purata: Math.round(purata * 10) / 10, pengundi: pengundi, bilBahagian: b, sokongUndi: Math.round(pengundi * purata / 100) };
@@ -293,8 +323,15 @@
   }
 
   /* ---------- bulanan ---------- */
+  /** v16.50 (baris 162): had 3 penggal ialah had berturut-turut. Selepas berehat satu penggal, kiraan bermula semula. Pulang patch atau null. */
+  function rehatPenggal(p, x) {
+    var P = PRU(), kini = idx(p), n = Number(p.penggalPresiden) || 0; if (!x.pl || x.pl.h !== 0 || !n) { return null; }
+    if (P && P.adalahPresiden && P.adalahPresiden(p)) { if (x.akhirPresiden === kini) { return null; } x.akhirPresiden = kini; return { partiSendiri: x }; }
+    return !x.akhirPresiden || kini - x.akhirPresiden >= kitaran(p) * 12 - 11 ? { penggalPresiden: 0 } : null;                   // simpanan lama (tiada rekod): dibuka terus
+  }
   function prosesBulan(o) {
     var Sv = S(), p = Sv && Sv.loadPlayer(), ev = [], x = st(p); if (!p || p.tamat || !x) { return { peristiwa: ev }; }
+    if (adalah(p)) { var rp = rehatPenggal(p, x); if (rp) { Sv.applyEffects({}, { kiraTindakan: false, patch: rp }); if (rp.penggalPresiden === 0) { ev.push({ jenis: 'parti_sendiri', mesej: 'Had penggal Presiden anda bermula semula. Anda boleh bertanding jawatan Presiden.' }); } p = Sv.loadPlayer(); x = st(p); } }
     if (!adalah(p)) {
       if (x.status !== 'proses') { return { peristiwa: ev }; }
       var R = CONFIG.ROS, log = null; x.bulan += 1;
@@ -318,7 +355,7 @@
   /** Nama parti pada paparan bukan DOM (cth. gambar akhbar). */
   function namaKod(p, kod) { return kod === KOD ? (X(p).sk || 'Parti anda') : kod; }
 
-  return { KOD: KOD, CONFIG: CONFIG, SIMBOL: SIMBOL, BENTUK: BENTUK, WARNA: WARNA, WARNA_S: WARNA_S, DASAR: DASAR, FASAL: FASAL, PENAJA: PENAJA, JAWATAN: JAWATAN, adalah: adalah, menunggu: menunggu, logoSVG: logoSVG, logoURI: logoURI, semakNama: semakNama, syarat: syarat, sekatan: sekatan,
+  return { CORAK: CORAK, WARNA_B: WARNA_B, LETAK: LETAK, sahGambar: sahGambar, bersihBd: bersihBd, benderaSVG: benderaSVG, benderaURI: benderaURI, benderaPemain: benderaPemain, semakBendera: semakBendera, tukarBendera: tukarBendera, kitaran: kitaran, semakPindaTempoh: semakPindaTempoh, pindaTempoh: pindaTempoh, KOD: KOD, CONFIG: CONFIG, SIMBOL: SIMBOL, BENTUK: BENTUK, WARNA: WARNA, WARNA_S: WARNA_S, DASAR: DASAR, FASAL: FASAL, PENAJA: PENAJA, JAWATAN: JAWATAN, adalah: adalah, menunggu: menunggu, logoSVG: logoSVG, logoURI: logoURI, semakNama: semakNama, syarat: syarat, sekatan: sekatan,
     bolehMohon: bolehMohon, kesan: kesan, calonPenaja: calonPenaja, peluang: peluang, mohon: mohon, soalanAktif: soalanAktif, jawab: jawab, rayu: rayu, peluangRayu: peluangRayu, semakMohonSemula: semakMohonSemula, mohonSemula: mohonSemula, batal: batal, lancar: lancar,
     kekuatan: kekuatan, tahap: tahap, undiParti: undiParti, had: function (p) { return had(X(p)); }, naikRekrut: naikRekrut, naikBuka: naikBuka, semakTindakan: semakTindakan, rekrut: rekrut, ceramah: ceramah, belumBuka: belumBuka, buka: buka, kawasan: kawasan, sebabKuota: sebabKuota, ofset: ofset, ofsetDasar: ofsetDasar, lawan: lawan, kerusiParlimen: kerusiParlimen, kadarDUN: kadarDUN,
     adalahTahunPemilihan: adalahTahunPemilihan, tahunSeterusnya: tahunSeterusnya, tahunLepas: tahunLepas, ringkasPusat: ringkasPusat, bonusPusat: bonusPusat, pakatanSah: pakatanSah, peluangPakatan: peluangPakatan, kerusiPakatan: kerusiPakatan, semakPakatan: semakPakatan, runding: runding, prosesBulan: prosesBulan, namaKod: namaKod };

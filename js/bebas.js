@@ -21,7 +21,7 @@
   function rngLalai() { return Math.random(); }
 
   var CONFIG = {
-    MESRA: { imej: -3 }, PEMBANGKANG: { imej: 2 },
+    MESRA: { imej: -3 }, PEMBANGKANG: { imej: 2 }, BERKECUALI: { imej: 0 }, LANTIK: { reputasi: 60, skop: { kerajaan: 'semua', berkecuali: 'badan', pembangkang: 'swasta' } },
     TUKAR: { ap: 2, imej: -2 },
     LANGGAR: { maks: 2 },
     GLC: { peluang: 0.12, bulan: 1, elaun: 4000, ip: 3,
@@ -38,7 +38,10 @@
   function perluPilih(p) { if (!p || p.tamat) { return false; } var pg = penggal(p); return statusBebas(p).some(function (s) { return !s.sikap || (pg && s.sikapPenggal !== pg); }); }
   function ubahImej(p, patch, n) { var M = MD(), d = salin(M && M.getMedia ? M.getMedia(p) : (p.media || {})) || {}; d.persepsi = clamp((Number(d.persepsi) || 0) - n, 0, 100); patch.media = d; }
 
+  function CS(s0) { return s0 === 'kerajaan' ? CONFIG.MESRA : s0 === 'berkecuali' ? CONFIG.BERKECUALI : CONFIG.PEMBANGKANG; }
+  function GL() { return modul('MyPolitikGLC', 'glc.js'); }
   function terap(p, s0, patch) {
+    if (GL() && GL().tutupBebas && sikap(p) && sikap(p) !== s0) { var gb = GL().tutupBebas(p); if (gb) { patch.glc = gb; } }   // v16.56: tukar pihak menamatkan lantikan
     var r = salin(getPru(p)), pg = penggal(p);
     [r.status, r.statusKedua].forEach(function (s) { if (s && s.bebas && (s.jenis === 'MP' || s.jenis === 'ADUN')) { s.sikap = s0; s.kerajaan = s0 === 'kerajaan'; s.sikapPenggal = pg; s.sikapTahun = p.tahun; } });
     patch.pru = r;
@@ -46,13 +49,13 @@
   /** s0: 'kerajaan' | 'pembangkang' (pilihan selepas menang / penggal baharu). */
   function pilih(s0) {
     var Sv = S(), p = Sv.loadPlayer(); if (!p) { return { ok: false, ralat: 'Tiada profil pemain.' }; }
-    if (s0 !== 'kerajaan' && s0 !== 'pembangkang') { return { ok: false, ralat: 'Pilihan tidak sah.' }; }
+    if (['kerajaan', 'berkecuali', 'pembangkang'].indexOf(s0) < 0) { return { ok: false, ralat: 'Pilihan tidak sah.' }; }
     if (!statusBebas(p).length) { return { ok: false, ralat: 'Anda bukan wakil rakyat Bebas.' }; }
     if (!perluPilih(p)) { return { ok: false, ralat: 'Kedudukan sudah dipilih. Tukar di kad Wakil Rakyat Bebas.' }; }
-    var patch = {}, x = getX(p), C = s0 === 'kerajaan' ? CONFIG.MESRA : CONFIG.PEMBANGKANG; terap(p, s0, patch); ubahImej(p, patch, C.imej); x.langgar = 0; patch.bebasDewan = x;
-    var h = Sv.applyEffects({}, { kiraTindakan: false, patch: patch, log: { tindakan: 'bebas_sikap', nama: s0 === 'kerajaan' ? 'Wakil Bebas mesra kerajaan' : 'Wakil Bebas pembangkang', peringkat: 'ahli' } });
+    var patch = {}, x = getX(p), C = CS(s0); terap(p, s0, patch); ubahImej(p, patch, C.imej); x.langgar = 0; patch.bebasDewan = x;
+    var h = Sv.applyEffects({}, { kiraTindakan: false, patch: patch, log: { tindakan: 'bebas_sikap', nama: s0 === 'berkecuali' ? 'Wakil Bebas berkecuali' : s0 === 'kerajaan' ? 'Wakil Bebas mesra kerajaan' : 'Wakil Bebas pembangkang', peringkat: 'ahli' } });
     if (!h.ok) { return { ok: false, ralat: h.ralat }; }
-    return { ok: true, mesej: s0 === 'kerajaan' ? '🤝 Anda kini wakil Bebas mesra kerajaan: peruntukan kawasan penuh, Imej Awam ' + C.imej + '.' : '⚖️ Anda kini wakil Bebas pembangkang: bebas mengundi, Imej Awam +' + C.imej + '.' };
+    return { ok: true, mesej: s0 === 'berkecuali' ? '🕊️ Anda kini wakil Bebas berkecuali: mengundi ikut isu.' : s0 === 'kerajaan' ? '🤝 Anda kini wakil Bebas mesra kerajaan: peruntukan kawasan penuh, Imej Awam ' + C.imej + '.' : '⚖️ Anda kini wakil Bebas pembangkang: bebas mengundi, Imej Awam +' + C.imej + '.' };
   }
   function semakTukar(p) {
     if (!statusBebas(p).length) { return 'Anda bukan wakil rakyat Bebas.'; }
@@ -61,14 +64,25 @@
     if ((Number(p.ap) || 0) < CONFIG.TUKAR.ap) { return 'AP tidak mencukupi.'; }
     return '';
   }
-  function tukar() {
+  function tukar(ke0) {
     var Sv = S(), p = Sv.loadPlayer(), e = semakTukar(p); if (e) { return { ok: false, ralat: e }; }
-    var ke = sikap(p) === 'kerajaan' ? 'pembangkang' : 'kerajaan', patch = {}, x = getX(p), C = ke === 'kerajaan' ? CONFIG.MESRA : CONFIG.PEMBANGKANG;
-    terap(p, ke, patch); ubahImej(p, patch, C.imej + CONFIG.TUKAR.imej); x.tukarTahun = p.tahun; x.langgar = 0; if (ke === 'pembangkang') { x.glc = null; } patch.bebasDewan = x;
+    var ke = ['kerajaan', 'berkecuali', 'pembangkang'].indexOf(ke0) >= 0 ? ke0 : sikap(p) === 'kerajaan' ? 'pembangkang' : 'kerajaan', patch = {}, x = getX(p), C = CS(ke); if (ke === sikap(p)) { return { ok: false, ralat: 'Ini kedudukan anda sekarang.' }; }
+    terap(p, ke, patch); ubahImej(p, patch, C.imej + CONFIG.TUKAR.imej); x.tukarTahun = p.tahun; x.langgar = 0; if (ke !== 'kerajaan') { x.glc = null; } patch.bebasDewan = x;
     var h = Sv.applyEffects({ ap: -CONFIG.TUKAR.ap }, { kiraTindakan: true, patch: patch, log: { tindakan: 'bebas_tukar', nama: 'Tukar kedudukan wakil Bebas', peringkat: 'ahli' } });
     if (!h.ok) { return { ok: false, ralat: h.ralat }; }
     var im = C.imej + CONFIG.TUKAR.imej;
-    return { ok: true, mesej: (ke === 'kerajaan' ? '🤝 Anda beralih menjadi wakil Bebas mesra kerajaan.' : '⚖️ Anda beralih menjadi wakil Bebas pembangkang.') + ' Imej Awam ' + (im >= 0 ? '+' : '') + im + ' (dilihat tidak konsisten).' };
+    return { ok: true, mesej: (ke === 'berkecuali' ? '🕊️ Anda beralih menjadi wakil Bebas berkecuali.' : ke === 'kerajaan' ? '🤝 Anda beralih menjadi wakil Bebas mesra kerajaan.' : '⚖️ Anda beralih menjadi wakil Bebas pembangkang.') + ' Imej Awam ' + (im >= 0 ? '+' : '') + im + ' (dilihat tidak konsisten).' };
+  }
+  /** v16.56 (baris 182): permohonan lantikan lembaga pengarah untuk wakil Bebas. */
+  function lantikan(p) {
+    var s0 = sikap(p), x = getX(p), SP = modul('MyPolitikSPRM', 'sprm.js'), sp = null, g = GL() ? GL().getGLC(p) : {}; try { sp = SP ? SP.getSPRM(p) : null; } catch (e) { sp = null; }
+    var syarat = [{ ok: statusBebas(p).length > 0, teks: 'Menang kerusi Parlimen atau DUN' }, { ok: (Number(p.reputasi) || 0) >= CONFIG.LANTIK.reputasi, teks: 'Reputasi ' + CONFIG.LANTIK.reputasi + ' ke atas' }, { ok: !(sp && (sp.kes || sp.audit)), teks: 'Tiada kes SPRM' }];
+    var sebab = !s0 || perluPilih(p) ? 'Pilih kedudukan anda dahulu.' : g.jawatan ? 'Anda sudah memegang jawatan GLC.' : g.lobi ? 'Lantikan sudah dibuka di Jawatan & Aset Luar.' : x.mohonTahun === p.tahun ? 'Sekali setahun sahaja.' : syarat.some(function (z) { return !z.ok; }) ? 'Syarat belum cukup.' : '';
+    return { skop: s0 ? CONFIG.LANTIK.skop[s0] : null, syarat: syarat, sebab: sebab, jawatan: g.jawatan && g.jawatan.bebas ? g.jawatan.nama : '' };
+  }
+  function mohonLantikan() {
+    var Sv = S(), p = Sv.loadPlayer(), l = lantikan(p); if (l.sebab || !l.skop) { return { ok: false, ralat: l.sebab || 'Tidak sah.' }; }
+    var x = getX(p); x.mohonTahun = p.tahun; Sv.applyEffects({}, { kiraTindakan: false, patch: { bebasDewan: x } }); var r = GL().bukaBebas(l.skop); return r.ok ? { ok: true, mesej: 'Lantikan dibuka. Pilih jawatan di Jawatan & Aset Luar.' } : { ok: false, ralat: 'Gagal.' };
   }
   /** Dipanggil apabila wakil Bebas mesra kerajaan membangkang kerajaan dalam Dewan (perbahasan "Bangkang keras"). */
   function langgar(p0) {
@@ -99,5 +113,5 @@
     var st = statusBebas(p), x = getX(p);
     return { ada: !!st.length, kerusi: st.map(function (s) { return { label: s.jenis === 'MP' ? 'Ahli Parlimen' : 'ADUN', nama: s.kerusi || '' }; }), sikap: sikap(p), perluPilih: perluPilih(p), semakTukar: semakTukar(p), langgar: x.langgar, glc: x.glc || null, CONFIG: CONFIG };
   }
-  return { terap: terap, ubahImej: ubahImej, CONFIG: CONFIG, statusBebas: statusBebas, sikap: sikap, perluPilih: perluPilih, pilih: pilih, tukar: tukar, semakTukar: semakTukar, langgar: langgar, prosesBulan: prosesBulan, ringkasan: ringkasan };
+  return { lantikan: lantikan, mohonLantikan: mohonLantikan, terap: terap, ubahImej: ubahImej, CONFIG: CONFIG, statusBebas: statusBebas, sikap: sikap, perluPilih: perluPilih, pilih: pilih, tukar: tukar, semakTukar: semakTukar, langgar: langgar, prosesBulan: prosesBulan, ringkasan: ringkasan };
 });

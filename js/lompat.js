@@ -44,7 +44,7 @@
 
   var CONFIG = { JEDA_TAHUN: 5, MAKS: 2, REP_MIN: 20, IP_KEKAL: 0.5, REPUTASI: -10, KATAK_BULAN: 24, AKAR_UMBI: 30, PRK_BULAN: 1 };
   var SENARAI = ['UMNO', 'MCA', 'MIC', 'PPP', 'PBRS', 'PAS', 'PKR', 'DAP', 'PBB', 'PRS', 'SUPP', 'PDP', 'BERJASA', 'PSM', 'BERSAMA', 'MUDA', 'PEJUANG', 'GAGASAN', 'PBS', 'UPKO', 'LDP', 'PHRS', 'PCS', 'WARISAN', 'AMANAH', 'BERSATU'];
-  var KEKAL = ['nama', 'berita', 'kerabat', 'tahun', 'bulan', 'myr', 'ap', 'stress', 'kesihatan', 'settings', 'pendidikan', 'careerBackground', 'harta', 'log', 'dicipta', 'gelaran', 'jawatanTertinggi', 'tamat',
+  var KEKAL = ['nama', 'berita', 'kerabat', 'tahun', 'bulan', 'myr', 'ap', 'stress', 'kesihatan', 'settings', 'pendidikan', 'careerBackground', 'pro', 'harta', 'log', 'dicipta', 'gelaran', 'jawatanTertinggi', 'tamat',
     // v14.54 (audit Lompat Parti): rekod peribadi yang sebelum ini hilang apabila lompat parti
     'kw', 'pendapatan', 'keluarga', 'dinasti', 'riwayat', 'sprm', 'rehat', 'sampingan', 'komuniti', 'senat', 'duta', 'media'];
   var IMEJ_LOMPAT = 10;                                                    // v14.54: Imej Awam -10 (Persepsi Negatif +10) kecuali dipecat
@@ -91,7 +91,8 @@
   }
   /** Ringkasan kesan untuk dialog pengesahan. */
   function kesan(p) {
-    var ks = dipecat(p) && !wakilBebas(p) ? [] : kerusi(p), jl = Array.isArray(p.jawatanList) ? p.jawatanList.map(function (j) { return j.jawatan; }) : [];
+    var ks = kerusi(p).filter(function (s) { return !dipecat(p) || s.bebas; }),   // v16.60 (baris 200): hanya kerusi yang dimenangi sebagai Bebas
+      jl = Array.isArray(p.jawatanList) ? p.jawatanList.map(function (j) { return j.jawatan; }) : [];
     var K = modul('MyPolitikKabinet', 'kabinet.js'), kb = K && K.getKabinet ? K.getKabinet(p) : null;
     return { dipecat: dipecat(p), kerusi: ks.map(function (s) { return { jenis: s.jenis, nama: s.kerusi || '' }; }), jawatan: jl, kerajaan: kb && kb.hasGovernmentRole ? kb.portfolioName : '',
       ip: Math.round((Number(p.ip) || 0) * CONFIG.IP_KEKAL), reputasi: dipecat(p) ? 0 : CONFIG.REPUTASI, imej: dipecat(p) ? 0 : -IMEJ_LOMPAT, sprm: !!(p.sprm && Number(p.sprm.risiko) > 0), akarUmbi: CONFIG.AKAR_UMBI, katakBulan: dipecat(p) ? 0 : CONFIG.KATAK_BULAN };
@@ -109,18 +110,19 @@
 
   /** Gabung profil lama (parti asal) dengan profil baharu daripada borang pendaftaran (cawangan parti baharu). */
   function gabung(lama, baru) {
-    var n = salin(baru), t = lama.lompatTertunda || { ke: baru.parti }, dp = dipecat(lama), mula = idx(lama);
+    var n = salin(baru), t = lama.lompatTertunda || { ke: baru.parti }, dp = dipecat(lama), mula = idx(lama), PFj = t.jemput ? modul('MyPolitikProfesional', 'profesional.js') : null, bk = PFj && lama.pro ? PFj.bekal(lama) : null;   // v16.52: jemputan parti: tiada penalti lompat
     KEKAL.forEach(function (k) { if (lama[k] !== undefined) { n[k] = salin(lama[k]); } });
     delete n.tamat;
     if (n.media && typeof n.media === 'object') {                         // v14.54: Imej Awam kekal dengan penalti; sidang / kitaran berita bermula semula
-      if (!dp) { n.media.persepsi = clamp((Number(n.media.persepsi) || 0) + IMEJ_LOMPAT, 0, 100); }
+      if (!dp && !bk) { n.media.persepsi = clamp((Number(n.media.persepsi) || 0) + IMEJ_LOMPAT, 0, 100); }
       n.media.sidang = null; n.media.berita = null;
     }
     n.demografik = Object.assign({}, baru.demografik, { umur: lama.demografik ? lama.demografik.umur : baru.demografik.umur });   // umur permulaan watak
     n.avatar = baru.avatar || lama.avatar;
-    n.ip = Math.round((Number(lama.ip) || 0) * CONFIG.IP_KEKAL);
-    n.reputasi = clamp((Number(lama.reputasi) || 50) + (dp ? 0 : CONFIG.REPUTASI), 0, 100);
-    n.kesetiaan = Object.assign({}, baru.kesetiaan, { akarUmbi: CONFIG.AKAR_UMBI });
+    n.ip = bk ? (Number(lama.ip) || 0) + bk.ip : Math.round((Number(lama.ip) || 0) * CONFIG.IP_KEKAL);
+    n.reputasi = clamp((Number(lama.reputasi) || 50) + (bk ? bk.reputasi : dp ? 0 : CONFIG.REPUTASI), 0, 100);
+    n.kesetiaan = Object.assign({}, baru.kesetiaan, { akarUmbi: CONFIG.AKAR_UMBI - (t.jemput === 'calon' ? PFj.CONFIG.JEMPUT.akar : 0) });
+    if (bk) { n.pro = bk.x; if (t.jemput === 'calon') { n.pro.calonSejak = mula; } }
     n.keahlian = { sejakTahun: parseInt(lama.tahun, 10), sejakBulan: parseInt(lama.bulan, 10) || 1 };
     n.kabinet = { sejarah: (lama.kabinet && Array.isArray(lama.kabinet.sejarah)) ? salin(lama.kabinet.sejarah) : [] };
     if (n.keluarga && typeof n.keluarga === 'object') {                     // v15.15: keluarga berpindah bersama; jawatan sayap parti lama tamat, sayap dinilai semula ikut parti baharu
@@ -137,9 +139,10 @@
     var pr = lama.pru && typeof lama.pru === 'object' ? salin(lama.pru) : null, kos = [];
     if (pr) {
       if (!dp || wakilBebas(lama)) {                                       // v13.87: wakil Bebas yang menyertai parti juga hilang kerusi
-        [pr.status, pr.statusKedua].forEach(function (s) { if (s && (s.jenis === 'MP' || s.jenis === 'ADUN')) { kos.push({ jenis: s.jenis === 'ADUN' ? 'DUN' : 'PARLIMEN', nama: s.kerusi || '', i: mula + CONFIG.PRK_BULAN }); } });
-        if (pr.status && (pr.status.jenis === 'MP' || pr.status.jenis === 'ADUN')) { pr.status = null; }
-        if (pr.statusKedua && (pr.statusKedua.jenis === 'MP' || pr.statusKedua.jenis === 'ADUN')) { pr.statusKedua = null; }
+        var hilang = function (s) { return !!(s && (s.jenis === 'MP' || s.jenis === 'ADUN') && (!dp || s.bebas)); };   // v16.60
+        [pr.status, pr.statusKedua].forEach(function (s) { if (hilang(s)) { kos.push({ jenis: s.jenis === 'ADUN' ? 'DUN' : 'PARLIMEN', nama: s.kerusi || '', i: mula + CONFIG.PRK_BULAN }); } });
+        if (hilang(pr.status)) { pr.status = null; }
+        if (hilang(pr.statusKedua)) { pr.statusKedua = null; }
         if (!pr.status && pr.statusKedua) { pr.status = pr.statusKedua; pr.statusKedua = null; }
       }
       pr.hubunganGabungan = 50; pr.aktif = null;
@@ -148,7 +151,7 @@
     if (lama.kerusiNasional) { n.lompatKerusi = { dari: lama.parti || 'UMNO', id: lama.id || '', k: salin(lama.kerusiNasional) }; }   // v13.85: kerusi kekal, ditukar perspektif di dashboard (paparan.js)
     var l = getL(lama);
     if (!lama.mulaBebas) { l.kali += 1; } l.sejarah = l.sejarah.concat([{ dari: lama.mulaBebas ? 'Bebas' : lama.parti || 'UMNO', ke: n.parti, tahun: parseInt(lama.tahun, 10), bulan: parseInt(lama.bulan, 10) || 1, dipecat: !!dp }]);   // v15.20: dipecat -> sertai parti baharu
-    if (!dp) { l.katakSehingga = mula + CONFIG.KATAK_BULAN; }
+    if (!dp && !bk) { l.katakSehingga = mula + CONFIG.KATAK_BULAN; }
     l.prk = kos.length ? kos.slice(0, 1) : l.prk.filter(function (x) { return x.terhenti; }).map(function (x) { return { jenis: x.jenis, nama: x.nama, i: x.i, terhenti: true, sertai: true }; });   // kerusi pertama: PRK pemain (tiket parti baharu); v14.66: PRK selepas keahlian terhenti dibawa
     n.lompat = l;
     if (lama.partiSendiri && lama.partiSendiri.status === 'aktif') { n.partiSendiri = Object.assign(salin(lama.partiSendiri), { status: 'bekas' }); }   // v16.11: nama parti sendiri kekal dalam rekod

@@ -1,4 +1,4 @@
-# Nusa Politik Saland - Modified Mod Menu Cheat😈🔥 FUC3 Y0U B1TCH
+# Nusa Politik
 
 Permainan simulasi politik Malaysia. Pemain bermula sebagai **Ahli Biasa** di sebuah Cawangan dan cuba naik ke jawatan Cawangan, Bahagian dan Pusat melalui kitaran pemilihan 3 tahun, kemudian bertanding PRU/PRN dan memegang jawatan kerajaan.
 
@@ -178,6 +178,21 @@ Modul utama dalam `js/`:
 | `js/kewangan-parti.js`, `js/kewangan-parti-ui.js` | Kewangan Parti: yuran, derma, barangan, program, audit (v16.37) |
 | `js/tukar-kerajaan.js`, `js/tukar-kerajaan-ui.js` | Tukar kerajaan di tengah penggal: rundingan senyap, Istana, akibat (v16.38) |
 | `js/pejabat-khidmat.js`, `js/pejabat-khidmat-ui.js` | Mula sebagai calon Bebas, Pejabat Khidmat, penentu kerajaan (v16.41) |
+| `js/gaji.js` | Gaji jawatan awam ikut kadar sebenar dan negeri, serta potongan (v16.42) |
+| `js/projek-kawasan.js`, `js/projek-kawasan-ui.js` | Projek besar kawasan dengan baki peruntukan (v16.42) |
+| `js/legasi-pm.js`, `js/legasi-pm-ui.js` | Diplomasi PM, pelabur asing, projek negara, kedudukan ASEAN, rekod penggal PM dan MB (v16.44) |
+| `js/tukar-gabungan.js`, `js/tukar-gabungan-ui.js` | Presiden parti sedia ada menukar gabungan (v16.47) |
+| `tools/dewan3d/pentas.mjs` (v16.48) | Pentas 3D Debat calon di TV dan Sidang Kemuncak ASEAN |
+| `js/profesional.js`, `js/profesional-ui.js` | Kehidupan sebelum politik: pengajian dan kerja (v16.49) |
+| `js/rapor.js` | Rapor kerajaan setiap penggal dan prestasi Menteri (v16.56) |
+| `js/usul-mp.js` | Usul percaya / tidak percaya oleh Ahli Parlimen (v16.56) |
+| `js/usul-rapor-ui.js` | Kad usul dan rapor (v16.56) |
+| `js/kahwin-3d.js` | Majlis persandingan 3D (v16.58) |
+| `js/pentas-dunia.js`, `js/pentas-dunia-ui.js` | Majlis projek 3D, konflik dunia, undian dan ucapan PBB (v16.63) |
+| `js/ip-jawatan.js` | IP bulanan daripada jawatan, had 45 (v16.62) |
+| `js/saudara.js`, `js/saudara-ui.js` | Pengajian, kerjaya, sakit, kes dan penjara adik-beradik serta ibu bapa (v16.65) |
+| `js/keluarga-politik.js` | Ibu bapa dan adik-beradik ahli politik (v16.59) |
+| `js/keluarga-politik-ui.js` | Kad dan modal keluarga politik (v16.59) |
 | `js/meja.js` bahagian negeri (v16.28) | Rundingan kerajaan negeri apabila DUN tergantung: `calonNegeri`, `sahkanNegeri`, `perjanjianNegeri` |
 | `js/meja.js`, `js/meja-ui.js` (v16.26) | Meja rundingan membentuk kerajaan: Presiden (5 hari), wakil runding, perjanjian, janji gabungan |
 | `js/kemaskini-data.js`, `js/kemaskini-ui.js` (v16.22) | Apa yang baharu: catatan kemas kini untuk pemain (BM / EN). Setiap versi baharu wajib menambah catatan |
@@ -380,6 +395,20 @@ node tools/ujian-tukar-kerajaan.js   # pelayar: tukar kerajaan di tengah penggal
 node tools/ujian-waris-jawatan.js   # pelayar: waris mengekalkan jawatan (EN=1, SKRIN=awalan) v16.39
 node tools/ujian-letak-sambung.js   # pelayar: mesyuarat bersambung, letak jawatan, dana parti (EN=1, SKRIN=awalan) v16.40
 node tools/ujian-mula-bebas.js   # pelayar: mula sebagai calon Bebas (EN=1, SWK=1, SKRIN=awalan) v16.41
+node tools/ujian-projek-kawasan.js   # Projek Kawasan dan penyata gaji (pelayar)
+node tools/ujian-ingat-dun.js   # Senarai ADUN dan peringatan mesyuarat (pelayar)
+node tools/ujian-legasi-pm.js   # Legasi PM dan MB (pelayar; MB=1 untuk Menteri Besar)
+node tools/ujian-tukar-gabungan.js      # tukar gabungan (v16.47)
+node tools/ujian-siaran3d.js        # debat TV dan sidang ASEAN 3D (v16.48)
+node tools/ujian-profesional.js     # pengajian dan kerjaya (v16.49; PRO=1, EN=1)
+node tools/ujian-pencen.js        # pencen, nama lawan, peringatan Dewan (EN=1, SKRIN=awalan)
+node tools/ujian-istana-prn.js    # urusan Istana, PRN satu negeri, panel sisi (EN=1, SKRIN=awalan)
+node tools/ujian-usul-rapor.js      # usul Ahli Parlimen, rapor kerajaan, wakil Bebas (EN=1)
+node tools/ujian-kahwin3d.js      # skala majlis, persandingan 3D, notis kelahiran (EN=1)
+node tools/ujian-keluarga-politik.js      # ibu bapa dan adik-beradik ahli politik, cabaran keluarga (EN=1)
+node tools/ujian-pentas-dunia.js   # majlis projek 3D, undian dan ucapan PBB
+node tools/ujian-saudara.js   # hidup adik-beradik: 18 tahun, sakit, kes, penjara
+node tools/ujian-laju-en.js   # kelajuan mod EN: bacaan simpanan bagi satu paparan
 node tools/ujian-sumpah3d.js         # pelayar: istiadat angkat sumpah 3D (EN=1, SKRIN=awalan) v16.27
 node tools/ujian-dewan3d.js          # pelayar: Dewan 3D: togol, blok, ketik, belah bahagi, DUN, sandaran 2D (EN=1 untuk BM bocor) v16.00
 node tools/ujian-lencana.js          # pelayar: turutan lencana Profil ikut pangkat (Ketua Sayap Negeri > Bahagian > Cawangan) v15.24
@@ -454,5 +483,3 @@ Ujian pelayar memerlukan Playwright dan Chromium; ia dilangkau (kod keluar 0) ji
 ## Rujukan
 
 Peraturan pemilihan dirujuk kepada Perlembagaan UMNO (contoh Fasal 8.4.3 kuota perwakilan PAU, Fasal 14.4.4 kuota Cawangan, Fasal 15.5 tempoh keahlian, Fasal 20 disiplin) dan Tataetika Ahli. Teks dibaca daripada salinan imbasan dan mungkin mengandungi kesilapan kecil. Beberapa nilai seperti tempoh gantung 12 bulan dan larangan 36 bulan ialah andaian permainan.
-
-apa apapun dh kena modified so ni nusa politik yang dh dimodifikasi 

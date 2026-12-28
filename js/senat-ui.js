@@ -147,7 +147,7 @@
         h += '<div class="sn-kotak sn-kotak--k"><b>Kenapa anda dipilih</b>' + senaraiSy(t.punca === 'lama' ? [{ ok: true, teks: 'Ahli parti ' + L.tahun + ' tahun ke atas', nilai: t.tahun + ' tahun' }, { ok: true, teks: 'Reputasi ' + L.reputasi + ' ke atas', nilai: String(t.reputasi) }, { ok: true, teks: 'Rekod perkhidmatan', nilai: t.rekod }] : [{ ok: true, teks: 'Jawatan tinggi dalam parti', nilai: t.jawatan }]) + '</div>';
       }
       h += '<h3 class="sn-h3">Pilih satu portfolio</h3><div role="radiogroup" aria-label="Portfolio">' + t.pilihan.map(function (id) {
-        var d = KB.cariPortfolio(id), el = KB.TAHAP[t.tahap].elaun, on = id === pilihPf;
+        var d = KB.cariPortfolio(id), el = { myr: KB.gajiJawatan(p, t.tahap).kasar, ip: KB.TAHAP[t.tahap].elaun.ip }, on = id === pilihPf;
         return '<button type="button" role="radio" aria-checked="' + on + '" class="sn-pf' + (on ? ' is-on' : '') + '" data-sn="tawaran:pilih:' + esc(id) + '"><span aria-hidden="true">' + (IKON_PF[String(id).split('_')[1]] || '🏛️') + '</span><span class="sn-pf__n"><b>' + esc(d ? d.nama : id) + '</b><small>Elaun ' + rm(el.myr) + ' dan ' + el.ip + ' IP sebulan</small></span><em aria-hidden="true">' + (on ? '●' : '○') + '</em></button>';
       }).join('') + '</div>';
       h += '<div class="sn-amaran"><span>⚠️ Jawatan ini bergantung pada kerusi Senat.</span> ' + (rombak && a ? '<span>Penggal anda tamat ' + Math.max(0, a.tamat - (p.tahun * 12 + p.bulan)) + ' bulan lagi.</span>' + (a.penggal === 1 ? ' <span>Capai Hubungan Kerajaan ' + C.LANJUT + '+ untuk ditawarkan penggal kedua.</span>' : '') : '<span>Penggal Senator 3 tahun, maksimum 2 penggal.</span>') + '</div>';

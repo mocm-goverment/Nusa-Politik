@@ -544,7 +544,11 @@
   function pilihan() { try { var v = W.sessionStorage.getItem(KUNCI_PILIHAN); return sah(v) ? v : null; } catch (e) { return null; } }
   function tetapPilihan(k) { try { W.sessionStorage.setItem(KUNCI_PILIHAN, sah(k) ? k : 'UMNO'); } catch (e) { /* mod peribadi */ } terapkan(); }
   /** Parti semasa: pemain sedia ada, jika tidak pilihan pada skrin mula, jika tidak UMNO. */
-  function kini() {
+  /** v16.66 (baris 213): semasa satu kelompok penukaran teks (segerak), parti dibaca sekali sahaja, bukan bagi setiap nod teks. */
+  var beku = 0, kiniBeku = null;
+  function bekukan(b) { beku = Math.max(0, beku + (b ? 1 : -1)); kiniBeku = null; }
+  function kini() { if (!beku) { return bacaKini(); } if (kiniBeku === null) { kiniBeku = bacaKini(); } return kiniBeku; }
+  function bacaKini() {
     var S = W.MyPolitikSave, p = null;
     try { p = S && S.loadPlayer ? S.loadPlayer() : null; } catch (e) { p = null; }
     if (p && p.lompatTertunda && sah(p.lompatTertunda.ke) && W.document && W.document.getElementById && W.document.getElementById('reg-form')) { return p.lompatTertunda.ke; }   // v13.51: borang lompat parti
@@ -683,19 +687,19 @@
     if (typeof MutationObserver === 'function' && !pemerhati) {
       pemerhati = new MutationObserver(function (muts) {
         if (kini() === 'UMNO' && !kunciSendiri && !D.querySelector('[data-jenama-parti]:not([data-jenama-parti="UMNO"])')) { return; }   // v14.63: pemain UMNO masih perlu jenama rekod parti lama
-        pemerhati.disconnect();
+        pemerhati.disconnect(); bekukan(true);
         try {
           muts.forEach(function (m) {
             if (m.type === 'childList') { for (var i = 0; i < m.addedNodes.length; i++) { imbas(m.addedNodes[i]); } logo(); }
             else if (m.type === 'characterData') { nod(m.target); }
             else if (m.type === 'attributes') { attr(m.target); }
           });
-        } finally { sambung(); }
+        } finally { bekukan(false); sambung(); }
       });
     }
     terapkan();
   }
   if (D) { if (D.readyState === 'loading') { D.addEventListener('DOMContentLoaded', mula); } else { mula(); } }
 
-  return { logoBebas: logoBebas, SENARAI: SENARAI, SENARAI_KOD: SENARAI_KOD, sah: sah, kod: kod, sarawak: function (k) { return k === 'PBB' || k === 'PRS' || k === 'SUPP' || k === 'PDP' || k === 'PSB'; }, ringan: function (k) { return !!(SENARAI[k] && SENARAI[k].ringan); }, info: info, keUntuk: keUntuk, dariUntuk: dariUntuk, dariAlt: dariAlt, kini: kini, pilihan: pilihan, tetapPilihan: tetapPilihan, ke: ke, dari: dari, terapkan: terapkan };
+  return { logoBebas: logoBebas, SENARAI: SENARAI, SENARAI_KOD: SENARAI_KOD, sah: sah, kod: kod, sarawak: function (k) { return k === 'PBB' || k === 'PRS' || k === 'SUPP' || k === 'PDP' || k === 'PSB'; }, ringan: function (k) { return !!(SENARAI[k] && SENARAI[k].ringan); }, info: info, keUntuk: keUntuk, dariUntuk: dariUntuk, dariAlt: dariAlt, kini: kini, bekukan: bekukan, pilihan: pilihan, tetapPilihan: tetapPilihan, ke: ke, dari: dari, terapkan: terapkan };
 });

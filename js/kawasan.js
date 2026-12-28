@@ -43,7 +43,25 @@
     { kod: 'longkang_tersumbat', ikon: '🌊', tajuk: 'Longkang tersumbat', penerangan: 'Hujan lebat menyebabkan air bertakung di hadapan rumah penduduk.', kos: 500, tahap: 2 },
     { kod: 'lampu_jalan', ikon: '💡', tajuk: 'Lampu jalan rosak', penerangan: 'Lampu jalan di taman perumahan tidak menyala dan kes kecurian mula meningkat.', kos: 500, tahap: 1 },
     { kod: 'dewan_usang', ikon: '🏛️', tajuk: 'Dewan serbaguna usang', penerangan: 'Bumbung dewan komuniti bocor dan tidak selamat untuk majlis kenduri.', kos: 1000, tahap: 1 },
-    { kod: 'kerja_belia', ikon: '🧑‍💼', tajuk: 'Belia sukar mendapat pekerjaan', penerangan: 'Ramai anak muda menganggur sejak kilang berhampiran mengurangkan pekerja.', kos: 1200, tahap: 3 }
+    { kod: 'kerja_belia', ikon: '🧑‍💼', tajuk: 'Belia sukar mendapat pekerjaan', penerangan: 'Ramai anak muda menganggur sejak kilang berhampiran mengurangkan pekerja.', kos: 1200, tahap: 3 },
+    /* v16.46 (baris 156): kaw = jenis kawasan sahaja; bila = bulan sahaja */
+    { kod: 'sampah_lewat', ikon: '🗑️', tajuk: 'Sampah lewat dikutip', penerangan: 'Lori sampah tidak datang tiga hari dan bau mula mengganggu penduduk.', kos: 600, tahap: 2 },
+    { kod: 'kucing_anjing', ikon: '🐕', tajuk: 'Anjing liar berkeliaran', penerangan: 'Ibu bapa bimbang tentang keselamatan anak yang berjalan ke sekolah.', kos: 500, tahap: 1 },
+    { kod: 'pasar_bocor', ikon: '🏪', tajuk: 'Bumbung pasar bocor', penerangan: 'Peniaga kerugian kerana barang jualan basah setiap kali hujan.', kos: 1100, tahap: 2 },
+    { kod: 'klinik_sesak', ikon: '🩺', tajuk: 'Klinik terlalu sesak', penerangan: 'Warga emas menunggu lebih empat jam untuk mendapatkan rawatan.', kos: 1400, tahap: 3 },
+    { kod: 'padang_semak', ikon: '⚽', tajuk: 'Padang bola ditumbuhi semak', penerangan: 'Pasukan belia tiada tempat berlatih sejak padang tidak diselenggara.', kos: 700, tahap: 1 },
+    { kod: 'oku_laluan', ikon: '♿', tajuk: 'Tiada laluan untuk OKU', penerangan: 'Pengguna kerusi roda sukar masuk ke pejabat awam dan surau.', kos: 900, tahap: 2 },
+    { kod: 'sekolah_kantin', ikon: '🏫', tajuk: 'Tandas sekolah rosak', penerangan: 'Persatuan ibu bapa meminta tandas murid dibaiki sebelum cuti penggal.', kos: 1000, tahap: 2 },
+    { kod: 'lif_rosak', ikon: '🛗', tajuk: 'Lif pangsapuri rosak', penerangan: 'Penghuni tingkat 15 terpaksa menggunakan tangga selama dua minggu.', kos: 1600, tahap: 3, kaw: 'URBAN' },
+    { kod: 'parkir_sesak', ikon: '🅿️', tajuk: 'Parkir bertindih di taman', penerangan: 'Ambulans tidak dapat masuk kerana kereta diletakkan di kedua-dua bahu jalan.', kos: 700, tahap: 2, kaw: 'URBAN' },
+    { kod: 'gerai_penjaja', ikon: '🍢', tajuk: 'Penjaja diminta berpindah', penerangan: 'Penjaja kecil meminta tapak baharu sebelum gerai lama dirobohkan.', kos: 1200, tahap: 2, kaw: 'URBAN' },
+    { kod: 'gajah_kebun', ikon: '🐘', tajuk: 'Gajah merosakkan kebun', penerangan: 'Pekebun kehilangan hasil dan meminta pagar elektrik dibina.', kos: 1500, tahap: 3, kaw: 'RURAL' },
+    { kod: 'talian_internet', ikon: '📶', tajuk: 'Tiada liputan internet', penerangan: 'Murid memanjat bukit untuk menghantar kerja sekolah dalam talian.', kos: 1300, tahap: 3, kaw: 'RURAL' },
+    { kod: 'harga_getah', ikon: '🌳', tajuk: 'Pekebun kecil terhimpit', penerangan: 'Harga hasil jatuh dan pekebun meminta bantuan baja.', kos: 1200, tahap: 2, kaw: 'RURAL' },
+    { kod: 'jambatan_gantung', ikon: '🌉', tajuk: 'Jambatan gantung uzur', penerangan: 'Papan jambatan reput dan penduduk bimbang menggunakannya waktu malam.', kos: 1500, tahap: 3, kaw: 'RURAL' },
+    { kod: 'banjir_kilat', ikon: '🌧️', tajuk: 'Rumah dinaiki air', penerangan: 'Hujan monsun menenggelamkan beberapa lorong dan penduduk memerlukan bantuan segera.', kos: 1600, tahap: 3, bila: [11, 12, 1] },
+    { kod: 'jerebu_topeng', ikon: '🌫️', tajuk: 'Udara berjerebu', penerangan: 'Penduduk meminta topeng muka dan penapis udara untuk pusat jagaan.', kos: 800, tahap: 2, bila: [7, 8, 9] },
+    { kod: 'denggi', ikon: '🦟', tajuk: 'Kes denggi meningkat', penerangan: 'Penduduk meminta semburan nyamuk dan gotong-royong segera.', kos: 900, tahap: 3 }
   ];
   var KELUHAN_CFG = { SELESAI: { ip: 20, akarUmbi: 3 }, ABAI: { akarUmbi: -2 }, LUPUT: { bulan: 3, akarUmbi: -4, reputasi: -1 }, MAKS: 4, AP: 1 };
   var AKTIVITI = [
@@ -216,9 +234,11 @@
       }
       var rg = (o && o.rng) || Sv.rngBerbenih(String(p.id) + '|keluhan|' + kunci), n = Math.max(0, (rg() < 0.5 ? 1 : 2) - k.kurang);
       k.kurang = 0; n = Math.min(n, KELUHAN_CFG.MAKS - k.keluhan.length);
-      var ada = {}; k.keluhan.forEach(function (x) { ada[x.kod] = true; });
+      var ada = {}, bln = parseInt(p.bulan, 10), Pk = PR(), kaw = ''; try { kaw = Pk.profilKawasan(p); } catch (e) { kaw = ''; }
+      k.sejarah.slice(-4).forEach(function (x) { ada[x.kod] = true; });                          // tidak berulang serta-merta
+      k.keluhan.forEach(function (x) { ada[x.kod] = true; });
       for (var i = 0; i < n; i++) {
-        var kolam = KELUHAN.filter(function (d) { return !ada[d.kod]; }); if (!kolam.length) { break; }
+        var kolam = KELUHAN.filter(function (d) { return !ada[d.kod] && (!d.kaw || d.kaw === kaw) && (!d.bila || d.bila.indexOf(bln) >= 0); }); if (!kolam.length) { break; }
         var d = kolam[Math.floor(rg() * kolam.length)]; ada[d.kod] = true;
         k.keluhan.push({ id: d.kod + '-' + kunci, kod: d.kod, idx: kini });
       }

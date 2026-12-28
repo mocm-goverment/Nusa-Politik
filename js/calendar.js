@@ -53,8 +53,8 @@
   var CONFIG = {
     BULAN_NAMA: ['Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun', 'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'],
     AP_BULANAN: 6,                       // AP asas sebulan bagi Biasa (v8.27: lihat AP_IKUT_KESUKARAN; v7.23: baki dibawa)
-    AP_MAKS: 20,                         // had AP terkumpul bagi Biasa (v8.27: lihat AP_IKUT_KESUKARAN)
-    AP_IKUT_KESUKARAN: { EASY: { bulanan: 7, maks: 20 }, NORMAL: { bulanan: 6, maks: 20 }, HARDCORE: { bulanan: 5, maks: 15 } },   // v8.27
+    AP_MAKS: 25,                         // had AP terkumpul bagi Biasa (v8.27: lihat AP_IKUT_KESUKARAN)
+    AP_IKUT_KESUKARAN: { EASY: { bulanan: 7, maks: 25 }, NORMAL: { bulanan: 6, maks: 25 }, HARDCORE: { bulanan: 5, maks: 18 } },   // v8.27; v16.62: had 20/20/15 -> 25/25/18
     AP_BONUS: { wakil: 1, menteri: 2 },  // v8.27: bonus AP sebulan bagi ADUN / MP / EXCO Negeri (+1) dan Menteri ke atas (+2)
     PERINGKAT_PARTI: ['cawangan', 'bahagian', 'pusat'],   // v8.12: elaun asas dan elaun jawatan parti DIHAPUSKAN; lihat js/kerjaya.js (pendapatan kerjaya, kos operasi, elaun rasmi YB)
     // v3.8: sokongan susut setiap bulan jika tidak dijaga. Pemegang jawatan menanggung susutan Akar Umbi tambahan.
@@ -257,7 +257,8 @@
     var p = profil || S.loadPlayer(), lvl = p && p.settings && p.settings.difficultyLevel, t = CONFIG.AP_IKUT_KESUKARAN[lvl] || CONFIG.AP_IKUT_KESUKARAN.NORMAL;
     var KJ = muat('MyPolitikKerjaya', 'kerjaya.js'), f = KJ && KJ.faktorKerjaya ? KJ.faktorKerjaya(p) : 1;
     var bonus = f === 0 ? CONFIG.AP_BONUS.menteri : (f < 1 ? CONFIG.AP_BONUS.wakil : 0);
-    return { asas: t.bulanan, bonus: bonus, bulanan: t.bulanan + bonus, maks: t.maks };
+    var STa = muat('MyPolitikStres', 'stress.js'), banyak = STa && STa.apJawatan && p ? STa.apJawatan(p) : 0;   // v16.60
+    return { asas: t.bulanan, bonus: bonus, banyak: banyak, bulanan: t.bulanan + bonus + banyak, maks: t.maks };
   }
 
   /** Perubahan AP dan MYR pada permulaan bulan baharu. */
@@ -539,7 +540,8 @@
     if (MIS && MIS.prosesBulan) { peristiwa = peristiwa.concat(MIS.prosesBulan().peristiwa || []); }
 
     var RVL = muat('MyPolitikRival', 'rival.js');                                               // v7.28: AI pencabar bergerak pada akhir setiap bulan
-    if (RVL && RVL.tick) { peristiwa = peristiwa.concat(RVL.tick().peristiwa || []); }
+    var PFc = muat('MyPolitikProfesional', 'profesional.js');   // v16.49: tiada pencabar politik sebelum pemain masuk politik
+    if (RVL && RVL.tick && !(PFc && PFc.aktif(S.loadPlayer()))) { peristiwa = peristiwa.concat(RVL.tick().peristiwa || []); }
 
     var PBRSm = muat('MyPolitikPBRS', 'pbrs.js');                                              // v13.9: PBRS (Dua Gabungan: BN & GRS, kuota PRN Sabah)
     if (PBRSm && PBRSm.prosesBulan) { peristiwa = peristiwa.concat(PBRSm.prosesBulan().peristiwa || []); }
@@ -610,6 +612,8 @@
 
     var KAB = muat('MyPolitikKabinet', 'kabinet.js');                                           // v7.4: elaun & acara pentadbiran bulanan
     if (KAB && KAB.prosesBulan) { peristiwa = peristiwa.concat(KAB.prosesBulan().peristiwa || []); }
+    var IPJ = muat('MyPolitikIPJawatan', 'ip-jawatan.js');                                      // v16.62: IP bulanan jawatan parti dan wakil rakyat
+    if (IPJ && IPJ.prosesBulan) { peristiwa = peristiwa.concat(IPJ.prosesBulan().peristiwa || []); }
     var MOF = muat('MyPolitikMOF', 'mof.js');                                                    // v13.70: rizab, inflasi dan kepuasan rakyat (Menteri Kewangan)
     if (MOF && MOF.prosesBulan) { peristiwa = peristiwa.concat(MOF.prosesBulan().peristiwa || []); }
     var KDN = muat('MyPolitikKDN', 'kdn.js');                                                    // v13.72: ketenteraman awam, kebebasan sivil (Menteri Dalam Negeri)
@@ -624,6 +628,9 @@
     if (KNg) { peristiwa = peristiwa.concat(KNg.prosesBulan().peristiwa || []); }
     var PPM = muat('MyPolitikPejabatPM', 'pejabat-pm.js');                                       // v14.36: Istana, negeri, KPI menteri (selepas pm.js)
     if (PPM && PPM.prosesBulan) { peristiwa = peristiwa.concat(PPM.prosesBulan().peristiwa || []); }
+    var TGb = muat('MyPolitikTukarGabungan', 'tukar-gabungan.js'); if (TGb) { peristiwa = peristiwa.concat(TGb.prosesBulan().peristiwa || []); }   // v16.47
+    var PNc = muat('MyPolitikPencen', 'pencen.js'); if (PNc) { peristiwa = peristiwa.concat(PNc.prosesBulan().peristiwa || []); }   // v16.51 (baris 160)
+    var LGP = muat('MyPolitikLegasiPM', 'legasi-pm.js'); if (LGP) { peristiwa = peristiwa.concat(LGP.prosesBulan().peristiwa || []); }   // v16.44
     var TPMm = muat('MyPolitikTPM', 'tpm.js');                                                   // v14.37: Pejabat TPM (portfolio rangkap, acara Pemangku PM)
     if (TPMm && TPMm.prosesBulan) { peristiwa = peristiwa.concat(TPMm.prosesBulan().peristiwa || []); }
     var KLN = muat('MyPolitikKLN', 'kln.js');                                                    // v13.76: Wisma Putra (Menteri Luar Negeri)
@@ -631,6 +638,7 @@
     var KEM = muat('MyPolitikKementerian', 'kementerian.js');                                    // v13.77: kementerian generik (Pendidikan, Kesihatan, Ekonomi)
     [['MyPolitikKPM', 'kpm.js'], ['MyPolitikKKM', 'kkm.js'], ['MyPolitikKE', 'ke.js'], ['MyPolitikKPKT', 'kpkt.js'], ['MyPolitikSabahKM', 'sabah-km.js'], ['MyPolitikSarawakPremier', 'sarawak-premier.js'], ['MyPolitikMBKM', 'mb-km.js']].forEach(function (x) { muat(x[0], x[1]); });
     if (KEM && KEM.senarai) { KEM.senarai().forEach(function (mk) { peristiwa = peristiwa.concat(mk.prosesBulan().peristiwa || []); }); }
+    var PDn = muat('MyPolitikPentasDunia', 'pentas-dunia.js'); if (PDn) { peristiwa = peristiwa.concat(PDn.prosesBulan().peristiwa || []); }   // v16.63: konflik dunia dan undian PBB
     var IGT = muat('MyPolitikIntegriti', 'integriti.js');                                       // v7.58: Whip, Disiplin Parti & Audit SPRM
     if (IGT && IGT.prosesBulan) { peristiwa = peristiwa.concat(IGT.prosesBulan().peristiwa || []); }
     var MDA = muat('MyPolitikMedia', 'media.js');                                                // v7.59: Jentera Media Digital (sidang media rawak, persepsi)
@@ -651,6 +659,7 @@
     if (RWY && RWY.kemaskini) { try { RWY.kemaskini(); } catch (eRW) { /* abaikan */ } }
     var KWS = muat('MyPolitikKawasan', 'kawasan.js');                                           // v8.18: Peruntukan Kawasan bulanan
     if (KWS && KWS.prosesBulan) { peristiwa = peristiwa.concat(KWS.prosesBulan().peristiwa || []); }
+    var PJK = muat('MyPolitikProjekKawasan', 'projek-kawasan.js'); if (PJK) { peristiwa = peristiwa.concat(PJK.prosesBulan().peristiwa || []); }   // v16.42
     var KOM = muat('MyPolitikKomuniti', 'komuniti.js');                                         // v8.23: ganjaran, risiko dan tamat jawatan komuniti
     if (KOM && KOM.prosesBulan) { peristiwa = peristiwa.concat(KOM.prosesBulan().peristiwa || []); }
     var GLC = muat('MyPolitikGLC', 'glc.js');                                                   // v8.19: ganjaran, risiko dan tamat jawatan GLC
@@ -719,9 +728,10 @@
     if (GKm && GKm.prosesBulan) { peristiwa = peristiwa.concat(GKm.prosesBulan().peristiwa || []); }
     var MJm = muat('MyPolitikMeja', 'meja.js');                             // v16.26: janji gabungan
     if (MJm && MJm.prosesBulan) { peristiwa = peristiwa.concat(MJm.prosesBulan().peristiwa || []); }
-    ['MyPolitikPegawai|pegawai.js', 'MyPolitikKeluargaPilihan|keluarga-pilihan.js'].forEach(function (z) { var q = z.split('|'), M = muat(q[0], q[1]); if (M && M.prosesBulan) { peristiwa = peristiwa.concat(M.prosesBulan().peristiwa || []); } });   // v16.29
+    ['MyPolitikKeluargaPolitik|keluarga-politik.js', 'MyPolitikSaudara|saudara.js', 'MyPolitikPegawai|pegawai.js', 'MyPolitikKeluargaPilihan|keluarga-pilihan.js'].forEach(function (z) { var q = z.split('|'), M = muat(q[0], q[1]); if (M && M.prosesBulan) { peristiwa = peristiwa.concat(M.prosesBulan().peristiwa || []); } });   // v16.29
     var PGm = muat('MyPolitikPemerintah', 'pemerintah.js');                      // v16.27: rekod PM dan MB
     if (PGm) { PGm.prosesBulan(); }
+    ['MyPolitikUsulMP|usul-mp.js', 'MyPolitikRapor|rapor.js'].forEach(function (z) { var q = z.split('|'), M = muat(q[0], q[1]); if (M && M.prosesBulan) { peristiwa = peristiwa.concat(M.prosesBulan().peristiwa || []); } });   // v16.56 (baris 182, 183)
     var SKm = muat('MyPolitikSokong', 'sokong.js');                                           // v14.8: sokong calon pertandingan lain
     if (SKm && SKm.prosesBulan) { peristiwa = peristiwa.concat(SKm.prosesBulan().peristiwa || []); }
     var PRK = muat('MyPolitikPRK', 'prk.js');                                                   // v7.6: sentimen nasional & PRK pertengahan penggal

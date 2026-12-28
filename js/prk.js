@@ -336,10 +336,10 @@
       a.voterSupport = clamp(a.voterSupport + c.vs, 0, 100); m = 'Anda menolak jemputan debat. Lawan menuduh anda "lari debat": sokongan ' + c.vs + '%.';
     } else {
       var PDb = modul('MyPolitikPendidikan', 'pendidikan.js'), bd = 0; try { bd = PDb && PDb.bonusDebat ? PDb.bonusDebat(p) : 0; } catch (e) { bd = 0; }
-      var pel = clamp(c.p + bd + ((Number(p.reputasi) || 50) - 50) / 200 - ((Number(p.stress) || 0) >= 70 ? 0.1 : 0), 0.1, 0.9), jaya = rng(o)() < pel;
-      var vs = r1((jaya ? c.jaya : c.gagal) * (jaya && c.profil && c.profil[prf] ? c.profil[prf] : 1));
+      var pel = clamp(c.p + bd + ((Number(p.reputasi) || 50) - 50) / 200 - ((Number(p.stress) || 0) >= 70 ? 0.1 : 0), 0.1, 0.9), tv = o && typeof o.nilai === 'number' ? clamp(o.nilai, 0, 1) : null, jaya = tv === null ? rng(o)() < pel : tv >= 0.5;   // v16.48
+      var ml = c.profil && c.profil[prf] ? c.profil[prf] : 1, vs = r1(tv === null ? (jaya ? c.jaya * ml : c.gagal) : c.gagal + (c.jaya * ml - c.gagal) * tv);
       a.voterSupport = clamp(r1(a.voterSupport + vs), 0, 100); if (vs > 0) { Pk.tambahKhas(a, vs); }
-      m = 'Debat calon (' + c.nama + '): ' + (jaya ? 'anda menguasai pentas' : 'anda tersilap langkah') + '. Sokongan ' + (vs > 0 ? '+' : '') + vs + '% (peluang ' + Math.round(pel * 100) + '%).';
+      m = 'Debat calon (' + c.nama + '): ' + (jaya ? 'anda menguasai pentas' : 'anda tersilap langkah') + '. Sokongan ' + (vs > 0 ? '+' : '') + vs + '%' + (tv === null ? ' (peluang ' + Math.round(pel * 100) + '%)' : '') + '.';
     }
     a.debat = pendekatan; logPRK(a, '🎙️ ' + m);
     var res = simpan(x.prk, kes, { log: { tindakan: 'prk_debat', nama: 'Debat calon PRK: ' + pendekatan, peringkat: 'ahli' } });

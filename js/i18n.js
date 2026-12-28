@@ -193,7 +193,10 @@
     if (!rec) { rec = {}; attr.set(el, rec); }
     el.__npKa = el.__npKa || {}; rec[a] = { bm: v, en: en, dij: el.__npKa[a] === v }; el.__npKa[a] = en; el.setAttribute(a, en);
   }
-  function guna(akar) {
+  /** v16.66 (baris 213): satu kelompok terjemahan = satu bacaan simpanan. */
+  function kelompok(f) { var PT = W.MyPolitikParti; if (!PT || !PT.bekukan) { return f(); } PT.bekukan(true); try { return f(); } finally { PT.bekukan(false); } }
+  function guna(akar) { if (akar) { kelompok(function () { gunaDalam(akar); }); } }
+  function gunaDalam(akar) {
     if (!akar) { return; }
     if (akar.nodeType === 3) { nodTeks(akar); return; }
     if (akar.nodeType !== 1 || terkecuali(akar)) { return; }
@@ -214,11 +217,11 @@
       if (lang !== 'EN' || !sediaKamus) { return; }
       pemerhati.disconnect();
       try {
-        muts.forEach(function (m) {
+        kelompok(function () { muts.forEach(function (m) {
           if (m.type === 'childList') { for (var i = 0; i < m.addedNodes.length; i++) { guna(m.addedNodes[i]); } }
           else if (m.type === 'characterData') { nodTeks(m.target); }
           else if (m.type === 'attributes') { atribut(m.target, m.attributeName); }
-        });
+        }); });
       } finally { sambung(); }
     });
     sambung();

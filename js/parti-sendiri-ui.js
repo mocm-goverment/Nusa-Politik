@@ -26,7 +26,7 @@
   }
 
   /* ---------- borang ---------- */
-  function jalur() { return '<div class="pse-lg">' + ['Syarat', 'Identiti', 'Penaja'].map(function (t, i) { return '<span class="' + (i < langkah ? 'is-s' : i === langkah ? 'is-a' : '') + '"' + (i === langkah ? ' aria-current="step"' : '') + '>' + t + '</span>'; }).join('') + '</div>'; }
+  function jalur() { return '<div class="pse-lg">' + ['Syarat', 'Identiti', 'Bendera', 'Penaja'].map(function (t, i) { return '<span class="' + (i < langkah ? 'is-s' : i === langkah ? 'is-a' : '') + '"' + (i === langkah ? ' aria-current="step"' : '') + '>' + t + '</span>'; }).join('') + '</div>'; }
   function l0(p) {
     var l = M.syarat(p), k = M.kesan(p), boleh = M.bolehMohon(p).boleh;
     return '<ul class="pse-sy">' + l.map(function (x) { return '<li><span aria-hidden="true">' + (x.ok ? '✅' : '❌') + '</span><span>' + esc(x.nama) + '</span><b>' + (x.nilai ? sk(x.nilai) : x.ok ? 'Ya' : 'Tidak') + '</b></li>'; }).join('') + '</ul>' +
@@ -43,17 +43,38 @@
       '<h3>Warna parti</h3><div class="pse-w">' + M.WARNA.map(function (w, i) { return '<button type="button" data-pse="s:w1:' + i + '" aria-pressed="' + (d.w1 === i) + '" aria-label="' + w[1] + '" style="background:' + w[0] + '"></button>'; }).join('') + '</div><h3>Warna simbol</h3><div class="pse-w">' + M.WARNA_S.map(function (w, i) { return '<button type="button" data-pse="s:w2:' + i + '" aria-pressed="' + (d.w2 === i) + '" aria-label="' + w[1] + '" style="background:' + w[0] + '"></button>'; }).join('') + '</div>' +
       '<h3>Dasar utama</h3>' + M.DASAR.map(function (x, i) { return pil('s:a:' + i, d.a === i, x.nama, x.kesan, x.nota); }).join('') +
       M.FASAL.map(function (f) { return '<h3>' + f.nama + '</h3><div class="pse-2">' + f.pilihan.map(function (o, i) { return pil('f:' + f.k + ':' + i, d.pl[f.k] === i, o[0], '', o[1]); }).join('') + '</div>'; }).join('') +
-      '<div class="pse-bw">' + btn('langkah:0', 'Kembali', 'btn--ghost') + btn('langkah:2', 'Cari penaja', 'btn--primary', !!e) + '</div>';
+      '<div class="pse-bw">' + btn('langkah:0', 'Kembali', 'btn--ghost') + btn('langkah:2', 'Reka bendera', 'btn--primary', !!e) + '</div>';
+  }
+  /* v16.57 (baris 197): editor bendera (borang dan tukar bendera) */
+  var suntingan = null;   // { x: identiti parti, bd: bendera }
+  function bendera(x, bd) { return '<img class="pse-bd" src="' + esc(M.benderaURI(x, bd)) + '" alt="Bendera parti" data-netral>'; }
+  function edBendera(s) {
+    var b = M.bersihBd(s.x, s.bd), h = '<div data-pse-bd>' + bendera(s.x, b) + '</div><div class="pse-2">' + pil('bdm:0', !s.muat, 'Reka') + pil('bdm:1', !!s.muat, 'Muat naik') + '</div>';
+    if (s.muat) { return h + '<p class="note"><span>PNG atau JPG.</span> <span>Gambar dikecilkan dan disimpan dalam peranti anda sahaja.</span></p><label class="btn btn--gold btn--block pse-fail">🖼️ <span>Pilih gambar</span><input type="file" accept="image/png,image/jpeg" data-pse-gambar></label>' + (b.g ? btn('bdb', 'Buang gambar', 'btn--ghost btn--block') : ''); }
+    function w(k, l) { return '<div class="pse-w">' + l.map(function (z, i) { return '<button type="button" data-pse="bd:' + k + ':' + i + '" aria-pressed="' + (b[k] === i) + '" aria-label="' + z[1] + '" style="background:' + z[0] + '"></button>'; }).join('') + '</div>'; }
+    return h + (b.g ? '<p class="note">Reka bentuk ini menggantikan gambar anda.</p>' : '') + '<h3>Corak</h3><div class="pse-g">' + M.CORAK.map(function (n, i) { return '<button type="button" data-pse="bd:k:' + i + '" aria-pressed="' + (b.k === i) + '" aria-label="' + n + '"><img src="' + esc(M.benderaURI(s.x, { k: i, a: b.a, b: b.b, l: 2 })) + '" alt="" data-netral style="width:54px"></button>'; }).join('') + '</div><h3>Warna</h3>' + w('a', M.WARNA) + '<div style="height:8px"></div>' + w('b', M.WARNA_B) + '<h3>Logo pada bendera</h3><div class="pse-3">' + M.LETAK.map(function (n, i) { return pil('bd:l:' + i, b.l === i, n); }).join('') + '</div>';
+  }
+  function lB() { d.bd = d.bd || M.bersihBd(d, null); suntingan = suntingan && suntingan.bd === d.bd ? suntingan : { x: d, bd: d.bd, borang: true }; suntingan.x = d; return edBendera(suntingan) + '<div class="pse-bw">' + btn('langkah:1', 'Kembali', 'btn--ghost') + btn('langkah:3', 'Cari penaja', 'btn--primary') + '</div>'; }
+  function segarBd(fokus) { if (suntingan && suntingan.borang) { segar(fokus); return; } var k = D.querySelector('[data-pse-edbd]'); if (k && suntingan) { k.innerHTML = edBendera(suntingan); var f = fokus && k.querySelector('[data-pse="' + fokus + '"]'); if (f) { f.focus({ preventScroll: true }); } } }
+  async function tukarBd() {
+    var x = S.loadPlayer().partiSendiri; suntingan = { x: x, bd: M.bersihBd(x, x.bd) }; suntingan.muat = !!suntingan.bd.g;
+    var y = await U().modal({ tajuk: '🚩 Bendera parti', isi: '<div class="pse" data-pse-edbd>' + edBendera(suntingan) + '</div>', butang: [{ label: 'Kembali', nilai: false }, { label: 'Guna bendera ini', nilai: true, kelas: 'btn--gold' }] }); if (y && suntingan) { lapor(M.tukarBendera(suntingan.bd)); } suntingan = null;
+  }
+  /** Kecilkan gambar kepada 240 x 160 (potong tengah) supaya simpanan kekal kecil. */
+  function bacaGambar(f) {
+    if (!f || !/^image\/(png|jpeg)$/.test(f.type)) { toast('Pilih fail PNG atau JPG.', 'ralat'); return; } var u = W.URL.createObjectURL(f), im = new W.Image();
+    im.onload = function () { W.URL.revokeObjectURL(u); if (!suntingan) { return; } var c = D.createElement('canvas'), g = c.getContext('2d'), q = 0.85, s; c.width = 240; c.height = 160; var k = Math.max(240 / im.width, 160 / im.height), w = im.width * k, h = im.height * k; g.fillStyle = '#fff'; g.fillRect(0, 0, 240, 160); g.drawImage(im, (240 - w) / 2, (160 - h) / 2, w, h); do { s = c.toDataURL('image/jpeg', q); q -= 0.15; } while (!M.sahGambar(s) && q > 0.2); if (!M.sahGambar(s)) { toast('Gambar ini tidak dapat digunakan.', 'ralat'); return; } suntingan.bd.g = s; segarBd(); };
+    im.onerror = function () { W.URL.revokeObjectURL(u); toast('Gambar ini tidak dapat dibaca.', 'ralat'); }; im.src = u;
   }
   function l2(p) {
     var cal = M.calonPenaja(p), penuh = d.pj.length >= C.PENAJA, pel = M.peluang({ pl: d.pl, pj: d.pj.map(function (i) { return { i: i }; }) });
     return '<p class="note">Pilih 4 orang. Mereka menjadi pimpinan pertama parti (40 IP setiap seorang).</p>' + cal.map(function (c) {
       var n = d.pj.indexOf(c.i); return '<button type="button" class="pse-o" data-pse="pj:' + c.i + '" aria-pressed="' + (n >= 0) + '"' + (n < 0 && penuh ? ' disabled' : '') + '><b><span aria-hidden="true">' + c.ikon + '</span> ' + sk(c.nama) + '</b><em>' + c.kesan + '</em><small><span>' + c.kerja + '</span>' + (n >= 0 ? ' · <span>' + M.JAWATAN[n] + '</span>' : '') + '</small></button>';
-    }).join('') + '<p class="pse-r"><span>Peluang diluluskan ROS</span><b data-i18n-skip>' + pel + '%</b></p>' + '<div class="pse-bw">' + btn('langkah:1', 'Kembali', 'btn--ghost') + btn('mohon', penuh ? 'Keluar parti dan mohon (RM ' + fmt(C.YURAN) + ')' : 'Pilih ' + (C.PENAJA - d.pj.length) + ' lagi', 'btn--danger', !penuh) + '</div>';
+    }).join('') + '<p class="pse-r"><span>Peluang diluluskan ROS</span><b data-i18n-skip>' + pel + '%</b></p>' + '<div class="pse-bw">' + btn('langkah:2', 'Kembali', 'btn--ghost') + btn('mohon', penuh ? 'Keluar parti dan mohon (RM ' + fmt(C.YURAN) + ')' : 'Pilih ' + (C.PENAJA - d.pj.length) + ' lagi', 'btn--danger', !penuh) + '</div>';
   }
-  function isi() { var p = S.loadPlayer(); return jalur() + (langkah === 0 ? l0(p) : langkah === 1 ? l1() : l2(p)); }
+  function isi() { var p = S.loadPlayer(); return jalur() + (langkah === 0 ? l0(p) : langkah === 1 ? l1() : langkah === 2 ? lB() : l2(p)); }
   function segar(fokus) { var k = D.querySelector('[data-pse-kad]'); if (!k) { return; } k.innerHTML = isi(); var f = fokus && k.querySelector('[data-pse="' + fokus + '"]'); if (f) { f.focus({ preventScroll: true }); } }
-  function buka() { if (!U().modal) { return; } if (!d) { d = { nm: '', sk: '', b: 0, i: 0, w1: 0, w2: 0, a: 0, pl: { t: 0, c: 0, h: 0 }, pj: [] }; } langkah = 0; return U().modal({ tajuk: '🏛️ Tubuh Parti Sendiri', isi: '<div class="pse" data-pse-kad>' + isi() + '</div>', butang: [{ label: 'Tutup', nilai: null, kelas: 'btn--ghost' }] }); }
+  function buka() { if (!U().modal) { return; } if (!d) { d = { nm: '', sk: '', b: 0, i: 0, w1: 0, w2: 0, a: 0, pl: { t: 1, c: 0, h: 0 }, pj: [] }; } langkah = 0; return U().modal({ tajuk: '🏛️ Tubuh Parti Sendiri', isi: '<div class="pse" data-pse-kad>' + isi() + '</div>', butang: [{ label: 'Tutup', nilai: null, kelas: 'btn--ghost' }] }); }
   function tutupModal() { var x = D.getElementById('modal-tutup'); if (x && D.querySelector('#modal.is-open')) { x.click(); } }
 
   /* ---------- kad ROS ---------- */
@@ -87,7 +108,9 @@
         '<div class="pse-st"><div><b data-i18n-skip>' + fmt(x.ahli) + '</b>ahli</div><div><b data-i18n-skip>' + x.bahagian.length + '</b>Bahagian</div><div><b data-i18n-skip>' + M.undiParti(p) + '%</b>undi parti</div></div><h3>Bina parti</h3>' +
         pil('rekrut', null, 'Rekrut ahli', C.REKRUT.ap + ' AP', sr || 'Ahli +' + fmt(C.REKRUT.ahli) + ', Kekuatan +' + M.naikRekrut(k), !!sr) + pil('ceramah', null, 'Ceramah perdana', C.CERAMAH.ap + ' AP', sc || 'Kekuatan +' + C.CERAMAH.kekuatan + ', sekali setahun', !!sc);
       h += '<div class="pse-bk"><label for="pse-bhg"><b>Buka Bahagian baharu</b><small>' + (sb && sb !== 'Dana tidak mencukupi.' ? esc(sb) : C.BUKA.ap + ' AP, RM ' + fmt(C.BUKA.myr) + '. Kekuatan +' + M.naikBuka(k)) + '</small></label>' + (bb ? '<div><select id="pse-bhg" data-pse-bhg' + (sb ? ' disabled' : '') + '><option value="">Pilih kawasan</option>' + bb.map(function (g) { return '<optgroup label="' + esc(g.negeri) + '">' + g.senarai.map(function (z) { return '<option value="' + z.kod + '"' + (pilihB === z.kod ? ' selected' : '') + ' data-i18n-skip>' + esc(z.kod + ' ' + z.nama) + '</option>'; }).join('') + '</optgroup>'; }).join('') + '</select>' + btn('buka', 'Buka', 'btn--sm btn--primary', !!sb || !pilihB) + '</div>' : '<p class="note">Memuat senarai kawasan…</p>') + '</div>';
+      h += '<p class="pse-r"><span>Tempoh jawatan Presiden</span><b>' + M.kitaran(p) + ' tahun</b></p>'; if (M.kitaran(p) === 3) { var sT = M.semakPindaTempoh(p); h += pil('tempoh', null, 'Pinda perlembagaan: 5 tahun', '2 AP', sT || 'Pemilihan parti setiap 5 tahun', !!sT); }   // v16.43
       var GU = W.NusaGabunganSendiriUI, ahliG = GU && (GU.gab(p) || GU.gs(p)); if (ahliG) { return h + '<p class="note">Kekuatan susut 1 sebulan jika tiada rekrut atau Bahagian baharu.</p></section>' + GU.kad(p); }   // v16.13
+      h += '<h3>Bendera</h3>' + bendera(x) + pil('bdt', null, 'Tukar bendera', '1 AP', M.semakBendera(p) || 'Sekali setahun', !!M.semakBendera(p));   // v16.57
       h += '<h3>Hala tuju PRU</h3>' + pil('solo', !(pk && pk.jaya), 'Bertanding sendiri', '', 'Anda boleh bertanding di mana-mana Bahagian yang sudah dibuka.') ;
       if (pk) { h += pil('pk', pk.jaya, 'Pakatan kerusi', sk(pk.gab), pk.jaya ? 'Berjaya: tiada pertembungan di ' + pk.kerusi + ' kerusi' : 'Rundingan gagal. Parti bertanding sendiri.', true); }
       else { h += '<div class="pse-bk"><b>Pakatan kerusi</b><small>' + (sp ? esc(sp) : P0.ap + ' AP. Peluang ' + M.peluangPakatan(p) + '%, hingga ' + M.kerusiPakatan(p) + ' kerusi tanpa pertembungan') + '</small><div class="pse-3">' + P0.gab.map(function (g) { return '<button type="button" class="btn btn--sm" data-pse="pakat:' + g + '"' + (sp ? ' disabled' : '') + ' data-i18n-skip data-jenama-skip>' + g + '</button>'; }).join('') + '</div></div>'; }
@@ -102,24 +125,25 @@
     var b = ev.target && ev.target.closest ? ev.target.closest('[data-pse]') : null; if (!b || b.disabled) { return; } var v = b.getAttribute('data-pse'), a = v.split(':');
     if (a[0] === 'borang') { buka(); }
     else if (a[0] === 'langkah') { langkah = Number(a[1]); segar(); var k = D.querySelector('[data-pse-kad]'); if (k) { k.scrollIntoView({ block: 'start' }); var f = k.querySelector('input,button:not([disabled])'); if (f) { f.focus({ preventScroll: true }); } } }
+    else if (a[0] === 'bd' && suntingan) { suntingan.bd[a[1]] = Number(a[2]); delete suntingan.bd.g; segarBd(v); } else if (a[0] === 'bdm' && suntingan) { suntingan.muat = a[1] === '1'; segarBd(v); } else if (a[0] === 'bdb' && suntingan) { delete suntingan.bd.g; segarBd(); } else if (a[0] === 'bdt') { tukarBd(); }
     else if (a[0] === 's') { d[a[1]] = Number(a[2]); segar(v); } else if (a[0] === 'f') { d.pl[a[1]] = Number(a[2]); segar(v); }
     else if (a[0] === 'pj') { var i = Number(a[1]), n = d.pj.indexOf(i); if (n >= 0) { d.pj.splice(n, 1); } else { d.pj.push(i); } segar(v); }
     else if (a[0] === 'mohon') { var r = M.mohon(d); if (r.ok) { tutupModal(); d = null; } lapor(r); }
     else if (a[0] === 'q') { lapor(M.jawab(a[1])); } else if (a[0] === 'rayu') { lapor(M.rayu()); } else if (a[0] === 'semula') { lapor(M.mohonSemula()); }
     else if (a[0] === 'batal') { sah('Batal permohonan?', 'Yuran tidak dipulangkan. Anda kekal Ahli Politik Bebas dan boleh menyertai parti lain.', 'Batal permohonan').then(function (y) { if (y) { lapor(M.batal()); } }); }
     else if (a[0] === 'lancar') { var l = M.lancar(); if (l.ok) { try { W.sessionStorage.setItem('nusa-ps-lancar', '1'); } catch (e) { /* abai */ } W.location.reload(); } else { lapor(l); } }
-    else if (a[0] === 'rekrut') { lapor(M.rekrut()); } else if (a[0] === 'ceramah') { lapor(M.ceramah()); } else if (a[0] === 'buka') { var q = M.buka(pilihB); if (q.ok) { pilihB = ''; } lapor(q); } else if (a[0] === 'pakat') { lapor(M.runding(a[1])); }
+    else if (a[0] === 'tempoh') { lapor(M.pindaTempoh()); } else if (a[0] === 'rekrut') { lapor(M.rekrut()); } else if (a[0] === 'ceramah') { lapor(M.ceramah()); } else if (a[0] === 'buka') { var q = M.buka(pilihB); if (q.ok) { pilihB = ''; } lapor(q); } else if (a[0] === 'pakat') { lapor(M.runding(a[1])); }
   });
   D.addEventListener('input', function (ev) {
     var t = ev.target; if (!t || !t.hasAttribute || !t.hasAttribute('data-pse-in') || !d) { return; } var n = t.getAttribute('data-pse-in'), k = t.closest('[data-pse-kad]');
     if (n === 'sk') { var s = t.value.toUpperCase().replace(/[^A-Z]/g, ''); if (s !== t.value) { t.value = s; } d.sk = s; } else { d.nm = t.value; }
     var e = M.semakNama(d.nm, d.sk); k.querySelector('[data-pse-sk]').textContent = d.sk || '–'; k.querySelector('[data-pse-nm]').textContent = d.nm || 'Parti …'; k.querySelector('[data-pse-er]').textContent = d.nm && d.sk ? e : ''; k.querySelector('[data-pse="langkah:2"]').disabled = !!e;
   });
-  D.addEventListener('change', function (ev) { var t = ev.target; if (!t || !t.hasAttribute || !t.hasAttribute('data-pse-bhg')) { return; } pilihB = t.value; Array.prototype.forEach.call(D.querySelectorAll('[data-pse="buka"]'), function (b) { b.disabled = !pilihB; }); });
+  D.addEventListener('change', function (ev) { var t = ev.target; if (t && t.hasAttribute && t.hasAttribute('data-pse-gambar')) { bacaGambar(t.files && t.files[0]); return; } if (!t || !t.hasAttribute || !t.hasAttribute('data-pse-bhg')) { return; } pilihB = t.value; Array.prototype.forEach.call(D.querySelectorAll('[data-pse="buka"]'), function (b) { b.disabled = !pilihB; }); });
   var K = W.MyPolitikKerusiParti; if (K && K.muat) { var p0 = S.loadPlayer(); if (p0 && p0.partiSendiri && !K.dataSegera()) { K.muat().then(function () { if (U().render) { U().render(); } }); } }
   W.addEventListener('load', function () {                                            // selepas pelancaran: halaman dimuat semula dengan jenama parti baharu
     var ada = null; try { ada = W.sessionStorage.getItem('nusa-ps-lancar'); W.sessionStorage.removeItem('nusa-ps-lancar'); } catch (e) { /* abai */ } var p = S.loadPlayer(); if (!ada || !M.adalah(p)) { return; }
-    setTimeout(function () { if (U().modal) { U().modal({ tajuk: '🎉 Parti dilancarkan', isi: '<div class="pse pse-lc">' + logo(p.partiSendiri) + '<h3 data-i18n-skip data-jenama-skip>' + esc(p.partiSendiri.nm) + '</h3><p>Anda Presiden pengasas. Bina parti di Tindakan › Parti: rekrut ahli dan buka Bahagian sebelum PRU.</p></div>' }); } }, 900);
+    setTimeout(function () { if (U().modal) { U().modal({ tajuk: '🎉 Parti dilancarkan', isi: '<div class="pse pse-lc">' + logo(p.partiSendiri) + bendera(p.partiSendiri) + '<h3 data-i18n-skip data-jenama-skip>' + esc(p.partiSendiri.nm) + '</h3><p>Anda Presiden pengasas. Bina parti di Tindakan › Parti: rekrut ahli dan buka Bahagian sebelum PRU.</p></div>' }); } }, 900);
   });
   W.MyPolitikPartiSendiriUI = { kadTubuh: kadTubuh, kadROS: kadROS, kad: kad, banner: banner, buka: buka };
 })(window);

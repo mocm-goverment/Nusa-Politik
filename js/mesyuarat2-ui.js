@@ -82,7 +82,7 @@
         ['telefon', 'jamuan', 'pakatan'].map(function (k) { var c = L[k]; return btn('lobi:' + lvl + ':' + u.id + ':' + k, (lb[k] ? '✓ ' : '') + esc(c.nama) + ' +' + c.n + (c.ap ? ' (' + c.ap + ' AP)' : c.myr ? ' (RM ' + rm(c.myr) + ')' : ''), lb[k] ? 'Sudah digunakan.' : (Number(u.lobiBonus) || 0) >= L.maks ? 'Lobi maksimum.' : null); }).join(' ') + '</div>';
       if (M2.adaPindaan(u)) {
         var P0 = C.PINDAAN;
-        h += '<div class="m2-pindaan">📝 <b>Penentang mencadangkan pindaan</b> <span>untuk melunakkan usul.</span> ' + btn('pindaan:' + lvl + ':' + u.id + ':1', 'Terima (sokongan +' + P0.pop + ', nilai ×' + P0.nilai + ')', null) + ' ' + btn('pindaan:' + lvl + ':' + u.id + ':0', 'Tolak (penentang +' + P0.tolak + ')', null) + '</div>';
+        h += '<div class="m2-pindaan">📝 <b>Penentang mencadangkan pindaan</b> <p><span>' + M2.jenisPindaan(u).nama + '</span></p>' + btn('pindaan:' + lvl + ':' + u.id + ':1', 'Terima (sokongan ' + (M2.jenisPindaan(u).pop > 0 ? '+' : '') + M2.jenisPindaan(u).pop + ', nilai ×' + M2.jenisPindaan(u).nilai + ')', null) + ' ' + btn('pindaan:' + lvl + ':' + u.id + ':0', 'Tolak (penentang +' + P0.tolak + ')', null) + '</div>';
       }
       h += '<div class="m2-usul">' + btn('bahas:' + lvl + ':' + u.id, '🎙️ Bahas interaktif', null, 'btn--gold') + ' <small class="note">Pilih 2 hujah; sorakan dewan menjadi pengaruh tambahan.</small></div>';
       return h;

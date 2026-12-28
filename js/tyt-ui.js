@@ -37,11 +37,14 @@
     try {
       var k = T.keadaan(p); if (!k.aktif) { return '<div class="banner"><strong>Istana</strong>Tab ini terbuka apabila anda menjadi Yang di-Pertua Negeri.</div>'; }
       var a = k.a, n = k.negeri, C = T.CONFIG, h = '<section class="card tyt-istana">';
-      h += '<div class="tyt-ban"><b>' + (window.NusaIkon ? window.NusaIkon.svg('istana') : '') + '<span>' + esc(T.kehormat ? T.kehormat(p) : 'Tuan Yang Terutama') + ' Yang di-Pertua Negeri ' + esc(n.nama) + '</span></b><small>Penggal ' + a.penggal + ' · ' + a.tahunMula + '– · ' + esc(n.ketua) + ': ' + esc(a.ketua) + ' (NPC)</small></div>';
+      h += '<div class="tyt-ban"><b>' + (window.NusaIkon ? window.NusaIkon.svg('istana') : '') + '<span>' + esc(T.kehormat ? T.kehormat(p) : 'Tuan Yang Terutama') + ' Yang di-Pertua Negeri ' + esc(n.nama) + '</span></b><small>Penggal ' + a.penggal + ' · ' + a.tahunMula + '– · ' + esc(n.ketua) + ': ' + esc(T.namaKetua(p)) + ' (NPC)</small></div>';
       h += '<div class="jm-meter__t"><span>Elaun bulanan</span><b>' + rm(C.ELAUN) + '</b></div>' + meter('Kewibawaan Istana', a.kewibawaan) + meter('Hubungan dengan ' + n.ketua, a.hubungan);
       h += '<small class="note">Kewibawaan susut 1 sebulan. Tamat penggal: Kewibawaan ' + C.LANJUT + ' ke atas = penggal kedua ditawarkan (sekali sahaja).</small>';
       if (a.lanjut) { h += '<div class="tyt-ev"><b>📜 Tawaran penggal kedua</b><small>Terima untuk berkhidmat empat tahun lagi, atau bersara sekarang.</small><div class="pbg-3" style="justify-content:flex-start;margin-top:6px">' + btn('lanjut:ya', 'Terima penggal kedua', true, 'btn--primary') + btn('lanjut:tidak', 'Bersara', true) + '</div></div>'; }
       if (a.bubar) { h += '<div class="tyt-ev"><b>⚖️ ' + esc(n.ketua) + ' memohon pembubaran DUN</b><small>' + (a.bubar.stabil ? 'Kerajaan negeri masih mempunyai majoriti.' : 'Kerajaan negeri dilaporkan hilang majoriti.') + ' Perkenan: PRN diadakan, Hubungan +5. Tangguh: ' + (a.bubar.stabil ? 'Kewibawaan +8, Hubungan −15.' : 'krisis, Kewibawaan −10.') + '</small><div class="pbg-3" style="justify-content:flex-start;margin-top:6px">' + btn('bubar:perkenan', '✅ Perkenan', true) + btn('bubar:tangguh', '✋ Tangguh perkenan', true) + '</div></div>'; }
+      var ur = T.urusanSemasa(p); if (ur) {   // v16.53 (baris 168)
+        h += '<div class="tyt-ev"><small><b>' + ur.jenis + '</b></small><b>' + ur.ikon + ' <span>' + ur.tajuk + '</span></b><small>' + ur.isi + '</small><div style="display:grid;gap:6px;margin-top:8px">' + ur.pilih.map(function (z, i) { var q = z.kesan, t = []; if (q.kewibawaan) { t.push('<span>Kewibawaan ' + (q.kewibawaan > 0 ? '+' : '') + q.kewibawaan + '</span>'); } if (q.hubungan) { t.push('<span>Hubungan ' + (q.hubungan > 0 ? '+' : '') + q.hubungan + '</span>'); } if (q.reputasi) { t.push('<span>Reputasi +' + q.reputasi + '</span>'); } return '<button type="button" class="btn btn--sm btn--ghost" style="text-align:left;height:auto;white-space:normal;display:block" data-tyt="urusan:' + i + '"' + (z.boleh ? '' : ' disabled') + '><span>' + z.nama + '</span><small style="display:block;font-weight:500">' + t.join(' · ') + '</small></button>'; }).join('') + '</div></div>';
+      }
       h += '<h3 style="margin:10px 0 4px">📋 Tugas Istana</h3>';
       h += act('🤝 ' + esc(n.ketua) + ' menghadap', 'Bulanan · Sokong dasar: Hubungan +3 · Beri teguran: Kewibawaan +3, Hubungan −2 · Dengar sahaja',
         '<span class="pbg-3">' + btn('hadap:sokong', 'Sokong', k.boleh.hadap) + btn('hadap:tegur', 'Tegur', k.boleh.hadap) + btn('hadap:dengar', 'Dengar', k.boleh.hadap) + '</span>');
@@ -69,6 +72,7 @@
     if (a === 'terima') { r = T.terima(); if (r.ok && r.kurnia && window.NusaGelaran3D) { window.NusaGelaran3D.main(r.kurnia); } if (r.ok && UI().gotoTab) { setTimeout(function () { UI().gotoTab('istana'); }, 50); } }
     else if (a === 'tolak') { r = T.tolak(); }
     else if (a.indexOf('hadap:') === 0) { r = T.menghadap(a.slice(6)); }
+    else if (a.indexOf('urusan:') === 0) { r = T.jawabUrusan(Number(a.slice(7))); }
     else if (a === 'majlis') { r = T.majlis(); }
     else if (a === 'raja') { r = T.majlisRaja(); }
     else if (a === 'kurnia') { r = T.kurnia(pilihK); if (r.ok) { pilihK = []; } }

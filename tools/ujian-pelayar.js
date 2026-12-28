@@ -58,7 +58,7 @@ function kumpulLiteral() {
 const NAMA_KHAS = /^(Division|Divisions|Secretary-General|Kuala Lumpur|Putrajaya|Labuan|Perlis|Kedah|Kelantan|Terengganu|Pulau Pinang|Perak|Pahang|Selangor|Wilayah Persekutuan|Negeri Sembilan|Melaka|Johor|Sarawak|Sabah|Bumiputera|Pemuda|Wanita|Puteri|UMNO|PAU|MKT|Nusa Politik|Barisan Nasional|Dewan Rakyat|Dewan Negara|Bahasa Melayu|Hard|Easy|Normal)$/;
 const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|dalam|pada|atau|boleh|mesti|setiap|bulan|tahun|sebagai|daripada|kawasan|negeri|bahagian|cawangan|sokongan|pemilih|ahli|tahap|jumlah|perwakilan|kerusi|lihat|klik|anjur|tiada|mencukupi|perlu|baki|setahun|usaha|pilih|daerah|mengundi|penduduk|kesukaran|butiran|lobi|jelajah|dana|wang)\b/i;
 /* Kata/pola BM yang dibenarkan kekal (nama sendiri, istilah UMNO, sumber luar). */
-const BENAR = /(Wikipedia|mStar|Laman rasmi|data-i18n-skip|Cawangan Contoh|Negeri Sembilan|DUN Contoh)/;
+const BENAR = /(^Economy$|Wikipedia|mStar|Laman rasmi|data-i18n-skip|Cawangan Contoh|Negeri Sembilan|DUN Contoh)/;
 
 (async () => {
   await new Promise((r) => pelayan.listen(0, '127.0.0.1', r));
@@ -338,7 +338,7 @@ const BENAR = /(Wikipedia|mStar|Laman rasmi|data-i18n-skip|Cawangan Contoh|Neger
   await pg.evaluate(() => { const S = window.MyPolitikSave, p = S.loadPlayer(); S.applyEffects({}, { kiraTindakan: false, patch: { kabinet: Object.assign({}, window.MyPolitikKabinet.getKabinet(p), { hasGovernmentRole: true, roleLevel: 'MENTERI_PENUH' }) } }); });
   await pg.locator('#btn-tahun').click().catch(() => {}); await pg.waitForTimeout(500); await imbas('pratonton menteri');
   const pv = await pg.evaluate(() => (document.getElementById('modal-isi') || {}).innerText || '');
-  if (!/Full Minister allowance/.test(pv) || !/Career income stops/.test(pv)) { ralat.push('pratonton menteri EN salah: ' + pv.slice(0, 200)); }
+  if (!/Minister salary/.test(pv) || !/Career income stops/.test(pv)) { ralat.push('pratonton menteri EN salah: ' + pv.slice(0, 200)); }
   if (/Elaun jawatan|dihentikan/.test(pv)) { ralat.push('pratonton menteri bocor BM'); }
   await tutup();
 

@@ -110,7 +110,7 @@
   /** Ringkasan untuk kad: jumlah Parlimen / DUN parti, ikut negeri, kerusi pemain. */
   function ringkasan(p) {
     var d = dataSegera(); if (!p) { return null; }
-    var gab = gabunganParti(p.parti); if (!gab) { return { gab: null }; }
+    var gab = gabunganParti(p.parti); if (!gab || bertukar(p)) { return { gab: null }; }
     if (!d) { return { gab: gab, memuat: true }; }
     var x = agih(p), milik = x.agih[p.parti] || [], set = {}; milik.forEach(function (k) { set[k] = true; });
     var dunP = {}; Object.keys(d.dun).forEach(function (k) { var u = d.dun[k]; if (set[u.parlimen]) { (dunP[u.parlimen] = dunP[u.parlimen] || []).push(u); } });
@@ -125,7 +125,7 @@
   /* ---------- Rundingan ---------- */
   function pegang(p, kod) { var J = JW(); return !!(J && J.pegang && J.pegang(p, kod)); }
   function semakRunding(p) {
-    var gab = gabunganParti(p && p.parti), R = CONFIG.RUNDING; if (!gab) { return { boleh: false, sebab: 'Parti anda tidak berada dalam gabungan BN / PH / PN.' }; }
+    var gab = gabunganParti(p && p.parti), R = CONFIG.RUNDING; if (!gab || bertukar(p)) { return { boleh: false, sebab: 'Parti anda tidak berada dalam gabungan BN / PH / PN.' }; }
     if (p.parti === 'PEJUANG') { return { boleh: false, sebab: 'Parti kecil dalam PN: minta kerusi di Tindakan › Parti.' }; }   // v16.17
     var pemimpin = pegang(p, 'presiden') || pegang(p, 'timbalan_presiden') || /^(Presiden|Timbalan Presiden)$/i.test(String(p.jawatan || ''));
     var k = kitarPRU(p), baki = (k.tahun * 12 + k.bulan) - idx(p);
@@ -147,7 +147,8 @@
     return { ok: true, mesej: o.ikon + ' Rundingan kerusi ' + gabunganParti(p.parti) + ': ' + o.nama + (x && x.pindah ? ' (' + (x.pindah > 0 ? '+' : '') + x.pindah + ' kerusi Parlimen)' : '') + (o.hubungan ? ' · hubungan gabungan ' + (o.hubungan > 0 ? '+' : '') + o.hubungan : '') + '.' };
   }
   /** Faktor kerusi untuk janaNasional (js/pru.js): 1 + arah x 0.08 bagi PRU semasa. */
-  function faktorNasional(p) { var r = p ? rundinganSemasa(p) : null; return r && r.arah ? 1 + r.arah * CONFIG.RUNDING.kadar : 1; }
+  function bertukar(p) { var T = modul('MyPolitikTukarGabungan', 'tukar-gabungan.js'); return !!(T && p && T.kini(p)); }   // v16.47: kuota gabungan asal tidak lagi berkuat kuasa
+  function faktorNasional(p) { if (bertukar(p)) { return 1; } var r = p ? rundinganSemasa(p) : null; return r && r.arah ? 1 + r.arah * CONFIG.RUNDING.kadar : 1; }
 
   return { CONFIG: CONFIG, muat: muat, setData: setData, dataSegera: dataSegera, serasi: serasi, gabunganParti: gabunganParti, agihAsas: agihAsas, agih: agih, ringkasan: ringkasan, semakRunding: semakRunding, runding: runding, faktorNasional: faktorNasional, rundinganSemasa: rundinganSemasa };
 });

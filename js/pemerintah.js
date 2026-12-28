@@ -38,8 +38,10 @@
   }
   function nama(p, garam, gab) {
     var d = D(), r = S().rngBerbenih(String(p.id || '') + '|pemerintah|' + garam), et = ETNIK[gab] || 'melayu', j = r() < 0.86 ? 'L' : 'P'; if (!d || !d.janaNama) { return 'Pemimpin NPC'; }
-    return "Dato' Sri " + d.janaNama(r, j, null, { etnik: et, polos: true, umur: 50 + Math.floor(r() * 14), tahun: parseInt(p.tahun, 10) });
+    return awalan(p, garam) + d.janaNama(r, j, null, { etnik: et, polos: true, umur: 50 + Math.floor(r() * 14), tahun: parseInt(p.tahun, 10) });
   }
+  /** v16.55 (baris 191): gelaran ketua kerajaan negeri ikut negeri. */
+  function awalan(p, garam) { var n = /^(awal\|)?mb\|/.test(garam) ? ng(p) : ''; return /sarawak/i.test(n) ? 'Datuk Patinggi ' : /sabah|melaka|pinang/i.test(n) ? 'Datuk Seri ' : "Dato' Sri "; }
   function labelKetua(p) { var K = KB(); return K && K.labelKetua ? K.labelKetua(p) : 'Menteri Besar'; }
   /** v16.36 (baris 135): pemimpin sebelum permainan bermula (rekaan): 3 PM, 3 ketua kerajaan negeri, 3 Presiden parti. */
   function awal(p, jwt, sehingga) {
@@ -54,10 +56,15 @@
     var rk = k.rekod, sj = rk.sejarah.filter(function (x) { return x.jwt === jwt && (jwt !== 'mb' || x.negeri === ng(p)) && (jwt !== 'presiden' || x.gab === p.parti); }), kini1 = rk[jwt], pertama = sj.length ? sj[0].dari : kini1 ? kini1.sejak : parseInt(p.tahun, 10), l = (p.parti === 'PSENDIRI' && jwt === 'presiden' ? [] : awal(p, jwt, pertama)).concat(sj);
     if (kini1) { l.push({ jwt: jwt, nama: kini1.anda ? p.nama : kini1.nama, gab: kini1.gab, dari: kini1.sejak, hingga: null, anda: !!kini1.anda }); } return l.reverse();
   }
+  function sementara(p) { var P = PR(), q = P && P.getPRU ? P.getPRU(p) : null; return !!(q && ((q.aktif && !q.prnSatu) || (P.nasionalTertunggak && P.nasionalTertunggak(p)))); }
   /** Kira pemerintah semasa berdasarkan rekod lama (tulen: tidak menyimpan). */
   function kira(p) {
     var x = p.pemerintah && typeof p.pemerintah === 'object' ? salin(p.pemerintah) : { sejarah: [] }, K = KB(), kb = K ? K.getKabinet(p) : {}, lv = kb.hasGovernmentRole ? kb.roleLevel : '', kn = p.kerusiNasional || {}, kunci = kn.tahun ? kn.tahun + '-' + kn.bulan : 'mula', th = parseInt(p.tahun, 10);
     x.sejarah = Array.isArray(x.sejarah) ? x.sejarah : [];
+    /* v16.54 (baris 178): semasa pilihan raya dan rundingan, PM / MB lama kekal sebagai kerajaan sementara; rekod sisipan lama dibuang */
+    [x.mb].concat(x.sejarah.filter(function (z) { return z.jwt === 'mb'; })).forEach(function (z) { if (z && !z.anda && z.nama && z.negeri === ng(p)) { z.nama = z.nama.replace(/^Dato' Sri /, awalan(p, 'mb|')); } });   // v16.55
+    ['pm', 'mb'].forEach(function (z) { x.sejarah = x.sejarah.filter(function (s, i, l) { if (s.jwt !== z || s.anda || s.dari !== s.hingga) { return true; } var a = l.slice(0, i).filter(function (y) { return y.jwt === z; }).pop(), b = l.slice(i + 1).filter(function (y) { return y.jwt === z; })[0] || x[z]; return !(a && b && a.anda && b.anda && a.negeri === (b.negeri || '')); }); });
+    if (sementara(p) && x.pm) { return { rekod: x, pusat: kuasa(p, false), negeri: wilayah(p) ? null : kuasa(p, true), sementara: true }; }
     function tetap(jwt, q, anda, nm) {
       var lama = x[jwt], gab = q ? q.gab : jwt === 'pm' ? 'Kerajaan Perpaduan' : labelMula(p), baru = null, n0 = jwt === 'mb' ? ng(p) : '';
       if (anda) { if (!lama || !lama.anda || lama.negeri !== n0) { baru = { nama: p.nama, anda: true, gab: gab, sejak: th, penggal: 1, kunci: kunci, negeri: n0 }; } else { lama.gab = gab; } }
@@ -66,7 +73,8 @@
       if (baru) { if (lama) { x.sejarah.push({ jwt: jwt, nama: lama.nama, gab: lama.gab, dari: lama.sejak, hingga: th, anda: !!lama.anda, negeri: lama.negeri || '' }); } x[jwt] = baru; }
     }
     var f = kuasa(p, false), s = wilayah(p) ? null : kuasa(p, true), JM = J(), l = f && f.kami && lv !== 'PERDANA_MENTERI' && JM ? JM.senarai(p) : null, np = l && l[0] && l[0].menteri;
-    tetap('pm', f, lv === 'PERDANA_MENTERI', np); if (wilayah(p)) { x.mb = null; } else { tetap('mb', s, lv === 'MENTERI_BESAR', s && s.kami ? namaAnakMB(p) : null); }
+    var pS = PR(), qS = pS && pS.getPRU ? pS.getPRU(p) : null;
+    tetap('pm', f, lv === 'PERDANA_MENTERI', np); if (wilayah(p)) { x.mb = null; } else if (qS && qS.prnSatu && qS.aktif && x.mb) { /* v16.54: kerajaan negeri sementara semasa PRN */ } else { tetap('mb', s, lv === 'MENTERI_BESAR', s && s.kami ? namaAnakMB(p) : null); }
     var pq = presidenKini(p), lp = x.presiden; if (pq && (!lp || lp.gab !== p.parti || !!lp.anda !== pq.anda || (!pq.anda && lp.nama !== pq.nama))) { if (lp) { x.sejarah.push({ jwt: 'presiden', nama: lp.nama, gab: lp.gab, dari: lp.sejak, hingga: th, anda: !!lp.anda, negeri: '' }); } x.presiden = { nama: pq.nama, anda: pq.anda, gab: p.parti, sejak: th }; }   // v16.36
     x.sejarah = x.sejarah.slice(-MAKS_SEJARAH); return { rekod: x, pusat: f, negeri: s };
   }
@@ -78,7 +86,7 @@
     var JM = J(), KD = root.MyPolitikKabinetData || modul('MyPolitikKabinetData', 'kabinet-data.js'), port = KD && KD.menteri ? KD.menteri.map(function (m) { return m.nama; }) : [], d = D(), kunci = k.rekod.pm.kunci + '|' + k.rekod.pm.gab, r = S().rngBerbenih(String(p.id || '') + '|kablawan|' + kunci), th = parseInt(k.rekod.pm.kunci, 10) || parseInt(p.tahun, 10);
     var campur = k.rekod.pm.gab === 'PH' ? [0.5, 0.35, 0.15] : k.rekod.pm.gab === 'PN' ? [0.92, 0.04, 0.04] : [0.7, 0.2, 0.1];
     function satu(islam) { var z = r(), e = islam || z < campur[0] ? 'melayu' : z < campur[0] + campur[1] ? 'cina' : 'india', j = r() < 0.75 ? 'L' : 'P'; return d && d.janaNama ? d.janaNama(r, j, null, { etnik: e, polos: true, tahun: th, umur: 40 + Math.floor(r() * 24) }) : 'Pemimpin NPC'; }
-    return [{ portfolio: 'Perdana Menteri', menteri: k.rekod.pm.nama }, { portfolio: 'Timbalan Perdana Menteri', menteri: satu(false) }].concat(port.map(function (nm) { var a = JM && JM.portfolioAgama && JM.portfolioAgama(nm); return { portfolio: nm, menteri: satu(a), timbalan: satu(a) }; }));
+    var RPk = p.rapor ? modul('MyPolitikRapor', 'rapor.js') : null, hs = [{ portfolio: 'Perdana Menteri', menteri: k.rekod.pm.nama }, { portfolio: 'Timbalan Perdana Menteri', menteri: satu(false) }].concat(port.map(function (nm) { var a = JM && JM.portfolioAgama && JM.portfolioAgama(nm); return { portfolio: nm, menteri: satu(a), timbalan: satu(a) }; })); return RPk ? RPk.pasang(p, hs) : hs;   // v16.56
   }
   /** EXCO negeri pemain: senarai kerajaan (js/exco.js) atau senarai lawan. */
   function exco(p, k) {
@@ -91,5 +99,5 @@
     var Sv = S(), p = Sv && Sv.loadPlayer(); if (!p || p.tamat) { return { peristiwa: [] }; } var P = PR(); if (P && P.nasionalTertunggak && P.nasionalTertunggak(p)) { return { peristiwa: [] }; }
     var k = kira(p).rekod; if (JSON.stringify(k) !== JSON.stringify(p.pemerintah || null)) { Sv.applyEffects({}, { kiraTindakan: false, patch: { pemerintah: k } }); } return { peristiwa: [] };
   }
-  return { kini: kini, kira: kira, kuasa: kuasa, kabinetLawan: kabinetLawan, exco: exco, senaraiPemimpin: senaraiPemimpin, prosesBulan: prosesBulan };
+  return { sementara: sementara, kini: kini, kira: kira, kuasa: kuasa, kabinetLawan: kabinetLawan, exco: exco, senaraiPemimpin: senaraiPemimpin, prosesBulan: prosesBulan };
 });

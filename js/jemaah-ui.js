@@ -75,7 +75,7 @@
   }
   function kadSenarai(p) {
     var l = J.senarai(p); if (!l) { return ''; }
-    var h = '<section class="card jm-kad"><h2 class="card__title" style="margin:0 0 4px">🏛️ Jemaah Menteri</h2><p class="note">Anggota kabinet persekutuan penggal ini. Jawatan anda diserlahkan. Nama ialah watak rekaan.</p>';
+    var h = '<section class="card jm-kad"><h2 class="card__title" style="margin:0 0 4px">🏛️ Jemaah Menteri</h2><p class="note">Anggota kabinet persekutuan penggal ini. Jawatan anda diserlahkan. Nama ialah watak rekaan.</p>' + (W.MyPolitikPemerintah && W.MyPolitikPemerintah.sementara(p) ? '<p class="note"><b>⏳ <span>Kerajaan sementara</span></b> · <span>Kabinet lama menjalankan tugas harian sehingga kerajaan baharu dibentuk.</span></p>' : '');   // v16.54 (baris 181)
     if (J.adalahPM(p)) {
       var b = J.bolehRombak(p);
       h += '<button type="button" class="btn btn--sm" data-jm="rombak"' + (b.boleh ? '' : ' disabled') + '>🔄 Rombak kabinet (' + J.CONFIG.ROMBAK_AP + ' AP)</button>' + (b.boleh ? '' : ' <small class="note">' + esc(b.sebab) + '</small>');

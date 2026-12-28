@@ -194,7 +194,7 @@
     }
     if (st.kp) { kes = { myr: CONFIG.ELAUN.myr, ip: CONFIG.ELAUN.ip }; ubah = true; }
     if (st.mp && pb.naratif !== CONFIG.NARATIF.asas) { pb.naratif = pb.naratif > CONFIG.NARATIF.asas ? Math.max(CONFIG.NARATIF.asas, pb.naratif - CONFIG.NARATIF.susut) : Math.min(CONFIG.NARATIF.asas, pb.naratif + CONFIG.NARATIF.susut); ubah = true; }
-    if (ubah) { Sv.applyEffects(kes, { kiraTindakan: false, pindahan: true, patch: { pembangkang: pb }, log: st.kp ? { tindakan: 'elaun_pembangkang', nama: 'Elaun Ketua Pembangkang: +RM ' + CONFIG.ELAUN.myr, peringkat: 'bulan' } : undefined }); }
+    if (ubah) { Sv.applyEffects(kes, { kiraTindakan: false, pindahan: true, ipPenuh: true, patch: { pembangkang: pb }, log: st.kp ? { tindakan: 'elaun_pembangkang', nama: 'Elaun Ketua Pembangkang: +RM ' + CONFIG.ELAUN.myr, peringkat: 'bulan' } : undefined }); }
     return { peristiwa: ev };
   }
 

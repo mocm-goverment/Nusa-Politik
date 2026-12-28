@@ -59,7 +59,7 @@
     SASARAN: { presiden: 'Setiausaha Agung', timbalan_presiden: 'Pengerusi Kebangsaan', naib_presiden: 'Naib Pengerusi Kebangsaan' },
     PENCALONAN: { perlu: 2, ap: 1, bulanAkhir: 2, tahunAhli: 2 },
     HUB: { asas: 50, ahliJTP: 10, caruman: 0.5, lobi: 1, hukum: -10, integritiRendah: -1, calon: 0.15 },
-    CARUMAN: { kadar: 0.1, MP: 3000, ADUN: 2000 }, SA_PENGGAL: 3, TANGGUH_BULAN: 24,
+    CARUMAN: { kadar: 0.25 }, SA_PENGGAL: 3, TANGGUH_BULAN: 24,
     /* ANDAIAN: peratus kerusi DUN blok kerajaan (PH + rakan Kerajaan Perpaduan) asas setiap negeri (kod negeri data peta), dipermudahkan. */
     DUN_ASAS: { '10': 0.64, '7': 0.72, '5': 0.86, '8': 0.56, '4': 0.93, '1': 0.93, '6': 0.6, '12': 0.45, '2': 0.08, '3': 0.04, '11': 0.02, '9': 0.07, '13': 0.05 },
     KERAJAAN_NEGERI: ['Selangor', 'Pulau Pinang', 'Negeri Sembilan'],
@@ -312,8 +312,8 @@
     if (B === CONFIG.MESYUARAT.bulan + 1) { menangJTP = selesaiMesyuarat(p, m, ev); }
     // v13.38: Hubungan JTP: caruman elaun (Fasal IV.12(a)), Integriti, hukuman Jawatankuasa Tatatertib
     var hb = hubJTP({ dap: m }), sts = [pru.status, pru.statusKedua].filter(function (x) { return x && (x.jenis === 'MP' || x.jenis === 'ADUN'); });
-    var car = sts.reduce(function (t, x) { return t + Math.round((CONFIG.CARUMAN[x.jenis] || 0) * CONFIG.CARUMAN.kadar); }, 0);
-    if (car > 0) { kesan.myr = -car; hb += H.caruman; }
+    var GJc = modul('MyPolitikGaji', 'gaji.js'), car = sts.length && GJc ? GJc.wakil(p).caruman : 0;   // v16.42: dipotong bersama gaji (kerjaya.js)
+    if (car > 0) { hb += H.caruman; }
     var ig = p.integriti && typeof p.integriti.skor === 'number' ? p.integriti.skor : 50; if (ig < 40) { hb += H.integritiRendah; }
     var hk = p.etika && p.etika.hukuman, kunci = hk ? hk.jenis + '|' + hk.tahun + '|' + hk.bulan : null;
     if (kunci && kunci !== m.hukumKunci) { m.hukumKunci = kunci; if (hk.jenis !== 'amaran') { hb += H.hukum; ev.push({ jenis: 'dap', mesej: 'Hukuman Jawatankuasa Tatatertib menjejaskan Hubungan JTP anda (' + H.hukum + ').' }); } }

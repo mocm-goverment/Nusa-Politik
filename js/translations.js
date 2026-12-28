@@ -362,7 +362,10 @@
     BM[k] = b[0]; EN[k] = b[1];
     if (INDEKS[b[0]] === undefined) { INDEKS[b[0]] = k; }
   }
-  function urutTemplat() { TEMPLAT.sort(function (x, y) { return y.panjang - x.panjang; }); }
+  function urutTemplat() { TEMPLAT.sort(function (x, y) { return y.panjang - x.panjang; }); ikutHuruf = {}; }
+  /* v16.66 (baris 213): templat disaring mengikut huruf pertama (susunan kekal) supaya setiap ayat tidak mengimbas semua templat. */
+  var ikutHuruf = {}, bilHuruf = 0;
+  function calonTemplat(h) { if (bilHuruf !== TEMPLAT.length) { ikutHuruf = {}; bilHuruf = TEMPLAT.length; } return ikutHuruf['_' + h] || (ikutHuruf['_' + h] = TEMPLAT.filter(function (t) { return !t.awal || t.awal.charAt(0) === h; })); }
   /** Daftar baris tambahan [[BM, EN, kunci?], ...] dan istilah [[BM, EN], ...]. Panggil sebelum js/i18n.js dimuat. */
   function tambah(baris, istilah) {
     (baris || []).forEach(tambahBaris); urutTemplat();
@@ -370,9 +373,9 @@
   }
   /** Padan ayat berpemegang tempat. tr(x) menterjemah nilai yang ditangkap (pulang x jika tiada). Pulang EN atau null. */
   function padan(s, tr) {
-    var i, t, m, en;
-    for (i = 0; i < TEMPLAT.length; i++) {
-      t = TEMPLAT[i];
+    var i, t, m, en, L = calonTemplat(String(s).charAt(0));
+    for (i = 0; i < L.length; i++) {
+      t = L[i];
       if (t.awal && s.slice(0, t.awal.length) !== t.awal) { continue; }
       m = t.re.exec(s);
       if (m) {

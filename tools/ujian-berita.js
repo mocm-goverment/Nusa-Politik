@@ -63,6 +63,9 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   if (EN) { const b = await bocorK('#modal .br'); semak(!b.length, 'BM bocor bulan biasa: ' + b.join(' ; ')); }
   await pg.click('#modal .br-sr button'); semak(/1,234/.test(await T()), 'buka keratan'); semak(await pg.evaluate(() => document.querySelector('#modal .br').scrollWidth <= document.querySelector('#modal .br').clientWidth + 1), 'tiada limpahan'); await pg.keyboard.press('Escape');
   semak(!(await pg.$('#modal.is-open')), 'Esc menutup akhbar');
+  /* v16.50 (baris 163): akhbar kelihatan pada menu Tindakan telefon */
+  for (let i = 0; i < 4 && await pg.$('#modal.is-open'); i++) { await pg.keyboard.press('Escape'); await pg.waitForTimeout(250); }
+  await pg.evaluate(() => { window.__UJI_SUSUN__ = 1; document.documentElement.classList.add('ss'); NusaUI.gotoTab('tindakan'); NusaUI.subTindakan('menu'); NusaUI.render(); }); await pg.waitForTimeout(500); await sk('-menu'); semak(await pg.isVisible('#panel-tindakan > .br-kad'), 'akhbar pada menu Tindakan');
   semak(ralat.length === 0, 'ralat halaman: ' + ralat.join(' | '));
   await br.close(); srv.close();
   if (gagal.length) { console.log('GAGAL:\n - ' + gagal.join('\n - ')); process.exit(1); }

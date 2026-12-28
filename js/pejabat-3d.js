@@ -40,6 +40,8 @@
   function stres(p) { return num(cuba(function () { return W.MyPolitikStres.ringkasan(p).stress; }, p.stress), 0); }
   function pencapaian() { return cuba(function () { return Object.keys(W.MyPolitikPencapaian.muat().dibuka).length; }, 0); }
   function keluarga(p) { return cuba(function () { return W.MyPolitikKeluarga.keadaan(p); }, null); }
+  /** v16.57 (baris 197): gambar bendera parti sendiri untuk tekstur 3D. */
+  function muatBendera(x) { var M = W.MyPolitikPartiSendiri, u = M && M.benderaPemain && x.m.bendera ? M.benderaPemain(x.p) : null; return new Promise(function (r) { if (!u) { r(); return; } var i = new W.Image(); i.onload = function () { x.m.bendera.img = i; r(); }; i.onerror = function () { r(); }; i.src = u; }); }
   function data(p) {
     var th = tahap(p), sv = stres(p), kl = keluarga(p), kes = p.kesetiaan || {}, w = WARNA[p.parti] || ['#C8102E', '#FFFFFF'], pecat = cuba(function () { return W.MyPolitikPRU.dipecat(p); }, false);
     var jan = /^p/i.test(String((p.demografik && p.demografik.jantina) || 'L')), av = p.avatar || (p.demografik && p.demografik.kategoriKod) || '', umur = num(cuba(function () { return W.MyPolitikHayat.umurSemasa(p); }, 40), 40);
@@ -106,7 +108,7 @@
     var masukSudah = false;
     function masuk(terus) {
       if (masukSudah || !el || !en) { return; } masukSudah = true; W.clearTimeout(jamP); var b = el.querySelector('.pj-pindah'); tanda(p, x.th.t);
-      teks(x).then(function (ok) { if (!ok || !en) { return; } en.pasang(x.m, terus); b.hidden = true; if (pindah) { toast((x.th.t > lama ? '🎉 Pejabat baharu: ' : '📦 Berpindah ke: ') + BILIK[x.th.t].nama, 'ok'); } });
+      teks(x).then(function (ok) { return muatBendera(x).then(function () { return ok; }); }).then(function (ok) { if (!ok || !en) { return; } en.pasang(x.m, terus); b.hidden = true; if (pindah) { toast((x.th.t > lama ? '🎉 Pejabat baharu: ' : '📦 Berpindah ke: ') + BILIK[x.th.t].nama, 'ok'); } });
     }
     return W.NusaDewan3D.muat().then(function (E) {
       if (!el) { return false; } var i = el.querySelector('.pj-info');
@@ -134,6 +136,6 @@
     '.pj footer{background:var(--bg-elev-1,#fff);border-top:4px solid #111;padding:11px 14px;padding-bottom:calc(13px + env(safe-area-inset-bottom))}.pj-jaw{font-size:.84rem;font-weight:700;color:var(--red,#8a1022)}.pj h3{margin:0;font-size:1.2rem;font-weight:800;line-height:1.2}.pj-ket{margin:2px 0 4px;font-size:.9rem}.pj footer .note{margin:0;font-size:.78rem}.pj-papan{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}' +
     '.pj-kad{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 12px;padding:11px 14px;text-align:left;font:inherit;color:var(--text,#111);background:var(--bg-elev-1,#fff);border:3px solid var(--border,#111);border-radius:14px;box-shadow:4px 4px 0 var(--border,#111);cursor:pointer;min-height:60px}.pj-kad:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--border,#111)}.pj-kad:focus-visible{outline:3px solid #2a4fc0;outline-offset:2px}.pj-kad__i{font-size:1.7rem}.pj-kad b,.pj-kad small{display:block}.pj-kad small{font-size:.84rem}.pj-kad__b{margin-left:auto;font-weight:800;font-size:.84rem;white-space:nowrap}';
   D.head.appendChild(st);
-  var api = { WARNA: WARNA, kad: kad, buka: buka, tutup: tutup, tahap: tahap, data: data, uji: false, semasa: null };
+  var api = { WARNA: WARNA, kad: kad, buka: buka, tutup: tutup, tahap: tahap, data: data, muatBendera: muatBendera, uji: false, semasa: null };
   W.NusaPejabat3D = api;
 })(window);

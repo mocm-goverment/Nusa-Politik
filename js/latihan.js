@@ -159,7 +159,7 @@
      sedia   : fungsi yang menyediakan keadaan sebelum langkah dipaparkan                         */
   var LANGKAH = [
     { tajuk: 'Kenali Amir', teks: 'Saya <b>Amir</b>, ahli biasa sebuah cawangan UMNO pada 2026. Ikut saya dari awal hingga <b>Rumusan Kerjaya</b>. Tekan butang yang bercahaya, atau <b>Seterusnya</b> bila-bila masa. Simpanan anda sendiri selamat dan tidak disentuh.' },
-    { tajuk: 'Tiga sumber utama', sasaran: '#r-ip', bekas: '.stat', teks: '<b>IP</b> ialah kekuatan politik. <b>Dana (MYR)</b> untuk kempen dan jamuan. <b>AP</b> ialah mata tindakan: 6 sebulan (Biasa); baki dibawa ke bulan depan sehingga had 20.' },
+    { tajuk: 'Tiga sumber utama', sasaran: '#r-ip', bekas: '.stat', teks: '<b>IP</b> ialah kekuatan politik. <b>Dana (MYR)</b> untuk kempen dan jamuan. <b>AP</b> ialah mata tindakan: 6 sebulan (Biasa); baki dibawa ke bulan depan sehingga had 25.' },
     { tajuk: 'Buka tab Tindakan', sasaran: '#tab-tindakan', klik: true, teks: 'Kerja akar umbi bermula di sini. Tekan tab <b>Tindakan</b>.' },
     { tajuk: 'Guna AP anda', tab: 'tindakan', sasaran: '.choice[data-act="tindakan"]:not([disabled])', klik: true, teks: 'Pilih satu tindakan, contohnya <b>Ziarah Kasih</b>. Ia menambah IP dan sokongan akar umbi.' },
     { tajuk: 'Teruskan ke bulan seterusnya', sasaran: '#btn-tahun', klik: true, teks: 'Bila AP habis, tekan <b>Teruskan ke Bulan Seterusnya</b>. Pendapatan masuk dan AP bertambah 6 (AP yang tidak digunakan dibawa, sehingga 20). Kalau muncul acara atau krisis, baca dan pilih.' },
@@ -206,6 +206,7 @@
 
   function cariSasaran(l) {
     var d = doc(); if (!d || !l.sasaran) { return null; }
+    if (l.sasaran === '#btn-bersara') { var bB = d.getElementById('btn-bersara'); if (bB) { bB.classList.add('tf-tunjuk'); } }   // v16.53: butang disembunyikan pada komputer
     var e = root.NusaTelefon ? root.NusaTelefon.sasar(l.sasaran) : null; if (!e) { try { e = d.querySelector(l.sasaran); } catch (x) { e = null; } }
     if (!e) { return null; }
     var r = e.getBoundingClientRect();

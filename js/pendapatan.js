@@ -22,6 +22,7 @@
   function cuba(f) { try { return f(); } catch (e) { return null; } }
 
   var CONFIG = { SEJARAH: 12 };
+  var KEPING = { 'Caruman gaji kepada parti': 'caruman', 'Kos pusat khidmat rakyat': 'khidmat', 'Cukai pendapatan': 'cukai' };
   var KUMPULAN = [
     { id: 'gaji', ikon: '💼', nama: 'Gaji & elaun jawatan' },
     { id: 'kerjaya', ikon: '🏢', nama: 'Kerjaya & sampingan' },
@@ -46,24 +47,28 @@
       G[k].push({ nama: nama, jumlah: jumlah, nota: nota || '', info: !!o.info });
       if (o.sayap && jumlah > 0) { sayapAsas.push(jumlah); }
     }
+    function potong(x) { potongan.caruman += x.caruman || 0; potongan.khidmat += x.khidmat || 0; potongan.cukai += x.cukai || 0; }
+    var potongan = { caruman: 0, khidmat: 0, cukai: 0 };
     var KJ = modul('MyPolitikKerjaya', 'kerjaya.js'), kab = cuba(function () { var K = modul('MyPolitikKabinet', 'kabinet.js'); return K.getKabinet(p); }) || {};
     var kerajaan = !!kab.hasGovernmentRole;
     /* 1. pendapatan regenerasi (kerjaya.js): kerjaya, elaun ADUN / MP, kos operasi; dibayar sebagai satu aliran (bonus sayap pada jumlah bersih) */
     var kp = KJ && KJ.pendapatan ? KJ.pendapatan(p) : { jumlah: 0, butiran: [] };
     kp.butiran.forEach(function (b) {
       if (b.jenis === 'kerjaya') { tambah('kerjaya', 'Pendapatan kerjaya', b.jumlah, [b.kerjaya, b.status, b.nota].filter(Boolean).join(' · '), { tunjuk: true }); }
+      else if (KEPING[b.nama]) { potongan[KEPING[b.nama]] -= b.jumlah; }                       // v16.42: digabung dengan potongan jawatan lain
       else if (b.jumlah < 0) { tambah('kos', b.nama, b.jumlah); }
       else { tambah('gaji', b.nama, b.jumlah); }
     });
     if (kp.jumlah > 0) { sayapAsas.push(kp.jumlah); }
     /* 2. elaun jawatan lain */
     var ek = KJ && KJ.elaunKabinet ? KJ.elaunKabinet(p) : null;
-    if (ek) { tambah('gaji', 'Elaun ' + ek.nama, ek.myr, '+' + ek.ip + ' IP', { sayap: true }); }
+    if (ek) { tambah('gaji', 'Gaji ' + ek.nama, ek.myr, '+' + ek.ip + ' IP'); sayapAsas.push(ek.bersih); potong(ek); }   // v16.42
     cuba(function () {
       var SN = modul('MyPolitikSenat', 'senat.js'); if (!SN || !SN.aktif(p)) { return; }
       var a = SN.getSN(p).aktif, C = SN.CONFIG; if (!a || (a.sumber === 'sbn' && !a.jawatan)) { return; }
       var el = a.jawatan === 'ydp' ? C.YDP.elaun : a.jawatan === 'tydp' ? C.TYDP.elaun : C.ELAUN;
-      tambah('gaji', a.jawatan === 'ydp' ? 'Elaun Yang di-Pertua Dewan Negara' : a.jawatan === 'tydp' ? 'Elaun Timbalan Yang di-Pertua Dewan Negara' : 'Elaun Senator', el);
+      tambah('gaji', a.jawatan === 'ydp' ? 'Elaun Yang di-Pertua Dewan Negara' : a.jawatan === 'tydp' ? 'Elaun Timbalan Yang di-Pertua Dewan Negara' : 'Gaji Senator', el);
+      if (!a.jawatan) { potong(modul('MyPolitikGaji', 'gaji.js').senator(p)); }
     });
     cuba(function () { var PB = modul('MyPolitikPembangkang', 'pembangkang.js'); if (PB && PB.status(p).kp) { tambah('gaji', 'Elaun Ketua Pembangkang', PB.CONFIG.ELAUN.myr, '+' + PB.CONFIG.ELAUN.ip + ' IP'); } });
     cuba(function () {
@@ -78,7 +83,8 @@
     cuba(function () { var TY = modul('MyPolitikTYT', 'tyt.js'); if (TY && p.tyt && p.tyt.aktif) { tambah('gaji', 'Elaun Yang di-Pertua Negeri', TY.CONFIG.ELAUN); } });
     cuba(function () { var KM = modul('MyPolitikKomuniti', 'komuniti.js'); if (KM) { tambah('gaji', 'Elaun jawatan komuniti', KM.jangkaanBulanan(p)); } });
     cuba(function () { var PGw = modul('MyPolitikPegawai', 'pegawai.js'), lt = PGw ? PGw.get(p) : null; if (lt && lt.semasa && !PGw.halang(p)) { tambah('gaji', 'Gaji jawatan lantikan', PGw.def(lt.semasa.kod).gaji); } if (lt && lt.pa) { tambah('kos', 'Gaji Pembantu Peribadi', -PGw.CONFIG.PA.gaji); } });   // v16.29
-    cuba(function () { var GL = modul('MyPolitikGLC', 'glc.js'); if (GL) { tambah('gaji', 'Gaji jawatan GLC', GL.jangkaanBulanan(p)); } });
+    cuba(function () { var GL = modul('MyPolitikGLC', 'glc.js'); var gg = GL && GL.gajiSemasa(p); if (gg) { tambah('gaji', 'Gaji jawatan GLC', gg.kasar); potong(gg); } });
+    cuba(function () { var PN = modul('MyPolitikPencen', 'pencen.js'), b = PN && PN.bayaran(p); if (b && b.sendiri) { tambah('gaji', 'Pencen jawatan awam', b.sendiri); } if (b && b.waris) { tambah('gaji', 'Pencen terbitan keluarga', b.waris); } });   // v16.51
     /* 3. kerjaya & sampingan (kewangan.js) */
     var KW = modul('MyPolitikKewangan', 'kewangan.js'), kw = KW && KW.getKW ? cuba(function () { return KW.getKW(p); }) : null, P = KW ? KW.CONFIG.PENDAPATAN : null;
     if (kw && P) {
@@ -102,15 +108,10 @@
       tambah('kos', 'Penyelenggaraan aset', -hr.pasif.kos);
       cukai = bulat(hr.cukaiTahunan / 12);
     }
-    /* 5. caruman parti (DAP Fasal IV.12(a), AMANAH Fasal 23.7) */
-    cuba(function () {
-      [['MyPolitikDAP', 'dap.js', 'DAP'], ['MyPolitikAmanah', 'amanah.js', 'AMANAH']].forEach(function (m) {
-        var M = modul(m[0], m[1]); if (!M || !M.adalah || !M.adalah(p)) { return; }
-        var pru = p.pru || {}, C = M.CONFIG.CARUMAN, car = [pru.status, pru.statusKedua].filter(function (x) { return x && (x.jenis === 'MP' || x.jenis === 'ADUN'); })
-          .reduce(function (t, x) { return t + Math.round((C[x.jenis] || 0) * C.kadar); }, 0);
-        tambah('kos', 'Caruman elaun kepada parti', -car, m[2] + ' · ' + Math.round(C.kadar * 100) + '%');
-      });
-    });
+    /* 5. potongan gaji jawatan awam (gaji.js): caruman parti, pusat khidmat, cukai pendapatan */
+    tambah('kos', 'Caruman gaji kepada parti', -potongan.caruman, '25%');
+    tambah('kos', 'Kos pusat khidmat rakyat', -potongan.khidmat, 'pejabat, kakitangan, bantuan');
+    tambah('kos', 'Cukai pendapatan', -potongan.cukai);
     cuba(function () {                                                                                   // v14.64: rumah tangga & pasangan (keluarga.js)
       var KL = modul('MyPolitikKeluarga', 'keluarga.js'); if (!KL || !KL.belanja) { return; }
       var b = KL.belanja(p), pp = KL.pendapatanPasangan(p);

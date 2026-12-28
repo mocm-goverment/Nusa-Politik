@@ -100,14 +100,14 @@
         if (n !== null) { pilih(Number(n)); return; } if (k !== null) { if (en) { en.kamera(Number(k)); } return; }
         if (c === 'tutup' || c === 'siap') { keluar(); } else if (c === 'naik') { pusingan(0); } else if (c === 'langkau') { tamat(true); } else if (c === 'tamat') { tamat(false); } else if (c.charAt(0) === 'r') { pusingan(Number(c.charAt(1))); }
       });
-      W.NusaDewan3D.muat().then(function (E) {
-        return new Promise(function (ya) { W.setTimeout(function () { ya(E); }, 140); });            // beri masa teks pentas diterjemah dalam DOM
+      var bendera = null; W.NusaDewan3D.muat().then(function (E) {
+        var bx = { p: S.loadPlayer(), m: { bendera: {} } }, PB = W.NusaPejabat3D; return (!a.bebas && PB && PB.muatBendera ? PB.muatBendera(bx) : Promise.resolve()).then(function () { bendera = bx.m.bendera.img || null; return new Promise(function (ya) { W.setTimeout(function () { ya(E); }, 140); }); });            // beri masa teks pentas diterjemah dalam DOM
       }).then(function (E) {
         if (!el) { return; } var T = el.querySelectorAll('.c3-teks i'), PJ = W.NusaPejabat3D, w = a.bebas ? ['#3A4A63', '#FFFFFF'] : PJ.WARNA[p.parti] || ['#C8102E', '#FFFFFF'], me = PJ.data(p).m.saya, melayu = !TANPA_TUDUNG.test(p.parti || ''), jan = /^p/i.test(String((p.demografik && p.demografik.jantina) || 'L'));
         en = E.buatCeramah({ kanvas: q('canvas'), bekas: q('.c3-pentas'), hadir: function (f) { if (el) { q('.c3-hd').textContent = fmt(Math.round(maks * f / 10) * 10); } },
           pandang: function (i) { if (el) { Array.prototype.forEach.call(el.querySelectorAll('[data-c3k]'), function (b) { b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-c3k')) === i)); }); } },
           perlahan: function () { if (!api.uji) { simpan(false); gagal('Paparan 3D terlalu perlahan pada peranti ini. Ceramah 3D dimatikan.'); } }, hilang: function () { gagal('Paparan 3D terhenti.'); } });
-        en.pasang({ kaw: kw, warna: { u: w[0], c: w[1] }, tajuk: T[0].textContent, sub: T[1].textContent, tempat: a.kerusi ? a.kerusi.nama : p.negeri || '', tudung: melayu ? [0.42, 0.36, 0.26][kw] : 0.12, saya: Object.assign({}, me, { songkok: !jan && !a.bebas && /^(UMNO|PAS|BERSATU|AMANAH)$/.test(p.parti) }) });
+        en.pasang({ bendera: bendera, kaw: kw, warna: { u: w[0], c: w[1] }, tajuk: T[0].textContent, sub: T[1].textContent, tempat: a.kerusi ? a.kerusi.nama : p.negeri || '', tudung: melayu ? [0.42, 0.36, 0.26][kw] : 0.12, saya: Object.assign({}, me, { songkok: !jan && !a.bebas && /^(UMNO|PAS|BERSATU|AMANAH)$/.test(p.parti) }) });
         q('.c3-muat').remove(); api.semasa = { X: X, enjin: en, sam: function () { return sam; } }; pembukaan();
       }).catch(function () { gagal('Paparan 3D tidak dapat dimuat. Semak sambungan internet.'); });
     });

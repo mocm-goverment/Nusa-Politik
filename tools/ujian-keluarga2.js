@@ -56,6 +56,16 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   semak(await pg.evaluate(() => MyPolitikSave.loadPlayer().keluarga.anak[0].calonPRU.kerusi === 'Bukit Indah'), 'serah kerusi');
   await pg.click('.kl-kad [data-kl="amanah:10000"]'); await pg.waitForTimeout(400);
   semak(await pg.evaluate(() => MyPolitikSave.loadPlayer().keluarga.amanah === 10000), 'amanah');
+  /* v16.46 (baris 157): poligami dan calon pasangan ikut umur */
+  await pg.evaluate(() => { const S = MyPolitikSave, k = S.loadPlayer().keluarga; k.harmoni = 90; S.applyEffects({}, { kiraTindakan: false, patch: { keluarga: k, ap: 10, myr: 2000000 } }); Math.random = () => 0; NusaUI.render(); }); await pg.waitForTimeout(400);
+  semak((await pg.$$('.kl-poli [data-kl^="poligami:"]')).length === 3, 'tiga calon poligami'); await pg.click('.kl-poli > summary'); await pg.waitForTimeout(200);
+  if (process.env.SKRIN) { await (await pg.$('.kl-poli')).screenshot({ path: process.env.SKRIN + 'poli.png' }); }
+  await pg.click('.kl-poli [data-kl="poligami:0"]'); await pg.waitForTimeout(400); semak(/Mahkamah Syariah/.test(await pg.textContent('#modal')), 'modal pengesahan'); await pg.click('#modal .btn--gold'); await pg.waitForTimeout(500);
+  semak(/Isteri kedua/.test(await pg.textContent('.kl-kad')) && !(await pg.$('.kl-poli')), 'isteri kedua dipapar');
+  await pg.evaluate(() => { const S = MyPolitikSave, k = S.loadPlayer().keluarga; k.pasangan = null; k.pasangan2 = null; S.applyEffects({}, { kiraTindakan: false, patch: { keluarga: k } }); NusaUI.render(); }); await pg.waitForTimeout(400);
+  const kc = await pg.textContent('.kl-calon'); semak(/Lebih muda/.test(kc) && /Sebaya/.test(kc) && /Lebih tua/.test(kc), 'calon muda, sebaya, tua: ' + kc.slice(0, 200));
+  if (process.env.SKRIN) { await (await pg.$('.kl-calon')).screenshot({ path: process.env.SKRIN + 'calon.png' }); }
+  await pg.evaluate(() => MyPolitikI18n.setLanguage('EN')); await pg.waitForTimeout(600); b = await bocorK('.kl-kad'); semak(b.length === 0, 'EN: calon: ' + b.join(' | ')); await pg.evaluate(() => MyPolitikI18n.setLanguage('MS'));
   semak(ralat.length === 0, 'ralat JS: ' + ralat.join(' | '));
   await br.close(); srv.close();
   if (gagal.length) { console.log('GAGAL:\n - ' + gagal.join('\n - ')); process.exit(1); }

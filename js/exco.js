@@ -48,7 +48,7 @@
   function beraja(p) { var K = KB(); return BERAJA.indexOf(negeri(p)) >= 0 && !(K && (K.SW(p.parti) || K.SB(p))); }
   var RAKAN_NG = { PH: ['PKR', 'DAP', 'AMANAH'], PN: ['PAS', 'BERSATU'], BN: ['UMNO', 'MCA'] };
   function pjNegeri(p) { var M = modul('MyPolitikMeja', 'meja.js'); return M && M.perjanjianNegeri ? M.perjanjianNegeri(p) : null; }   // v16.28
-  function rakanParti(p) { var l = (RAKAN[p && p.parti] || []).slice(), pj = pjNegeri(p); if (pj) { pj.rakan.forEach(function (k) { (RAKAN_NG[k] || []).forEach(function (x) { if (x !== p.parti && l.indexOf(x) < 0) { l.push(x); } }); }); } return l; }
+  function rakanParti(p) { var TGx = modul('MyPolitikTukarGabungan', 'tukar-gabungan.js'), tg = p && TGx ? TGx.kini(p) : null, l = (tg ? RAKAN_NG[tg] || [] : RAKAN[p && p.parti] || []).slice(), pj = pjNegeri(p); if (pj) { pj.rakan.forEach(function (k) { (RAKAN_NG[k] || []).forEach(function (x) { if (x !== p.parti && l.indexOf(x) < 0) { l.push(x); } }); }); } return l; }
   /** v16.28: kerusi EXCO yang dijanjikan kepada rakan rundingan ditambah kepada kuota rakan. */
   function kuotaRakan(p) { var pj = pjNegeri(p); return CONFIG.KUOTA_RAKAN + (pj ? Math.min(3, pj.exco || 0) : 0); }
   /** Senarai portfolio EXCO bagi negeri pemain (tanpa portfolio MB). */

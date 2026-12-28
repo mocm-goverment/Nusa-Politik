@@ -41,6 +41,7 @@
           '<div class="kdn-ag"><div><b>📞 Saluran diplomatik</b><p>Tanpa kos · ' + C.SALURAN.bulan + ' bulan · ' + Math.round(C.SALURAN.peluang * 100) + '% berjaya: populariti +' + C.SALURAN.pop + ' · gagal: populariti ' + C.SALURAN.gagalPop + '</p></div><button type="button" class="btn btn--sm" data-kln="konsular" data-id="saluran">Pilih</button></div>';
       }
     }
+    if (W.NusaPentasDunia) { h += W.NusaPentasDunia.kad(p); }   // v16.63: konflik dunia dan undian PBB
     h += '<h3 class="mof-h">🏛️ Inisiatif diplomatik</h3>';
     h += '<div class="kdn-ag"><div><b>🌐 Hos sidang kemuncak serantau</b><p>Sekali setahun · ' + jt(C.SIDANG.kos) + ' · kedudukan diplomatik +' + C.SIDANG.kedudukan + ', ASEAN +' + C.SIDANG.asean + ', IP +' + NusaIP(C.SIDANG.ip) + '</p></div><button type="button" class="btn btn--sm" data-kln="sidang"' + (r.sidang.boleh ? '' : ' disabled') + '>Anjur</button></div>';
     h += '<div class="kdn-ag"><div><b>📑 Rundingan perjanjian perdagangan bebas</b><p>' + (r.fta ? 'Sedang berunding dengan ' + esc(r.fta.blok) + ' · siap bulan ' + r.fta.siap : C.FTA.bulan + ' bulan · dagangan +' + C.FTA.dagang + ' · peniaga tempatan bimbang (rakan gabungan ' + C.FTA.rakanPM + ' jika ada Pejabat PM)') + '</p></div>' +

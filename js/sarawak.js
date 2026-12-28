@@ -332,7 +332,13 @@
   function sebabPremier(p) { return adalahPresidenPBB(p) ? '' : (pembangkang(p) ? 'Parti pembangkang tidak membentuk kerajaan negeri.' : ringan(p) ? 'Parti rakan GPS tidak menuntut jawatan Premier.' : 'Hanya Presiden PBB boleh menuntut jawatan Premier.'); }
 
   /** Kerusi Dewan Undangan Negeri Sarawak untuk sidang DUN (bentuk sama dengan dun.js kerusi()). BN = GPS. Pembangkang: PH separuh, selebihnya Lain (andaian). */
+  /** v16.55 (baris 184, 195): kerusi yang bertukar tangan dalam PRK dikira atas keputusan asal. */
   function kerusiDewan(p, kerajaan) {
+    var k = kerusiAsal(p, kerajaan), kn = p && p.kerusiNasional, S1 = { PARTI: 'BN', PH: 'PH', PN: 'PN', LAIN: 'LAIN' }; if (!k) { return null; }
+    (kn && Array.isArray(kn.perubahan) ? kn.perubahan : []).forEach(function (x) { var a = S1[x.dari], b = S1[x.ke]; if (x.dun && a && b && k[a] > 0) { k[a]--; k[b]++; } });
+    return k;
+  }
+  function kerusiAsal(p, kerajaan) {
     var k = kerusiPremier(p); if (!k) { return null; }
     if (pembangkang(p)) { var o0 = k.jumlah - k.gabungan, ph0 = Math.round(o0 * 0.5); return { jumlah: k.jumlah, ambang: k.ambang, BN: k.gabungan, PH: ph0, PN: 0, LAIN: o0 - ph0, kerajaanBN: false, tahun: p.tahun, bulan: p.bulan }; }   // v10.3: PSB pembangkang: GPS (slot BN) memerintah, pemain di luar
     var gps = kerajaan ? k.gabungan : Math.round(k.ambang * 0.8), opp = k.jumlah - gps, ph = Math.round(opp * 0.5);      // kerajaan false: GPS di bawah ambang (pembangkang)

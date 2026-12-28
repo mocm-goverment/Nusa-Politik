@@ -91,7 +91,8 @@ html[data-tema="poster"] .pf-jubin:first-child { border-top: 0; } html[data-tema
   html[data-tema="poster"] main.page > .tabs { gap: 2px; margin: 0 0 18px; padding: 0; border: 0; border-bottom: 2px solid var(--garis, var(--border)); border-radius: 0; background: none; box-shadow: none; position: sticky; top: var(--header-h); z-index: 20; background: var(--bg); }
   .tabs .tab { flex: 0 1 auto; min-height: 46px; padding: 10px 13px; border-radius: 0; font-size: .92rem; } .tabs .tab .tab__i { display: none; }
   .tabs .tab[aria-selected="true"], html[data-tema="poster"] .tabs .tab[aria-selected="true"] { background: none; color: var(--text); font-weight: 800; box-shadow: inset 0 -4px 0 #C8102E; }
-  .ss-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; } .ss-grid > * { margin: 0; grid-column: 1 / -1; } .ss-grid > .ss-b:not([open]) { grid-column: auto; } .ss-grid > .ss-b:not([open]) > summary { min-height: 64px; }
+  .ss-grid[hidden] { display: none; }   /* v16.45 (baris 159): dahulu semua sub-tab terpapar serentak di komputer */
+  .ss-grid:not([hidden]) { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; } .ss-grid > * { margin: 0; grid-column: 1 / -1; } .ss-grid > .ss-b:not([open]) { grid-column: auto; } .ss-grid > .ss-b:not([open]) > summary { min-height: 64px; }
   .app-header .header-actions { gap: 8px; }
   html[data-tema] .app-header .pp-loceng, html[data-tema] .app-header .mpa-btn { position: relative; inset: auto; flex: none; width: 40px; height: 40px; min-width: 0; padding: 0; margin: 0; display: grid; place-items: center; border: 2px solid var(--garis, var(--border)); border-radius: 10px; background: var(--bg-elev-1); color: var(--text); box-shadow: 0 2px 0 var(--garis); font-size: 1.05rem; animation: none; opacity: 1; }
   html[data-tema] .app-header .mpa-btn[aria-pressed="true"] { background: #FFE45C; color: #111; }
@@ -120,3 +121,14 @@ html[data-tema="poster"] .pf-jubin:first-child { border-top: 0; } html[data-tema
 }
 .tf-d { display: none; } @media (min-width: 900px) { .tf-d { display: inline; } }
 .panel > .banner, .panel > details, .panel > .card { margin-bottom: 12px; }
+
+/* v16.53 (baris 174): komputer lebih ringkas */
+.ss-lain > summary { display: none; } .ss-lain > * + * { margin-top: 16px; }
+@media (min-width: 900px) {
+  .ss-lain > summary { display: block; cursor: pointer; padding: 12px 16px; font-weight: 800; background: var(--bg-elev-1, #fff); border: 2px solid var(--garis, var(--border)); border-radius: 12px; }
+  .ss .app-header .header-actions > #btn-bersara:not(.tf-tunjuk), .ss .app-header .header-actions > #btn-reset { display: none; }
+  .ss .menu-tel { display: block; margin-bottom: 8px; } .ss .menu-tel > :not(#tel-reset) { display: none; } .ss .menu-tel > #tel-reset { width: 100%; }
+  .ss-lain > summary::after { content: '▾'; float: right; } .ss-lain[open] > summary::after { content: '▴'; }
+  .ss .tut-fab { left: auto; right: 18px; }
+  .ss #panel-profil > .tn-seg { flex-wrap: wrap; overflow: visible; }
+}

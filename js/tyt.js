@@ -95,6 +95,7 @@
     patch.jawatanList = []; patch.jawatan = 'Ahli Biasa';
     var GLt = root.MyPolitikGelaran, duluT = GLt && GLt.awalan ? GLt.awalan(p) : '', g = salin(p.gelaran) || {}, tunBaru = !g.tun;   // v14.46: Tun dikurnia bersama watikah pelantikan (jika belum bergelar Tun)
     if (tunBaru) { g.tun = { tahun: p.tahun, bulan: p.bulan, sebab: 'tyt' }; g.bulanTun = idx(p); g.sejarah = (g.sejarah || []).concat([{ mesej: 'Dikurniakan Tun bersama watikah pelantikan Yang di-Pertua Negeri', tahun: p.tahun, bulan: p.bulan }]).slice(-10); }
+    if (w.negeri === 'sarawak' && GLt && GLt.kurniaTYT) { g = GLt.kurniaTYT(p, g) || g; }   // v16.53 (baris 168)
     patch.gelaran = g;
     var r = rng();
     t.aktif = { negeri: w.negeri, penggal: 1, mula: idx(p), tamat: idx(p) + CONFIG.PENGGAL, tahunMula: p.tahun, kewibawaan: CONFIG.MULA.kewibawaan, hubungan: CONFIG.MULA.hubungan,
@@ -168,7 +169,10 @@
     var a = c.t.aktif, b = a.bubar; if (!b) { return { ok: false, ralat: 'Tiada permohonan pembubaran.' }; }
     var d = keputusan === 'perkenan' ? CONFIG.BUBAR.perkenan : b.stabil ? CONFIG.BUBAR.tangguhStabil : CONFIG.BUBAR.tangguhKrisis;
     if (keputusan !== 'perkenan' && keputusan !== 'tangguh') { return { ok: false, ralat: 'Pilihan tidak sah.' }; }
-    laras(a, d); a.bubar = null; if (keputusan === 'perkenan') { a.ketua = b.ketuaBaru || a.ketua; }
+    laras(a, d); a.bubar = null; if (keputusan === 'perkenan') {
+      a.ketua = b.ketuaBaru || a.ketua; var mb = rekodMB(c.p, a);
+      if (mb && b.ketuaBaru) { var pm = salin(PMt().kira(c.p).rekod); pm.sejarah.push({ jwt: 'mb', nama: mb.nama, gab: mb.gab, dari: mb.sejak, hingga: c.p.tahun, anda: false, negeri: mb.negeri || '' }); pm.mb = Object.assign({}, mb, { nama: a.ketua, sejak: c.p.tahun, penggal: 1 }); S().applyEffects({}, { kiraTindakan: false, patch: { pemerintah: pm } }); }
+    }
     var h = simpan(c.t, {}, { log: { tindakan: 'tyt_bubar', nama: 'Pembubaran DUN: ' + keputusan, peringkat: 'ahli' } });
     var m = keputusan === 'perkenan' ? 'Anda memperkenan pembubaran DUN. PRN diadakan dan kerajaan negeri baharu dibentuk.' : b.stabil ? 'Anda menangguhkan perkenan; kerajaan negeri kekal.' : 'Anda menangguhkan perkenan ketika kerajaan hilang majoriti: krisis perlembagaan negeri.';
     return h.ok ? { ok: true, mesej: m + ' ' + ringkasD(d) + '.' } : { ok: false, ralat: h.ralat };
@@ -188,6 +192,38 @@
     return { ok: true, tamat: true, mesej: sebab + ' Perkhidmatan anda sebagai Yang di-Pertua Negeri ' + NEGERI[a.negeri].nama + ' (' + a.tahunMula + '–' + p.tahun + ') tamat dengan penuh kehormatan.', hayat: r };
   }
 
+  /* ---------- v16.53 (baris 168): urusan Istana bulanan: pentadbiran negeri, Majlis Raja-Raja dan rakyat ---------- */
+  var URUSAN = [
+    { id: 'warta', jenis: 'negeri', ikon: '📜', tajuk: 'Perkenan rang undang-undang negeri', isi: 'Enakmen yang diluluskan DUN dibawa kepada anda untuk diperkenan dan diwartakan.', pilih: [['Perkenan selepas meneliti nasihat undang-undang', { kewibawaan: 3 }], ['Perkenan serta-merta', { hubungan: 3 }], ['Minta penjelasan tambahan', { kewibawaan: 2, hubungan: -2 }]] },
+    { id: 'exco', jenis: 'negeri', ikon: '✍️', tajuk: 'Angkat sumpah anggota kerajaan negeri', isi: 'Seorang anggota Majlis Mesyuarat Kerajaan Negeri baharu perlu mengangkat sumpah di hadapan anda.', pilih: [['Sempurnakan istiadat penuh', { kewibawaan: 3 }], ['Istiadat ringkas', { hubungan: 2 }]] },
+    { id: 'sidang', jenis: 'negeri', ikon: '🏛️', tajuk: 'Ucapan perasmian sidang DUN', isi: 'Anda dijadualkan merasmikan penggal persidangan DUN.', pilih: [['Tekankan perpaduan dan integriti', { kewibawaan: 3 }], ['Tekankan pencapaian kerajaan negeri', { hubungan: 4, kewibawaan: -1 }]] },
+    { id: 'pampasan', jenis: 'negeri', ikon: '⚖️', tajuk: 'Lembaga Pengampunan Negeri', isi: 'Anda mempengerusikan mesyuarat Lembaga Pengampunan. Seorang banduan tua memohon keringanan hukuman.', pilih: [['Ikut nasihat Lembaga', { kewibawaan: 3 }], ['Tangguh untuk laporan perubatan', { kewibawaan: 1, reputasi: 1 }]] },
+    { id: 'taklimat', jenis: 'negeri', ikon: '📊', tajuk: 'Taklimat belanjawan negeri', isi: 'Setiausaha Kerajaan Negeri membentangkan kedudukan kewangan negeri kepada anda.', pilih: [['Tanya tentang projek yang lewat', { kewibawaan: 3, hubungan: -1 }], ['Dengar dan ucap terima kasih', { hubungan: 2 }]] },
+    { id: 'raja_agama', jenis: 'raja', ikon: '👑', tajuk: 'Kertas perbincangan Majlis Raja-Raja', isi: 'Pejabat Penyimpan Mohor Besar menghantar kertas tentang hal ehwal negeri untuk pandangan anda.', pilih: [['Sediakan pandangan bertulis (1 AP)', { kewibawaan: 5 }, 1], ['Setuju dengan pandangan umum', { kewibawaan: 1 }]] },
+    { id: 'raja_tanah', jenis: 'raja', ikon: '🗺️', tajuk: 'Perundingan sempadan negeri', isi: 'Isu sempadan negeri akan dibincangkan sebelum mesyuarat Majlis Raja-Raja. Kerajaan negeri meminta sokongan anda.', pilih: [['Pertahankan kepentingan negeri', { hubungan: 4 }], ['Syorkan ukur bersama', { kewibawaan: 3 }]] },
+    { id: 'raja_tamu', jenis: 'raja', ikon: '🤝', tajuk: 'Keberangkatan tetamu diraja', isi: 'Seorang Raja Melayu akan melawat negeri. Istana menyediakan sambutan rasmi.', pilih: [['Sambutan penuh adat', { kewibawaan: 3 }], ['Sambutan sederhana bersama rakyat', { kewibawaan: 1, reputasi: 1 }]] },
+    { id: 'banjir', jenis: 'rakyat', ikon: '🌊', tajuk: 'Lawatan ke pusat pemindahan banjir', isi: 'Ratusan keluarga berpindah akibat banjir. Mereka berharap anda datang melawat.', pilih: [['Turun melawat dan menyantuni mangsa (1 AP)', { kewibawaan: 3, reputasi: 2 }, 1], ['Hantar sumbangan Yayasan Istana', { reputasi: 1 }]] },
+    { id: 'pedalaman', jenis: 'rakyat', ikon: '🛶', tajuk: 'Lawatan ke kampung pedalaman', isi: 'Penduduk kampung pedalaman menjemput anda merasmikan klinik dan mendengar masalah jalan mereka.', pilih: [['Bermalam bersama penduduk (1 AP)', { kewibawaan: 2, reputasi: 2 }, 1], ['Sampaikan aduan kepada kerajaan negeri', { kewibawaan: 2, hubungan: -1 }]] },
+    { id: 'universiti', jenis: 'rakyat', ikon: '🎓', tajuk: 'Majlis konvokesyen universiti negeri', isi: 'Sebagai Canselor, anda diundang menyampaikan ijazah kepada graduan.', pilih: [['Sampaikan ijazah dan amanat (1 AP)', { kewibawaan: 3, reputasi: 1 }, 1], ['Wakilkan kepada Pro-Canselor', { kewibawaan: -1 }]] },
+    { id: 'rumah', jenis: 'rakyat', ikon: '🏠', tajuk: 'Rumah terbuka Istana', isi: 'Musim perayaan tiba. Rakyat menunggu jemputan rumah terbuka Istana.', pilih: [['Buka kepada semua rakyat (1 AP)', { reputasi: 2, kewibawaan: 2 }, 1], ['Jemput wakil komuniti sahaja', { kewibawaan: 1 }]] },
+    { id: 'aduan', jenis: 'rakyat', ikon: '✉️', tajuk: 'Surat rayuan rakyat', isi: 'Seorang balu menulis kepada Istana tentang tanah pusaka yang belum selesai.', pilih: [['Panjangkan kepada Pejabat Tanah', { kewibawaan: 2, reputasi: 1 }], ['Jawab secara peribadi', { reputasi: 1 }]] },
+    { id: 'pasukan', jenis: 'negeri', ikon: '🎖️', tajuk: 'Perbarisan pasukan keselamatan', isi: 'Anda dijemput menerima tabik hormat perbarisan sempena hari negeri.', pilih: [['Hadir beruniform penuh', { kewibawaan: 3 }], ['Hadir dan beramah mesra selepas perbarisan', { kewibawaan: 1, reputasi: 1 }]] }
+  ];
+  var JENIS_U = { negeri: 'Pentadbiran negeri', raja: 'Majlis Raja-Raja', rakyat: 'Bersama rakyat' };
+  function cariU(id) { return URUSAN.filter(function (x) { return x.id === id; })[0] || null; }
+  function jadualUrusan(a, p, r) { var b = URUSAN.filter(function (x) { return (a.urusanLalu || []).indexOf(x.id) < 0; }), x = b[Math.floor(r() * b.length)]; a.urusan = { id: x.id, idx: idx(p) }; a.urusanLalu = (a.urusanLalu || []).concat([x.id]).slice(-8); return x; }
+  function urusanSemasa(p) { var a = getT(p).aktif, u = a && a.urusan ? cariU(a.urusan.id) : null; return u ? { id: u.id, ikon: u.ikon, tajuk: u.tajuk, isi: u.isi, jenis: JENIS_U[u.jenis], pilih: u.pilih.map(function (z) { return { nama: z[0], kesan: z[1], ap: z[2] || 0, boleh: (Number(p.ap) || 0) >= (z[2] || 0) }; }) } : null; }
+  function jawabUrusan(i) {
+    var c = mesti(); if (c.ralat) { return { ok: false, ralat: c.ralat }; } var u = urusanSemasa(c.p), z = u && u.pilih[i]; if (!z) { return { ok: false, ralat: 'Tiada urusan menunggu.' }; } if (!z.boleh) { return { ok: false, ralat: 'AP tidak mencukupi.' }; }
+    var a = c.t.aktif, k = {}; a.urusan = null; a.urusanSelesai = (a.urusanSelesai || 0) + 1; laras(a, z.kesan); if (z.kesan.reputasi) { k.reputasi = z.kesan.reputasi; } if (z.ap) { k.ap = -z.ap; }
+    var h = simpan(c.t, k, { log: { tindakan: 'tyt_urusan', nama: u.tajuk, peringkat: 'ahli' } }), t = ringkasD(z.kesan); if (z.kesan.reputasi) { t += (t ? ', ' : '') + 'Reputasi ' + tanda(z.kesan.reputasi); } return h.ok ? { ok: true, mesej: 'Urusan Istana selesai. ' + t + '.' } : { ok: false, ralat: h.ralat };
+  }
+
+  /** v16.55 (baris 191): nama ketua kerajaan negeri sama dengan kad "Siapa memerintah" jika negeri TYT ialah negeri pemain. */
+  function PMt() { return modul('MyPolitikPemerintah', 'pemerintah.js'); }
+  function rekodMB(p, a) { var M = PMt(), m = null; if (!a || kunciNegeri(p.negeri) !== a.negeri || !M) { return null; } try { m = M.kira(p).rekod.mb; } catch (e) { m = null; } return m && !m.anda && m.nama ? m : null; }
+  function namaKetua(p) { var a = getT(p).aktif, m = rekodMB(p, a); return m ? m.nama : a ? a.ketua : ''; }
+
   /** Bulanan (calendar.js). */
   function prosesBulan(o) {
     var Sv = S(), p = Sv && Sv.loadPlayer(), ev = [], r = rng(o);
@@ -202,6 +238,8 @@
         ev.push({ jenis: 'tyt', mesej: x.mesej }); return { peristiwa: ev };
       }
       laras(a, { kewibawaan: -CONFIG.SUSUT }); calonKurnia(p, a, r);
+      if (a.urusan) { laras(a, { kewibawaan: -1 }); ev.push({ jenis: 'tyt', mesej: 'Urusan Istana bulan lepas tidak dijawab. Kewibawaan -1.' }); } var ub = jadualUrusan(a, p, (o && o.rng) || S().rngBerbenih([p.id, 'urusan', idx(p)].join('|'))); ev.push({ jenis: 'tyt', mesej: ub.ikon + ' Urusan Istana: ' + ub.tajuk + '. Jawab di tab Istana.' });
+      if (a.negeri === 'sarawak') { var GLs = modul('MyPolitikGelaran', 'gelaran.js'), gS = GLs && GLs.kurniaTYT ? GLs.kurniaTYT(p, salin(p.gelaran) || {}) : null; if (gS) { Sv.applyEffects({}, { kiraTindakan: false, patch: { gelaran: gS } }); ev.push({ jenis: 'tyt', mesej: '🎖️ Anda dikurniakan gelaran Pehin Sri sebagai Yang di-Pertua Negeri Sarawak.' }); } }
       if (!a.bubar && r() < CONFIG.BUBAR.peluang) { a.bubar = { stabil: r() < CONFIG.BUBAR.stabil, ketuaBaru: namaNPC(r, 'L') }; ev.push({ jenis: 'tyt', mesej: 'Ketua kerajaan negeri memohon perkenan untuk membubarkan DUN ' + NEGERI[a.negeri].nama + '. Buat keputusan di tab Istana.' }); }
       Sv.applyEffects({ myr: CONFIG.ELAUN }, { kiraTindakan: false, pindahan: true, patch: { tyt: t }, log: { tindakan: 'elaun_tyt', nama: 'Elaun Yang di-Pertua Negeri: +RM ' + CONFIG.ELAUN, peringkat: 'bulan' } });
       return { peristiwa: ev };
@@ -225,6 +263,6 @@
     var b = bekas(p); return { aktif: false, tawaran: t.tawaran ? { negeri: NEGERI[t.tawaran.negeri], kod: t.tawaran.negeri, peluang: peluang(p) } : null, laluan: Object.keys(b).map(function (k) { return syarat(p, k); }), peluang: peluang(p), sejarah: t.sejarah };
   }
 
-  return { kehormat: kehormat, CONFIG: CONFIG, NEGERI: NEGERI, setRng: function (f) { rngLalai = f || Math.random; }, getT: getT, aktif: aktif, syarat: syarat, peluang: peluang, bekas: bekas, kosongSeterusnya: kosongSeterusnya,
-    terima: terima, tolak: tolak, menghadap: menghadap, majlis: majlis, majlisRaja: majlisRaja, kurnia: kurnia, calonKurnia: calonKurnia, bubar: bubar, terimaLanjut: terimaLanjut, prosesBulan: prosesBulan, keadaan: keadaan };
+  return { namaKetua: namaKetua, kehormat: kehormat, CONFIG: CONFIG, NEGERI: NEGERI, setRng: function (f) { rngLalai = f || Math.random; }, getT: getT, aktif: aktif, syarat: syarat, peluang: peluang, bekas: bekas, kosongSeterusnya: kosongSeterusnya,
+    terima: terima, tolak: tolak, menghadap: menghadap, majlis: majlis, majlisRaja: majlisRaja, kurnia: kurnia, calonKurnia: calonKurnia, bubar: bubar, terimaLanjut: terimaLanjut, URUSAN: URUSAN, urusanSemasa: urusanSemasa, jawabUrusan: jawabUrusan, prosesBulan: prosesBulan, keadaan: keadaan };
 });

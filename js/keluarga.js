@@ -51,7 +51,12 @@
   function benih(s) { var h = 2166136261; s = String(s); for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return function () { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; }; }
 
   var CONFIG = {
+    /* v16.58 (baris 193): skala majlis dan notis kelahiran */
+    MAJLIS: { akad: { nama: 'Akad nikah sahaja', ikon: '📜', myr: 30000 }, kampung: { nama: 'Kenduri kampung', ikon: '🎪', myr: 45000, akar: 3 }, besar: { nama: 'Majlis besar', ikon: '🏨', myr: 90000, reputasi: 2, kritik: 0.25, imej: 3 } },
+    LAHIR: { ap: 2, cuti: 6, kerja: -3 },
     KAHWIN: { umurMin: 21, umurMaks: 60, ap: 2, myr: 30000, reputasi: 2 },
+    /* v16.46 (baris 157): poligami dengan kebenaran Mahkamah Syariah; seorang isteri tambahan sahaja */
+    POLIGAMI: { umurMaks: 65, ap: 3, myr: 60000, harmoniMin: 60, asas: 0.35, tolakKos: 0.2, tunggu: 12, lulus: { harmoni: -25, reputasi: -4, imej: 8, akar: -2 }, tolak: { harmoni: -12, reputasi: -2, imej: 4 } },
     ANAK: { peluang: 0.35, cuba: 0.7, maks: 5, ibuMaks: 45 },
     BIMBING: { ap: 1, minat: 5, umurMin: 10 },
     DAFTAR: { umur: 18, minat: 30 },
@@ -229,11 +234,20 @@
     return { boleh: true, kos: kos };
   }
   /** v14.64: dua calon pasangan (berbenih ikut bulan semasa) dengan latar berbeza. */
+  /* v16.57 (baris 188): pemain memilih kumpulan umur calon ('' = tiga jarak umur seperti biasa) */
+  var KUMP_UMUR = ['20', '30', '40', '50'], BEZA_UMUR = { had: 20, imej: 2 };
+  function kumpUmur(p) { var g = p && p.keluarga && p.keluarga.calonUmur; return KUMP_UMUR.indexOf(g) >= 0 ? g : ''; }
+  function setCalonUmur(g) { var Sv = S(), p = Sv.loadPlayer(); if (!p) { return { ok: false, ralat: 'Tiada profil pemain.' }; } var k = getK(p); k.calonUmur = KUMP_UMUR.indexOf(g) >= 0 ? g : ''; var h = Sv.applyEffects({}, { kiraTindakan: false, patch: { keluarga: k } }); return h.ok ? { ok: true } : h; }
+  function kunciCalon(p) { var g = kumpUmur(p); return p.tahun + '-' + p.bulan + (g ? '-' + g : ''); }
+  function imejBeza(p, c) { return Math.abs(umurPemain(p) - c.umur) > BEZA_UMUR.had ? BEZA_UMUR.imej : 0; }
   function calonPasangan(p) {
-    var r = benih('calon|' + p.id + '|' + p.nama + '|' + p.tahun + '|' + p.bulan), jp = jantinaPemain(p), js = jp === 'L' ? 'P' : 'L', u = umurPemain(p), kaum = (getK(p).kaum) || kaumKeluarga(p);
-    var L = Object.keys(CONFIG.LATAR), i1 = Math.floor(r() * L.length), i2 = (i1 + 1 + Math.floor(r() * (L.length - 1))) % L.length;
-    var kc = getK(p).calonNama, kunciC = p.tahun + '-' + p.bulan, ov = kc && kc.kunci === kunciC ? kc.n || {} : {};   // v14.89: nama calon ditetapkan pemain
-    var cl = [i1, i2].map(function (i, n) { var beza = Math.floor(r() * 5), um0 = jp === 'L' ? u - beza : u + beza, nm0 = janaNama(r, js, kaum, um0); return { nama: ov[n] || nm0, j: js, umur: um0, latar: L[i], ditukar: !!ov[n] }; });
+    var gU = kumpUmur(p), r = benih('calon|' + p.id + '|' + p.nama + '|' + p.tahun + '|' + p.bulan + (gU ? '|' + gU : '')), jp = jantinaPemain(p), js = jp === 'L' ? 'P' : 'L', u = umurPemain(p), kaum = (getK(p).kaum) || kaumKeluarga(p);
+    var L = Object.keys(CONFIG.LATAR), a0 = Math.floor(r() * L.length), a1 = (a0 + 1 + Math.floor(r() * (L.length - 1))) % L.length, sisa = L.map(function (z, i) { return i; }).filter(function (i) { return i !== a0 && i !== a1; }), a2 = sisa.length ? sisa[Math.floor(r() * sisa.length)] : a0;
+    var kc = getK(p).calonNama, kunciC = kunciCalon(p), ov = kc && kc.kunci === kunciC ? kc.n || {} : {};   // v14.89: nama calon ditetapkan pemain
+    /* v16.46 (baris 157): tiga pilihan: lebih muda, sebaya, lebih tua (minimum 21 tahun) */
+    var um = [Math.max(CONFIG.KAHWIN.umurMin, u - 4 - Math.floor(r() * 9)), Math.max(CONFIG.KAHWIN.umurMin, u - 1 + Math.floor(r() * 3)), Math.max(CONFIG.KAHWIN.umurMin, u + 3 + Math.floor(r() * 7))];
+    if (gU) { var g0 = Number(gU); um = [0, 3, 6].map(function (d) { return Math.max(CONFIG.KAHWIN.umurMin, g0 + d + Math.floor(r() * 4)); }); }
+    var cl = [a0, a1, a2].map(function (i, n) { var nm0 = janaNama(r, js, kaum, um[n]); return { nama: ov[n] || nm0, j: js, umur: um[n], latar: L[i], ditukar: !!ov[n], jarak: um[n] < u - 1 ? 'muda' : um[n] > u + 1 ? 'tua' : 'sebaya' }; });
     var KR = KRm(); if (KR && KR.calonKerabat) { var r2 = benih('kerabat|' + p.id + '|' + p.tahun + '|' + p.bulan); cl = KR.calonKerabat(p, cl, r2); cl.forEach(function (c, n) { if (c.kerabat && ov[n]) { c.nama = KR.gelaranNegeri(c.kerabat, c.j) + ' ' + KR.buangGelaran(ov[n]); } }); }   // v14.93: calon kerabat diraja
     return cl;
   }
@@ -263,8 +277,8 @@
     var Sv = S(), p = Sv.loadPlayer(); if (!p) { return { ok: false, ralat: 'Tiada profil pemain.' }; }
     var k = getK(p); if (k.pasangan) { return { ok: false, ralat: 'Anda sudah berkahwin.' }; }
     var v = sahNama(nama); if (!v.ok) { return v; }
-    var kunci = p.tahun + '-' + p.bulan; if (!k.calonNama || k.calonNama.kunci !== kunci) { k.calonNama = { kunci: kunci, n: {} }; }
-    k.calonNama.n[i === 1 ? 1 : 0] = v.nama;
+    var kunci = kunciCalon(p); if (!k.calonNama || k.calonNama.kunci !== kunci) { k.calonNama = { kunci: kunci, n: {} }; }
+    k.calonNama.n[i === 1 || i === 2 ? i : 0] = v.nama;
     var h = Sv.applyEffects({}, { kiraTindakan: false, patch: { keluarga: k } });
     return h.ok ? { ok: true, mesej: '✏️ Nama calon: ' + v.nama + '.' } : h;
   }
@@ -287,17 +301,43 @@
     var h = Sv.applyEffects({}, { kiraTindakan: false, patch: { keluarga: k } });
     return h.ok ? { ok: true, mesej: '✏️ Nama anak: ' + a.nama + '.', nama: a.nama } : h;
   }
+  /** v16.58 (baris 193): anak yang baru lahir dan belum dijawab. */
+  function lahirBaru(p) { var k = p && p.keluarga; return k && k.notisLahir && !p.tamat ? (k.anak || []).filter(function (a) { return a.id === k.notisLahir && !a.meninggal; })[0] || null : null; }
+  function jawabLahir(cuti) {
+    var Sv = S(), p = Sv.loadPlayer(), a = lahirBaru(p), L = CONFIG.LAHIR; if (!a) { return { ok: false, ralat: 'Tiada notis kelahiran.' }; } if (cuti === true && (Number(p.ap) || 0) < L.ap) { return { ok: false, ralat: 'AP tidak mencukupi.' }; }
+    var k = getK(p), n = cuti === true ? L.cuti : cuti === false ? L.kerja : 0; k.notisLahir = null; if (n) { tambahH(k, n); }
+    var h = Sv.applyEffects(cuti === true ? { ap: -L.ap } : {}, { kiraTindakan: cuti === true, patch: { keluarga: k }, log: { tindakan: 'anak_lahir', nama: 'Kelahiran ' + namaDiri(a.nama), peringkat: 'ahli' } }); return h.ok ? { ok: true, mesej: n ? 'Keharmonian ' + (n > 0 ? '+' : '−') + Math.abs(n) + '.' : '' } : { ok: false, ralat: h.ralat };
+  }
   function kahwin(o) {
     var Sv = S(), p = Sv.loadPlayer(); if (!p) { return { ok: false, ralat: 'Tiada profil pemain.' }; }
     var s = semakKahwin(p); if (!s.boleh) { return { ok: false, ralat: s.sebab }; }
-    var k = getK(p), c = calonPasangan(p)[o && o.pilih === 1 ? 1 : 0];
+    var MJ = CONFIG.MAJLIS[o && o.skala] || CONFIG.MAJLIS.akad, kosM = S().kosSebenar ? S().kosSebenar(p, MJ.myr) : MJ.myr, kritik = !!MJ.kritik && ((o && o.rng) || Math.random)() < MJ.kritik; if ((Number(p.myr) || 0) < kosM) { return { ok: false, ralat: 'Dana tidak mencukupi.' }; }
+    var k = getK(p), c = calonPasangan(p)[o && (o.pilih === 1 || o.pilih === 2) ? o.pilih : 0];
     k.kaum = k.kaum || kaumKeluarga(p);
     k.pasangan = { nama: c.nama, j: c.j, lahir: p.tahun - c.umur, tahun: p.tahun, latar: c.latar }; k.harmoni = CONFIG.HARMONI.awal;
     if (c.kerabat) { k.pasangan.kerabat = c.kerabat; }   // v14.93
     k.tahunProses = p.tahun;
-    var KR = KRm(), xk = KR && KR.selepasKahwin ? KR.selepasKahwin(p, c) : null, pk = Object.assign({ keluarga: k }, xk ? xk.patch : {});
-    var h = Sv.applyEffects({ ap: -CONFIG.KAHWIN.ap, myr: -s.kos, reputasi: CONFIG.KAHWIN.reputasi + (xk ? xk.kesan.reputasi : 0) }, { kiraTindakan: true, patch: pk, log: { tindakan: 'kahwin', nama: 'Berkahwin dengan ' + k.pasangan.nama, peringkat: 'ahli' } });
-    return h.ok ? { ok: true, mesej: 'Tahniah! Anda berkahwin dengan ' + k.pasangan.nama + '. Reputasi +' + CONFIG.KAHWIN.reputasi + '.' } : { ok: false, ralat: h.ralat };
+    var KR = KRm(), xk = KR && KR.selepasKahwin ? KR.selepasKahwin(p, c) : null, bzU = imejBeza(p, c), pk = Object.assign({ keluarga: k }, xk ? xk.patch : {}, bzU || kritik ? kesanImej(p, bzU + (kritik ? MJ.imej : 0)) : {});
+    var h = Sv.applyEffects({ ap: -CONFIG.KAHWIN.ap, myr: -MJ.myr, kesetiaan: MJ.akar ? { akarUmbi: MJ.akar } : {}, reputasi: (MJ.reputasi || 0) + CONFIG.KAHWIN.reputasi + (xk ? xk.kesan.reputasi : 0) }, { kiraTindakan: true, patch: pk, log: { tindakan: 'kahwin', nama: 'Berkahwin dengan ' + k.pasangan.nama, peringkat: 'ahli' } });
+    return h.ok ? { ok: true, pasangan: k.pasangan, kritik: kritik, mesej: 'Tahniah! Anda berkahwin dengan ' + k.pasangan.nama + '. Reputasi +' + (CONFIG.KAHWIN.reputasi + (MJ.reputasi || 0)) + '.' + (MJ.akar ? ' Akar umbi +' + MJ.akar + '.' : '') + (kritik ? ' Media mengkritik majlis yang mewah: Imej Awam −' + MJ.imej + '.' : '') + (bzU ? ' Beza umur: Imej Awam −' + bzU + '.' : '') } : { ok: false, ralat: h.ralat };
+  }
+  /* ---------- v16.46: poligami (lelaki Islam sahaja; perlu kebenaran Mahkamah Syariah) ---------- */
+  function bolehPoligami(p) { var k = getK(p); return jantinaPemain(p) === 'L' && (k.kaum || kaumKeluarga(p)) === 'melayu' && !!k.pasangan; }
+  function peluangPoligami(p, k) { var C = CONFIG.POLIGAMI; return clamp(C.asas + (k.harmoni - C.harmoniMin) * 0.01 + Math.min(0.2, (Number(p.myr) || 0) / 1500000), 0.1, 0.85); }
+  function semakPoligami(p, k) {
+    var C = CONFIG.POLIGAMI; k = k || getK(p); if (p.tamat) { return 'Kerjaya sudah tamat.'; } if (!bolehPoligami(p)) { return 'Tidak berkenaan.'; } if (k.pasangan2) { return 'Anda sudah mempunyai dua isteri.'; }
+    if (umurPemain(p) > C.umurMaks) { return 'Umur maksimum ' + C.umurMaks + ' tahun.'; } if (k.poliTunggu && idx(p) < k.poliTunggu) { return 'Permohonan baharu dalam ' + (k.poliTunggu - idx(p)) + ' bulan.'; }
+    if (k.harmoni < C.harmoniMin) { return 'Keharmonian mesti ' + C.harmoniMin + ' ke atas.'; } if ((Number(p.ap) || 0) < C.ap) { return 'AP tidak mencukupi.'; }
+    return (Number(p.myr) || 0) < (S().kosSebenar ? S().kosSebenar(p, C.myr) : C.myr) ? 'Dana tidak mencukupi.' : '';
+  }
+  function kesanImej(p, n) { var M = p.media && typeof p.media === 'object' ? salin(p.media) : null; if (!M) { return {}; } M.persepsi = clamp((Number(M.persepsi) || 0) + n, 0, 100); return { media: M }; }
+  function mohonPoligami(pilih, o) {
+    var Sv = S(), p = Sv.loadPlayer(); if (!p) { return { ok: false, ralat: 'Tiada profil pemain.' }; } var k = getK(p), C = CONFIG.POLIGAMI, s = semakPoligami(p, k), c = calonPasangan(p)[pilih === 1 || pilih === 2 ? pilih : 0]; if (s) { return { ok: false, ralat: s }; }
+    var lulus = ((o && o.rng) || Math.random)() < peluangPoligami(p, k), E = lulus ? C.lulus : C.tolak, kes = { ap: -C.ap, myr: -Math.round(C.myr * (lulus ? 1 : C.tolakKos)), reputasi: E.reputasi };
+    tambahH(k, E.harmoni); if (E.akar) { kes.kesetiaan = { akarUmbi: E.akar }; }
+    if (lulus) { k.pasangan2 = { nama: c.nama, j: c.j, lahir: p.tahun - c.umur, tahun: p.tahun, latar: c.latar }; } else { k.poliTunggu = idx(p) + C.tunggu; }
+    var h = Sv.applyEffects(kes, { kiraTindakan: true, patch: Object.assign({ keluarga: k }, kesanImej(p, E.imej + (lulus ? imejBeza(p, c) : 0))), log: { tindakan: 'poligami', nama: lulus ? 'Berkahwin lagi dengan ' + c.nama : 'Permohonan poligami ditolak', peringkat: 'ahli' } });
+    return h.ok ? { ok: true, lulus: lulus, mesej: lulus ? 'Mahkamah Syariah meluluskan permohonan. Anda berkahwin dengan ' + c.nama + '. Keharmonian ' + E.harmoni + ', Reputasi ' + E.reputasi + '.' : 'Mahkamah Syariah menolak permohonan anda. Keharmonian ' + E.harmoni + ', Reputasi ' + E.reputasi + '.' } : { ok: false, ralat: h.ralat };
   }
   function cariAnak(k, id) { return k.anak.filter(function (a) { return a.id === id; })[0] || null; }
   function bimbing(id) {
@@ -377,10 +417,10 @@
     if (p.keluarga && berkeluarga(k) && k.bulanProses !== idx(p)) { k.bulanProses = idx(p); bulanan(p, k, kesan, ev, r, o || {}); ubah = true; }   // v14.64: Keharmonian, belanja, latar, peristiwa, Pegawai Khas
     if (p.keluarga && k.tahunProses !== p.tahun && parseInt(p.bulan, 10) === 1) {
       k.tahunProses = p.tahun; ubah = true;
-      var ibu = k.pasangan ? (jantinaPemain(p) === 'P' ? umurPemain(p) : p.tahun - k.pasangan.lahir) : 99;
+      var ibu = k.pasangan ? (jantinaPemain(p) === 'P' ? umurPemain(p) : Math.min(p.tahun - k.pasangan.lahir, k.pasangan2 ? p.tahun - k.pasangan2.lahir : 99)) : 99;
       if (k.pasangan && k.anak.length < CONFIG.ANAK.maks && ibu <= CONFIG.ANAK.ibuMaks && r() < peluangAnak(k)) {
         var j = r() < 0.5 ? 'L' : 'P', a = { id: 'a' + p.tahun + k.anak.length, nama: namaAnak(r, j, p, k), j: j, lahir: p.tahun, minat: 10 + Math.floor(r() * 21), sayap: null, aras: 0, bimbing: 0, sifat: CONFIG.SIFAT[Math.floor(r() * CONFIG.SIFAT.length)], didik: 10, laluan: { perniagaan: 0, masyarakat: 0 } };
-        k.anak.push(a); ev.push({ jenis: 'keluarga', mesej: '👶 Tahniah! Anak ' + (j === 'L' ? 'lelaki' : 'perempuan') + ' anda, ' + a.nama + ', dilahirkan. Tukar nama di Profil › Keluarga (✏️ Nama).' });   // v14.89
+        k.anak.push(a); k.notisLahir = a.id; ev.push({ jenis: 'keluarga', mesej: '👶 Tahniah! Anak ' + (j === 'L' ? 'lelaki' : 'perempuan') + ' anda, ' + a.nama + ', dilahirkan. Tukar nama di Profil › Keluarga (✏️ Nama).' });   // v14.89
       }
       transisiSayap(p, k, ev);   // v15.14: anak / pasangan beralih sayap apabila melepasi had umur
       var tinggi = pangkatPemain(p) >= CONFIG.NAIK.pangkatTinggi, pemilihan = tahunPemilihan(p);
@@ -428,19 +468,20 @@
   function belanja(p, k) {
     k = k || getK(p); if (!berkeluarga(k)) { return { jumlah: 0, butiran: [] }; }
     var B = CONFIG.BELANJA, bawah = k.anak.filter(function (a) { return umurAnak(p, a) < B.umurAnak; }).length, g = B.gaya[k.gaya];
-    var asas = B.asas + (k.pasangan ? B.pasangan : 0) + bawah * B.anak, faktor = g * (k.pasangan && k.pasangan.latar === 'suri' ? CONFIG.LATAR.suri.belanja : 1) * (k.rumah && CONFIG.RUMAH[k.rumah.jenis] ? CONFIG.RUMAH[k.rumah.jenis].belanja : 1);   // v14.77: rumah sendiri
+    var asas = B.asas + (k.pasangan ? B.pasangan : 0) + (k.pasangan2 ? B.pasangan * 3 : 0) + bawah * B.anak, faktor = g * (k.pasangan && k.pasangan.latar === 'suri' ? CONFIG.LATAR.suri.belanja : 1) * (k.rumah && CONFIG.RUMAH[k.rumah.jenis] ? CONFIG.RUMAH[k.rumah.jenis].belanja : 1);   // v14.77: rumah sendiri
     var pegawai = k.anak.filter(function (a) { return a.pegawai; }).length * CONFIG.PEGAWAI.gaji;
     return { jumlah: Math.round(asas * faktor) + pegawai, rumah: Math.round(asas * faktor), pegawai: pegawai, bawah: bawah, gaya: k.gaya, faktor: faktor,
-      butiran: [{ nama: 'Asas isi rumah', jumlah: B.asas }].concat(k.pasangan ? [{ nama: 'Pasangan', jumlah: B.pasangan }] : []).concat(bawah ? [{ nama: 'Anak bawah ' + B.umurAnak, jumlah: bawah * B.anak, bil: bawah }] : []) };
+      butiran: [{ nama: 'Asas isi rumah', jumlah: B.asas }].concat(k.pasangan ? [{ nama: 'Pasangan', jumlah: B.pasangan }] : []).concat(k.pasangan2 ? [{ nama: 'Rumah tangga kedua', jumlah: B.pasangan * 3 }] : []).concat(bawah ? [{ nama: 'Anak bawah ' + B.umurAnak, jumlah: bawah * B.anak, bil: bawah }] : []) };
   }
   /** Pendapatan pasangan (latar Ahli perniagaan). */
-  function pendapatanPasangan(p, k) { k = k || getK(p); var L = k.pasangan && CONFIG.LATAR[k.pasangan.latar]; return L && L.myr ? L.myr : 0; }
+  function pendapatanPasangan(p, k) { k = k || getK(p); var L = k.pasangan && CONFIG.LATAR[k.pasangan.latar], L2 = k.pasangan2 && CONFIG.LATAR[k.pasangan2.latar]; return (L && L.myr ? L.myr : 0) + (L2 && L2.myr ? L2.myr : 0); }
   function tambahH(k, n) { k.harmoni = clamp(k.harmoni + n, 0, 100); }
   function bulanan(p, k, kesan, ev, r, o) {
     var H = CONFIG.HARMONI, B = CONFIG.BELANJA, bln = parseInt(p.bulan, 10) || 1, st = Number(p.stress) || 0, L = k.pasangan && CONFIG.LATAR[k.pasangan.latar];
     kesan.myr = (kesan.myr || 0) - belanja(p, k).jumlah + pendapatanPasangan(p, k) + pendapatanMenantu(k);   // v14.77: menantu peniaga
     if (k.rumah && CONFIG.RUMAH[k.rumah.jenis] && CONFIG.RUMAH[k.rumah.jenis].harmoni) { tambahH(k, CONFIG.RUMAH[k.rumah.jenis].harmoni); }
     // Keharmonian
+    if (k.pasangan2 && bln % 2 === 0) { tambahH(k, -1); }                       // v16.46: dua rumah tangga perlu lebih masa
     if (o.apAkhir === 0) { tambahH(k, H.apHabis); }
     if (st >= H.stres) { tambahH(k, H.stresTurun); }
     tambahH(k, B.harmoniGaya[k.gaya] + (L && L.harmoni ? L.harmoni : 0));
@@ -451,7 +492,7 @@
     }
     k.rendahBulan = k.harmoni < H.cerai ? (k.rendahBulan || 0) + 1 : 0;
     if (k.pasangan && k.rendahBulan >= H.ceraiBulan) {
-      var nm = k.pasangan.nama; k.bekas = (k.bekas || []).concat([{ nama: nm, tahun: p.tahun }]); k.pasangan = null; k.rendahBulan = 0; k.harmoni = H.selepasCerai;
+      var nm = k.pasangan.nama; k.bekas = (k.bekas || []).concat([{ nama: nm, tahun: p.tahun }]); k.pasangan = k.pasangan2 || null; k.pasangan2 = null; k.rendahBulan = 0; k.harmoni = H.selepasCerai;
       kesan.reputasi = (kesan.reputasi || 0) + H.ceraiRep; kesan.myr -= Math.round(Math.max(0, Number(p.myr) || 0) * H.ceraiDana);
       ev.push({ jenis: 'keluarga', mesej: '💔 ' + nm + ' memfailkan perceraian. Reputasi ' + H.ceraiRep + ', Dana −' + Math.round(H.ceraiDana * 100) + '%.' });
     }
@@ -713,13 +754,15 @@
     h.tahun = tahun; h.bulan = bulan;
     h.demografik.umur = c.umur - Math.max(0, tahun - CONFIG.TAHUN_MULA);      // umur pendaftaran maya: umurSemasa() = umur sebenar waris
     h.reputasi = clamp(Math.round(W0.reputasiAsas + W0.reputasiKadar * (Number(p.reputasi) || 0)), 0, 100);
+    var PNw = modul('MyPolitikPencen', 'pencen.js'); if (PNw) { h.pencen = PNw.warisi(p); }   // v16.51: pencen terbitan
+    var LG = modul('MyPolitikLegasiPM', 'legasi-pm.js'); if (LG) { h.reputasi = clamp(h.reputasi + LG.bonusWaris(p), 0, 100); var lw = LG.warisi(p); if (lw) { h.lpm = lw; } }   // v16.44
     h.myr = 1000 + Math.round(W0.danaKadar * Math.max(0, Number(p.myr) || 0)) + (Number(k.amanah) || 0);   // v14.77: amanah keluarga 100%
     var kekal = c.sayap && c.sayap === h.sayap && c.aras > 0, d = kekal ? jawatanAras(c) : null;
     h.ip = 10 + (d ? c.aras * W0.ipAras : 0);
     h.keahlian = { sejakTahun: c.sayap ? (c.sayapTahun || tahun) : tahun, sejakBulan: 1 };
     if (d) { h.jawatanList = [{ kod: d.kod, jawatan: d.jawatan, peringkat: d.peringkat, kumpulan: d.kumpulan, sayap: d.sayap, pangkat: d.pangkat, tahun: tahun }]; h.jawatan = d.jawatan; }
     dn.tahunMula = tahun; dn.umurMula = c.umur; dn.anakTokohHingga = tahun + W0.tokohTahun - 1; dn.tahunNepotisme = tahun;
-    h.dinasti = dn; if (p.partiSendiri) { h.partiSendiri = p.partiSendiri; }   // v16.11: waris mewarisi parti sendiri
+    h.dinasti = dn; if (p.partiSendiri) { h.partiSendiri = p.partiSendiri; } if (p.tg && p.tg.parti === h.parti) { h.tg = p.tg; }   // v16.11: waris mewarisi parti sendiri
     h.keluarga = { kaum: k.kaum || kaumKeluarga(p), pasangan: null, anak: [], tahunProses: tahun,
       adik: k.anak.filter(function (a) { return a.id !== c.id; }).map(function (a) { return a.nama; }) };
     warisiDunia(p, h, c, k);
@@ -852,12 +895,15 @@
   }
   /* ---------- v15.11 (mockup v15.11-saudara): ibu bapa bernama, hubungan & tindakan adik-beradik ---------- */
   var SD = {
-    jumpa: { ap: 1, hub: 8, harmoni: 1 }, turun: { bulan: 6, n: 2 },
+    dewasa: 18, jumpa: { ap: 1, hub: 8, harmoni: 1 }, turun: { bulan: 6, n: 2 },
     maklumat: { ap: 1, ip: 8, integriti: -3, bocor: 0.1, imej: 3, hub: -10 }, kempen: { ap: 2, vs: 2, mata: 2 },
     sokong: { ap: 1, peluang: 0.6, nepotisme: 0.2, rep: -2, arasMaks: 3 }, tuisyen: { ap: 1, myr: 1000, akar: 2, belia: 1 }, jarak: { integriti: 4, hub: -15 },
     terbuka: { ap: 2, myr: 3000, hub: 10, akar: 2, harmoni: 3 }, kritik: { hub: 25, peluang: 0.05, rep: -2 }, pusaka: { hub: 40, rep: -1, harmoni: -6, hubSemua: -5 },
     ziarah: { ap: 1, harmoni: 2, stres: -3 }, restu: { ap: 1, vs: 1, akar: 1 }, rawat: { umur: 70 }
   };
+  /** v16.61: jawatan parti tertinggi ikut umur: Ahli 18, AJK Cawangan 20, Ketua Cawangan 25, AJK Bahagian 30, Ketua Bahagian 35 ... */
+  var UMUR_ARAS = [18, 20, 25, 30, 35, 40, 45, 50];
+  function arasUmur(u) { var n = 0; UMUR_ARAS.forEach(function (m, i) { if (u >= m) { n = i; } }); return n; }
   var ARAS_SD = ['Ahli', 'AJK Cawangan', 'Ketua Cawangan', 'AJK Bahagian'];
   var KJ_AYAH = ['Pesara guru', 'Pesara kerajaan', 'Petani', 'Peniaga kecil', 'Nelayan', 'Pesara tentera'], KJ_IBU = ['Suri rumah', 'Pesara guru', 'Peniaga kecil', 'Jururawat bersara'];
   var SEP = /\s+(bin|binti|bt|bte|a\/l|a\/p|anak)\s+/i;
@@ -894,9 +940,21 @@
       if (!x.id) { x.id = 's' + i; }
       if (!isFinite(Number(x.lahir)) || x.lahir === null) { var bz = 2 + Math.floor(rs() * 9); x.lahir = x.tua ? lahirP - bz : lahirP + bz; }
       if (!isFinite(Number(x.hub)) || x.hub === null) { x.hub = 40 + Math.floor(rs() * 31); }
+      var uS = kini - x.lahir;                                              // v16.61 (baris 204): bawah 18 tahun masih belajar
+      if (uS < SD.dewasa && !x.meninggal) { if (x.kerjaya !== 'pelajar') { x.hala = x.kerjaya; x.kerjaya = 'pelajar'; delete x.pol; delete x.aras; delete x.parti; delete x.pengkritik; } }
+      else if (x.kerjaya === 'pelajar') { x.kerjaya = x.hala || 'penjawat'; delete x.hala; if (x.kerjaya === 'politik') { x.aras = 0; x.parti = p.parti || null; } }
       if (x.kerjaya === 'politik' && !x.aras && x.aras !== 0) { x.aras = Math.floor(rs() * 3); x.parti = x.parti || p.parti || null; }
+      if (x.kerjaya === 'politik' && !x.meninggal && x.aras > arasUmur(uS)) { x.aras = arasUmur(uS); if (x.pol && x.pol.aras > x.aras && x.pol.aras <= 3) { x.pol.aras = x.aras; } }
       if (!x.jumpa) { x.jumpa = idx(p); }
     });
+    // v16.61 (baris 204): paling ramai satu ahli politik (dua jika tiga adik-beradik atau lebih); keluarga dinasti dan yang sudah berjawatan tinggi tidak diubah
+    var ls = k.saudara || [], hadP = ls.length + (k.arwah || []).filter(function (z) { return z.label !== 'Bapa' && z.label !== 'Ibu'; }).length >= 3 ? 2 : 1, plk = ls.filter(function (x) { return (x.kerjaya === 'politik' || x.hala === 'politik') && !x.meninggal; });
+    if (!(p.dinasti && Array.isArray(p.dinasti.generasi) && p.dinasti.generasi.length) && plk.length > hadP) {
+      plk.slice().sort(function (a, b) { return (Number(b.aras) || 0) - (Number(a.aras) || 0); }).slice(hadP).forEach(function (x) {
+        if ((x.aras || 0) > 2 || (x.pol && x.pol.kerusi)) { return; } var br = ['kontraktor', 'guru', 'penjawat'][Math.floor(benih('halaBaru|' + p.id + '|' + x.id)() * 3)];
+        if (x.kerjaya === 'pelajar') { x.hala = br; } else { x.kerjaya = br; delete x.pol; delete x.aras; delete x.parti; delete x.pengkritik; }
+      });
+    }
   }
   function labelSaudara(x) { return x.tua ? (x.j === 'L' ? 'Abang' : 'Kakak') : 'Adik'; }
   function cariSaudara(k, id) { return (k.saudara || []).filter(function (x) { return x.id === id; })[0] || null; }
@@ -909,11 +967,13 @@
     var syarat = { maklumat: 'penjawat', kempen: 'politik', sokong: 'politik', tuisyen: 'guru', jarak: 'kontraktor' }[kod];
     if (syarat && x.kerjaya !== syarat) { return 'Tidak sesuai dengan kerjaya.'; }
     if (x.pengkritik && kod !== 'jumpa') { return 'Dia kini pengkritik anda.'; }
+    if ((kod === 'kempen' || kod === 'sokong') && x.pol && x.parti && x.parti !== p.parti) { return 'Parti sama sahaja.'; }   // v16.59
     if (kod === 'jumpa' && x.jumpaBulan === kini) { return 'Sudah berjumpa bulan ini.'; }
     if ((kod === 'maklumat' || kod === 'sokong') && x.aksiBulan === kini) { return 'Sudah dilaksanakan bulan ini.'; }
     if (kod === 'tuisyen' && x.tuisyen === p.tahun) { return 'Sekali setahun sahaja.'; }
     if (kod === 'jarak' && x.jarak) { return 'Jarak sudah diisytiharkan.'; }
     if (kod === 'sokong' && (x.aras || 0) >= SD.sokong.arasMaks) { return 'Sudah di jawatan tertinggi yang boleh disokong.'; }
+    if (kod === 'sokong' && (x.aras || 0) >= arasUmur((parseInt(p.tahun, 10) || 0) - x.lahir)) { return 'Dia masih terlalu muda untuk jawatan lebih tinggi.'; }   // v16.61
     if (kod === 'sokong' && x.sokongTahun === p.tahun) { return 'Sekali setahun sahaja.'; }
     if (kod === 'kempen') { var m = musimKempen(p); if (!m) { return 'Hanya semasa musim pemilihan parti atau kempen PRU.'; } if (x.kempen === m.kunci) { return 'Sudah berkempen bersama musim ini.'; } }
     if (C.ap && (Number(p.ap) || 0) < C.ap) { return 'AP tidak mencukupi.'; }
@@ -965,7 +1025,7 @@
     var x0 = mula(); if (!x0) { return { ok: false, ralat: 'Tiada profil pemain.' }; }
     var p = x0.p, k = x0.k, e = kod === 'terbuka' ? semakTerbuka(p, k) : semakOrtu(p, k, kod); if (e) { return { ok: false, ralat: e }; }
     var C = SD[kod], kes = { ap: -C.ap }, patch = {}, ms = '', lain = {};
-    if (kod === 'ziarah') { k.ziarahBulan = idx(p); tambahH(k, C.harmoni); lain.stres = C.stres; ms = '🏡 Anda menziarahi ibu bapa. Keharmonian +' + C.harmoni + ', Stres ' + C.stres + '.'; }
+    if (kod === 'ziarah') { ['ayah', 'ibu'].forEach(function (z) { var oz = k.ibubapa && k.ibubapa[z]; if (oz && oz.pol && oz.hidup) { oz.hub = clamp((Number(oz.hub) || 60) + 8, 0, 100); } }); k.ziarahBulan = idx(p); tambahH(k, C.harmoni); lain.stres = C.stres; ms = '🏡 Anda menziarahi ibu bapa. Keharmonian +' + C.harmoni + ', Stres ' + C.stres + '.'; }
     else if (kod === 'restu') { var m = musimKempen(p), pru = salin(p.pru); k.restu = m.kunci; pru.aktif.voterSupport = clamp((Number(pru.aktif.voterSupport) || 0) + C.vs, 0, 100); patch.pru = pru; kes.kesetiaan = { akarUmbi: C.akar }; ms = '🤲 Ibu bapa merestui pencalonan anda. Sokongan pengundi +' + C.vs + '%, Akar Umbi +' + C.akar + '.'; }
     else { kes.myr = -C.myr; k.terbuka = p.tahun; (k.saudara || []).forEach(function (x) { if (!x.pengkritik) { hubS(x, C.hub); x.jumpa = idx(p); } }); tambahH(k, C.harmoni); kes.kesetiaan = { akarUmbi: C.akar }; ms = '🎉 Rumah terbuka ' + (PERAYAAN[k.kaum || kaumKeluarga(p)] || 'Hari Raya') + ' keluarga besar. Hubungan adik-beradik +' + C.hub + ', Akar Umbi +' + C.akar + ', Keharmonian +' + C.harmoni + '.'; }
     patch.keluarga = k;
@@ -1225,15 +1285,15 @@
       }), adik: k.adik || [], dinasti: dn, skor: skorDinasti(dn), anakTokoh: anakTokoh(p),
       /* v14.64 */
       berkeluarga: berkeluarga(k), harmoni: k.harmoni, gaya: k.gaya, belanja: belanja(p, k), pendapatanPasangan: pendapatanPasangan(p, k), latar: k.pasangan ? CONFIG.LATAR[k.pasangan.latar] : null, latarKod: k.pasangan ? k.pasangan.latar : null,
-      calon: k.pasangan ? [] : calonPasangan(p), makan: semakMakan(p, k), kempenPasangan: semakKempenPasangan(p, k), masa: semakMasa(p, k), masaFokus: k.masaFokus || 'politik',
+      calon: k.pasangan ? [] : calonPasangan(p), pasangan2: k.pasangan2 || null, poligami: bolehPoligami(p) ? { sebab: semakPoligami(p, k), peluang: Math.round(peluangPoligami(p, k) * 100), calon: k.pasangan2 ? [] : calonPasangan(p) } : null, makan: semakMakan(p, k), kempenPasangan: semakKempenPasangan(p, k), masa: semakMasa(p, k), masaFokus: k.masaFokus || 'politik',
       peristiwa: k.peristiwa ? (function () { var e = PERISTIWA.filter(function (z) { return z.kod === k.peristiwa.kod; })[0]; return e ? { kod: e.kod, tajuk: tajukPeristiwa(p, k), a: e.a, b: e.b, baki: Math.max(1, CONFIG.PERISTIWA.luput - (kini - k.peristiwa.mula)), semakA: semakPeristiwa(p, k, 'a'), semakB: semakPeristiwa(p, k, 'b') } : null; })() : null,
       waris: warisTerkuat(p, k), bekas: k.bekas || [], kerajaan: kerajaan(p), v77: ringkas77(p, k) };
   }
 
-  return { peluangAnak: peluangAnak, bolehPegawaiAsas: bolehPegawaiAsas, namaDiri: namaDiri, umurAnak: umurAnak, umurPemain: umurPemain, janaNama: janaNama, kaumKeluarga: kaumKeluarga, notaGelaran: notaGelaran, NAMA: NAMA, sahNama: sahNama, namaRawak: namaRawak, namaCalon: namaCalon, tukarNamaPasangan: tukarNamaPasangan, namakanAnak: namakanAnak, namaPertamaAnak: namaPertamaAnak, semakNamaAnak: semakNamaAnak, jawatanAnak: jawatanAnak, jawatanKeluarga: jawatanKeluarga, kerusiAnak: kerusiAnak, pemilihanSeterusnya: pemilihanSeterusnya, tahunPemilihan: tahunPemilihan, CONFIG: CONFIG, setRng: function (f) { rngLalai = f || Math.random; }, getK: getK, getDn: getDn, semakKahwin: semakKahwin, kahwin: kahwin, bimbing: bimbing, daftar: daftar,
+  return { arasUmur: arasUmur, peluangAnak: peluangAnak, bolehPegawaiAsas: bolehPegawaiAsas, namaDiri: namaDiri, umurAnak: umurAnak, umurPemain: umurPemain, janaNama: janaNama, kaumKeluarga: kaumKeluarga, notaGelaran: notaGelaran, NAMA: NAMA, sahNama: sahNama, namaRawak: namaRawak, namaCalon: namaCalon, tukarNamaPasangan: tukarNamaPasangan, namakanAnak: namakanAnak, namaPertamaAnak: namaPertamaAnak, semakNamaAnak: semakNamaAnak, jawatanAnak: jawatanAnak, jawatanKeluarga: jawatanKeluarga, kerusiAnak: kerusiAnak, pemilihanSeterusnya: pemilihanSeterusnya, tahunPemilihan: tahunPemilihan, CONFIG: CONFIG, setRng: function (f) { rngLalai = f || Math.random; }, getK: getK, getDn: getDn, semakKahwin: semakKahwin, kahwin: kahwin, bimbing: bimbing, daftar: daftar,
     prosesBulan: prosesBulan, anakTokoh: anakTokoh, bonusPemilihan: bonusPemilihan, calonWaris: calonWaris, teruskan: teruskan, keadaan: keadaan, skorDinasti: skorDinasti,
     skorGenerasi: skorGenerasi, namaDinasti: namaDinasti, labelSayap: labelSayap, kaumKeluarga: kaumKeluarga,
-    /* v14.64 */ PERISTIWA: PERISTIWA, calonPasangan: calonPasangan, makanMalam: makanMalam, kempenPasangan: kempenPasangan, masaAnak: masaAnak, bilTerkesan: bilTerkesan, setGaya: setGaya, lantikPegawai: lantikPegawai,
+    /* v14.64 */ PERISTIWA: PERISTIWA, lahirBaru: lahirBaru, jawabLahir: jawabLahir, calonPasangan: calonPasangan, KUMP_UMUR: KUMP_UMUR, kumpUmur: kumpUmur, setCalonUmur: setCalonUmur, imejBeza: imejBeza, bolehPoligami: bolehPoligami, semakPoligami: semakPoligami, mohonPoligami: mohonPoligami, makanMalam: makanMalam, kempenPasangan: kempenPasangan, masaAnak: masaAnak, bilTerkesan: bilTerkesan, setGaya: setGaya, lantikPegawai: lantikPegawai,
     berhentiPegawai: berhentiPegawai, sokongAnak: sokongAnak, jawabPeristiwa: jawabPeristiwa, tambahHarmoni: tambahHarmoni, belanja: belanja, pendapatanPasangan: pendapatanPasangan, kesediaan: kesediaan, warisTerkuat: warisTerkuat, musimKempen: musimKempen,
     /* v14.77 */ LABEL_MENANTU: LABEL_MENANTU, calonMenantu: calonMenantu, jodohkan: jodohkan, serahKerusi: serahKerusi, keputusanPRUAnak: keputusanPRUAnak, jawatanAhli: function (a) { var d0 = jawatanAras(a); return d0 ? d0.jawatan : null; }, bakiTransisi: bakiTransisi, transisiSayap: transisiSayap, pasanganSertai: pasanganSertai,
     tubuhYayasan: tubuhYayasan, beliRumah: beliRumah, isytiharHarta: isytiharHarta, simpanAmanah: simpanAmanah, keluarAmanah: keluarAmanah, wawancara: wawancara, kempenDigital: kempenDigital, risikoCuti: risikoCuti,

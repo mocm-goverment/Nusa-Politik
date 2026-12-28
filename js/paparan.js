@@ -269,7 +269,7 @@
       rakan = Math.min(J - parti, Math.round(J * (0.14 + rng() * 0.12)));
       var PASm = modGab(p);                                                                              // v13.34: PAS (PN) atau PKR (PH)
       if (PASm) { var kp = PASm.kerusiParlimen(pop, rng); parti = kp.parti; rakan = kp.rakan; }   // v13.31: PN (PAS + rakan) bermula lebih lemah di peringkat persekutuan
-      if (p && (p.parti === 'PEJUANG' || (p.parti === 'PSENDIRI' && kodG(p) !== 'PSENDIRI'))) { var aG = root.MyPolitikGabunganSendiri || require('./gabungan-sendiri.js'), sG = aG.asing(p, parti, rakan, pop, rekod.tahun, rekod.bulan, false); parti = sG.parti; rakan = sG.rakan; }   // v16.13: kerusi parti sendiri diasingkan daripada gabungan
+      if (p && (root.MyPolitikGabunganSendiri || require('./gabungan-sendiri.js')).ahliKecil(p)) { var aG = root.MyPolitikGabunganSendiri || require('./gabungan-sendiri.js'), sG = aG.asing(p, parti, rakan, pop, rekod.tahun, rekod.bulan, false); parti = sG.parti; rakan = sG.rakan; }   // v16.13: kerusi parti sendiri diasingkan daripada gabungan
       if (p && GRSk(p.parti)) {                                                          // v13.54: GRS = rakan Kerajaan Perpaduan (andaian 5-8 kerusi Parlimen)
         parti = 5 + Math.floor(rng() * 4); rakan = Math.min(J - parti, CONFIG.MAJORITI - parti + 8 + Math.floor(rng() * 30));
       }
@@ -340,6 +340,8 @@
     return k;
   }
   /** Jana & simpan anggaran bagi PRU terakhir jika belum ada (idempotent). Pulang p.kerusiNasional atau null. */
+  /** v16.53 (baris 167): PRN satu negeri: kerusi Parlimen lama kekal, hanya kerusi DUN diganti. */
+  function gabungPRN(lama, baru) { if (!lama || typeof lama.parti !== 'number') { return baru; } return Object.assign({}, lama, { tahun: baru.tahun, bulan: baru.bulan, tahunPL: lama.tahunPL || lama.tahun, dun: baru.dun || lama.dun }); }
   function kemaskiniKerusi(p) {
     if (!p || !S()) { return null; }
     var r = kunciRekod(p); if (!r) { return null; }
@@ -347,7 +349,7 @@
     if (k && k.tahun === r.tahun && k.bulan === r.bulan) { return k; }
     var baru = p.lompatKerusi ? tukarLompat(p, r) : null;                                // v13.85: lompat parti: kerusi sama, perspektif parti baharu
     if (baru) { var hl = S().applyEffects({}, { kiraTindakan: false, patch: { kerusiNasional: baru, lompatKerusi: null } }); return hl && hl.ok ? baru : null; }
-    baru = anggarKerusi(p, r);
+    baru = anggarKerusi(p, r); if (r.prn) { baru = gabungPRN(k, baru); }
     var h = S().applyEffects({}, { kiraTindakan: false, patch: { kerusiNasional: baru } });
     return h && h.ok ? baru : null;
   }
@@ -366,17 +368,19 @@
     LAIN: { nama: 'Bebas & lain-lain', pendek: 'Bebas', warna: '#7A808C' }
   };
   /** v13.31: pemain PAS = slot gabungan pemain ialah Perikatan Nasional; slot lawan 'PN' dalaman mewakili Barisan Nasional. */
+  function kodP(p) { var G = root.MyPolitikGabunganSendiri || null; if (!G && typeof require === 'function') { try { G = require('./gabungan-sendiri.js'); } catch (e) { G = null; } } return G && G.kodP ? G.kodP(p) : p && p.parti; }   // v16.47: parti yang bertukar gabungan
   function kodG(p) { var G = root.MyPolitikGabunganSendiri || null; if (!G && typeof require === 'function') { try { G = require('./gabungan-sendiri.js'); } catch (e) { G = null; } } return G ? G.wakilKod(p) : p && p.parti; }   // v16.13: parti sendiri dalam gabungan
-  function adalahPN(p) { return !!p && (kodG(p) === 'PAS' || p.parti === 'BERSATU'); }   // v13.89: BERSATU
+  function adalahPN(p) { return !!p && (kodG(p) === 'PAS' || kodP(p) === 'BERSATU'); }   // v13.89: BERSATU
   /** v13.34: pemain PKR = slot gabungan pemain ialah Pakatan Harapan; slot lawan 'PH' dalaman mewakili Barisan Nasional. */
   function dipecatPp(p) { var PRx = root.MyPolitikPRU; try { return !!(p && PRx && PRx.dipecat && PRx.dipecat(p)); } catch (e) { return false; } }   // v15.18: bukan ahli parti (Bebas)
-  function adalahPH(p) { return !!p && (kodG(p) === 'PKR' || p.parti === 'DAP' || p.parti === 'AMANAH'); }   // v13.37: DAP juga
+  function adalahPH(p) { return !!p && (kodG(p) === 'PKR' || kodP(p) === 'DAP' || kodP(p) === 'AMANAH'); }   // v13.37: DAP juga
   function modGab(p) {
-    var n = p && p.parti === 'BERSATU' ? ['MyPolitikBersatu', './bersatu.js'] : adalahPN(p) ? ['MyPolitikPAS', './pas.js'] : p && kodG(p) === 'PSENDIRI' ? ['MyPolitikPartiSendiri', './parti-sendiri.js'] : p && p.parti === 'PSM' ? ['MyPolitikPSM', './psm.js'] : p && p.parti === 'BERSAMA' ? ['MyPolitikBersama', './bersama.js'] : p && p.parti === 'MUDA' ? ['MyPolitikMuda', './muda.js'] : p && p.parti === 'BERJASA' ? ['MyPolitikBERJASA', './berjasa.js'] : p && p.parti === 'WARISAN' ? ['MyPolitikWarisan', './warisan.js'] : p && p.parti === 'DAP' ? ['MyPolitikDAP', './dap.js'] : p && p.parti === 'AMANAH' ? ['MyPolitikAmanah', './amanah.js'] : adalahPH(p) ? ['MyPolitikPKR', './pkr.js'] : null; if (!n) { return null; }
+    if (kodP(p) === 'TGSOLO') { return root.MyPolitikTukarGabungan.SOLO; }   // v16.47
+    var n = p && kodP(p) === 'BERSATU' ? ['MyPolitikBersatu', './bersatu.js'] : adalahPN(p) ? ['MyPolitikPAS', './pas.js'] : p && kodG(p) === 'PSENDIRI' ? ['MyPolitikPartiSendiri', './parti-sendiri.js'] : p && kodP(p) === 'PSM' ? ['MyPolitikPSM', './psm.js'] : p && kodP(p) === 'BERSAMA' ? ['MyPolitikBersama', './bersama.js'] : p && kodP(p) === 'MUDA' ? ['MyPolitikMuda', './muda.js'] : p && kodP(p) === 'BERJASA' ? ['MyPolitikBERJASA', './berjasa.js'] : p && kodP(p) === 'WARISAN' ? ['MyPolitikWarisan', './warisan.js'] : p && kodP(p) === 'DAP' ? ['MyPolitikDAP', './dap.js'] : p && kodP(p) === 'AMANAH' ? ['MyPolitikAmanah', './amanah.js'] : adalahPH(p) ? ['MyPolitikPKR', './pkr.js'] : null; if (!n) { return null; }
     return root[n[0]] || (typeof require === 'function' ? (function () { try { return require(n[1]); } catch (e) { return null; } })() : null);
   }
   /** v13.53: BERJASA (tanpa gabungan): slot 'PH' = Kerajaan Perpaduan (PH + BN), slot 'PN' = Perikatan Nasional. */
-  function adalahBERJASA(p) { return !!p && (p.parti === 'BERJASA' || p.parti === 'PSM' || p.parti === 'BERSAMA' || p.parti === 'MUDA' || kodG(p) === 'PSENDIRI' || p.parti === 'WARISAN'); }   // v13.55: Warisan juga parti tanpa gabungan
+  function adalahBERJASA(p) { return !!p && (kodP(p) === 'BERJASA' || kodP(p) === 'PSM' || kodP(p) === 'BERSAMA' || kodP(p) === 'MUDA' || kodG(p) === 'PSENDIRI' || kodP(p) === 'TGSOLO' || kodP(p) === 'WARISAN'); }   // v13.55: Warisan juga parti tanpa gabungan
   function lawanGab(p) { if (p && p.parti === 'WARISAN') { return { PH: { nama: 'GRS & Kerajaan Perpaduan', pendek: 'Kerajaan', warna: '#1E5AA8' }, PN: GABUNGAN.PN }; } if (p && GRSk(p.parti)) { return { PH: { nama: 'Warisan', pendek: 'Warisan', warna: '#1E9E8A' }, PN: GABUNGAN.PN }; } if (p && p.kerusiNasional && p.kerusiNasional.gs && (p.kerusiNasional.gabungan || []).indexOf('BN') >= 0) { return { PH: GABUNGAN.PH, PN: GABUNGAN.PN }; } if (adalahBERJASA(p)) { return { PH: { nama: 'Kerajaan Perpaduan (PH + BN)', pendek: 'PH+BN', warna: GABUNGAN.PH.warna }, PN: GABUNGAN.PN }; } return adalahPN(p) ? { PH: GABUNGAN.PH, PN: GABUNGAN.BN } : adalahPH(p) ? { PH: GABUNGAN.BN, PN: GABUNGAN.PN } : { PH: GABUNGAN.PH, PN: GABUNGAN.PN }; }
   /** Pecah kerusi pembangkang kepada PH/PN (anggaran deterministik). Jika parti anda kalah, PH diberi bahagian lebih besar (gabungan pembangkang utama). */
   function pecahPembangkang(p, k, jumlah, kerajaan, kunci) {
@@ -395,9 +399,10 @@
     if (p && p.parti === 'WARISAN') { return { nama: 'Warisan', pendek: 'Warisan', warna: '#4FB3E8' }; }   // v13.55
     if (p && p.parti === 'PSENDIRI' && p.partiSendiri && p.partiSendiri.gs) { return { nama: p.partiSendiri.gs.nm, pendek: p.partiSendiri.gs.sk, warna: root.MyPolitikGabunganSendiri ? root.MyPolitikGabunganSendiri.warnaGS(p.partiSendiri.gs) : '#5B2A86' }; }   // v16.14
     if (p && kodG(p) === 'PSENDIRI' && p.partiSendiri) { return { nama: p.partiSendiri.nm, pendek: p.partiSendiri.sk, warna: p.partiSendiri.warna || '#555B66' }; }   // v16.11
-    if (p && p.parti === 'MUDA') { return { nama: 'Ikatan Demokratik Malaysia', pendek: 'MUDA', warna: '#1B1B1B' }; }   // v16.16
-    if (p && p.parti === 'BERSAMA') { return { nama: 'Parti Bersama Malaysia', pendek: 'BERSAMA', warna: '#F5C518' }; }   // v16.15
-    if (p && p.parti === 'PSM') { return { nama: 'Parti Sosialis Malaysia', pendek: 'PSM', warna: '#C8102E' }; }   // v14.96
+    if (kodP(p) === 'TGSOLO') { return root.MyPolitikTukarGabungan.labelSolo(p); }   // v16.47
+    if (p && kodP(p) === 'MUDA') { return { nama: 'Ikatan Demokratik Malaysia', pendek: 'MUDA', warna: '#1B1B1B' }; }   // v16.16
+    if (p && kodP(p) === 'BERSAMA') { return { nama: 'Parti Bersama Malaysia', pendek: 'BERSAMA', warna: '#F5C518' }; }   // v16.15
+    if (p && kodP(p) === 'PSM') { return { nama: 'Parti Sosialis Malaysia', pendek: 'PSM', warna: '#C8102E' }; }   // v14.96
     if (adalahBERJASA(p)) { return { nama: 'BERJASA', pendek: 'BERJASA', warna: '#76094A' }; }   // v13.53
     if (p && GRSk(p.parti)) { return dun ? { nama: 'Gabungan Rakyat Sabah', pendek: 'GRS', warna: '#1E5AA8' } : { nama: 'Kerajaan Perpaduan', pendek: 'Perpaduan' }; }   // v13.54
     if (adalahPN(p)) { return { nama: 'Perikatan Nasional', pendek: 'PN', warna: '#0B2A5B' }; }   // v13.31
@@ -439,7 +444,7 @@
     var gabung = k.parti + k.rakan, pp = pecahPembangkang(p, k, k.pembangkang, k.kerajaan, 'parlimen');
     var lbP = labelBN(p, false); if (Array.isArray(k.gabungan) && k.gabungan.length) { lbP = { nama: lbP.nama + ' + ' + k.gabungan.join(' + '), pendek: lbP.pendek + '+', warna: lbP.warna }; }   // v13.33
     var np = { BN: gabung, PH: pp.PH, PN: pp.PN, LAIN: k.bebas }, seg = segGabungan(np, lbP, lawanGab(p));
-    var h = '<h4>Kerusi Parlimen <small>PRU ' + esc(k.tahun) + ' · anggaran</small></h4>' + bar(seg, CONFIG.MAJORITI) + legend(seg) +
+    var h = '<h4>Kerusi Parlimen <small>PRU ' + esc(k.tahunPL || k.tahun) + ' · anggaran</small></h4>' + bar(seg, CONFIG.MAJORITI) + legend(seg) +
       '<p class="pp-nota">' + ayatKerajaan('Kerajaan persekutuan', np, CONFIG.MAJORITI, lbP, lawanGab(p)) + fbnNota(p) + ' Garis putus = majoriti.</p>';
     if (root.NusaWakilUI) { h += '<button type="button" class="btn btn--sm btn--block" data-wk="buka">🗺️ <span>Lihat 222 Ahli Parlimen</span></button>'; }   // v16.09
     if (k.dun) {
@@ -449,6 +454,7 @@
       var sd = segGabungan(nd, labelBN(p, true), lawanGab(p));
       h += '<h4 class="pp-sub">Kerusi DUN <small>' + esc(k.dun.negeri || p.negeri) + ' · ' + jumDun + ' kerusi · anggaran</small></h4>' + bar(sd, amb) + legend(sd) +
         '<p class="pp-nota">' + ayatKerajaan('Kerajaan negeri', nd, amb, labelBN(p, true), lawanGab(p)) + '</p>';
+      if (root.NusaWakilUI && root.NusaWakilUI.bukaDUN) { h += '<button type="button" class="btn btn--sm btn--block" data-wkd="buka">🏛️ <span>Lihat ' + jumDun + ' ADUN</span></button>'; }   // v16.43
     }
     return h;
   }
@@ -498,5 +504,5 @@
   }
   if (dok()) { if (dok().readyState === 'loading') { dok().addEventListener('DOMContentLoaded', function () { try { mula(); } catch (e) { /* abaikan */ } }); } else { try { mula(); } catch (e) { /* abaikan */ } } }
 
-  return { CONFIG: CONFIG, toast: toast, toastImpak: toastImpak, chipDaripada: chipDaripada, render: render, anggarKerusi: anggarKerusi, kemaskiniKerusi: kemaskiniKerusi, htmlKerusi: htmlKerusi, kerusiGabungan: kerusiGabungan, lawanGab: lawanGab, labelBN: labelBN, pecahPembangkang: pecahPembangkang, htmlSentimen: htmlSentimen, bukaLog: bukaLog, tutupLog: tutupLog, senyap: senyap, setSenyap: setSenyap, mula: mula };
+  return { CONFIG: CONFIG, toast: toast, toastImpak: toastImpak, chipDaripada: chipDaripada, render: render, anggarKerusi: anggarKerusi, gabungPRN: gabungPRN, kemaskiniKerusi: kemaskiniKerusi, htmlKerusi: htmlKerusi, kerusiGabungan: kerusiGabungan, lawanGab: lawanGab, labelBN: labelBN, pecahPembangkang: pecahPembangkang, htmlSentimen: htmlSentimen, bukaLog: bukaLog, tutupLog: tutupLog, senyap: senyap, setSenyap: setSenyap, mula: mula };
 });

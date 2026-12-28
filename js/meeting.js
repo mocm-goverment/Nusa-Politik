@@ -108,7 +108,15 @@
       { kod: 'wifi_komuniti', tajuk: 'Wi-Fi percuma di dewan dan perpustakaan desa', penerangan: 'Membantu pelajar dan peniaga kecil yang tiada akses internet di rumah.', populariti: 63, nilai: 3 },
       { kod: 'klinik_bergerak', tajuk: 'Klinik bergerak bulanan untuk warga emas dan OKU', penerangan: 'Pemeriksaan kesihatan asas tanpa perlu ke hospital daerah.', populariti: 66, nilai: 3 },
       { kod: 'tuisyen_percuma', tajuk: 'Kelas tuisyen percuma untuk calon SPM', penerangan: 'Guru sukarelawan membantu murid dari keluarga berpendapatan rendah.', populariti: 61, nilai: 3 },
-      { kod: 'tutup_padang', tajuk: 'Tukar padang permainan kepada tapak parkir', penerangan: 'Menambah parkir tetapi kanak-kanak kehilangan tempat bermain.', populariti: 33, nilai: -3 }   // v14.58
+      { kod: 'tutup_padang', tajuk: 'Tukar padang permainan kepada tapak parkir', penerangan: 'Menambah parkir tetapi kanak-kanak kehilangan tempat bermain.', populariti: 33, nilai: -3 },
+      { kod: 'kebun_komuniti', tajuk: 'Buka kebun komuniti di tanah terbiar', penerangan: 'Penduduk menanam sayur bersama dan berkongsi hasil jualan.', populariti: 62, nilai: 3 },
+      { kod: 'bengkel_ibu', tajuk: 'Bengkel kemahiran untuk ibu tunggal', penerangan: 'Kelas jahitan dan masakan supaya mereka boleh menjana pendapatan sendiri.', populariti: 65, nilai: 3 },
+      { kod: 'rondaan_malam', tajuk: 'Hidupkan semula rondaan malam', penerangan: 'Sukarelawan bergilir meronda selepas beberapa kes pecah rumah.', populariti: 61, nilai: 2 },
+      { kod: 'bas_sekolah', tajuk: 'Tambah bas sekolah untuk kawasan pedalaman', penerangan: 'Murid menunggu terlalu lama dan ada yang ponteng.', populariti: 67, nilai: 4 },
+      { kod: 'tabung_kecemasan', tajuk: 'Wujudkan tabung kecemasan cawangan', penerangan: 'Bantuan segera untuk ahli yang ditimpa kebakaran atau kematian.', populariti: 69, nilai: 3 },
+      { kod: 'pusat_kitar', tajuk: 'Pusat kitar semula di setiap taman', penerangan: 'Hasil jualan barang kitar semula disalurkan kepada aktiviti belia.', populariti: 58, nilai: 2 },
+      { kod: 'larang_konsert', tajuk: 'Larang semua konsert belia di kawasan ini', penerangan: 'Cadangan yang memecahkan pendapat antara ahli lama dengan ahli muda.', populariti: 34, nilai: -2 },
+      { kod: 'jual_dewan', tajuk: 'Sewakan dewan cawangan kepada syarikat luar', penerangan: 'Menambah dana, tetapi penduduk hilang tempat bermesyuarat.', populariti: 31, nilai: -3 }   // v14.58
     ],
     bahagian: [
       { kod: 'calon_muda',      tajuk: 'Tampilkan calon muda untuk kerusi PRU bahagian', penerangan: 'Memberi ruang kepada pemimpin muda yang aktif di peringkat cawangan.', populariti: 55, nilai: 4 },
@@ -122,7 +130,15 @@
       { kod: 'tebatan_banjir', tajuk: 'Desak projek tebatan banjir disegerakan', penerangan: 'Kawasan rendah dilanda banjir hampir setiap tahun.', populariti: 67, nilai: 3 },
       { kod: 'bas_luar_bandar', tajuk: 'Laluan bas awam ke kawasan luar bandar', penerangan: 'Menghubungkan kampung dengan pekan, sekolah dan hospital.', populariti: 60, nilai: 3 },
       { kod: 'digital_jentera', tajuk: 'Pangkalan data pengundi digital untuk jentera', penerangan: 'Pemetaan pengundi menggunakan aplikasi, dengan latihan untuk petugas berusia.', populariti: 55, nilai: 2 },
-      { kod: 'potong_peruntukan', tajuk: 'Potong peruntukan cawangan yang kurang aktif', penerangan: 'Peruntukan ditarik balik walaupun cawangan kecil bergantung kepadanya.', populariti: 35, nilai: -3 }   // v14.58
+      { kod: 'potong_peruntukan', tajuk: 'Potong peruntukan cawangan yang kurang aktif', penerangan: 'Peruntukan ditarik balik walaupun cawangan kecil bergantung kepadanya.', populariti: 35, nilai: -3 },
+      { kod: 'calon_wanita', tajuk: 'Kuota calon wanita dalam senarai bahagian', penerangan: 'Sekurang-kurangnya satu nama wanita bagi setiap kerusi.', populariti: 57, nilai: 3 },
+      { kod: 'audit_bahagian', tajuk: 'Audit kewangan bahagian setiap tahun', penerangan: 'Penyata dibentang kepada semua cawangan supaya ahli lebih yakin.', populariti: 63, nilai: 3 },
+      { kod: 'pusat_digital', tajuk: 'Pusat latihan digital di setiap daerah', penerangan: 'Latihan jualan dalam talian untuk peniaga kecil dan suri rumah.', populariti: 61, nilai: 3 },
+      { kod: 'hospital_daerah', tajuk: 'Naik taraf hospital daerah', penerangan: 'Menambah katil dan doktor pakar supaya pesakit tidak perlu ke bandar.', populariti: 70, nilai: 4 },
+      { kod: 'tanah_waris', tajuk: 'Selesaikan isu tanah pusaka tertangguh', penerangan: 'Kaunter bergerak membantu waris mengemas kini geran tanah.', populariti: 59, nilai: 3 },
+      { kod: 'sukan_daerah', tajuk: 'Kejohanan sukan antara cawangan', penerangan: 'Merapatkan ahli muda dan menarik ahli baharu.', populariti: 60, nilai: 2 },
+      { kod: 'pecat_senyap', tajuk: 'Gantung ahli yang mengkritik pucuk pimpinan', penerangan: 'Dilihat sebagai cubaan menutup mulut ahli.', populariti: 29, nilai: -4 },
+      { kod: 'mewah_mesyuarat', tajuk: 'Adakan mesyuarat di hotel mewah', penerangan: 'Kos tinggi ketika ramai ahli sedang berjimat.', populariti: 27, nilai: -3 }   // v14.58
     ],
     pau: [
       { kod: 'sara_hidup',      tajuk: 'Bantuan sara hidup bersasar untuk isi rumah berpendapatan rendah', penerangan: 'Bantuan diberi kepada kumpulan yang paling terkesan oleh kos sara hidup.', populariti: 70, nilai: 4 },
@@ -136,7 +152,15 @@
       { kod: 'tenaga_baharu', tajuk: 'Tenaga boleh baharu dan solar bumbung rakyat', penerangan: 'Rebat pemasangan panel solar untuk rumah dan masjid.', populariti: 58, nilai: 3 },
       { kod: 'kesihatan_mental_nasional', tajuk: 'Dasar kesihatan mental nasional', penerangan: 'Kaunselor di sekolah dan klinik kesihatan di setiap daerah.', populariti: 61, nilai: 3 },
       { kod: 'pengangkutan_awam', tajuk: 'Perluas pengangkutan awam bersepadu', penerangan: 'Rangkaian bas dan rel yang menghubungkan bandar kecil.', populariti: 62, nilai: 3 },
-      { kod: 'kurang_subsidi', tajuk: 'Mansuhkan subsidi minyak secara menyeluruh', penerangan: 'Penjimatan besar untuk kerajaan tetapi kos hidup rakyat meningkat mendadak.', populariti: 25, nilai: -4 }   // v14.58
+      { kod: 'kurang_subsidi', tajuk: 'Mansuhkan subsidi minyak secara menyeluruh', penerangan: 'Penjimatan besar untuk kerajaan tetapi kos hidup rakyat meningkat mendadak.', populariti: 25, nilai: -4 },
+      { kod: 'makanan_negara', tajuk: 'Dasar keselamatan makanan negara', penerangan: 'Menambah pengeluaran beras, ayam dan sayur tempatan.', populariti: 68, nilai: 4 },
+      { kod: 'caruman_gig', tajuk: 'Caruman wajib untuk pekerja gig', penerangan: 'Penghantar makanan dan pemandu e-panggilan mendapat perlindungan sosial.', populariti: 62, nilai: 3 },
+      { kod: 'penjagaan_warga', tajuk: 'Pelan negara menua', penerangan: 'Pusat jagaan, elaun penjaga dan pekerjaan separuh masa untuk warga emas.', populariti: 64, nilai: 4 },
+      { kod: 'dana_iklim', tajuk: 'Dana tindakan iklim dan banjir', penerangan: 'Peruntukan khas untuk kawasan yang berulang kali dilanda bencana.', populariti: 63, nilai: 3 },
+      { kod: 'rasuah_politik', tajuk: 'Undang-undang pendanaan politik', penerangan: 'Semua sumbangan besar mesti diisytiharkan kepada umum.', populariti: 66, nilai: 4 },
+      { kod: 'pengasuhan', tajuk: 'Pusat asuhan di tempat kerja', penerangan: 'Membantu ibu bapa kekal bekerja selepas mempunyai anak.', populariti: 65, nilai: 3 },
+      { kod: 'kerja_empat', tajuk: 'Percubaan kerja empat hari seminggu', penerangan: 'Ada yang menyokong, ada majikan yang bimbang kos meningkat.', populariti: 49, nilai: 1 },
+      { kod: 'gaji_wakil', tajuk: 'Naikkan elaun semua pemimpin parti', penerangan: 'Sukar dipertahankan ketika kos hidup meningkat.', populariti: 22, nilai: -4 }   // v14.58
     ],
     /* v6.0: usul isu golongan bagi Mesyuarat Sayap. Setiap sayap membincangkan isu kumpulannya sendiri. */
     sayap_cawangan_pemuda: [

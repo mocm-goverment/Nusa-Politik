@@ -40,6 +40,14 @@
     }).join('') + '</table>';
     return h + kv('Nilai portfolio saham', rm(k.nilaiSaham)) + '<p class="note">Harga bergerak setiap bulan ikut sektor dan turun naik pasaran. "Jual" menjual semua unit kaunter itu.</p></section>';
   }
+  /** v16.51 (baris 160): pencen jawatan awam (js/pencen.js). */
+  function pencen(p) {
+    var PN = W.MyPolitikPencen; if (!PN || !p) { return ''; } var r = PN.ringkasan(p), C = PN.CONFIG, h = '<section class="card pcn"><h2 class="card__title" style="margin:0 0 4px">🏅 Pencen</h2>';
+    h += r.senarai.length ? r.senarai.map(function (x) { return '<div class="pcn-r"><span aria-hidden="true">' + x.ikon + '</span><div><b>' + x.nama + '</b><small><span>' + (x.bulan >= 12 ? Math.floor(x.bulan / 12) + ' tahun ' : '') + (x.bulan % 12 || x.bulan < 12 ? x.bulan % 12 + ' bulan ' : '') + 'berkhidmat</span>' + (x.perlu ? ' · <span>' + x.perlu + ' bulan lagi untuk layak</span>' : x.penuh ? ' · <span>kadar maksimum</span>' : '') + '</small><i><u style="width:' + Math.min(100, Math.round(x.bulan / (C.BAHAGI * C.HAD) * 100)) + '%"></u></i></div><strong>' + (x.jumlah ? rm(x.jumlah) : '—') + '</strong></div>'; }).join('') + kv('Jumlah sebulan', rm(r.jumlah)) + kv('Status', r.sebab || 'Sedang dibayar', r.sebab ? '' : 'kw-up')
+      : '<p class="note">Pencen dibina apabila anda menjadi Ahli Parlimen, ADUN, Senator, EXCO, Menteri Besar, Menteri atau Perdana Menteri.</p>';
+    if (r.waris) { h += kv('Pencen terbitan keluarga', rm(r.waris.jumlah)) + '<p class="note"><span>' + r.waris.baki + ' bulan lagi</span></p>'; }
+    return h + '<p class="note"><span>Layak selepas ' + C.MIN + ' bulan.</span> <span>Dibayar mulai umur ' + C.UMUR + ', selepas tidak lagi memegang jawatan awam.</span> <span>Maksimum 60% gaji terakhir.</span></p></section>';
+  }
   function pendapatan(k) {
     var P = KW.CONFIG.PENDAPATAN, pd = k.pendapatan, h = '<section class="card"><h2 class="card__title" style="margin:0 0 4px">💼 Pendapatan tambahan</h2>' +
       '';
@@ -48,6 +56,7 @@
     h += baris('🏢 Pengarah syarikat', rm(P.pengarah.gaji) + ' sebulan · dilarang untuk Menteri / Timbalan / EXCO (Kod Etika)' + (k.kerajaan ? ' · anda pemegang jawatan kerajaan: Risiko SPRM +' + P.pengarah.risiko + ' sebulan' : ''), btn('togol', 'pengarah', pd.pengarah ? 'Berhenti' : 'Terima', true, pd.pengarah ? 'ht-btn--jual' : ''));
     h += baris('🤝 Perunding swasta', 'Bukan pemegang jawatan kerajaan · ' + rm(P.perunding.gaji) + ' sebulan · Sokongan Akar Umbi ' + P.perunding.akar + ' sebulan', btn('togol', 'perunding', pd.perunding ? 'Berhenti' : 'Terima', pd.perunding || !k.kerajaan, pd.perunding ? 'ht-btn--jual' : ''));
     h += '</section>';
+    h += pencen(k.p);
     if (W.MyPolitikPendapatan) { h = '<section class="card"><h2 class="card__title" style="margin:0 0 4px">🧾 <span>Penyata pendapatan bulan depan</span> <span class="pn-chip">anggaran</span></h2>' + penyata(k.p, { sejarah: true }) + '</section>' + h; }
     return h;
   }

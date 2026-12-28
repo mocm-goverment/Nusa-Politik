@@ -143,6 +143,7 @@
       notisRayu: !!e.notisRayu,                             // v11.4: notis rayuan pemecatan telah ditunjukkan
       terhenti: e.status === 'dipecat' && e.terhenti && typeof e.terhenti === 'object' ? e.terhenti : null   // v14.66: keahlian terhenti (DAP / AMANAH)
     };
+    if (root.NusaModKunci) { root.NusaModKunci(p); }   // NUSA MOD
     return p;
   }
 
@@ -366,8 +367,9 @@
      ------------------------------------------------------------------------ */
   function pengaliBelanja(p) {
     var RV = root.MyPolitikRival || null;
-    var m = RV && RV.pengali ? Number(RV.pengali(p, 'belanja')) : 1;
-    return isFinite(m) && m > 0 ? m : 1;
+    var m = RV && RV.pengali ? Number(RV.pengali(p, 'belanja')) : 1, pb = p && p.lantikan && p.lantikan.pa;
+    m = isFinite(m) && m > 0 ? m : 1;
+    return pb && pb.tugas === 'belanja' ? m * 0.95 : m;   // v16.57 (baris 189): pembantu menyemak perbelanjaan
   }
   /** Kos perbelanjaan sebenar (RM, positif) bagi kos asas `kos`, sama seperti yang ditolak oleh applyEffects. */
   function kosSebenar(p, kos) {
@@ -405,6 +407,7 @@
    *        nilai ialah perubahan (boleh negatif). AP dan MYR tidak boleh jatuh bawah 0
    *        (tindakan ditolak). IP tidak jatuh bawah 0. Sokongan dihadkan 0 hingga 100.
    * opts:  { log:{ tindakan, nama, ... }, patch:{ medan profil untuk digabung }, kiraTindakan:false,
+   *          ipPenuh:true (v16.62: IP bulanan jawatan, tanpa redaman)
    *          tanpaKesukaran:true (kos tidak didarab pengali kesukaran),
    *          pindahan:true (v8.0: MYR ialah pindahan dana, cth peruntukan atau baki kempen yang dipulangkan;
    *                         tidak didarab pengali kesukaran dan tidak menerima bonus dana sayap) }
@@ -418,6 +421,7 @@
 
     if (kesan.myr < 0 && !opts.tanpaKesukaran && !opts.pindahan) { kesan = salin(kesan); kesan.myr = -kosSebenar(p, -kesan.myr); }   // v7.28: perbelanjaan mengikut tahap kesukaran (hanya perbelanjaan, bukan pendapatan)
     var sebelum = { ip: p.ip, myr: p.myr, ap: p.ap, reputasi: p.reputasi, kesetiaan: salin(p.kesetiaan) };
+    if (kesan.ap < 0 && p.berkabung && p.berkabung === (parseInt(p.tahun, 10) || 0) * 12 + (parseInt(p.bulan, 10) || 1)) { kesan = salin(kesan); kesan.ap = -Math.ceil(-kesan.ap / 2); }   // v16.65: cuti berkabung, kos AP separuh bulan ini
     var ap = p.ap + (kesan.ap || 0), myr = p.myr + (kesan.myr || 0);
     if (ap < 0) { return { ok: false, kod: 'ap', ralat: 'Mata Tindakan (AP) tidak mencukupi.' }; }
     if (myr < 0) { return { ok: false, kod: 'myr', ralat: 'Wang (MYR) tidak mencukupi (perlu ' + teksRM(-(kesan.myr || 0)) + ', ada ' + teksRM(p.myr) + ').' }; }
@@ -430,7 +434,7 @@
     }
 
     var tambahIp = kesan.ip || 0;
-    if (tambahIp > 0) { tambahIp = ipDikurangkan(p, tambahIp); }   // v3.8
+    if (tambahIp > 0 && !opts.ipPenuh) { tambahIp = ipDikurangkan(p, tambahIp); }   // v16.62: opts.ipPenuh = IP bulanan jawatan, tanpa redaman   // v3.8
     var tambahRep = kesan.reputasi || 0;
     if (SY) {                                                                       // v5.9: kelebihan sayap (Utama / Pemuda / Puteri / Wanita)
       var sy = SY.sesuaikan(p, { ip: tambahIp, myr: kesan.myr || 0, reputasi: tambahRep, kesetiaan: kes });

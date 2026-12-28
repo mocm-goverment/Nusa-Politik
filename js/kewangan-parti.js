@@ -132,7 +132,7 @@
     if (x.stok) { var B = CONFIG.BARANG[x.stok.id], M = CONFIG.PERMINTAAN, nis = clamp((x.stok.minta + (r() * 2 - 1) * M.rawak) / M.rujuk, 0, 1.3); stok = Math.round(j(p, B.kos + B.untung) * nis / 100) * 100; x.stok = null; ev.push({ jenis: 'kparti', mesej: B.ikon + ' Jualan barangan parti: ' + rm(stok) + (stok < j(p, B.kos) ? ' (rugi).' : '.') }); }
     if (x.belanjaTahun !== th) { x.belanjaTahun = th; x.belanja = 0; }
     if (!pr) { yu = Math.max(yu, op); x.gelap = 0; x.audit = null; }                                   // Presiden NPC mengurus dengan seimbang
-    x.lepas = { yuran: yu, derma: x.bulan.derma, barang: x.bulan.barang + stok, operasi: -op, program: x.bulan.program }; x.lepas.bersih = x.lepas.yuran + x.lepas.derma + x.lepas.barang + x.lepas.operasi + x.lepas.program; x.bulan = kosong();
+    x.lepas = { yuran: yu, derma: x.bulan.derma, barang: x.bulan.barang, operasi: -op, program: x.bulan.program }; x.lepas.bersih = x.lepas.yuran + x.lepas.derma + x.lepas.barang + x.lepas.operasi + x.lepas.program; x.bulan = kosong(); x.bulan.barang = stok;   // v16.64 (baris 206): hasil jualan direkod pada bulan ia diterima
     x.dana += yu + stok; var T = CONFIG.TIRIS; if (pr && x.bend.integriti < T.had && r() < (T.had - x.bend.integriti) / T.bahagi && x.dana > 0) { var hl = Math.round(x.dana * T.kadar / 100) * 100; x.dana -= hl; ev.push({ jenis: 'kparti', mesej: '🕳️ Ketirisan dalam dana parti: ' + rm(hl) + ' hilang.' }); }
     x.ahli = b1(clamp(x.ahli + Y.ahli, 40, 200));
     if (x.dana < op) { patch = ubahKekuatan(p, x, CONFIG.KOSONG); belanja(x, Math.max(0, x.dana)); if (pr) { ev.push({ jenis: 'kparti', mesej: '⚠️ Dana parti habis. Operasi dipotong, Kekuatan parti ' + CONFIG.KOSONG + '.' }); } }

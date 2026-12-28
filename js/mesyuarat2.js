@@ -38,7 +38,13 @@
     LOBI: { telefon: { nama: 'Telefon perwakilan', ap: 1, n: 3 }, jamuan: { nama: 'Jamuan perwakilan', myr: 5000, n: 6, risiko: 0.1, rep: -3, integriti: -3 }, pakatan: { nama: 'Pakatan puak', n: 8, mungkir: -5 }, maks: 15 },
     HUJAH: { fakta: { nama: 'Fakta', ikon: '📊' }, sentimen: { nama: 'Sentimen', ikon: '❤️' }, serang: { nama: 'Serang penentang', ikon: '⚔️' }, kompromi: { nama: 'Kompromi', ikon: '🤝' } },
     CELAHAN: { peluang: 0.5, tenang: 2, sinis: 5, sinisRep: -1, abaikan: -3 },
-    PINDAAN: { penentangMin: 14, pop: 8, nilai: 0.7, tolak: 3 },   // v14.81: hanya apabila blok penentang "Kuat"
+    PINDAAN: { penentangMin: 14, pop: 8, nilai: 0.7, tolak: 3 },
+    /* v16.46 (baris 156): enam bentuk pindaan; ditetapkan oleh id usul supaya tidak berubah */
+    PINDAAN_JENIS: [
+      { id: 'sasar', nama: 'Hadkan kepada kumpulan sasaran', pop: 8, nilai: 0.7 }, { id: 'tangguh', nama: 'Laksanakan secara berperingkat selama dua tahun', pop: 11, nilai: 0.55 },
+      { id: 'audit', nama: 'Tambah syarat audit dan laporan tahunan', pop: 5, nilai: 0.9 }, { id: 'luas', nama: 'Perluas kepada semua penduduk', pop: -4, nilai: 1.35 },
+      { id: 'cuba', nama: 'Mulakan dengan projek percubaan', pop: 9, nilai: 0.65 }, { id: 'kos', nama: 'Kongsi kos dengan sektor swasta', pop: 3, nilai: 1.1 }
+    ],   // v14.81: hanya apabila blok penentang "Kuat"
     TERGEMPAR: { peluang: 0.45, faktorIP: 1.5 },
     RESOLUSI: { bulan: 12, kadar: { cawangan: 12, bahagian: 9, pau: 6 }, pantau: { ap: 1, n: 25, pemegang: 40 }, rep: 2, kecewa: -3, maks: 12 },
     AJK: { ponteng: 3, amaran: -5 },
@@ -227,12 +233,13 @@
   }
   /* ---------- D: pindaan ---------- */
   function adaPindaan(u) { return !!(u && u.jenis === 'usul' && u.status !== 'selesai' && !u.pindaan && (Number(u.penentang) || 0) >= CONFIG.PINDAAN.penentangMin && (Number(u.nilai) || 0) > 0); }
+  function jenisPindaan(u) { var L = CONFIG.PINDAAN_JENIS, h = 0, t = String(u && u.id || ''); for (var i = 0; i < t.length; i++) { h = (h * 31 + t.charCodeAt(i)) >>> 0; } return L[h % L.length]; }
   function jawabPindaan(peringkat, usulId, terima) {
     var p = S().loadPlayer(); if (!p) { return gagal('Tiada profil.'); }
     var x = cariUsul(p, peringkat, usulId); if (x.ralat) { return gagal(x.ralat); }
     var u = x.u, P0 = CONFIG.PINDAAN; if (!adaPindaan(u)) { return gagal('Tiada pindaan untuk usul ini.'); }
-    var ms;
-    if (terima) { u.populariti = clamp((Number(u.populariti) || 50) + P0.pop, 5, 95); u.nilai = Math.round(u.nilai * P0.nilai * 10) / 10; u.pindaan = 'terima'; u.tajuk += ' (dipinda)'; ms = '📝 Pindaan diterima: sokongan +' + P0.pop + ', nilai usul ×' + P0.nilai + '.'; }
+    var ms, J0 = jenisPindaan(u);
+    if (terima) { u.populariti = clamp((Number(u.populariti) || 50) + J0.pop, 5, 95); u.nilai = Math.round(u.nilai * J0.nilai * 10) / 10; u.pindaan = 'terima'; u.tajuk += ' (dipinda)'; ms = '📝 Pindaan diterima: sokongan ' + (J0.pop > 0 ? '+' : '') + J0.pop + ', nilai usul ×' + J0.nilai + '.'; }
     else { u.penentang = (Number(u.penentang) || 0) + P0.tolak; u.pindaan = 'tolak'; ms = '📝 Pindaan ditolak: blok penentang +' + P0.tolak + '.'; }
     var r = S().applyEffects({}, { kiraTindakan: false, patch: { mesyuarat: x.ms }, log: { tindakan: 'pindaan_usul', nama: 'Pindaan ' + (terima ? 'diterima' : 'ditolak') + ': ' + u.tajuk, peringkat: peringkat } });
     return r.ok ? { ok: true, mesej: ms } : r;
@@ -407,6 +414,6 @@
     };
   }
   return { CONFIG: CONFIG, TERGEMPAR: TERGEMPAR, AGENDA_AJK: AGENDA_AJK, getM2: getM2, pilihanIsu: pilihanIsu, semakDraf: semakDraf, gubalUsul: gubalUsul, cariPenyokong: cariPenyokong, sisipAgenda: sisipAgenda,
-    lobi: lobi, sediaBahas: sediaBahas, bahas: bahas, bahasMini: bahasMini, adaPindaan: adaPindaan, jawabPindaan: jawabPindaan, ubahSuai: ubahSuai, selepasTutup: selepasTutup, pantau: pantau,
+    lobi: lobi, sediaBahas: sediaBahas, bahas: bahas, bahasMini: bahasMini, adaPindaan: adaPindaan, jenisPindaan: jenisPindaan, jawabPindaan: jawabPindaan, ubahSuai: ubahSuai, selepasTutup: selepasTutup, pantau: pantau,
     jawabAJK: jawabAJK, kumpulTandatangan: kumpulTandatangan, egm: egm, jawabSasaran: jawabSasaran, prosesBulan: prosesBulan, ringkasan: ringkasan, sasaranTP: sasaranTP, bonusPemilihan: bonusPemilihan };
 });

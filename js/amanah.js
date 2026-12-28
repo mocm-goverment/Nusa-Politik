@@ -46,7 +46,7 @@
     SASARAN: { presiden: 'Presiden', timbalan_presiden: 'Timbalan Presiden', naib_presiden: 'Naib Presiden' },
     PRESIDEN_PENGGAL: 3,                                                    // Fasal 17.1(b)
     HUB: { asas: 50, ahliJPN: 10, caruman: 0.5, lobi: 1, hukum: -10, integritiRendah: -1, calon: 0.15, negeri: 5 },
-    CARUMAN: { kadar: 0.1, MP: 3000, ADUN: 2000 },                          // Fasal 23.7 (ANDAIAN kadar)
+    CARUMAN: { kadar: 0.25 },                          // Fasal 23.7 (ANDAIAN kadar)
     NEGERI: { bulan: [9, 10], keputusan: 11, ambang: { pengerusi: 50, timbalan: 42, naib: 35 }, ip: { pengerusi: 60, timbalan: 40, naib: 25 }, bonusPusat: { pengerusi: 3, timbalan: 2, naib: 1 } },
     NAMA_NEGERI: { pengerusi: 'Pengerusi Negeri', timbalan: 'Timbalan Pengerusi Negeri', naib: 'Naib Pengerusi Negeri' },
     NARATIF: { awal: 50, ap: 2, myr: 1500, naik: 4, susut: 1, ofset: 3 },
@@ -296,8 +296,8 @@
     if (B === 1 && m.jpn && m.jpn.tahun === Y - 1) { menangJPN = selesaiMesyuarat(p, m, ev); }
     // Hubungan JPN: caruman elaun (Fasal 23.7), Integriti, hukuman Lembaga Tatatertib (Fasal 22)
     var pru = p.pru || {}, hb = hubJPN({ amanah: m }), sts = [pru.status, pru.statusKedua].filter(function (x) { return x && (x.jenis === 'MP' || x.jenis === 'ADUN'); });
-    var car = sts.reduce(function (t, x) { return t + Math.round((CONFIG.CARUMAN[x.jenis] || 0) * CONFIG.CARUMAN.kadar); }, 0);
-    if (car > 0) { kesan.myr = -car; hb += H.caruman; }
+    var GJc = modul('MyPolitikGaji', 'gaji.js'), car = sts.length && GJc ? GJc.wakil(p).caruman : 0;   // v16.42: dipotong bersama gaji (kerjaya.js)
+    if (car > 0) { hb += H.caruman; }
     var ig = p.integriti && typeof p.integriti.skor === 'number' ? p.integriti.skor : 50; if (ig < 40) { hb += H.integritiRendah; }
     var hk = p.etika && p.etika.hukuman, kunci = hk ? hk.jenis + '|' + hk.tahun + '|' + hk.bulan : null;
     if (kunci && kunci !== m.hukumKunci) { m.hukumKunci = kunci; if (hk.jenis !== 'amaran') { hb += H.hukum; ev.push({ jenis: 'amanah', mesej: 'Tindakan Lembaga Tatatertib menjejaskan Hubungan JPN anda (' + H.hukum + ').' }); } }

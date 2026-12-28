@@ -53,7 +53,7 @@
   }
   function rekod(f, p, teks) { f.sejarah = f.sejarah.concat([{ tahun: p.tahun, bulan: p.bulan, teks: teks }]).slice(-10); }
   /** Pemain parti komponen BN (bukan GPS). */
-  function adalahBN(p) { return !!p && CONFIG.BN.indexOf(p.parti || 'UMNO') >= 0; }
+  function adalahBN(p) { var GS = root.MyPolitikGabunganSendiri; return !!p && CONFIG.BN.indexOf((GS && GS.kodP && p.tg ? GS.kodP(p) : p.parti) || 'UMNO') >= 0; }   // v16.47
   function kuota(p) { return getFBN(p).komponen ? CONFIG.KUOTA_KOMPONEN : CONFIG.KUOTA; }
   /** Parti yang diberi kerusi (urutan tetap). */
   function penerima(p) { var n = kuota(p), urut = ['KIMMA', 'Makkal Sakti', 'IPF', 'MIUP', 'KIMMA']; return urut.slice(0, n); }

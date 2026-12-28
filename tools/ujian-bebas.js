@@ -41,9 +41,9 @@ const BM = /\b(yang|dan|untuk|dengan|anda|kepada|telah|akan|tidak|sudah|ialah|da
   await pg.click('#modal.is-open [data-pilih="kerajaan"]'); await tanya; await pg.waitForTimeout(400);
   semak(await pg.evaluate(() => MyPolitikSave.loadPlayer().pru.status.kerajaan === true), 'pilih mesra kerajaan');
   await pg.click('[data-tab="profil"]:visible'); await pg.waitForTimeout(400); await pg.evaluate(() => { try { NusaUI.subProfil('jawatan', true); } catch (e) { /* abai */ } }); await pg.waitForTimeout(400);
-  const kadB = await pg.$('[data-bebas="tukar"]'); semak(!!kadB, 'kad Wakil Rakyat Bebas dengan butang tukar');
+  const kadB = await pg.$('[data-bebas="tukar:pembangkang"]'); semak(!!kadB, 'kad Wakil Rakyat Bebas dengan butang tukar');
   const teks = await pg.evaluate(() => document.body.innerText); semak(/mesra kerajaan|government-friendly/i.test(teks), 'lencana mesra kerajaan');
-  if (kadB) { const vis = await kadB.isVisible(); semak(vis, "kad Bebas kelihatan dalam Profil"); await pg.evaluate(() => document.querySelector('[data-bebas="tukar"]').click()); await pg.waitForTimeout(400); semak(await pg.evaluate(() => MyPolitikSave.loadPlayer().pru.status.sikap === 'pembangkang'), 'tukar ke pembangkang'); }
+  if (kadB) { const vis = await kadB.isVisible(); semak(vis, "kad Bebas kelihatan dalam Profil"); await pg.evaluate(() => document.querySelector('[data-bebas="tukar:pembangkang"]').click()); await pg.waitForTimeout(400); semak(await pg.evaluate(() => MyPolitikSave.loadPlayer().pru.status.sikap === 'pembangkang'), 'tukar ke pembangkang'); }
   if (process.env.EN) { const tk = await pg.evaluate(() => { const c = document.querySelector('[data-bebas]'); return c ? c.closest('section').innerText : ''; }); semak(!BM.test(tk), 'BM bocor (kad): ' + tk.slice(0, 300)); }
   // v15.18: pemain dipecat (Bebas): tiada unsur parti di bar atas, kad kerusi & sentimen pengundi
   await pg.evaluate(() => { const p = MyPolitikSave.loadPlayer(), e = MyPolitikEtika.getEtika(p); e.status = 'dipecat'; MyPolitikSave.applyEffects({}, { kiraTindakan: false, patch: { etika: e } }); NusaUI.render(); });

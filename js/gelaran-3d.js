@@ -20,6 +20,10 @@
     el.innerHTML = '<div class="g3-pentas"><canvas role="img" aria-label="Istiadat pengurniaan gelaran 3D"></canvas><p class="g3-muat">Memuatkan paparan 3D…</p><div class="g3-tajuk"><span>Istiadat Pengurniaan</span> · <span>' + (k.negeri ? esc(k.negeri) : 'Persekutuan') + '</span></div><button type="button" class="btn btn--sm btn--gold g3-langkau" data-g3="langkau">⏭️ Langkau</button>' +
       '<div class="g3-kad g3-a' + k.aras + '" role="status" hidden><small>' + (k.negeri ? '<span>Dikurniakan oleh negeri</span> <span data-i18n-skip>' + esc(k.negeri) + '</span>' : 'Dikurniakan di peringkat Persekutuan') + '</small>' + (tukar ? '<div class="g3-dulu" data-i18n-skip data-jenama-skip>' + esc((k.dulu || '') + p.nama) + '</div>' : '') +
       '<div><span class="g3-gel" data-i18n-skip>' + esc(k.nama) + '</span></div><b class="g3-nama" data-i18n-skip data-jenama-skip>' + esc((kes ? kes + ' ' : '') + p.nama) + '</b>' + (k.reputasi ? '<div class="g3-rep"><span>Reputasi +' + k.reputasi + '</span></div>' : '<div style="height:10px"></div>') + (tukar ? '' : '<p class="g3-nota">Nama pada profil tidak berubah. Pilih Gelaran Utama di tab Tindakan.</p>') + '<button type="button" class="btn btn--primary btn--block" data-g3="terus">Teruskan</button></div></div>';
+    if (k.grad) {                                                          // v16.53 (baris 165): majlis konvokesyen
+      el.setAttribute('aria-label', 'Majlis Konvokesyen'); el.querySelector('canvas').setAttribute('aria-label', 'Majlis konvokesyen 3D'); el.querySelector('.g3-tajuk').innerHTML = '🎓 <span>Majlis Konvokesyen</span>'; var gd = k.grad;
+      el.querySelector('.g3-kad').innerHTML = '<small data-i18n-skip>' + esc(gd.uni) + '</small><div><span class="g3-gel" style="font-size:1.25rem">' + esc(GRED[gd.tahap][1]) + '</span></div><b class="g3-nama" data-i18n-skip data-jenama-skip>' + esc(k.kini + p.nama) + '</b><p class="g3-nota" style="margin:4px 0 0"><span>' + esc(gd.kursus) + '</span></p><div class="g3-rep">' + (gd.pngk ? '<span data-i18n-skip>' + (gd.en ? 'CGPA ' : 'PNGK ') + gd.pngk.toFixed(2) + '</span> ' : '') + (gd.reputasi ? '<span>Reputasi +' + gd.reputasi + '</span>' : '') + '</div><button type="button" class="btn btn--primary btn--block" data-g3="terus">Teruskan</button>';
+    }
     D.body.appendChild(el); D.body.classList.add('u3-buka'); var q = function (s) { return el.querySelector(s); }; q('.g3-langkau').focus();
     return new Promise(function (selesai) {
       var tamat = false; function habis(v) { if (tamat) { return; } tamat = true; D.removeEventListener('keydown', kunci, true); tutup(); selesai(v); }
@@ -31,11 +35,14 @@
         if (!el) { return; } var me = W.NusaPejabat3D.data(p).m.saya, jan = /^p/i.test(String((p.demografik && p.demografik.jantina) || p.jantina || 'L'));
         en = E.buatGelaran({ kanvas: q('canvas'), bekas: q('.g3-pentas'), tepuk: function () { try { W.MyPolitikSFX.sorak(); } catch (e) { /* tiada bunyi */ } }, kad: kadKeluar,
           perlahan: function () { if (!api.uji) { simpan(false); en.langkau(); } }, hilang: function () { habis(!q('.g3-kad').hidden); } });
-        en.pasang({ tahap: Math.max(0, Math.min(3, k.aras)), saya: { jan: jan, tudung: me.tudung, rambut: me.rambut, panjang: me.panjang, kulit: me.kulit, songkok: !jan && !/^(DAP|MCA|MIC|PPP|SUPP|LDP|PSM|UPKO|PBRS|PBS)$/.test(p.parti || '') } });
+        en.pasang({ graduan: !!k.grad, tahap: Math.max(0, Math.min(3, k.aras)), saya: { jan: jan, tudung: me.tudung, rambut: me.rambut, panjang: me.panjang, kulit: me.kulit, songkok: !k.grad && !jan && !/^(DAP|MCA|MIC|PPP|SUPP|LDP|PSM|UPKO|PBRS|PBS)$/.test(p.parti || '') } });
         q('.g3-muat').remove(); api.semasa = en;
       }).catch(function () { habis(false); });
     });
   }
+  var GRED = { diploma: [0, 'Diploma'], ijazah: [1, 'Ijazah Sarjana Muda'], sarjana: [2, 'Ijazah Sarjana'], phd: [3, 'Doktor Falsafah'] };
+  /** g = { tahap:'diploma'|'ijazah'|'sarjana'|'phd', kursus, uni, pngk|null, reputasi }. Pulangan seperti main(). */
+  function konvo(g) { if (!GRED[g.tahap]) { return Promise.resolve(false); } var G = W.MyPolitikGelaran, p = S.loadPlayer(), aw = G && G.awalan ? G.awalan(p) : '', I = W.MyPolitikI18n; g.en = !!(I && I.getLanguage && I.getLanguage() === 'EN'); return main({ grad: g, aras: GRED[g.tahap][0], negeri: null, nama: '', dulu: aw, kini: aw, reputasi: 0 }); }
   function togol() { var h = !mati(); return adaGL() ? '<p style="margin:4px 0 6px"><button type="button" class="btn btn--sm btn--ghost" data-g3-togol aria-pressed="' + h + '">' + (h ? '🎖️ Animasi istiadat: hidup' : '🎖️ Animasi istiadat: mati') + '</button></p>' : ''; }
   D.addEventListener('click', function (ev) { var b = ev.target.closest ? ev.target.closest('[data-g3-togol]') : null; if (b) { simpan(mati()); if (W.NusaUI && W.NusaUI.render) { W.NusaUI.render(); } } });
   var st = D.createElement('style');
@@ -46,6 +53,6 @@
     '.g3-rep span{display:inline-block;margin:7px 0 10px;border:2px solid #111;border-radius:999px;padding:1px 11px;font-weight:700;font-size:.82rem;background:#d8f5e3;color:#111}.g3-nota{margin:0 0 10px;font-size:.84rem;color:#111}' +
     '@keyframes g3naik{from{transform:translateY(60px) scale(.9);opacity:0}}@keyframes g3cop{0%{transform:scale(2.4) rotate(-8deg);opacity:0}60%{transform:scale(.94) rotate(-2deg);opacity:1}100%{transform:rotate(-2deg)}}@media(prefers-reduced-motion:reduce){.g3-kad,.g3-gel{animation:none}}';
   D.head.appendChild(st);
-  var api = { main: main, togol: togol, uji: false, semasa: null };
+  var api = { main: main, konvo: konvo, togol: togol, uji: false, semasa: null };
   W.NusaGelaran3D = api;
 })(window);

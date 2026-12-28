@@ -20,7 +20,7 @@
         var lw = label(p, a.lawan), kita = a.calon === 'PARTI' ? 'Calon parti anda' : 'Calon rakan gabungan';
         h += '<div class="prkl-aktif"><b>PRK ' + (a.dun ? 'DUN ' : 'Parlimen ') + esc(a.kerusi) + '</b>' + (a.negeri ? ' (' + esc(a.negeri) + ')' : '') +
           ' <span class="jm-tag jm-tag--' + (a.calon === 'PARTI' ? 'anda' : 'rakan') + '">' + esc(kita) + '</span>' +
-          '<small>' + (a.pertahan ? 'Mempertahankan kerusi' : 'Merampas kerusi daripada ' + esc(label(p, a.dari))) + ' · Keputusan pada awal bulan depan</small>' +
+          '<small>' + (a.pertahan ? 'Mempertahankan kerusi' : 'Merampas kerusi daripada <span data-jenama-skip>' + esc(label(p, a.dari)) + '</span>') + ' · Keputusan pada awal bulan depan</small>' +
           '<div class="jm-meter__t"><span>Anggaran undi calon kita</span><b>' + k.anggaran + '%</b></div>' +
           '<div class="prkl-bar"><i style="width:' + k.anggaran + '%"></i></div><small>Lawan: ' + esc(lw) + ' ' + Math.round((100 - k.anggaran) * 10) / 10 + '%</small></div>';
         h += '<p class="note">Bantu kempen: setiap tindakan sekali bagi setiap PRK.' + (k.pengganda > 1 ? ' Jawatan anda: kesan ×' + k.pengganda + '.' : ' Ketua Bahagian ×1.25, jawatan Pusat ×1.5.') + '</p>';

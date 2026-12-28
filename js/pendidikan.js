@@ -47,6 +47,13 @@
     { kod: 'islam', nama: 'Pengajian Islam', ikon: '🕌', parti: { PAS: 3, AMANAH: 2, BERJASA: 2 }, kelebihan: 'PAS / AMANAH / BERJASA: pencalonan +2–3%', topik: ['Maqasid syariah dan dasar awam', 'Pentadbiran zakat', 'Pendidikan tahfiz'] },
     { kod: 'jurutera', nama: 'Kejuruteraan', ikon: '🏗️', kategori: 'infra', kelebihan: 'lobi portfolio infrastruktur +3%', topik: ['Pengangkutan awam', 'Tebatan banjir', 'Tenaga boleh baharu'] },
     { kod: 'perubatan', nama: 'Perubatan', ikon: '🩺', kategori: 'kesihatan', minTahap: 'ijazah', kelebihan: 'lobi portfolio kesihatan +3%', topik: ['Kesihatan awam luar bandar', 'Dasar ubat', 'Kesihatan mental'] },
+    /* v16.49 (baris 158): enam bidang tambahan */
+    { kod: 'akaun', nama: 'Perakaunan', ikon: '🧮', kategori: 'ekonomi', kelebihan: 'lobi portfolio ekonomi +3%', topik: ['Audit sektor awam', 'Percukaian adil', 'Tadbir urus syarikat'] },
+    { kod: 'didik', nama: 'Pendidikan', ikon: '👩‍🏫', kategori: 'pendidikan', kelebihan: 'lobi portfolio pendidikan +3%', topik: ['Sekolah luar bandar', 'Beban kerja guru', 'Pendidikan awal kanak-kanak'] },
+    { kod: 'komputer', nama: 'Sains Komputer', ikon: '💻', kategori: 'ekonomi', kelebihan: 'lobi portfolio ekonomi +3%', topik: ['Kerajaan digital', 'Keselamatan siber', 'Kecerdasan buatan dan pekerjaan'] },
+    { kod: 'tani', nama: 'Pertanian', ikon: '🌾', kategori: 'ekonomi', kelebihan: 'lobi portfolio ekonomi +3%', topik: ['Keselamatan makanan', 'Pekebun kecil', 'Teknologi sawah padi'] },
+    { kod: 'bina', nama: 'Seni Bina', ikon: '📐', kategori: 'infra', kelebihan: 'lobi portfolio infrastruktur +3%', topik: ['Perumahan mampu milik', 'Bandar mesra pejalan kaki', 'Bangunan warisan'] },
+    { kod: 'media', nama: 'Komunikasi', ikon: '📰', kempen: 1, kelebihan: 'sokongan awal kempen +1', topik: ['Berita palsu', 'Kempen digital', 'Kebebasan media'] },
     { kod: 'umum', nama: 'Pengajian Am', ikon: '🎓', tersembunyi: true, kelebihan: '', topik: ['Pembangunan komuniti', 'Dasar awam', 'Kepimpinan setempat'] }   // v14.81: ijazah yang tidak dipilih pemain (tiada kelebihan)
   ];
   var INSTITUSI = [
@@ -60,6 +67,15 @@
     { kod: 'oxbridge', nama: 'Oxford / Cambridge / LSE', ikon: '✈️', prestij: 5, yuran: 3.75, tempoh: 1, ap: 2, stres: 3, luar: true, rep: 2, lobi: 0.03, lantikan: 3, luarBandar: -1, minTahap: 'ijazah', kelebihan: 'Reputasi +2; lobi portfolio +3%; "elit" −1 luar bandar' },
     { kod: 'aus', nama: 'Melbourne / Sydney / NUS', ikon: '✈️', prestij: 4, yuran: 2.75, tempoh: 1, ap: 2, stres: 3, luar: true, rep: 1, lantikan: 3, minTahap: 'ijazah', kelebihan: 'Reputasi +1; alumni: lantikan +3%' },
     { kod: 'azhar', nama: 'Universiti al-Azhar (Mesir)', ikon: '🕌', prestij: 4, yuran: 1.5, tempoh: 1, ap: 2, stres: 3, luar: true, rep: 1, bidang: ['islam'], parti: { PAS: 4, BERJASA: 3, AMANAH: 2 }, kelebihan: 'Pengajian Islam sahaja; PAS: pencalonan +4%' },
+    /* v16.49 (baris 158): lapan institusi tambahan */
+    { kod: 'utm', nama: 'UTM', ikon: '🏛️', prestij: 3, yuran: 1, tempoh: 1, ap: 1, stres: 2, tempatan: 1, kelebihan: 'sokongan PRU +1' },
+    { kod: 'uum', nama: 'UUM', ikon: '🏛️', prestij: 2, yuran: 0.9, tempoh: 1, ap: 1, stres: 2, tempatan: 1, kelebihan: 'sokongan PRU +1' },
+    { kod: 'unimas', nama: 'UNIMAS / UMS', ikon: '🏛️', prestij: 2, yuran: 0.9, tempoh: 1, ap: 1, stres: 2, tempatan: 1, kelebihan: 'sokongan PRU +1' },
+    { kod: 'mmu', nama: 'MMU', ikon: '🏢', prestij: 2, yuran: 1.3, tempoh: 0.9, ap: 1, stres: 2, bandar: 1, kelebihan: 'tempoh ×0.9; kerusi bandar +1' },
+    { kod: 'utar', nama: 'UTAR', ikon: '🏢', prestij: 2, yuran: 1.15, tempoh: 1, ap: 1, stres: 2, parti: { MCA: 2, DAP: 1 }, kelebihan: 'MCA: pencalonan +2%' },
+    { kod: 'us', nama: 'Harvard / MIT / Stanford', ikon: '✈️', prestij: 5, yuran: 4, tempoh: 1, ap: 2, stres: 3, luar: true, rep: 2, lobi: 0.03, lantikan: 3, luarBandar: -1, minTahap: 'ijazah', kelebihan: 'Reputasi +2; lobi portfolio +3%; "elit" di luar bandar −1' },
+    { kod: 'jepun', nama: 'Tokyo / Kyoto / KAIST', ikon: '✈️', prestij: 4, yuran: 2.2, tempoh: 1, ap: 2, stres: 3, luar: true, rep: 1, lantikan: 2, minTahap: 'ijazah', kelebihan: 'Reputasi +1; alumni: lantikan +2%' },
+    { kod: 'ugm', nama: 'Gadjah Mada / Universitas Indonesia', ikon: '✈️', prestij: 3, yuran: 1.2, tempoh: 1, ap: 1, stres: 2, luar: true, minTahap: 'ijazah', kelebihan: 'yuran luar negara paling rendah' },
     { kod: 'ipta', nama: 'IPTA (am)', ikon: '🏛️', prestij: 2, yuran: 1, tempoh: 1, ap: 1, stres: 2, tersembunyi: true, kelebihan: '' }   // v14.81
   ];
   var PDK = { PERISTIWA: 0.08, KILANG: { yuran: 0.5, risiko: 0.005, risikoTinggi: 0.02, reputasi: -8 }, VIVA: { lulus: 0.7, betul: 0.95, bulanBetul: 3, bulanGagal: 6, buku: 1 },
@@ -252,7 +268,7 @@
     if (ins.some(function (i) { return i.tempatan; })) { tambah(1, 'alumni universiti tempatan'); }
     if (pr === 'URBAN' && ins.some(function (i) { return i.bandar; })) { tambah(1, 'alumni universiti swasta'); }
     if (pr === 'RURAL' && ins.some(function (i) { return i.luarBandar; })) { tambah(-1, 'imej "elit"'); }
-    if (adaBidang(p, 'politik')) { tambah(2, 'Sains Politik'); }
+    if (adaBidang(p, 'politik')) { tambah(2, 'Sains Politik'); } if (adaBidang(p, 'media')) { tambah(1, 'Komunikasi'); }
     var MD = modul('MyPolitikMICData', 'mic-data.js'), k = p.kod && p.kod.parlimen, kp = k ? 'P.' + String(parseInt(k, 10)).padStart(3, '0') : null, pl = MD && kp && MD.parlimen ? MD.parlimen[kp] : null;
     if (pl) { tambah(Math.min(3, Math.round(d.bahasa.mandarin * (Number(pl.c) || 0) / 100 * 3 + d.bahasa.tamil * (Number(pl.i) || 0) / 100 * 6)), 'bahasa (kawasan majmuk)'); }
     if (pr === 'URBAN') { tambah(d.bahasa.inggeris >= 2 ? 1 : 0, 'Bahasa Inggeris'); }
@@ -289,7 +305,7 @@
           var rep = n.reputasi + (ii.rep || 0) + (bl.topik ? V.buku : 0);
           d.tahap = n.kod; d.ijazah = d.ijazah.concat([{ tahap: n.kod, bidang: bi.kod, inst: ii.kod, topik: bl.topik || undefined }]); d.belajar = null; d.peristiwa = null; kes.reputasi = rep; rekod(d, p, 'Tamat ' + n.nama + ' (' + bi.nama + ', ' + ii.nama + ')');
           var pk = ii.parti && ii.parti[p.parti]; if (pk) { var ksT = Object.assign({}, p.kesetiaan || {}); ksT.ajk = Math.min(100, (Number(ksT.ajk) || 0) + pk); kes.__ks = ksT; }
-          ev.push({ jenis: 'pendidikan_tamat', mesej: 'Tahniah! Anda menamatkan ' + n.nama + ' ' + bi.nama + ' di ' + ii.nama + '. Reputasi +' + rep + '.' + (bl.topik ? ' Tesis "' + bl.topik + '" diterbitkan sebagai buku.' : '') + (n.kod === 'phd' ? ' Anda kini bergelar Dr.' : '') + (pk ? ' Rangkaian alumni dalam parti: sokongan AJK +' + pk + '.' : '') });
+          ev.push({ jenis: 'pendidikan_tamat', grad: { tahap: n.kod, kursus: bi.nama, uni: ii.nama, pngk: null, reputasi: rep }, mesej: 'Tahniah! Anda menamatkan ' + n.nama + ' ' + bi.nama + ' di ' + ii.nama + '. Reputasi +' + rep + '.' + (bl.topik ? ' Tesis "' + bl.topik + '" diterbitkan sebagai buku.' : '') + (n.kod === 'phd' ? ' Anda kini bergelar Dr.' : '') + (pk ? ' Rangkaian alumni dalam parti: sokongan AJK +' + pk + '.' : '') });
         }
       }
     }
@@ -338,5 +354,5 @@
   return { CONFIG: CONFIG, TAHAP: TAHAP, tahapSah: tahapSah, getPendidikan: getPendidikan, seterusnya: seterusnya, dr: dr, bonusLobi: bonusLobi,
     statusSambung: statusSambung, sambung: sambung, tangguh: tangguh, prosesBulan: prosesBulan, ringkasan: ringkasan,
     BIDANG: BIDANG, INSTITUSI: INSTITUSI, PDK: PDK, PERISTIWA: PERISTIWA, pilihanSambung: pilihanSambung, statusKilang: statusKilang, beliKilang: beliKilang, perluTopik: perluTopik, pilihTopik: pilihTopik,
-    jawabPeristiwa: jawabPeristiwa, statusKursus: statusKursus, kursus: kursus, statusBiasiswa: statusBiasiswa, biasiswa: biasiswa, bonusDebat: bonusDebat, bonusLantikan: bonusLantikan, bonusKempen: bonusKempen, bumi: bumi };
+    jawabPeristiwa: jawabPeristiwa, statusKursus: statusKursus, kursus: kursus, statusBiasiswa: statusBiasiswa, biasiswa: biasiswa, bonusDebat: bonusDebat, bonusLantikan: bonusLantikan, bonusKempen: bonusKempen, bumi: bumi, cariInstitusi: cariI, cariBidang: cariB };
 });

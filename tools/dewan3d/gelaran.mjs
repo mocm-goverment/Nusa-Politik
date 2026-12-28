@@ -3,6 +3,7 @@
    Enjin istiadat pengurniaan gelaran 3D (dibina bersama enjin.mjs ke js/dewan-3d-enjin.js). Garis masa ~6 saat ikut jam sendiri; tiada teks.
    Bintang dan dewan ialah rekaan (bukan darjah sebenar); tiada watak Sultan atau Agong. Data daripada js/gelaran-3d.js:
    m = { tahap 0-3, saya:{ jan (wanita), tudung|null, songkok, rambut, panjang, kulit } }.
+   v16.53: m.graduan = true: majlis konvokesyen: jubah dan topi graduan, skrol ganti bintang, selempang ikut tahap (0 Diploma, 1 Sarjana Muda, 2 Sarjana, 3 PhD).
    ========================================================================== */
 import * as T from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
@@ -43,6 +44,10 @@ function bintang(t) { const q = G4[t], G = new T.Group(); const lama = P; P = { 
   const c1 = new T.CylinderGeometry(q.r * .42, q.r * .42, .34, 28).toNonIndexed(); c1.rotateX(Math.PI / 2); c1.deleteAttribute('uv'); warna(c1, q.w); P.g.push(c1); const c2 = new T.CylinderGeometry(q.r * .33, q.r * .33, .4, 28).toNonIndexed(); c2.rotateX(Math.PI / 2); c2.deleteAttribute('uv'); warna(c2, q.b); P.g.push(c2); ek(bentuk(5, q.r * .22, q.r * .1), .05, '#fff', .2);
   const m = new T.Mesh(mergeGeometries(P.g), mW), R2 = t >= 3 ? q.r * 1.36 : q.r * 1.09, h = new T.Mesh(bl(t >= 3 ? 24 : q.n, R2, R2 * (t >= 3 ? .72 : .65), .1, t >= 3 ? -.16 : -.09), mH2); G.add(m, h); P = lama; return G; }
 const mH2 = new T.MeshBasicMaterial({ color: INK, side: T.BackSide });
+/* ---- konvokesyen (v16.53) ---- */
+const JUBAH = ['#1f6f8b', '#1f3a93', '#6B3FA0', '#a3182e'], TUDUNG_K = ['#8fd3e8', '#F2C230', '#f0a63c', '#F2C230'];
+function skrol(t) { const lama = P; let G; P = { g: [], h: [], n: [], t: [] }; C(.26, .26, 1.9, '#fff8e3', 0, -.95, 0); C(.3, .3, .28, JUBAH[t], 0, -.14, 0); S(.13, '#F2C230', 0, 0, .32); [-1, 1].forEach((s) => C(.16, .16, .1, '#e3d3a6', 0, s * .95 - .05, 0)); G = new T.Group(); const a = new T.Mesh(mergeGeometries(P.g), mW), b = new T.Mesh(mergeGeometries(P.h), mH2); a.rotation.z = b.rotation.z = Math.PI / 4; G.add(a, b); P = lama; return G; }
+function topi(y, c, x, z) { C(.27, .27, .16, '#15151b', x || 0, y, z || 0); B(.78, .06, .78, '#15151b', x || 0, y + .16, z || 0); S(.05, c, x || 0, y + .25, z || 0); F(.03, .32, .03, c, (x || 0) + .38, y - .1, (z || 0) + .3); }
 let pemain, kaki = [], tgn = [], bint, kilau, tepuk = [], konf = null, seling = [], aras = 0;
 function bina(t, me) {
   const wanita = me.jan;
@@ -57,11 +62,11 @@ function bina(t, me) {
   /* alas pingat */
   kump(() => { C(.35, .5, 1.1, '#7a4524', 0, 0, 0); C(.62, .62, .1, '#F2C230', 0, 1.1, 0, 0, 0, 20); B(.95, .2, .95, '#C8102E', 0, 1.2, 0); [-1, 1].forEach((a) => [-1, 1].forEach((b) => S(.09, '#F2C230', a * .48, 1.28, b * .48))); }, 0, .7, -8.2);
   /* pemain */
-  pemain = new T.Group(); dunia.add(pemain); const bj = wanita ? '#1f3a93' : '#22252e'; kump(() => { C(.3, .36, .75, bj, 0, .85, 0); if (wanita) { C(.36, .46, .85, bj, 0, .06, 0); } else { C(.375, .4, .34, '#F2C230', 0, .72, 0); [0, 1, 2].forEach((i) => S(.035, '#F2C230', 0, 1.2 + i * .15, .34)); } if (me.tudung) { S(.33, '#F2C230', 0, 1.85, -.03, 1.15); S(.24, KULIT[me.kulit || 0], 0, 1.87, .13); } else { S(.27, KULIT[me.kulit || 0], 0, 1.85, 0, 1.1); S(.275, me.rambut || '#1b1713', 0, 1.97, -.06, .8); if (me.panjang) S(.29, me.rambut || '#1b1713', 0, 1.77, -.12, 1.2); if (me.songkok) C(.26, .28, .24, '#15151b', 0, 2, 0); } const z = me.tudung ? .36 : .27; F(.05, .06, .03, '#111', -.09, 1.85, z); F(.05, .06, .03, '#111', .09, 1.85, z); { const g = new T.TorusGeometry(.065, .016, 6, 10, Math.PI); g.rotateZ(Math.PI); tambah(g, null, '#7a2a20', 0, 1.75, z - .005); } }, 0, 0, 0, 0, pemain);
-  if (!wanita) [-1, 1].forEach((q) => { const k = kump(() => C(.13, .13, .8, '#22252e', 0, -.8, 0), .15 * q, .82, 0, 0, pemain); k.userData.q = q; kaki.push(k); });
-  [-1, 1].forEach((q) => { const k = kump(() => { C(.09, .1, .55, bj, 0, -.55, 0); S(.1, KULIT[me.kulit || 0], 0, -.6, 0); }, .37 * q, 1.5, 0, 0, pemain); k.userData.q = q; tgn.push(k); });
-  const sel = kump(() => { const w = ['#2a4fc0', '#F2C230', '#F2C230', '#F2C230'][t]; [[.4, .2, w], [.405, .05, t ? '#C8102E' : '#ffffff']].forEach(([j, h, c]) => { const g = new T.CylinderGeometry(j, j, h, 28, 1, false); g.scale(1.5, 1, 1.0); tambah(g, null, c, 0, 1.24, 0, 0, 0, .86); }); }, 0, 0, 0, 0, pemain); sel.visible = false; pemain.userData.sel = sel;
-  bint = bintang(t); dunia.add(bint);
+  pemain = new T.Group(); dunia.add(pemain); const gr = !!me.graduan, bj = gr ? JUBAH[t] : wanita ? '#1f3a93' : '#22252e'; kump(() => { C(.3, .36, .75, bj, 0, .85, 0); if (gr) { C(.36, .5, .8, bj, 0, .1, 0); F(.09, .8, .04, '#ffffff', 0, .75, .36); topi(2.06, TUDUNG_K[t]); } else if (wanita) { C(.36, .46, .85, bj, 0, .06, 0); } else { C(.375, .4, .34, '#F2C230', 0, .72, 0); [0, 1, 2].forEach((i) => S(.035, '#F2C230', 0, 1.2 + i * .15, .34)); } if (me.tudung) { S(.33, '#F2C230', 0, 1.85, -.03, 1.15); S(.24, KULIT[me.kulit || 0], 0, 1.87, .13); } else { S(.27, KULIT[me.kulit || 0], 0, 1.85, 0, 1.1); S(.275, me.rambut || '#1b1713', 0, 1.97, -.06, .8); if (me.panjang) S(.29, me.rambut || '#1b1713', 0, 1.77, -.12, 1.2); if (me.songkok) C(.26, .28, .24, '#15151b', 0, 2, 0); } const z = me.tudung ? .36 : .27; F(.05, .06, .03, '#111', -.09, 1.85, z); F(.05, .06, .03, '#111', .09, 1.85, z); { const g = new T.TorusGeometry(.065, .016, 6, 10, Math.PI); g.rotateZ(Math.PI); tambah(g, null, '#7a2a20', 0, 1.75, z - .005); } }, 0, 0, 0, 0, pemain);
+  if (!wanita && !gr) [-1, 1].forEach((q) => { const k = kump(() => C(.13, .13, .8, '#22252e', 0, -.8, 0), .15 * q, .82, 0, 0, pemain); k.userData.q = q; kaki.push(k); });
+  [-1, 1].forEach((q) => { const k = kump(() => { C(.09, gr ? .17 : .1, .55, bj, 0, -.55, 0); S(.1, KULIT[me.kulit || 0], 0, -.6, 0); }, .37 * q, 1.5, 0, 0, pemain); k.userData.q = q; tgn.push(k); });
+  const sel = kump(() => { const w = gr ? TUDUNG_K[t] : ['#2a4fc0', '#F2C230', '#F2C230', '#F2C230'][t]; [[.4, .2, w], [.405, .05, t ? '#C8102E' : '#ffffff']].forEach(([j, h, c]) => { const g = new T.CylinderGeometry(j, j, h, 28, 1, false); g.scale(1.5, 1, 1.0); tambah(g, null, c, 0, 1.24, 0, 0, 0, .86); }); }, 0, 0, 0, 0, pemain); sel.visible = false; pemain.userData.sel = sel;
+  bint = gr ? skrol(t) : bintang(t); dunia.add(bint);
   kilau = new T.Group(); for (let i = 0; i < 14; i++) { const g = new T.PlaneGeometry(.16, 9); g.translate(0, 4.9, 0); const m = new T.Mesh(g, new T.MeshBasicMaterial({ color: '#FFE45C', transparent: true, opacity: .3, depthWrite: false, side: T.DoubleSide, blending: T.AdditiveBlending })); m.rotation.z = i * Math.PI / 7; kilau.add(m); } kilau.visible = false; dunia.add(kilau);
   const n = [90, 160, 260, 420][t]; konf = new T.InstancedMesh(new T.PlaneGeometry(.2, .13), new T.MeshBasicMaterial({ side: T.DoubleSide }), n); konf.userData.d = [...Array(n)].map(() => (() => { const x = (rnd() - .5) * 13; return [x, rnd() * 9, Math.abs(x) < 1.5 ? -10 + rnd() * 3 : -10 + rnd() * 8, rnd() * 6.28, .8 + rnd()]; })()); const c = new T.Color(); for (let i = 0; i < n; i++) konf.setColorAt(i, c.set(['#FFE45C', '#ffffff', '#E4002B', '#F2C230'][i % 4])); konf.visible = false; konf.frustumCulled = false; dunia.add(konf);
 }
@@ -89,6 +94,6 @@ function lukis() { babak(mt, mt); renderer.render(scene, cam); if (mt > 4.6 && !
 function saiz() { const r = bekas.getBoundingClientRect(); if (mati || !r.width || !r.height) return; renderer.setSize(r.width, r.height, false); cam.aspect = r.width / r.height; cam.updateProjectionMatrix(); if (ada) { babak(mt, mt); renderer.render(scene, cam); } }
 const ro = new ResizeObserver(saiz); ro.observe(bekas); saiz(); document.addEventListener('visibilitychange', minta);
 kanvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); if (!mati && o.hilang) o.hilang(); });
-return Object.assign(api, { pasang: (m) => { bina(m.tahap, m.saya); mt = lembut ? KAD : 0; sudah = tp = false; ada = true; lalu = 0; minta(); }, langkau: () => { if (mt < KAD) { mt = KAD; minta(); } }, ke: (t) => { mt = t; minta(); }, masa: () => mt,
+return Object.assign(api, { pasang: (m) => { bina(m.tahap, Object.assign({}, m.saya, { graduan: !!m.graduan })); mt = lembut ? KAD : 0; sudah = tp = false; ada = true; lalu = 0; minta(); }, langkau: () => { if (mt < KAD) { mt = KAD; minta(); } }, ke: (t) => { mt = t; minta(); }, masa: () => mt,
   mati: () => { mati = true; ro.disconnect(); document.removeEventListener('visibilitychange', minta); if (dunia) dunia.traverse((x) => { if (x.geometry) x.geometry.dispose(); if (x.material) x.material.dispose(); if (x.isInstancedMesh) x.dispose(); }); [mW, mH, mN, mH2, grad].forEach((x) => x.dispose()); renderer.dispose(); } });
 }
