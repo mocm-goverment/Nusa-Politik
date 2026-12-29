@@ -1319,7 +1319,7 @@
      ------------------------------------------------------------------------ */
   function hitungKeputusan(p, a, o) {   // NUSA MOD
     var k = hitungKeputusanAsal(p, a, o);
-    if (!k.menang && typeof window !== 'undefined' && window.NusaMod && (window.NusaMod.on('menangPRU') || window.NusaMod.on('sapu'))) { terbalikkan(k, true); }
+    if (!k.menang && typeof window !== 'undefined' && window.NusaMod && (window.NusaMod.on('menangPRU') || window.NusaMod.on('sapu') || window.NusaMod.on('chill'))) { terbalikkan(k, true); }
     return k;
   }
   function hitungKeputusanAsal(p, a, o) {
@@ -1514,7 +1514,7 @@
     var KPn = modul('MyPolitikKerusiParti', 'kerusi-parti.js'), fkN = KPn && KPn.faktorNasional ? KPn.faktorNasional(p) : 1;   // v14.89: Rundingan Kerusi Gabungan (+-8% kerusi parti, bertukar dengan rakan)
     if (fkN !== 1 && rakan > 0) { var pB = clamp(bulat(parti * fkN), 0, parti + rakan); rakan = Math.max(0, rakan - (pB - parti)); parti = pB; }
     if (p && modul('MyPolitikGabunganSendiri', 'gabungan-sendiri.js').ahliKecil(p)) { var sG = modul('MyPolitikGabunganSendiri', 'gabungan-sendiri.js').asing(p, parti, rakan, pop, p.tahun, p.bulan, adaMP); parti = sG.parti; rakan = sG.rakan; }   // v16.13
-    var KS = typeof window !== 'undefined' && window.NusaMod && window.NusaMod.kerusi && window.NusaMod.kerusi(N.JUMLAH); if (KS !== null && KS !== undefined && KS !== false) { parti = KS; rakan = 0; }   // NUSA MOD
+    var KS = typeof window !== 'undefined' && window.NusaMod && window.NusaMod.kerusi && window.NusaMod.kerusi(N.JUMLAH, parti, p.tahun); if (KS !== null && KS !== undefined && KS !== false) { parti = KS; rakan = 0; }   // NUSA MOD
     var status = parti >= N.MAJORITI ? 'MAJORITI' : (parti + rakan >= N.MAJORITI ? 'GABUNGAN' : 'PEMBANGKANG');
     var kongsi = rakan > 0 ? parti / (parti + rakan) : 1;
     var adjPM = ((Number(pru.hubunganGabungan) || 50) - 50) * 0.004 + ((Number(p.reputasi) || 50) - 50) * 0.002;

@@ -4,7 +4,7 @@
           permainan boleh dibuka luar talian sejak lawatan pertama. Satu fail yang gagal dimuat tidak lagi
           menggagalkan pemasangan. Fail data besar lain (data/dun.json, data/dm-*.json) dicache selepas dimuat.
    Tukar VERSI apabila senarai ASAS berubah supaya cache lama dibuang. */
-var VERSI = 'nusa-v16.66-mod5';
+var VERSI = 'nusa-v16.66-mod7';
 /* v16.00: fail besar yang hanya dimuat apabila digunakan; dibawa ke cache versi baharu supaya 3D kekal boleh dibuka luar talian. */
 var KEKAL = ['js/dewan-3d-enjin.js?v=12'];
 var ASAS = [

@@ -273,22 +273,25 @@
     var rep = profil ? ((Number(profil.reputasi) || 50) - 50) * 0.2 : 0;   // v14.9: sokongan peribadi ikut jarak dari kawasan anda + reputasi
 
     m.negeri.forEach(function (n) {
-      var bn = bonus['N:' + n.id] || 0, sN = 0, kN = 0, wN = 0, ahliN = 0, cawN = 0, perwN = 0;
+      var bn = (bonus['N:' + n.id] || 0) + (typeof window !== 'undefined' && window.NusaMod ? window.NusaMod.petaBonus() : 0), sN = 0, kN = 0, wN = 0, ahliN = 0, cawN = 0, perwN = 0;
       var GKr = root.MyPolitikGerakan, gN = GKr && GKr.mata && profil ? GKr.mata(profil, n.id) : 0;   // v14.10: Gerakan Parti Negeri menaikkan Kekuatan Parti
       n.bonusSendiri = bn;
       n.bahagian.forEach(function (b) {
-        var bb = bonus['B:' + b.id] || 0, sB = 0, kB = 0, wB = 0, ahliB = 0;
+        var bb = (bonus['B:' + b.id] || 0) + (typeof window !== 'undefined' && window.NusaMod ? window.NusaMod.petaBonus() : 0), sB = 0, kB = 0, wB = 0, ahliB = 0;
         b.bonusSendiri = bb;
         b.cawangan.forEach(function (c) {
-          var bc = bonus['C:' + c.id] || 0;
+          var bc = (bonus['C:' + c.id] || 0) + (typeof window !== 'undefined' && window.NusaMod ? window.NusaMod.petaBonus() : 0);
           var tambah = bc + bb * CONFIG.KESAN_BONUS_BAHAGIAN_KE_CAWANGAN + bn * CONFIG.KESAN_BONUS_NEGERI_KE_CAWANGAN;
           var prox = !rumah.cawangan ? 1 : c.bahagian === rumah.bahagian ? 1 : c.negeri === rumah.negeri ? 0.7 : 0.45;
-          c.asasG = clamp(c.asas + gN, 0, 100);
+          var NM = (typeof window !== 'undefined' && window.NusaMod && window.NusaMod.peta) ? window.NusaMod.peta() : {};   // NUSA MOD
+          if (c.ahliAsal === undefined) { c.ahliAsal = c.jumlahAhli; }
+          c.jumlahAhli = NM.ahli === undefined ? c.ahliAsal : NM.ahli;
+          c.asasG = clamp(c.asas + gN + (NM.kuat || 0), 0, 100);
           var eff = clamp(15 + (c.asasG - 15) * prox + rep + tambah, 0, 100);
           if (rumah.cawangan === c) { eff = eff * (1 - CONFIG.GAUN_RUMAH) + akarUmbi * CONFIG.GAUN_RUMAH; }
           c.bonusSendiri = bc; c.tambah = Math.round(tambah);
           c.sokonganRaw = eff; c.sokongan = Math.round(eff); c.kekuatan = Math.round(c.asasG);
-          c.perwakilan = kuotaWakil(c.jumlahAhli, CONFIG.KUOTA_CAWANGAN); c.perwakilanPAU = 0;
+          c.perwakilan = NM.wakil === undefined ? kuotaWakil(c.jumlahAhli, CONFIG.KUOTA_CAWANGAN) : NM.wakil; c.perwakilanPAU = 0;
           var w = Math.max(1, c.jumlahAhli);
           sB += eff * w; kB += c.asasG * w; wB += w; ahliB += c.jumlahAhli;
         });
